@@ -1,9 +1,36 @@
 # AVENOR — Phase 2 UI/UX Design v0.1 (owner review)
 
-**Status:** visual draft, awaiting Apon's approval. **Date:** 2026-12-19 (user timezone). **No app implementation or deployment.**  
+**Status:** v0.1 visual draft requires revision; v0.2 design direction confirmed, final approval pending. **Date:** 2026-12-19 (user timezone). **No app implementation or deployment.**  
 Baseline: [Master Plan v1.0](../MASTER_PLAN.md), [Features](../FEATURES.md), [Database schema](../DATABASE_SCHEMA.md), [Architecture](../ARCHITECTURE.md), [Technology ADRs](../adr/TECH_STACK.md), [Roadmap](../ROADMAP.md).
 
-## Review artifact
+## 2026-12-20 — Owner feedback and revision brief (v0.2 direction)
+
+Apon's first impression: the initial v0.1 is too monotonous, lacks images; wants a richer, more interactive and informative experience, with more visual content. Apon confirmed the proposed visual direction. **Direction approved; detailed design still pending review.** The v0.1 Figma file remains a navigation/layout baseline, not the final visual design. Do not treat the initial screens as approved for implementation. No production coding until visual revision is reviewed.
+
+### Proposed direction: Hunter's Guild Journal
+
+Retain the original utility-first data layer, local-first PWA architecture, 18 modules, five menu groups, and original design tokens. Evolve the visual language into a living field journal with an original illustrated world: cinematic environment banners, character/equipment thumbnails, item/element iconography, monster reference illustrations, attractive progress visualizations, highlighted event cards. Use imagery as an information cue, not decoration that crowds the screen. Keep data entry rapid and labels readable; artwork supports data and must never imply a verified depiction of an official game item/monster unless provenance is documented.
+
+| Module group | Visual and interactive design |
+| --- | --- |
+| Dashboard / Account / Analytics | Hunter profile hero, today/next goal card, linked resource metrics with icons, clear progress meters, history charts with accessible tap-to-inspect values; collapse hero when editing |
+| Resource / Inventory | Recognizable material/currency thumbnails or semantic original category icons; element accents, quick +/−/set, sort/filter chips, item details, expandable transaction history |
+| Character / Weapon / Visage / Equipment | Visual collection cards with consistent thumbnails, owned/target markers and optional verified artwork, detail view with stats + source, filters for type/element/role, link to build/upgrade |
+| Build / Upgrade / Farming | Visual slots and loadout summary, stage timeline, cost breakdown, deficit highlighting, priority/queue controls, checklists, links to source/map and ledger; no auto-spend |
+| Daily/Weekly / Event / Shop | Progress rings/bars plus textual values, tappable checklist and event banner if permitted, countdown only with verified dates, shop tiles and purchase plan preview |
+| Database / Map | Illustrated category cards, detail/source view, filters, location detail and selectable verified markers with equivalent text list; no fabricated map coordinates |
+| Settings | Quiet, functional control surface; theme/locale, profile switching, backup preview and local/offline status; no unnecessary artwork |
+
+### Interactivity and artwork constraints
+
+- Persistent navigation: original icons plus labels; bottom navigation on phones, icon-labeled sidebar on landscape Pad 6. Primary controls 48 CSS px minimum, keyboard focus/ARIA, no hover-only actions. Keep reduced-motion support. State-changing actions remain explicit, validated and reversible where possible. Use charts/progress indicators with exact values and meaningful empty/unknown states.
+- Color: retain charcoal/moss/amber foundations, use semantic element accents (Fire, Water, Ice, Thunder, Dragon) with labels/icons so color is not the only cue. Preserve dark-mode contrast/light mode, distinguish rarity, status and ownership; colors not finalized until visual review.
+- Imagery: use original commissioned/generated fantasy visuals for generic environment, category symbols and placeholders; never present them as official MHO screenshots, exact items, or verified characters. For official MHO character, monster, weapon, logo, icon, map, or screenshot artwork, record provenance, permitted usage, credits/license, and public redistribution rights first; if unknown, use neutral original placeholder/category symbol. No scraping or hotlink dependency. Keep original companion UI visually distinct from the game.
+- Use responsive optimized local WebP/AVIF where supported (small thumbnail and wider banner variants, explicit dimensions, lazy loading below fold; fallback). Avoid heavy animations/video and runtime image-generation API. Cache optional visual assets selectively; offline core should still work if an asset is missing. Establish a measurable image budget and perform on-device network/storage tests during implementation. No paid tools or runtime service required for this design direction.
+- Prioritize a small visual revision sample (Dashboard phone/tablet, Resource, collection/detail, Upgrade, Database) before scaling the refreshed design system across all 18 modules. Retain the underlying UX flows from v0.1. Figma Starter call cap is a constraint; if still unavailable, use original visual review concepts without buying a plan, then update editable designs when permitted. User can review when ready; no need to inspect now.
+- Acceptance: game companion feels visually engaging, readable and personal, image/icon content clarifies entities, key actions remain faster than before, navigation/feedback are interactive, assets legally reusable, both Redmi and Pad 6 layout comfortable, no change to architecture or paid service. Detailed design and actual device tests not yet done.
+
+## Review artifact (v0.1 baseline)
 
 [Figma: AVENOR MHO Companion UI/UX](https://www.figma.com/design/LooERPg1Mq782fF4bWRj0N). Private repository continues to be the project source of truth; the editable Figma file is the visual reference. Do not expose personal data or change sharing permissions without owner consent.
 

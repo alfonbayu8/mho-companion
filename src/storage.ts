@@ -1,5 +1,7 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
+import { targetSchema, targetInputSchema, type Target, type TargetInput } from './planner'
+import { parseCatalog, type Catalog } from './catalog'
 
 const id=z.string().uuid()
 const name=z.string().trim().min(1).max(100)
@@ -12,14 +14,15 @@ const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at
 const balanceSchema=z.object({profile_id:id,entity_id:id,quantity:qty,updated_at:time}).strict()
 const txSchema=z.object({id,profile_id:id,entity_id:id,sequence:qty.min(1),delta,mode:z.enum(['set','add','subtract']),occurred_at:time,reason:z.string().max(300)}).strict()
 const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light'])}).strict()
-const backupSchema=z.object({app:z.literal('avenor-mho-companion'),backup_schema_version:z.literal(1),created_at:time,catalog_version:z.null(),profile:profileSchema,entities:z.array(entitySchema).max(10000),balances:z.array(balanceSchema).max(10000),transactions:z.array(txSchema).max(100000)}).strict()
+const backupV1=z.object({app:z.literal('avenor-mho-companion'),backup_schema_version:z.literal(1),created_at:time,catalog_version:z.null(),profile:profileSchema,entities:z.array(entitySchema).max(10000),balances:z.array(balanceSchema).max(10000),transactions:z.array(txSchema).max(100000)}).strict()
 
 export type Profile=z.infer<typeof profileSchema>
 export type Entity=z.infer<typeof entitySchema>
 export type Balance=z.infer<typeof balanceSchema>
 export type LedgerEntry=z.infer<typeof txSchema>
 export type Preferences=z.infer<typeof preferencesSchema>
-export type Backup=z.infer<typeof backupSchema>
+const backupV2=backupV1.extend({backup_schema_version:z.literal(2),targets:z.array(targetSchema).max(1000)})
+export type Backup=z.infer<typeof backupV2>
 export type ResourceKind=z.infer<typeof kind>
 export type AdjustmentMode=LedgerEntry['mode']
 export const defaults:Preferences={id:'device',active_profile_id:null,locale:'id',theme:'dark'}
@@ -39,7 +42,8 @@ export function calculateBalance(previous:number|undefined,mode:AdjustmentMode,a
 export function parseBackup(input:string):Backup{
   // 20 MiB cap keeps untrusted local input bounded.
   if(new Blob([input]).size>20*1024*1024)throw new Error('BACKUP_TOO_LARGE')
-  const b=backupSchema.parse(JSON.parse(input)), pid=b.profile.id
+  const raw=JSON.parse(input)
+  const b:Backup=raw?.backup_schema_version===1?{...backupV1.parse(raw),backup_schema_version:2,targets:[]}:backupV2.parse(raw), pid=b.profile.id
   const entities=new Set<string>(),balanceIds=new Set<string>(),txIds=new Set<string>(),sums=new Map<string,number>()
   for(const e of b.entities){
     if(e.profile_id!==pid||entities.has(e.id))throw new Error('INVALID_ENTITY')
@@ -59,6 +63,11 @@ export function parseBackup(input:string):Backup{
     balanceIds.add(b1.entity_id)
   }
   if(sums.size!==balanceIds.size)throw new Error('MISSING_BALANCE')
+  const targetIds=new Set<string>()
+  for(const t of b.targets){
+    if(t.profile_id!==pid||targetIds.has(t.id)||t.costs.some(c=>!entities.has(c.entity_id)))throw Error('INVALID_TARGET_REFERENCE')
+    targetIds.add(t.id)
+  }
   return b
 }
 
@@ -68,6 +77,8 @@ export class AvenorDB extends Dexie {
   balances!:Table<Balance,[string,string]>
   ledger!:Table<LedgerEntry,string>
   preferences!:Table<Preferences,string>
+  targets!:Table<Target,string>
+  catalog!:Table<{id:string;data:Catalog},string>
 
   constructor(dbName='avenor-personal'){
     super(dbName)
@@ -78,6 +89,7 @@ export class AvenorDB extends Dexie {
       ledger:'id,profile_id,&[profile_id+sequence],[profile_id+entity_id]',
       preferences:'id'
     })
+    this.version(2).stores({targets:'id,profile_id',catalog:'id'})
   }
   async createProfile(nickname:string){
     const date=now(), p=profileSchema.parse({id:uuid(),nickname,created_at:date,updated_at:date,next_sequence:1})
@@ -134,30 +146,49 @@ export class AvenorDB extends Dexie {
       return next.quantity
     })
   }
+  async saveTarget(pid:string,input:TargetInput,targetId?:string){
+    const data=targetInputSchema.parse(input)
+    return this.transaction('rw',this.profiles,this.entities,this.targets,async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      const old=targetId?await this.targets.get(targetId):undefined
+      if(targetId&&old?.profile_id!==pid)throw Error('PROFILE_MISMATCH')
+      for(const c of data.costs){if((await this.entities.get(c.entity_id))?.profile_id!==pid)throw Error('PROFILE_MISMATCH')}
+      if(!old&&await this.targets.where('profile_id').equals(pid).count()>=1000)throw Error('TARGET_LIMIT')
+      const target=targetSchema.parse({...data,id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now()})
+      await this.targets.put(target)
+      return target
+    })
+  }
+  async importCatalog(input:string){
+    const data=parseCatalog(input)
+    await this.catalog.put({id:'active',data})
+  }
   async getSnapshot(pid:string){
     id.parse(pid)
-    return this.transaction('r',this.profiles,this.entities,this.balances,this.ledger,async()=>{
+    return this.transaction('r',this.profiles,this.entities,this.balances,this.ledger,this.targets,async()=>{
       const profile=await this.profiles.get(pid)
       if(!profile)throw new Error('PROFILE_NOT_FOUND')
       const entities=await this.entities.where('profile_id').equals(pid).toArray()
       const balances=await this.balances.where('profile_id').equals(pid).toArray()
       const transactions=await this.ledger.where('profile_id').equals(pid).toArray()
-      return {profile,entities,balances,transactions:transactions.sort((a,b)=>a.sequence-b.sequence)}
+      const targets=await this.targets.where('profile_id').equals(pid).toArray()
+      return {profile,entities,balances,targets,transactions:transactions.sort((a,b)=>a.sequence-b.sequence)}
     })
   }
   async exportProfile(pid:string){
     const snapshot=await this.getSnapshot(pid)
-    return JSON.stringify(backupSchema.parse({app:'avenor-mho-companion',backup_schema_version:1,created_at:now(),catalog_version:null,...snapshot}),null,2)
+    return JSON.stringify(backupV2.parse({app:'avenor-mho-companion',backup_schema_version:2,created_at:now(),catalog_version:null,...snapshot}),null,2)
   }
   // Restore only as a NEW independent profile. No replace/delete in foundation.
   async importProfile(input:string,nickname?:string){
     const b=parseBackup(input), pid=uuid(), date=now(), mapping=new Map(b.entities.map(e=>[e.id,uuid()]))
     const profile=profileSchema.parse({...b.profile,id:pid,nickname:nickname??b.profile.nickname,created_at:date,updated_at:date})
-    await this.transaction('rw',this.profiles,this.entities,this.balances,this.ledger,this.preferences,async()=>{
+    await this.transaction('rw',[this.profiles,this.entities,this.balances,this.ledger,this.preferences,this.targets],async()=>{
       await this.profiles.add(profile)
       await this.entities.bulkAdd(b.entities.map(e=>({...e,id:mapping.get(e.id)!,profile_id:pid})))
       await this.balances.bulkAdd(b.balances.map(x=>({...x,profile_id:pid,entity_id:mapping.get(x.entity_id)!})))
       await this.ledger.bulkAdd(b.transactions.map(t=>({...t,id:uuid(),profile_id:pid,entity_id:mapping.get(t.entity_id)!})))
+      await this.targets.bulkAdd(b.targets.map(t=>({...t,id:uuid(),profile_id:pid,costs:t.costs.map(c=>({...c,entity_id:mapping.get(c.entity_id)!}))})))
       await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})
     })
     return profile

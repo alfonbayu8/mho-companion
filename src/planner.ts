@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { UpgradeTemplate } from './catalog'
 const quantity=z.number().int().min(0).max(100_000_000)
 const stage=z.number().int().min(0).max(100)
 export const targetInputSchema=z.object({
@@ -9,7 +10,8 @@ export const targetInputSchema=z.object({
   status:z.enum(['active','done']),
   costs_complete:z.boolean(),
   costs:z.array(z.object({stage,entity_id:z.string().uuid(),quantity:quantity.nullable()}).strict()).max(100),
-  notes:z.string().max(300)
+  notes:z.string().max(300),
+  template_ref:z.object({id:z.string().max(120),dataset_version:z.string().max(160),source_id:z.string().max(120)}).strict().optional()
 }).strict().superRefine((t,ctx)=>{
   if(t.from_stage>=t.to_stage||t.costs.some(c=>c.stage<=t.from_stage||c.stage>t.to_stage))ctx.addIssue({code:'custom',message:'INVALID_STAGE'})
   if(t.costs_complete&&t.costs.some(c=>c.quantity===null))ctx.addIssue({code:'custom',message:'UNKNOWN_COST'})
@@ -62,3 +64,15 @@ export function summarizeQueue(queue:ReturnType<typeof allocateTargets>){
 }
 
 export const stateLabel=(state:string,L:(id:string,en:string)=>string)=>state==='ready'?L('Siap (biaya manual)','Ready (manual costs)'):state==='missing'?L('Kurang bahan','Missing resources'):L('Data belum lengkap','Incomplete data')
+
+export function draftFromTemplate(t:UpgradeTemplate,version:string,resources:{id:string;catalog_ref?:{id:string}}[],from:number,to:number,priority:number):TargetInput{
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from<t.from_stage||to>t.steps.at(-1)!.stage||to<=from)throw Error('INVALID_TEMPLATE_RANGE')
+  const lookup=new Map(resources.filter(r=>r.catalog_ref).map(r=>[r.catalog_ref!.id,r.id]))
+  const costs=t.steps.filter(s=>s.stage>from&&s.stage<=to).flatMap(s=>s.costs.map(c=>{
+    const entity_id=lookup.get(c.resource_id)
+    if(!entity_id)throw Error('UNLINKED_RESOURCE:'+c.resource_id)
+    return {stage:s.stage,entity_id,quantity:c.quantity}
+  }))
+  // A catalog's completeness or verification assertion never substitutes for personal review.
+  return targetInputSchema.parse({name:t.name.slice(0,100),from_stage:from,to_stage:to,multiplier:1,priority,status:'active',costs_complete:false,costs,notes:'Template '+t.verification_status+'; verify stages and amounts in-game before marking complete.',template_ref:{id:t.id,dataset_version:version,source_id:t.source_id}})
+}

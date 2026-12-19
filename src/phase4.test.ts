@@ -44,7 +44,7 @@ test('backup v2 remaps target costs, v1 still imports, invalid references reject
   const copy=await db.importProfile(raw),s=await db.getSnapshot(copy.id)
   expect(s.targets[0].costs[0].entity_id).toBe(s.entities[0].id)
   expect(s.targets[0].profile_id).toBe(copy.id)
-  const legacy=JSON.parse(raw);delete legacy.targets;legacy.backup_schema_version=1
+  const legacy=JSON.parse(raw);delete legacy.targets;delete legacy.hunter;legacy.backup_schema_version=1
   expect(parseBackup(JSON.stringify(legacy)).targets).toEqual([])
   const bad=JSON.parse(raw);bad.targets[0].costs[0].entity_id=crypto.randomUUID()
   await expect(db.importProfile(JSON.stringify(bad))).rejects.toThrow('INVALID_TARGET_REFERENCE')

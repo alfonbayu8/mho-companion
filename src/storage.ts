@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
 import { targetSchema, targetInputSchema, type Target, type TargetInput } from './planner'
 import { parseCatalog, type Catalog } from './catalog'
+import { blankHunter, hunterSchema, remapHunter, type Hunter } from './hunter'
 
 const id=z.string().uuid()
 const name=z.string().trim().min(1).max(100)
@@ -22,7 +23,8 @@ export type Balance=z.infer<typeof balanceSchema>
 export type LedgerEntry=z.infer<typeof txSchema>
 export type Preferences=z.infer<typeof preferencesSchema>
 const backupV2=backupV1.extend({backup_schema_version:z.literal(2),targets:z.array(targetSchema).max(1000)})
-export type Backup=z.infer<typeof backupV2>
+const backupV3=backupV2.extend({backup_schema_version:z.literal(3),hunter:hunterSchema})
+export type Backup=z.infer<typeof backupV3>
 export type ResourceKind=z.infer<typeof kind>
 export type AdjustmentMode=LedgerEntry['mode']
 export const defaults:Preferences={id:'device',active_profile_id:null,locale:'id',theme:'dark'}
@@ -43,7 +45,9 @@ export function parseBackup(input:string):Backup{
   // 20 MiB cap keeps untrusted local input bounded.
   if(new Blob([input]).size>20*1024*1024)throw new Error('BACKUP_TOO_LARGE')
   const raw=JSON.parse(input)
-  const b:Backup=raw?.backup_schema_version===1?{...backupV1.parse(raw),backup_schema_version:2,targets:[]}:backupV2.parse(raw), pid=b.profile.id
+  const legacy=raw?.backup_schema_version===1?{...backupV1.parse(raw),backup_schema_version:2 as const,targets:[]}:raw?.backup_schema_version===2?backupV2.parse(raw):null
+  const b:Backup=legacy?{...legacy,backup_schema_version:3,hunter:blankHunter(legacy.profile.id)}:backupV3.parse(raw), pid=b.profile.id
+  if(b.hunter.profile_id!==pid)throw Error('INVALID_HUNTER_PROFILE')
   const entities=new Set<string>(),balanceIds=new Set<string>(),txIds=new Set<string>(),sums=new Map<string,number>()
   for(const e of b.entities){
     if(e.profile_id!==pid||entities.has(e.id))throw new Error('INVALID_ENTITY')
@@ -79,6 +83,7 @@ export class AvenorDB extends Dexie {
   preferences!:Table<Preferences,string>
   targets!:Table<Target,string>
   catalog!:Table<{id:string;data:Catalog},string>
+  hunter!:Table<Hunter,string>
 
   constructor(dbName='avenor-personal'){
     super(dbName)
@@ -90,6 +95,7 @@ export class AvenorDB extends Dexie {
       preferences:'id'
     })
     this.version(2).stores({targets:'id,profile_id',catalog:'id'})
+    this.version(3).stores({hunter:'profile_id'})
   }
   async createProfile(nickname:string){
     const date=now(), p=profileSchema.parse({id:uuid(),nickname,created_at:date,updated_at:date,next_sequence:1})
@@ -163,32 +169,48 @@ export class AvenorDB extends Dexie {
     const data=parseCatalog(input)
     await this.catalog.put({id:'active',data})
   }
+  async saveHunter(pid:string,proposed:Hunter,expectedRevision:number){
+    const data=hunterSchema.parse(proposed)
+    if(data.profile_id!==pid||data.revision!==expectedRevision)throw Error('PROFILE_MISMATCH')
+    return this.transaction('rw',this.profiles,this.hunter,async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      const old=await this.hunter.get(pid)??blankHunter(pid)
+      if(old.revision!==expectedRevision)throw Error('STALE_HUNTER')
+      if(old.stats.some((s,i)=>JSON.stringify(s)!==JSON.stringify(data.stats[i])))throw Error('STATS_HISTORY_IMMUTABLE')
+      if(old.owned.some(o=>!data.owned.some(n=>n.id===o.id&&n.kind===o.kind))||old.builds.some(b=>!data.builds.some(n=>n.id===b.id)))throw Error('ARCHIVE_NOT_DELETE')
+      const updated=hunterSchema.parse({...data,revision:old.revision+1})
+      await this.hunter.put(updated)
+      return updated
+    })
+  }
   async getSnapshot(pid:string){
     id.parse(pid)
-    return this.transaction('r',this.profiles,this.entities,this.balances,this.ledger,this.targets,async()=>{
+    return this.transaction('r',[this.profiles,this.entities,this.balances,this.ledger,this.targets,this.hunter],async()=>{
       const profile=await this.profiles.get(pid)
       if(!profile)throw new Error('PROFILE_NOT_FOUND')
       const entities=await this.entities.where('profile_id').equals(pid).toArray()
       const balances=await this.balances.where('profile_id').equals(pid).toArray()
       const transactions=await this.ledger.where('profile_id').equals(pid).toArray()
       const targets=await this.targets.where('profile_id').equals(pid).toArray()
-      return {profile,entities,balances,targets,transactions:transactions.sort((a,b)=>a.sequence-b.sequence)}
+      const hunter=await this.hunter.get(pid)??blankHunter(pid)
+      return {profile,entities,balances,targets,hunter,transactions:transactions.sort((a,b)=>a.sequence-b.sequence)}
     })
   }
   async exportProfile(pid:string){
     const snapshot=await this.getSnapshot(pid)
-    return JSON.stringify(backupV2.parse({app:'avenor-mho-companion',backup_schema_version:2,created_at:now(),catalog_version:null,...snapshot}),null,2)
+    return JSON.stringify(backupV3.parse({app:'avenor-mho-companion',backup_schema_version:3,created_at:now(),catalog_version:null,...snapshot}),null,2)
   }
   // Restore only as a NEW independent profile. No replace/delete in foundation.
   async importProfile(input:string,nickname?:string){
     const b=parseBackup(input), pid=uuid(), date=now(), mapping=new Map(b.entities.map(e=>[e.id,uuid()]))
     const profile=profileSchema.parse({...b.profile,id:pid,nickname:nickname??b.profile.nickname,created_at:date,updated_at:date})
-    await this.transaction('rw',[this.profiles,this.entities,this.balances,this.ledger,this.preferences,this.targets],async()=>{
+    await this.transaction('rw',[this.profiles,this.entities,this.balances,this.ledger,this.preferences,this.targets,this.hunter],async()=>{
       await this.profiles.add(profile)
       await this.entities.bulkAdd(b.entities.map(e=>({...e,id:mapping.get(e.id)!,profile_id:pid})))
       await this.balances.bulkAdd(b.balances.map(x=>({...x,profile_id:pid,entity_id:mapping.get(x.entity_id)!})))
       await this.ledger.bulkAdd(b.transactions.map(t=>({...t,id:uuid(),profile_id:pid,entity_id:mapping.get(t.entity_id)!})))
       await this.targets.bulkAdd(b.targets.map(t=>({...t,id:uuid(),profile_id:pid,costs:t.costs.map(c=>({...c,entity_id:mapping.get(c.entity_id)!}))})))
+      await this.hunter.add(remapHunter(b.hunter,pid))
       await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})
     })
     return profile

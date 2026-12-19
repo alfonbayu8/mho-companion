@@ -23,3 +23,13 @@ textarea{font:inherit;color:inherit;background:transparent;border:1px solid var(
 .check-label input{width:22px;min-height:22px;flex:none}
 button.module-card{text-align:left;width:100%;white-space:normal}
 @media(max-width:650px){.cost-editor{grid-template-columns:1fr 1fr}.cost-editor label:nth-child(2){grid-column:span 1}.cost-editor button{align-self:end}}
+/* Phase 4.2 — collection cards and loadout slots */
+.hunter-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hunter-stat{display:grid;gap:4px;padding:10px;background:var(--raised);border:1px solid var(--line);border-radius:10px;min-width:0;overflow-wrap:anywhere}
+.hunter-stat strong{font-size:clamp(18px,3vw,26px)}
+.build-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.build-slot{display:flex;gap:10px;align-items:center;background:var(--raised);border-radius:10px;padding:8px;min-width:0;overflow-wrap:anywhere}
+.build-slot div{display:grid;gap:3px;min-width:0}
+.slot-editor{padding:12px;border:1px solid var(--line);border-radius:10px;display:grid;gap:8px}
+.panel progress{width:100%;accent-color:var(--accent)}
+.collection-card div{min-width:0}

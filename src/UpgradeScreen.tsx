@@ -1,11 +1,10 @@
 import { useEffect,useRef,useState } from 'react'
 import { Link } from 'react-router-dom'
 import { db, type Entity, type Balance } from './storage'
-import { allocateTargets, summarizeQueue, targetInputSchema, type Target, type TargetInput } from './planner'
+import { allocateTargets, summarizeQueue, stateLabel, targetInputSchema, type Target, type TargetInput } from './planner'
 type Lang=(id:string,en:string)=>string
 type Props={profileId:string;entities:Entity[];balances:Balance[];targets:Target[];L:Lang}
 const empty:TargetInput={name:'',from_stage:0,to_stage:1,multiplier:1,priority:1,status:'active',costs_complete:false,costs:[],notes:''}
-export const stateLabel=(state:string,L:Lang)=>state==='ready'?L('Siap (biaya manual)','Ready (manual costs)'):state==='missing'?L('Kurang bahan','Missing resources'):L('Data belum lengkap','Incomplete data')
 export function UpgradeScreen({profileId,entities,balances,targets,L}:Props){
   const [editing,setEditing]=useState<TargetInput|null>(null),[targetId,setTargetId]=useState<string>(),[busy,setBusy]=useState(false),[error,setError]=useState(''),guard=useRef(false)
   const numbers=new Intl.NumberFormat(L('id-ID','en-US'))

@@ -60,3 +60,5 @@ export function summarizeQueue(queue:ReturnType<typeof allocateTargets>){
   }
   return [...totals].map(([entity_id,total])=>({entity_id,...total}))
 }
+
+export const stateLabel=(state:string,L:(id:string,en:string)=>string)=>state==='ready'?L('Siap (biaya manual)','Ready (manual costs)'):state==='missing'?L('Kurang bahan','Missing resources'):L('Data belum lengkap','Incomplete data')

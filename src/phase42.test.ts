@@ -49,7 +49,7 @@ test('backup v3 remaps all linked collection and build ids, preserves planned sl
   expect(restored.builds[0].slots[0].reference).toEqual({mode:'owned',owned_id:restored.owned[1].id})
   expect(restored.builds[0].slots[1].reference).toEqual({mode:'planned',name:'Synthetic planned equipment'})
   expect(restored.stats[0].adventure_rank).toBe(5)
-  const v2=JSON.parse(raw);delete v2.hunter;v2.backup_schema_version=2
+  const v2=JSON.parse(raw);delete v2.hunter;delete v2.activity;v2.backup_schema_version=2
   expect(parseBackup(JSON.stringify(v2)).hunter.owned).toEqual([])
   const bad=JSON.parse(raw);bad.hunter.builds[0].slots[0].reference.owned_id=id()
   await expect(db.importProfile(JSON.stringify(bad))).rejects.toThrow()

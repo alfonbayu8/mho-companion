@@ -2,6 +2,7 @@ import { z } from 'zod'
 const key=z.string().min(1).max(120).regex(/^[a-zA-Z0-9][a-zA-Z0-9:._-]*$/)
 const label=z.string().trim().min(1).max(160)
 const nullableLabel=label.nullable()
+export const catalogReferenceSchema=z.object({id:key,dataset_version:label}).strict()
 const verification=z.enum(['verified','unverified','conflicting','deprecated','user_provided'])
 export const catalogKinds=['monster','character','weapon','equipment','material','currency','item','visage','buddy','skill','location','upgrade','farming','event','shop'] as const
 const source=z.object({id:key,title:label,url:z.string().url().refine(s=>/^https:\/\//i.test(s)).nullable(),observed_at:z.string().datetime(),patch:nullableLabel,region:nullableLabel,redistribution_status:z.enum(['permitted','unknown','restricted']),verification_status:verification}).strict()

@@ -1,11 +1,12 @@
 import {z} from 'zod'
+import {catalogReferenceSchema} from './catalog'
 const id=z.string().uuid(), name=z.string().trim().min(1).max(100), optionalText=z.string().trim().max(100), notes=z.string().max(500), time=z.string().datetime()
 const number=z.number().int().min(0).max(1_000_000_000).nullable()
 export const ownedKinds=['character','weapon','visage','buddy','equipment'] as const
 export type OwnedKind=typeof ownedKinds[number]
 export const ownedSchema=z.object({
   id,kind:z.enum(ownedKinds),name,element:optionalText,type:optionalText,level:number,rarity:number,power:number,stage:number,
-  character_id:id.nullable(),status:z.enum(['active','archived']),notes,created_at:time
+  catalog_ref:catalogReferenceSchema.optional(),character_id:id.nullable(),status:z.enum(['active','archived']),notes,created_at:time
 }).strict()
 export type Owned=z.infer<typeof ownedSchema>
 const slotSchema=z.object({id,kind:z.enum(ownedKinds),label:optionalText,reference:z.discriminatedUnion('mode',[

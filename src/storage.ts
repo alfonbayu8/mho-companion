@@ -1,8 +1,8 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
 import { targetSchema, targetInputSchema, type Target, type TargetInput } from './planner'
-import { parseCatalog, type Catalog } from './catalog'
-import { blankHunter, hunterSchema, remapHunter, type Hunter } from './hunter'
+import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
+import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, ownedKinds } from './hunter'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
 
 const id=z.string().uuid()
@@ -12,7 +12,7 @@ const qty=z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 const delta=z.number().int().min(-Number.MAX_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER)
 const kind=z.enum(['currency','material','item'])
 const profileSchema=z.object({id,nickname:name,created_at:time,updated_at:time,next_sequence:qty}).strict()
-const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided')}).strict()
+const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided'),catalog_ref:catalogReferenceSchema.optional()}).strict()
 const balanceSchema=z.object({profile_id:id,entity_id:id,quantity:qty,updated_at:time}).strict()
 const txSchema=z.object({id,profile_id:id,entity_id:id,sequence:qty.min(1),delta,mode:z.enum(['set','add','subtract']),occurred_at:time,reason:z.string().max(300)}).strict()
 const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light'])}).strict()
@@ -51,10 +51,12 @@ export function parseBackup(input:string):Backup{
   const v3=legacy?{...legacy,backup_schema_version:3 as const,hunter:blankHunter(legacy.profile.id)}:raw?.backup_schema_version===3?backupV3.parse(raw):null
   const b:Backup=v3?{...v3,backup_schema_version:4,activity:blankActivity(v3.profile.id)}:backupV4.parse(raw), pid=b.profile.id
   if(b.hunter.profile_id!==pid||b.activity.profile_id!==pid)throw Error('INVALID_PROFILE')
+  const catalogIds=new Set<string>()
   const entities=new Set<string>(),balanceIds=new Set<string>(),txIds=new Set<string>(),sums=new Map<string,number>()
   for(const e of b.entities){
     if(e.profile_id!==pid||entities.has(e.id))throw new Error('INVALID_ENTITY')
     entities.add(e.id)
+    if(e.catalog_ref){if(catalogIds.has(e.catalog_ref.id))throw Error('DUPLICATE_CATALOG_RESOURCE');catalogIds.add(e.catalog_ref.id)}
   }
   if(b.profile.next_sequence!==b.transactions.length+1)throw new Error('INVALID_SEQUENCE')
   for(const [i,t] of [...b.transactions].sort((a,c)=>a.sequence-c.sequence).entries()){
@@ -169,6 +171,31 @@ export class AvenorDB extends Dexie {
       const target=targetSchema.parse({...data,id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now()})
       await this.targets.put(target)
       return target
+    })
+  }
+  async addCatalogResource(pid:string,catalogId:string,version:string,existingId?:string){
+    return this.transaction('rw',this.profiles,this.catalog,this.entities,async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      const data=(await this.catalog.get('active'))?.data,entry=data?.entities.find(e=>e.id===catalogId)
+      if(data?.dataset_version!==version||!entry||!kind.safeParse(entry.kind).success)throw Error('STALE_CATALOG')
+      const list=await this.entities.where('profile_id').equals(pid).toArray()
+      if(list.some(e=>e.catalog_ref?.id===catalogId))throw Error('CATALOG_ALREADY_LINKED')
+      const ref={id:catalogId,dataset_version:version}
+      const matches=list.filter(e=>e.kind===entry.kind&&e.original_name.toLowerCase()===entry.original_name.toLowerCase())
+      if(existingId){const old=matches.find(e=>e.id===existingId);if(!old||old.catalog_ref)throw Error('INVALID_RESOURCE_LINK');const updated=entitySchema.parse({...old,catalog_ref:ref});await this.entities.put(updated);return updated}
+      if(matches.length)throw Error('EXISTING_RESOURCE_LINK_REQUIRED')
+      const created=entitySchema.parse({id:uuid(),profile_id:pid,original_name:entry.original_name,kind:entry.kind,created_at:now(),status:'user_provided',catalog_ref:ref})
+      await this.entities.add(created);return created
+    })
+  }
+  async addCatalogOwned(pid:string,catalogId:string,version:string){
+    return this.transaction('rw',this.profiles,this.catalog,this.hunter,async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      const data=(await this.catalog.get('active'))?.data,entry=data?.entities.find(e=>e.id===catalogId)
+      if(data?.dataset_version!==version||!entry||!ownedKinds.some(k=>k===entry.kind))throw Error('STALE_CATALOG')
+      const old=await this.hunter.get(pid)??blankHunter(pid)
+      const item=ownedSchema.parse({id:uuid(),kind:entry.kind,name:entry.original_name,element:'',type:'',level:null,rarity:null,power:null,stage:null,catalog_ref:{id:catalogId,dataset_version:version},character_id:null,status:'active',notes:'',created_at:now()})
+      await this.hunter.put(hunterSchema.parse({...old,owned:[...old.owned,item],revision:old.revision+1}));return item
     })
   }
   async importCatalog(input:string){

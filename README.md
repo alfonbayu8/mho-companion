@@ -4,9 +4,9 @@
 
 Unofficial, personal-first Monster Hunter Outlanders companion. Private repository; no affiliation with the publisher. Runtime requires no paid AI/API or account. Personal Alpha target is 18 January 2027, not a public-release commitment.
 
-## Current status — Phase 4.3 — All 18 module foundations (0.1.0)
+## Current status — Phase 5.1 — Private reference dataset + all 18 module foundations (0.1.0)
 
-Initial implementation is a **foundation**, not a complete game database or tested release. All 18 module routes exist; Dashboard, local profile creation/switch/rename, manual Resource/Inventory ledger, theme/language preferences and validated backup/import-as-new-profile have working foundation code. Upgrade Planner (M10) now supports user-entered stage costs, priority queue and shared inventory allocation; Dashboard shows active target status. Game Database (M15) supports local validated dataset imports, search, source details and relation navigation. M02 records account ranks and progress history; M05–M08 support independent personal collection instances and archive; M09 supports owned/planned loadout slots and duplication. M11 adds manual farming goals and planner deficits, M12 task recurrence/history, M13 manual event windows, M14 purchase planning, M16 location directory, and M17 history summaries. All eighteen module entry points now have initial functionality; none is declared fully release-tested. No live game data is seeded. No cloud sync, public hosting or deployment. Browser/device QA remains a release gate.
+Initial implementation is a **foundation**, not a complete game database or tested release. All 18 module routes exist; Dashboard, local profile creation/switch/rename, manual Resource/Inventory ledger, theme/language preferences and validated backup/import-as-new-profile have working foundation code. Upgrade Planner (M10) now supports user-entered stage costs, priority queue and shared inventory allocation; Dashboard shows active target status. Game Database (M15) supports local validated dataset imports, search, source details and relation navigation. M02 records account ranks and progress history; M05–M08 support independent personal collection instances and archive; M09 supports owned/planned loadout slots and duplication. M11 adds manual farming goals and planner deficits, M12 task recurrence/history, M13 manual event windows, M14 purchase planning, M16 location directory, and M17 history summaries. All eighteen module entry points now have initial functionality; none is declared fully release-tested. A separate starter dataset (41 entries, 16 relationships, 5 references) is available for manual private import; not bundled in production. Some official factual metadata verified against official website; community figures require in-game verification. No cloud sync, public hosting or deployment. Browser/device QA remains a release gate.
 
 ## Development (cloud workspace or optional local environment)
 
@@ -26,7 +26,7 @@ The preview command serves the built app on localhost:4173 for authorized local 
 ## Documentation
 
 - [Master plan](docs/MASTER_PLAN.md), [18 module specifications](docs/FEATURES.md), [logical data schema](docs/DATABASE_SCHEMA.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md)
-- [Technology decisions](docs/adr/TECH_STACK.md), [Phase 1 spike](docs/adr/SPIKE_REPORT.md), [Phase 3 foundation report](docs/adr/PHASE3_REPORT.md), [Phase 4.1 report](docs/adr/PHASE4_1_REPORT.md), [Phase 4.2 report](docs/adr/PHASE4_2_REPORT.md), [Phase 4.3 report](docs/adr/PHASE4_3_REPORT.md)
+- [Technology decisions](docs/adr/TECH_STACK.md), [Phase 1 spike](docs/adr/SPIKE_REPORT.md), [Phase 3 foundation report](docs/adr/PHASE3_REPORT.md), [Phase 4.1 report](docs/adr/PHASE4_1_REPORT.md), [Phase 4.2 report](docs/adr/PHASE4_2_REPORT.md), [Phase 4.3 report](docs/adr/PHASE4_3_REPORT.md), [Phase 5.1 report](docs/adr/PHASE5_1_REPORT.md)
 - [UI/UX handoff](docs/design/UI_UX.md), [visual prototype](docs/design/AVENOR-visual-prototype.html), [asset provenance](docs/design/ASSET_PROVENANCE.md)
 
 The five planning v1.0 documents are historical snapshots. This implementation does not change scope or validate future deployment automatically.
@@ -35,13 +35,13 @@ The five planning v1.0 documents are historical snapshots. This implementation d
 
 - New profiles have no assumed rank, currency, resource balances, item database, or fake facts. Manual resources are user-provided; unknown is not zero.
 - M03/M04 share one IndexedDB ledger. Profile queries and write ownership are scoped; adjustment is atomic and validates nonnegative safe integer amounts, duplicate ID and stale preview. Local isolation is not encryption against others using the same OS/browser profile.
-- Exports are private, versioned JSON. Import validates first, restores as a new independent profile, and preserves existing profiles. No profile deletion or replacement in this slice. Backup v4 includes upgrade targets, account snapshot history, collections, builds and activity records; v1/v2/v3 are still accepted. Catalog is separate and not included in personal backup; preserve the original dataset file. Keep backups safe; browser storage can be cleared or evicted. Manual transfer is not automatic sync.
+- Exports are private, versioned JSON. Import validates first, restores as a new independent profile, and preserves existing profiles. No profile deletion or replacement in this slice. Backup v4 includes upgrade targets, account snapshot history, collections, builds and activity records; v1/v2/v3 are still accepted. Catalog is separate and not included in personal backup; stable optional catalog reference IDs and dataset version are preserved in personal records. Preserve the original dataset file. Keep backups safe; browser storage can be cleared or evicted. Manual transfer is not automatic sync.
 - Do not commit player data, screenshots, backups, tokens or credentials. No game login, cheats, unauthorized extraction, or unlicensed game artwork. Catalog requires provenance, verification and redistribution review independently.
 - `main` stable, use short feature branches/PR review. No distribution license selected. No paid service authorization or publishing.
 
 ## Next gates
 
 - Actual browser/mobile/tablet behavior (install, reload, offline, service worker waiting/rollback, accessibility, responsive overflow, storage eviction).
-- Next: verified game data and provenance, catalog-derived upgrade recipes, source-backed farming and deeper module functionality; then device QA.
+- Next: in-game verification of upgrade costs and rates, catalog-derived upgrade recipes, deeper functionality, then device QA.
 - Real game data sourced and verified; no placeholders misrepresented as actual MHO facts.
 - Private deployment consent, privacy and device gate, backup, handover.

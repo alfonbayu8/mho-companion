@@ -1,0 +1,167 @@
+import Dexie, { type Table } from 'dexie'
+import { z } from 'zod'
+
+const id=z.string().uuid()
+const name=z.string().trim().min(1).max(100)
+const time=z.string().datetime()
+const qty=z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
+const delta=z.number().int().min(-Number.MAX_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER)
+const kind=z.enum(['currency','material','item'])
+const profileSchema=z.object({id,nickname:name,created_at:time,updated_at:time,next_sequence:qty}).strict()
+const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided')}).strict()
+const balanceSchema=z.object({profile_id:id,entity_id:id,quantity:qty,updated_at:time}).strict()
+const txSchema=z.object({id,profile_id:id,entity_id:id,sequence:qty.min(1),delta,mode:z.enum(['set','add','subtract']),occurred_at:time,reason:z.string().max(300)}).strict()
+const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light'])}).strict()
+const backupSchema=z.object({app:z.literal('avenor-mho-companion'),backup_schema_version:z.literal(1),created_at:time,catalog_version:z.null(),profile:profileSchema,entities:z.array(entitySchema).max(10000),balances:z.array(balanceSchema).max(10000),transactions:z.array(txSchema).max(100000)}).strict()
+
+export type Profile=z.infer<typeof profileSchema>
+export type Entity=z.infer<typeof entitySchema>
+export type Balance=z.infer<typeof balanceSchema>
+export type LedgerEntry=z.infer<typeof txSchema>
+export type Preferences=z.infer<typeof preferencesSchema>
+export type Backup=z.infer<typeof backupSchema>
+export type ResourceKind=z.infer<typeof kind>
+export type AdjustmentMode=LedgerEntry['mode']
+export const defaults:Preferences={id:'device',active_profile_id:null,locale:'id',theme:'dark'}
+const now=()=>new Date().toISOString()
+const uuid=()=>crypto.randomUUID()
+
+// Unknown balance is undefined, and can only be initialized explicitly via set.
+export function calculateBalance(previous:number|undefined,mode:AdjustmentMode,amount:number){
+  qty.parse(amount)
+  if(previous===undefined&&mode!=='set')throw new Error('UNKNOWN_BALANCE')
+  if(previous!==undefined)qty.parse(previous)
+  const before=previous??0
+  const next=qty.parse(mode==='set'?amount:mode==='add'?before+amount:before-amount)
+  return {quantity:next,delta:delta.parse(next-before)}
+}
+
+export function parseBackup(input:string):Backup{
+  // 20 MiB cap keeps untrusted local input bounded.
+  if(new Blob([input]).size>20*1024*1024)throw new Error('BACKUP_TOO_LARGE')
+  const b=backupSchema.parse(JSON.parse(input)), pid=b.profile.id
+  const entities=new Set<string>(),balanceIds=new Set<string>(),txIds=new Set<string>(),sums=new Map<string,number>()
+  for(const e of b.entities){
+    if(e.profile_id!==pid||entities.has(e.id))throw new Error('INVALID_ENTITY')
+    entities.add(e.id)
+  }
+  if(b.profile.next_sequence!==b.transactions.length+1)throw new Error('INVALID_SEQUENCE')
+  for(const [i,t] of [...b.transactions].sort((a,c)=>a.sequence-c.sequence).entries()){
+    if(t.profile_id!==pid||!entities.has(t.entity_id)||txIds.has(t.id)||t.sequence!==i+1)throw new Error('INVALID_LEDGER')
+    txIds.add(t.id)
+    const old=sums.get(t.entity_id)
+    if(old===undefined&&t.mode!=='set')throw new Error('UNKNOWN_BALANCE')
+    if(t.mode==='add'&&t.delta<0||t.mode==='subtract'&&t.delta>0)throw new Error('INVALID_DELTA')
+    sums.set(t.entity_id,qty.parse((old??0)+t.delta))
+  }
+  for(const b1 of b.balances){
+    if(b1.profile_id!==pid||!entities.has(b1.entity_id)||balanceIds.has(b1.entity_id)||sums.get(b1.entity_id)!==b1.quantity)throw new Error('BALANCE_MISMATCH')
+    balanceIds.add(b1.entity_id)
+  }
+  if(sums.size!==balanceIds.size)throw new Error('MISSING_BALANCE')
+  return b
+}
+
+export class AvenorDB extends Dexie {
+  profiles!:Table<Profile,string>
+  entities!:Table<Entity,string>
+  balances!:Table<Balance,[string,string]>
+  ledger!:Table<LedgerEntry,string>
+  preferences!:Table<Preferences,string>
+
+  constructor(dbName='avenor-personal'){
+    super(dbName)
+    this.version(1).stores({
+      profiles:'id,created_at',
+      entities:'id,profile_id,[profile_id+kind]',
+      balances:'[profile_id+entity_id],profile_id',
+      ledger:'id,profile_id,&[profile_id+sequence],[profile_id+entity_id]',
+      preferences:'id'
+    })
+  }
+  async createProfile(nickname:string){
+    const date=now(), p=profileSchema.parse({id:uuid(),nickname,created_at:date,updated_at:date,next_sequence:1})
+    await this.transaction('rw',this.profiles,this.preferences,async()=>{
+      await this.profiles.add(p)
+      const prefs=await this.preferences.get('device')??defaults
+      await this.preferences.put({...prefs,active_profile_id:p.id})
+    })
+    return p
+  }
+  async selectProfile(pid:string){
+    id.parse(pid)
+    await this.transaction('rw',this.profiles,this.preferences,async()=>{
+      if(!await this.profiles.get(pid))throw new Error('PROFILE_NOT_FOUND')
+      await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})
+    })
+  }
+  async setPreferences(patch:Partial<Pick<Preferences,'theme'|'locale'>>){
+    await this.transaction('rw',this.preferences,async()=>{
+      const p=preferencesSchema.parse({...await this.preferences.get('device')??defaults,...patch})
+      await this.preferences.put(p)
+    })
+  }
+  async renameProfile(pid:string,nickname:string){
+    id.parse(pid);nickname=name.parse(nickname)
+    await this.transaction('rw',this.profiles,async()=>{
+      if(!await this.profiles.get(pid))throw new Error('PROFILE_NOT_FOUND')
+      await this.profiles.update(pid,{nickname,updated_at:now()})
+    })
+  }
+  async addEntity(pid:string,label:string,type:ResourceKind){
+    const e=entitySchema.parse({id:uuid(),profile_id:pid,original_name:label,kind:type,created_at:now(),status:'user_provided'})
+    await this.transaction('rw',this.profiles,this.entities,async()=>{
+      if(!await this.profiles.get(pid))throw new Error('PROFILE_NOT_FOUND')
+      await this.entities.add(e)
+    })
+    return e
+  }
+  async adjust(pid:string,eid:string,mode:AdjustmentMode,amount:number,reason='',requestId=uuid(),expected?:{quantity:number|undefined}){
+    id.parse(pid);id.parse(eid);id.parse(requestId);z.enum(['set','add','subtract']).parse(mode);qty.parse(amount);z.string().max(300).parse(reason)
+    // No fabricated balance; validate ownership and write ledger + balance atomically.
+    return this.transaction('rw',this.profiles,this.entities,this.balances,this.ledger,async()=>{
+      const p=await this.profiles.get(pid),e=await this.entities.get(eid)
+      if(!p||!e||e.profile_id!==pid)throw new Error('PROFILE_MISMATCH')
+      if(await this.ledger.get(requestId))throw new Error('DUPLICATE_ADJUSTMENT')
+      const old=await this.balances.get([pid,eid])
+      if(expected&&old?.quantity!==expected.quantity)throw new Error('STALE_BALANCE')
+      const next=calculateBalance(old?.quantity,mode,amount),date=now()
+      const t=txSchema.parse({id:requestId,profile_id:pid,entity_id:eid,sequence:p.next_sequence,delta:next.delta,mode,occurred_at:date,reason})
+      const nextSequence=qty.parse(p.next_sequence+1)
+      await this.ledger.add(t)
+      await this.balances.put({profile_id:pid,entity_id:eid,quantity:next.quantity,updated_at:date})
+      await this.profiles.update(pid,{next_sequence:nextSequence,updated_at:date})
+      return next.quantity
+    })
+  }
+  async getSnapshot(pid:string){
+    id.parse(pid)
+    return this.transaction('r',this.profiles,this.entities,this.balances,this.ledger,async()=>{
+      const profile=await this.profiles.get(pid)
+      if(!profile)throw new Error('PROFILE_NOT_FOUND')
+      const entities=await this.entities.where('profile_id').equals(pid).toArray()
+      const balances=await this.balances.where('profile_id').equals(pid).toArray()
+      const transactions=await this.ledger.where('profile_id').equals(pid).toArray()
+      return {profile,entities,balances,transactions:transactions.sort((a,b)=>a.sequence-b.sequence)}
+    })
+  }
+  async exportProfile(pid:string){
+    const snapshot=await this.getSnapshot(pid)
+    return JSON.stringify(backupSchema.parse({app:'avenor-mho-companion',backup_schema_version:1,created_at:now(),catalog_version:null,...snapshot}),null,2)
+  }
+  // Restore only as a NEW independent profile. No replace/delete in foundation.
+  async importProfile(input:string,nickname?:string){
+    const b=parseBackup(input), pid=uuid(), date=now(), mapping=new Map(b.entities.map(e=>[e.id,uuid()]))
+    const profile=profileSchema.parse({...b.profile,id:pid,nickname:nickname??b.profile.nickname,created_at:date,updated_at:date})
+    await this.transaction('rw',this.profiles,this.entities,this.balances,this.ledger,this.preferences,async()=>{
+      await this.profiles.add(profile)
+      await this.entities.bulkAdd(b.entities.map(e=>({...e,id:mapping.get(e.id)!,profile_id:pid})))
+      await this.balances.bulkAdd(b.balances.map(x=>({...x,profile_id:pid,entity_id:mapping.get(x.entity_id)!})))
+      await this.ledger.bulkAdd(b.transactions.map(t=>({...t,id:uuid(),profile_id:pid,entity_id:mapping.get(t.entity_id)!})))
+      await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})
+    })
+    return profile
+  }
+}
+
+export const db=new AvenorDB()

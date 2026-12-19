@@ -163,3 +163,9 @@ vite.config.ts.timestamp-*
 /data/player/
 /data/private/
 *.local-backup.json
+
+# Phase 3 development and private artifacts
+playwright-report/
+test-results/
+*.local
+avenor-backup-*.json

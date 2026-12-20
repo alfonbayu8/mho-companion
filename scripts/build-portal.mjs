@@ -5,6 +5,7 @@ import {guides} from '../portal/content.mjs'
 const out=resolve('dist-portal')
 const safeOrigin=(value,prod)=>{const u=new URL(value);if(u.username||u.password||u.search||u.hash||u.pathname!=='/'||(prod?u.protocol!=='https:':!(u.protocol==='http:'&&u.hostname==='127.0.0.1'||u.protocol==='https:')))throw Error('INVALID_WEB_ORIGIN');return u.origin}
 const prod=process.env.MHO_WEB_PRODUCTION==='1'
+const indexable=prod&&process.env.MHO_WEB_INDEX!=='0'
 if(prod&&(!process.env.MHO_PORTAL_ORIGIN||!process.env.MHO_APP_ORIGIN))throw Error('PRODUCTION_REQUIRES_ORIGINS')
 const portal=safeOrigin(process.env.MHO_PORTAL_ORIGIN??'http://127.0.0.1:8767',prod)
 const app=safeOrigin(process.env.MHO_APP_ORIGIN??'http://127.0.0.1:8765',prod)
@@ -15,7 +16,7 @@ const appHref=esc(app+'/#/')
 const nav=`<header class="header"><div class="container"><a class="brand" href="/"><img src="/icon192.png" alt="" width="34" height="34">MHO Companion</a><nav class="nav" aria-label="Navigasi utama"><a href="/#guides">Panduan</a><a href="/about/">Tentang</a><a class="button" href="${appHref}">Buka aplikasi</a></nav></div></header>`
 const footer=`<footer class="footer"><div class="container"><span>MHO Companion · Proyek komunitas tidak resmi; tidak berafiliasi dengan CAPCOM atau penerbit game.</span><nav aria-label="Informasi"><a href="/about/">Tentang</a><a href="/privacy/">Privasi</a><a href="https://github.com/alfonbayu8/mho-companion/issues" rel="noopener noreferrer">Kontak / masukan</a></nav></div></footer>`
 const page=(title,description,path,body,tools=false)=>`<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | MHO Companion</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${prod&&path!=='/404'?'index,follow':'noindex,nofollow'}">${prod&&path!=='/404'?`<link rel="canonical" href="${esc(portal+path)}">`:''}<meta name="theme-color" content="#111a1a"><link rel="icon" href="/icon192.png"><link rel="stylesheet" href="/portal.css">${tools?'<script type="module" src="/tools.mjs"></script>':''}</head><body><a href="#main" class="skip">Lewati ke konten</a>${nav}<main id="main" class="container">${body}</main>${footer}</body></html>`
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | MHO Companion</title><meta name="description" content="${esc(description)}"><meta name="robots" content="${indexable&&path!=='/404'?'index,follow':'noindex,nofollow'}">${indexable&&path!=='/404'?`<link rel="canonical" href="${esc(portal+path)}">`:''}<meta name="theme-color" content="#111a1a"><link rel="icon" href="/icon192.png"><link rel="stylesheet" href="/portal.css">${tools?'<script type="module" src="/tools.mjs"></script>':''}</head><body><a href="#main" class="skip">Lewati ke konten</a>${nav}<main id="main" class="container">${body}</main>${footer}</body></html>`
 const card=g=>`<a class="guide-card" href="/guides/${g.slug}/"><img src="/art/${g.art}" alt="" width="600" height="375" loading="lazy"><div class="copy"><span class="tag">${esc(g.category)}</span><h3>${esc(g.title)}</h3><p>${esc(g.description)}</p><span class="more">Baca panduan →</span></div></a>`
 const field=(name,title,optional=false)=>`<label>${esc(title)}<input name="${name}" type="number" min="0" max="1000000000" step="1" ${optional?'':'required'} inputmode="numeric" placeholder="${optional?'Opsional':'Masukkan angka'}"></label>`
 const checks=['Periksa pengumuman resmi dan region server','Catat akhir event dan jadwal reset','Periksa mata uang yang akan kedaluwarsa','Tinjau reward yang belum diklaim','Ekspor backup progres dan katalog']
@@ -43,12 +44,12 @@ for(const f of ['portal.css','tools.mjs','calculators.mjs'])await copyFile('port
 await copyFile('public/icon192.png',resolve(out,'icon192.png'))
 await mkdir(resolve(out,'art'))
 for(const f of new Set([...guides.map(g=>g.art),'wilderness-wallpaper.webp','expedition.webp']))await copyFile('public/art/'+f,resolve(out,'art',f))
-await write('robots.txt',prod?'User-agent: *\nAllow: /\nSitemap: '+portal+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n')
-if(prod)await write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/about/','/privacy/',...guides.map(g=>'/guides/'+g.slug+'/')].map(path=>'<url><loc>'+esc(portal+path)+'</loc></url>').join('')+'</urlset>')
+await write('robots.txt',indexable?'User-agent: *\nAllow: /\nSitemap: '+portal+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n')
+if(indexable)await write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/','/about/','/privacy/',...guides.map(g=>'/guides/'+g.slug+'/')].map(path=>'<url><loc>'+esc(portal+path)+'</loc></url>').join('')+'</urlset>')
 await write('_headers',`/*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'none'
   X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
+${indexable?'':'  X-Robots-Tag: noindex, nofollow\n'}  Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 `)
-console.log('Portal generated:',out,prod?'production SEO configuration (ads OFF)':'local noindex preview')
+console.log('Portal generated:',out,indexable?'production SEO configuration (ads OFF)':prod?'HTTPS noindex staging (ads OFF)':'local noindex preview')

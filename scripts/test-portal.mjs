@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {spawnSync} from 'node:child_process'
 import {upgradeEstimate,energyEstimate,shopEstimate,parseUtcInput} from '../portal/calculators.mjs'
-const env={...process.env};for(const k of ['MHO_WEB_PRODUCTION','MHO_PORTAL_ORIGIN','MHO_APP_ORIGIN','MHO_ENABLE_ADS'])delete env[k]
+const env={...process.env};for(const k of ['MHO_WEB_PRODUCTION','MHO_WEB_INDEX','MHO_PORTAL_ORIGIN','MHO_APP_ORIGIN','MHO_ENABLE_ADS'])delete env[k]
 const run=extra=>spawnSync(process.execPath,['scripts/build-portal.mjs'],{env:{...env,...extra},encoding:'utf8'})
 assert.deepEqual(upgradeEstimate({stock:100,reserved:25,cost:100,perRun:10}),{free:75,deficit:25,runs:3})
 assert.equal(upgradeEstimate({stock:0,reserved:0,cost:12,perRun:null}).runs,null)
@@ -26,6 +26,15 @@ assert.equal(production.status,0,production.stderr)
 const home=await readFile('dist-portal/index.html','utf8')
 assert(home.includes('https://app.example.invalid/#/'));assert(home.includes('rel="canonical" href="https://public.example.invalid/"'));assert(home.includes('index,follow'))
 assert((await readFile('dist-portal/sitemap.xml','utf8')).includes('/guides/zenny-energy/'))
+assert(!(await readFile('dist-portal/_headers','utf8')).includes('X-Robots-Tag'))
+const staging=run({MHO_WEB_PRODUCTION:'1',MHO_WEB_INDEX:'0',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://app.example.invalid'})
+assert.equal(staging.status,0,staging.stderr)
+const stagedHome=await readFile('dist-portal/index.html','utf8')
+assert(stagedHome.includes('https://app.example.invalid/#/'))
+assert(stagedHome.includes('noindex,nofollow'));assert(!stagedHome.includes('rel="canonical"'))
+assert(!(await readdir('dist-portal')).includes('sitemap.xml'))
+assert((await readFile('dist-portal/robots.txt','utf8')).includes('Disallow: /'))
+assert((await readFile('dist-portal/_headers','utf8')).includes('X-Robots-Tag: noindex, nofollow'))
 const preview=run({});assert.equal(preview.status,0,preview.stderr)
 const files=(await readdir('dist-portal',{recursive:true,withFileTypes:true})).filter(x=>x.isFile())
 const html=files.filter(x=>x.name.endsWith('.html'));assert.equal(html.length,10)

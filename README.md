@@ -10,7 +10,7 @@ Initial implementation is a **foundation**, not a complete game database or test
 
 ## Development (cloud workspace or optional local environment)
 
-Node.js 24 LTS + npm, React + TypeScript/Vite, HashRouter, Dexie/IndexedDB, Zod. Do not install development dependencies on the owner's work laptop unless requested; cloud development is preferred. No GitHub Actions or hosting service configured. Web-only direction supersedes prior native APK/EXE plans; see [web monetization architecture](docs/WEB_MONETIZATION.md).
+Node.js 24 LTS + npm, React + TypeScript/Vite, HashRouter, Dexie/IndexedDB, Zod. Do not install development dependencies on the owner's work laptop unless requested; cloud development is preferred. No GitHub Actions or hosting service configured. Web-only direction supersedes prior native APK/EXE plans; see [web monetization architecture](docs/WEB_MONETIZATION.md) and [Cloudflare Pages deployment checklist](docs/CLOUDFLARE_DEPLOYMENT.md).
 
 ```sh
 npm ci

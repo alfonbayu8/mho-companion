@@ -109,3 +109,9 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [ ] Remaining browser/Windows/Android tablet and mobile UI, full accessibility, live CSP/response headers, PWA control/offline lifecycle, app data entry and real backup across origins; no controlling service worker observed on initial load, reload blocked by test environment.
 - [x] Cloudflare Pages staging origins deployed successfully and opened over HTTPS; automatic development-branch builds enabled, automatic preview-branch builds disabled. See [deployment record](CLOUDFLARE_DEPLOYMENT.md).
 - [ ] Source rights and reviewed dataset, original content completeness, correct privacy/consent and ad provider approval. No live ads or income until these gates pass.
+
+### Catalog-to-upgrade workflow
+- [x] Automated: selected stages resolve unique resource requirements, preserve unknown costs, and match catalog IDs rather than names.
+- [x] Automated: catalog relationship cards open the relevant template range; guests are directed to profile creation.
+- [x] Automated: encoded return links preserve selected stages and malformed ranges fall back safely.
+- [ ] Browser smoke: import a vetted local catalog; open a weapon/material detail, follow the template, link a missing resource, return, and confirm draft creation requires manual review. Check mobile and tablet layout.

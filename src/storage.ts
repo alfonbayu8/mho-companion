@@ -29,6 +29,11 @@ const backupV4=backupV3.extend({backup_schema_version:z.literal(4),activity:acti
 export type Backup=z.infer<typeof backupV4>
 export type ResourceKind=z.infer<typeof kind>
 export type AdjustmentMode=LedgerEntry['mode']
+const batchExistingSchema=z.object({entity_id:id,quantity:qty,expected:z.object({quantity:qty,updated_at:time}).strict().nullable()}).strict()
+const batchNewSchema=z.object({name,kind,quantity:qty.nullable(),pinned:z.boolean()}).strict()
+const batchSchema=z.object({existing:z.array(batchExistingSchema).max(100),created:z.array(batchNewSchema).max(100)}).strict()
+export type BatchRecord=z.infer<typeof batchSchema>
+export const resourceNameKey=(label:string,type:ResourceKind)=>type+':'+label.trim().normalize('NFKC').toLowerCase()
 export const defaults:Preferences={id:'device',active_profile_id:null,locale:'id',theme:'dark'}
 const now=()=>new Date().toISOString()
 const uuid=()=>crypto.randomUUID()
@@ -166,6 +171,48 @@ export class AvenorDB extends Dexie {
       await this.balances.put({profile_id:pid,entity_id:eid,quantity:next.quantity,updated_at:date})
       await this.profiles.update(pid,{next_sequence:nextSequence,updated_at:date})
       return next.quantity
+    })
+  }
+  // One explicit set-total batch, with optional new resource rows. No schema change.
+  async recordBatch(pid:string,input:BatchRecord){
+    id.parse(pid)
+    const {existing,created}=batchSchema.parse(input)
+    if(!existing.length&&!created.length||existing.length+created.length>100)throw Error('BATCH_LIMIT')
+    if(new Set(existing.map(e=>e.entity_id)).size!==existing.length)throw Error('DUPLICATE_RESOURCE')
+    return this.transaction('rw',this.profiles,this.entities,this.balances,this.ledger,async()=>{
+      const p=await this.profiles.get(pid)
+      if(!p)throw Error('PROFILE_NOT_FOUND')
+      const owned=await this.entities.where('profile_id').equals(pid).toArray()
+      const byId=new Map(owned.map(e=>[e.id,e])), keys=new Set(owned.map(e=>resourceNameKey(e.original_name,e.kind)))
+      if(owned.length+created.length>10000)throw Error('RESOURCE_LIMIT')
+      const date=now(),newEntities:Entity[]=[],balances:Balance[]=[],entries:LedgerEntry[]=[]
+      let sequence=p.next_sequence
+      const record=(eid:string,quantity:number,previous:number|undefined)=>{
+        const next=calculateBalance(previous,'set',quantity)
+        if(previous===quantity)return
+        entries.push(txSchema.parse({id:uuid(),profile_id:pid,entity_id:eid,sequence,delta:next.delta,mode:'set',occurred_at:date,reason:'Quick capture / Catat cepat'}))
+        sequence=qty.parse(sequence+1)
+        balances.push(balanceSchema.parse({profile_id:pid,entity_id:eid,quantity:next.quantity,updated_at:date}))
+      }
+      for(const row of existing){
+        if(!byId.has(row.entity_id))throw Error('PROFILE_MISMATCH')
+        const old=await this.balances.get([pid,row.entity_id])
+        if(row.expected===null?old!==undefined:old?.quantity!==row.expected.quantity||old?.updated_at!==row.expected.updated_at)throw Error('STALE_BALANCE')
+        record(row.entity_id,row.quantity,old?.quantity)
+      }
+      for(const row of created){
+        const key=resourceNameKey(row.name,row.kind)
+        if(keys.has(key))throw Error('DUPLICATE_RESOURCE')
+        keys.add(key)
+        const e=entitySchema.parse({id:uuid(),profile_id:pid,original_name:row.name,kind:row.kind,created_at:date,status:'user_provided',pinned:row.pinned})
+        newEntities.push(e)
+        if(row.quantity!==null)record(e.id,row.quantity,undefined)
+      }
+      if(sequence-1>100000)throw Error('LEDGER_LIMIT')
+      if(newEntities.length)await this.entities.bulkAdd(newEntities)
+      if(entries.length){await this.ledger.bulkAdd(entries);await this.balances.bulkPut(balances)}
+      if(newEntities.length||entries.length)await this.profiles.update(pid,{next_sequence:sequence,updated_at:date})
+      return {created:newEntities.length,recorded:entries.length}
     })
   }
   async saveTarget(pid:string,input:TargetInput,targetId?:string){

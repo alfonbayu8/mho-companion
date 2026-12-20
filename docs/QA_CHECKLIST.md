@@ -66,3 +66,9 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [x] Build, SW precache and static HTTP smoke: built-in WebP bundled and available offline via application asset caching.
 - [ ] Real browser: screenshot selection/decoding/compression, error handling, persistence after reload, mode changes while navigating, removal, no unexpected network traffic, light/dark and responsive wallpaper composition.
 - [ ] Windows update from previous version: backup first, restart local server on same origin, wait for SW update and close old tabs, confirm existing profile remains visible. Never clear site data as an update step.
+
+## Phase 7.1 — quick capture
+- [x] 6 model/DB/SSR tests covering batch sequence and backup roundtrip, unknown vs zero, planner allocation, duplicate/ownership/invalid/limit checks, rollback, concurrency, dashboard entry point and inventory scope.
+- [x] Production build, SW and loopback HTTP smoke.
+- [ ] On actual laptop, open from dashboard and from Resource/Inventory. Filter/search/pin, enter multiple totals, create rows with blank and zero, review and save; inspect ledger, planner and restore into a separate profile. Verify canceled drafts do not save and profile switching does not carry drafts.
+- [ ] Native browser check on 320/390/768/1280 CSS px: modal scroll/footer and keyboard, long labels, dark/light and ID/EN, invalid/duplicate/stale handling, focus/Escape and close, service-worker update without clearing browser data.

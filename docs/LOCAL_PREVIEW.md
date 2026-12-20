@@ -8,12 +8,19 @@
 5. Gunakan tab laptop untuk companion; game tetap di tablet. Seluruh 18 rute tersedia dalam versi pengembangan. Katalog game masih kosong hingga dataset valid diimpor secara terpisah (tidak disertakan dalam ZIP).
 6. Tutup browser tab dan Ctrl+C pada jendela launcher untuk berhenti. Tidak perlu uninstall.
 
-## Update wallpaper (Phase 6.4)
+## Update versi (Phase 6.4 dan setelahnya)
 1. Sebelum update, ekspor backup profil dari versi sebelumnya. Tutup semua tab AVENOR dan hentikan launcher lama dengan Ctrl+C.
 2. Ekstrak ZIP baru ke folder berbeda, lalu buka START_AVENOR.cmd di folder baru. Gunakan browser/profil yang sama dan alamat http://127.0.0.1:8765/#/.
 3. Jika tampilan lama masih muncul, tunggu sebentar agar browser menemukan service worker baru. Tutup semua tab/jendela AVENOR, buka kembali pada alamat yang sama. Ulangi bila perlu; jangan hapus data situs atau impor ulang demo.
 4. Buka Settings → Wallpaper. Pilih Wilderness bawaan, screenshot sendiri (PNG/JPG/WebP, maksimal 10 MB), atau tanpa wallpaper. Pilih Halus, Seimbang, atau Lebih terlihat. Panel data tetap solid; gambar otomatis diproses lokal dan tidak diunggah.
 5. Screenshot dan pilihan wallpaper bersifat per perangkat/browser, bukan per profil. Screenshot dipisahkan dari backup profil; simpan file aslinya sendiri jika ingin memindahkan wallpaper ke perangkat lain.
+
+## Catat cepat (Phase 7.1)
+- Dashboard → Persediaan → Catat cepat, atau Resource Manager / Inventory → Catat cepat.
+- Masukkan **total terbaru** pada item yang ingin diperbarui. Kolom kosong dilewati; angka 0 adalah saldo nol yang benar-benar diketahui. Angka harus bilangan bulat, tanpa singkatan seperti 1k atau 1.2M.
+- Gunakan Tambah baris untuk mendaftarkan resource baru, isi nama dan kategori sesuai game; total opsional. Centang favorit bila ingin tampil lebih dulu.
+- Pilih Tinjau perubahan lalu Simpan semua. Maksimal 100 perubahan per simpan. Nama/kategori duplikat atau konflik saldo ditolak; tidak ada setengah batch tersimpan. Perubahan akan digunakan oleh planner dan riwayat.
+- Input masih draf sebelum simpan. Jangan pindah profil/menutup browser ketika mengisi. Data tidak diambil otomatis dari akun game.
 
 ## Penyimpanan
 - Gunakan browser, profil browser, dan URL **yang sama** setiap kali; port 8765 sengaja tetap. Browser menyimpan data lokal (bukan dalam ZIP/HDD proyek). Mode incognito, pembersihan data browser, atau URL/port/profil browser yang berbeda dapat membuat data tidak terlihat atau hilang.

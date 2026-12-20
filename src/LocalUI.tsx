@@ -6,8 +6,8 @@ export function useBusy(){
   return {busy,error,run}
 }
 export function LocalError({children,L}:{children?:ReactNode;L:Lang}){return <p className="error" role="alert">{children??L('Perubahan belum tersimpan. Periksa data, ruang penyimpanan, dan coba lagi.','Change not saved. Check the data and available storage, then retry.')}</p>}
-export function LocalModal({title,close,children,L}:{title:string;close:()=>void;children:ReactNode;L:Lang}){
+export function LocalModal({title,close,children,L,className}:{title:string;close:()=>void;children:ReactNode;L:Lang;className?:string}){
   const ref=useRef<HTMLDialogElement>(null)
   useEffect(()=>{const el=ref.current;el?.showModal();return()=>el?.close()},[])
-  return <dialog ref={ref} onCancel={e=>{e.preventDefault();close()}} aria-label={title}><div className="spread"><h2>{title}</h2><button className="icon-btn" aria-label={L('Tutup','Close')} onClick={close}>×</button></div>{children}</dialog>
+  return <dialog ref={ref} className={className} onCancel={e=>{e.preventDefault();close()}} aria-label={title}><div className="spread"><h2>{title}</h2><button className="icon-btn" aria-label={L('Tutup','Close')} onClick={close}>×</button></div>{children}</dialog>
 }

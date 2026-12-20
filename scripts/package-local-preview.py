@@ -37,7 +37,7 @@ def main():
         z.writestr(prefix+"START_AVENOR.cmd", bat)
         z.write(root/"data"/"demo"/"demo-profile.json",prefix+"DEMO_PROFILE.json")
         z.write(root/"docs"/"LOCAL_PREVIEW.md",prefix+"BACA_DULU.txt")
-        z.writestr(prefix+"BUILD_INFO.txt","AVENOR Personal Alpha - Phase 6.4 (Wallpaper)\nApplication source commit: "+args.source_commit+"\nNo real player data. No private reference catalog.\n")
+        z.writestr(prefix+"BUILD_INFO.txt","AVENOR Personal Alpha - Phase 7.1 (Quick Capture)\nApplication source commit: "+args.source_commit+"\nNo real player data. No private reference catalog.\n")
     print(f"Packaged {len(paths)} dist files: {args.output.resolve()} ({args.output.stat().st_size:,} bytes)")
 if __name__=="__main__":
     main()

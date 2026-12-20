@@ -49,3 +49,6 @@ The five planning v1.0 documents are historical snapshots. This implementation d
 
 ### Phase 6.4 — wallpaper
 Settings → Wallpaper offers an original hunting-world wilderness backdrop, optional device-local screenshot, no wallpaper, and three opacity levels. Cards and navigation remain opaque. Light theme uses a lower image blend. User screenshots are decoded/re-encoded locally, never sent to a server or included in profile backups. Wallpaper storage is isolated from player data. The Windows preview must be updated using the same browser profile and loopback origin; follow [the local preview guide](docs/LOCAL_PREVIEW.md).
+
+### Phase 7.1 — quick capture
+Dashboard and Resource/Inventory Manager have a fast manual batch editor for recurring resource updates. Existing items accept absolute totals (blank skips, zero is known); new items accept a name/category, optional initial total, and optional favorite. Confirm a review list before saving. Up to 100 changes are validated together and committed atomically to the existing profile ledger; cross-profile, duplicate and stale-input writes are rejected. No database/backup schema change, no automated game reads, no new runtime dependency.

@@ -43,4 +43,13 @@ Development branch. This is a test plan, not evidence of device testing.
 - [ ] Import a valid and invalid local dataset, close import UI, browse/category/verification filter, open relationships, link resource without duplicating stock, add a catalog-owned instance. Source claims and rights remain separate from verification. Check private data excluded.
 - [x] Model and SSR tests for collection filter/sort, unknown vs zero, duplicate identity, build slot statuses, and catalog filters/category counts.
 
+## Phase 6.3 daily logistics visual gates (manual, not yet checked)
+- [ ] Resource and Inventory: known zero vs unknown, favorites, category and stock filters, duplicate labels, direct links from dashboard/upgrades/farming/catalog, scoped history and 15-record pagination, quick set/add/subtract, stale balance prevention.
+- [ ] Upgrade: queue priority, ready/missing/uncertain filters leave full-queue allocation unchanged; no determinate meter for uncertain costs; template import retains manual review; link names to correct resource editor.
+- [ ] Farming: hide/show covered needs, create/edit linked goal, independent manual goal, unknown and minimum day estimate. Stock meter only with known target and balance.
+- [ ] Tasks: test daily/weekly/once choices, disabled exclusion and undo history, boundary between displayed and actual reset period, task model and filters.
+- [ ] Event & Shop: UTC-native datetime input, device-time preview, missing timestamp, countdown, active/upcoming/ended/claimed status, unknown price/limit/expiry, full purchase order and uncertainty, no ledger deduction.
+- [ ] Real-device visual checks for new covers, responsive card layout, long amounts/names, zoom, focus, light/dark and reduced motion. UTC picker must be checked on Android browsers.
+- [x] Seven additional model/SSR tests: scoped resource/history, zero vs unknown, queue filter, reset/event ordering, full shop allocation, UTC/countdown, empty activity states.
+
 Do not mark the release ready until real-device gates pass. If no safe test origin/browser is available, retain draft PR and record the limitation.

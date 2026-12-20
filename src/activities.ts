@@ -73,7 +73,8 @@ export function shopQueue(offers:Offer[],balances:{entity_id:string;quantity:num
       if(cost===null)uncertain.add(o.currency_id)
       else if(available!==undefined)remaining.set(o.currency_id,Math.max(0,available-cost))
     }
-    return {offer:o,cost,deficit,output:o.pack===null?null:o.pack*o.count,state:expired?'expired':over?'over_limit':deficit!==null&&deficit>0?'missing':unknown?'unknown':'ready'}
+    const state:'expired'|'over_limit'|'missing'|'unknown'|'ready'=expired?'expired':over?'over_limit':deficit!==null&&deficit>0?'missing':unknown?'unknown':'ready'
+    return {offer:o,cost,deficit,output:o.pack===null?null:o.pack*o.count,state,uncertain:unknown}
   })
 }
 export function remapActivity(a:Activity,pid:string,resources:Map<string,string>):Activity{

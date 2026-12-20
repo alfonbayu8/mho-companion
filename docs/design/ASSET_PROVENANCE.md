@@ -11,3 +11,7 @@ Date: 20 December 2026. Brand and UI are original; the game and Game8 are refere
 
 ## Phase 6.2
 - `public/art/{collection-cover,armory-cover,loadout-cover,archive-cover}.webp`: original four-scene generated fantasy atlas, cropped into 600×600 WebP covers. Scenes are a generic expedition camp, an invented armory, a parchment planning table, and a fantasy natural-history library. Used for module covers and matching navigation tiles. The artwork is illustrative only, not specific MHO characters, weapons, locations, items, or Game8 art. No runtime remote image requests.
+
+## Phase 6.3
+- `public/art/{supply-cover,forge-cover,agenda-cover,market-cover}.webp`: four original generated fantasy scenes (provisions, forge, blank journal/timekeeping instruments, marketplace), cropped and optimized to 600×600. Total 354,790 bytes. They illustrate module categories only; no asset depicts an identified MHO item, NPC, location, or UI. No third-party artwork copied or runtime remote image requests.
+- Farming reuses the original Phase 6.1 expedition image. Resource and Inventory intentionally share the supply cover because they share one ledger. Tasks and Events share agenda imagery because both use recorded time.

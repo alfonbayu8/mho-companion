@@ -28,4 +28,11 @@ Development branch. This is a test plan, not evidence of device testing.
 10. On a dedicated private secure origin, install supported PWA, fully load and reload; ensure service worker controls page, turn off internet, open every route including lazy chunks and write/update local records, reload. Restore connectivity. Test service worker waiting, closing old tabs, update, fallback and backup recovery.
 11. Confirm no public deployment, private dataset or personal data embedded in application bundle. Inspect networking for unexpected calls and review access/privacy before any real account data.
 
+## Phase 6.1 visual gates (manual, not yet checked)
+- [ ] Inspect dashboard with empty and populated profiles at 320/360/390/600/840/960/1024/1280 CSS px; check 840–1023 portrait bottom navigation and landscape sidebar.
+- [ ] Check long nickname, long resource/target names and large balances; no overflow, line clipping or obscured content; click each supply tile, module search result and focus card.
+- [ ] Check dark/light and ID/EN, reduced motion, keyboard focus, sticky header / bottom safe area, high zoom, all 18 module headers. Verify artwork remains decorative, never replaces data or suggests a specific game entity.
+- [ ] Verify unknown cost/stock and incomplete queue never receive a determinate coverage meter; event and checklist change at explicit reset periods.
+- [x] Unit and server-render smoke test coverage: dashboard lookup, null vs zero, priority focus, per-resource coverage, task reset, unclaimed event sort, guest CTA and correct resource links.
+
 Do not mark the release ready until real-device gates pass. If no safe test origin/browser is available, retain draft PR and record the limitation.

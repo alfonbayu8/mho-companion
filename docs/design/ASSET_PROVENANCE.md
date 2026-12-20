@@ -5,3 +5,6 @@ Date: 20 December 2026. Brand and UI are original; the game and Game8 are refere
 - public/art/{forest,hunter,weapon,material,monster,journal}.webp: 512px crop/optimized assets from original generated generic fantasy art atlas created for Phase 2.1. Depictions are category art, not real MHO characters, weapons, monster portraits, material icons or maps. Do not claim an illustrated entity matches a specific game item. Do not use as factual reference.
 - public/icon192.png, public/icon512.png: original typography-only letter A on charcoal/moss background generated for AVENOR. No game logo or proprietary asset.
 - No runtime external image requests. No game screenshots in the repository. Actual MHO asset usage is pending provenance and permission review for public distribution.
+
+## Phase 6.1
+- `public/art/expedition.webp`: original generated generic fantasy wilderness (an anonymous traveler, river valley and mountain trail), 1200 × 800 WebP, optimized from a 1536 × 1024 original. It is not a Monster Hunter Outlanders location, character or screenshot. Used as atmosphere on the dashboard only, with no runtime remote fetches. No third-party art added.

@@ -83,3 +83,9 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [x] All 72 tests, strict build, service-worker VM precache and static HTTP artifact smoke. Split validation/storage runtimes and verify each asset is cached and served. No private catalog or actual profile files bundled.
 - [ ] Native browser review: starter modal, catalog import/link/export, deep-linked and batch farming, full backup/restore with multiple profiles, theme and wallpaper, waiting worker update. Browser UI and actual offline behavior have not been tested here.
 - [ ] Validate MHO-specific names, costs, rates, map locations and reset rules in-game. Automatic sync is deliberately off; manual backup/restore is available. No public deployment without explicit consent and separate rights/security review.
+
+## Phase 7.4 — Hunt Brief
+- [ ] On laptop, tablet and narrow phone, inspect re-ordered dashboard, checklist/farming cards, long names and both themes.
+- [ ] Mark one task complete on Dashboard; verify current period, undo in Daily & Weekly, reset boundary and stale cross-tab edit.
+- [ ] Verify farming counts for missing/unknown/covered stock, incomplete queue costs, direct resource editor and all-module toggle.
+- [ ] Inspect actual offline/update lifecycle in browser; automated tests are not a substitute for device QA.

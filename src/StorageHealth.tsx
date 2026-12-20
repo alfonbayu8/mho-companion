@@ -38,7 +38,7 @@ export function StorageHealth({L}:{L:L}){
       setMessage(reg.waiting?L('Pembaruan siap. Simpan pekerjaan, tutup semua tab AVENOR, lalu buka kembali.','Update ready. Save your work, close all AVENOR tabs, then reopen.'):L('Pemeriksaan selesai. Jika ada versi baru, tunggu hingga siap sebelum menutup tab.','Check finished. If a new version exists, wait until it is ready before closing tabs.'))
     }catch{setMessage(L('Pemeriksaan pembaruan gagal. Pastikan launcher aktif.','Update check failed. Make sure the launcher is running.'))}finally{guard.current=false;setBusy(false)}
   }
-  return <section className="panel"><div className="spread"><h2>{L('Status aplikasi & penyimpanan','App & storage status')}</h2><small>Personal Alpha · Phase 7.3</small></div>
+  return <section className="panel"><div className="spread"><h2>{L('Status aplikasi & penyimpanan','App & storage status')}</h2><small>Personal Alpha · Phase 7.4</small></div>
     <div className="health-grid">
       <div><small>{L('Mode aplikasi','App mode')}</small><strong>{health.standalone?L('Standalone','Standalone'):L('Browser','Browser')}</strong></div>
       <div><small>Service worker</small><strong>{health.controlled?L('Mengontrol halaman','Controlling page'):L('Belum mengontrol','Not controlling')}</strong></div>

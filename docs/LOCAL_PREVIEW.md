@@ -51,3 +51,9 @@
 `npm test && npm run build && npm run test:sw && npm run test:release`
 Lalu jalankan `python3 scripts/package-local-preview.py --output <path.zip> --source-commit <verified-sha>`.
 Verifikasi ZIP dengan `python3 scripts/test-local-preview.py <path.zip>`. Hasil ZIP hanya berisi dist yang diperiksa, server standar Python, launcher, panduan, demo fiktif terpisah dan identitas build. Tidak menyertakan source, node_modules, katalog private-reference, atau backup pengguna.
+
+## Phase 7.4 — ringkasan berburu
+- Dashboard menampilkan Fokus perburuan sebelum Persediaan, sehingga tugas dan farming lebih cepat diakses.
+- Daily & Weekly: tandai hingga tiga tugas teratas langsung dari ringkasan; pembatalan tersedia di modul Daily & Weekly. Periode reset dan perubahan dari tab lain diperiksa.
+- Farming Planner: target kurang, belum pasti, dan tercukupi dipisahkan. Tombol Catat membuka editor stok resource yang sama. Tidak ada pengeluaran resource otomatis.
+- Jelajahi modul → Semua 18 modul untuk melihat seluruh rute tanpa pencarian.

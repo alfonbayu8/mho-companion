@@ -50,6 +50,15 @@ export function toggleTask(a:Activity,t:Task,at:Date):Activity{
   const period=taskPeriod(t,at),completed=a.completions.find(c=>c.task_id===t.id&&c.period===period&&c.undone_at===null)
   return {...a,completions:completed?a.completions.map(c=>c===completed?{...c,undone_at:at.toISOString()}:c):[...a.completions,{task_id:t.id,period,completed_at:at.toISOString(),undone_at:null}]}
 }
+// Completion from a compact view is one-way; an old click must never undo work
+// or silently mark a new reset period.
+export function completeTaskForPeriod(a:Activity,taskId:string,expectedPeriod:string,at:Date):Activity{
+  const task=a.tasks.find(t=>t.id===taskId)
+  if(!task||!task.enabled)throw Error('TASK_DISABLED')
+  if(taskPeriod(task,at)!==expectedPeriod)throw Error('RESET_PERIOD_CHANGED')
+  if(isComplete(a,task,at))throw Error('TASK_ALREADY_COMPLETE')
+  return toggleTask(a,task,at)
+}
 export function estimateFarm(desired:number,balance:number|undefined,rate:number|null){
   const deficit=balance===undefined?null:Math.max(0,desired-balance)
   return {deficit,days:deficit===0?0:deficit===null||rate===null||rate===0?null:Math.ceil(deficit/rate)}

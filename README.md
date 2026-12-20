@@ -1,4 +1,4 @@
-# AVENOR — MHO Companion
+# MHO Companion
 
 > Built for myself. Designed for everyone.
 

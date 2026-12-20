@@ -427,3 +427,15 @@ input[type=datetime-local],input[type=time]{max-width:100%;min-width:0;overflow:
 .category-hint{line-height:1.5}
 @media(max-width:900px){.resource-categories,.resource-categories:has(.category-select:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.category-select .art,.resource-categories.compact .art{width:30px;height:30px}.resource-categories button{font-size:12px;padding:8px;gap:6px}.category-title h3{font-size:14px}.supply-group,.resource-kind-group{padding:9px}.capture-kind-group{padding:7px 6px}}
+
+/* Optional resource starter and local workspace backup. */
+.setup-groups{display:grid;gap:12px}
+.setup-row{display:flex;align-items:center;gap:12px;min-height:54px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--raised);color:var(--text);cursor:pointer}
+.setup-row>input{width:20px;min-width:20px;height:20px;min-height:20px;accent-color:var(--accent)}
+.setup-row>span{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}.setup-row:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}.setup-row:has(input:disabled){cursor:default;opacity:.78}
+.setup-entry{justify-self:start}
+.workspace-backup>.spread>.art{width:56px;height:56px}
+.farm-batch{align-items:center}.farm-batch .grow{display:grid;gap:4px;min-width:160px}.farm-batch .grow small{display:block}
+.focused-requirement{border:2px solid var(--accent)}
+.update-notice{border:1px solid var(--accent);background:var(--raised);align-items:flex-start;display:grid;gap:4px}
+.update-notice strong{color:var(--accent)}.update-notice p{font-size:13px;color:var(--muted)}

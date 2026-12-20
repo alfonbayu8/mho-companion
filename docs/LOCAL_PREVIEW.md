@@ -28,6 +28,14 @@
 - Untuk memperbaiki kategori entri manual, buka saldo resource, buka bagian Kategori, pilih yang benar → Simpan kategori. ID, saldo, riwayat, target dan farming tetap sama. Resource terkait katalog atau mata uang dengan referensi toko dikunci agar tautan tidak rusak; duplikat kategori/nama ditolak. Tidak ada pemindahan otomatis atau asumsi saldo.
 - Jika baru menambah resource, periksa kategori yang dipilih. Label contoh hanyalah panduan input, bukan data resmi lengkap MHO.
 
+## Phase 7.3 — siapkan resource, farming, dan backup
+- Buka Resource Manager → Siapkan daftar resource. Pilih nama contoh yang benar-benar kamu lihat di game atau pilih dari katalog lokal yang sudah diimpor. Pilihan tidak otomatis dicentang. Saldo resource baru belum diketahui; resource manual yang cocok dapat ditautkan ke katalog tanpa menggandakan stok. Gunakan Catat Cepat untuk mencatat angka nyata.
+- Upgrade Planner → Rencanakan farming membuka resource yang relevan. Farming Planner → Buat semua target membuat target terhubung dari kekurangan aktif yang belum memiliki target. Rate dan saldo tetap manual. Resource yang telah tercukupi tidak dibuat ulang secara otomatis.
+- Game Database → Ekspor katalog untuk menyimpan katalog aktif terpisah. Katalog contoh pribadi masih ada di repository private (data/private-reference), tidak disertakan dalam paket atau aset web; statusnya kandidat dan perlu diperiksa di game.
+- Settings → Backup seluruh data game → Ekspor seluruh data. Satu JSON mencakup semua profil dan katalog aktif jika ada. Batas 50 profil dan 50 MiB; backup per profil sebelumnya tetap tersedia. Wallpaper, tema dan preferensi perangkat tidak termasuk. Simpan file privat di HDD.
+- Pemulihan seluruh data membuat salinan profil baru secara atomik; tidak menimpa profil atau katalog yang sudah ada. Jika ada katalog aktif, tautan yang dipulihkan mungkin merujuk versi katalog berbeda, sehingga periksa sumber. Tidak ada auto-sync.
+- Settings → Status aplikasi & penyimpanan → Periksa pembaruan. Jika versi baru siap, simpan draf, tutup semua tab AVENOR dan buka lagi. Jangan hapus data situs.
+
 ## Penyimpanan
 - Gunakan browser, profil browser, dan URL **yang sama** setiap kali; port 8765 sengaja tetap. Browser menyimpan data lokal (bukan dalam ZIP/HDD proyek). Mode incognito, pembersihan data browser, atau URL/port/profil browser yang berbeda dapat membuat data tidak terlihat atau hilang.
 - Ekspor backup JSON dari Settings secara rutin dan simpan ke HDD eksternal. Jangan bagikan backup pribadi. Profil DEMO terpisah dari data pribadi dan tidak perlu diimpor ulang setiap kali.

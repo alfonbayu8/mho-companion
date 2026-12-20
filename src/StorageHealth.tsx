@@ -28,7 +28,17 @@ export function StorageHealth({L}:{L:L}){
       await read()
     }catch{setMessage(L('Permintaan tidak berhasil.','Request failed.'))}finally{guard.current=false;setBusy(false)}
   }
-  return <section className="panel"><h2>{L('Status aplikasi & penyimpanan','App & storage status')}</h2>
+  async function checkUpdate(){
+    if(guard.current||!navigator.serviceWorker)return
+    guard.current=true;setBusy(true);setMessage('')
+    try{
+      const reg=await navigator.serviceWorker.getRegistration()
+      if(!reg){setMessage(L('Service worker belum terdaftar. Buka ulang aplikasi.','Service worker is not registered. Reopen the app.'));return}
+      await reg.update()
+      setMessage(reg.waiting?L('Pembaruan siap. Simpan pekerjaan, tutup semua tab AVENOR, lalu buka kembali.','Update ready. Save your work, close all AVENOR tabs, then reopen.'):L('Pemeriksaan selesai. Jika ada versi baru, tunggu hingga siap sebelum menutup tab.','Check finished. If a new version exists, wait until it is ready before closing tabs.'))
+    }catch{setMessage(L('Pemeriksaan pembaruan gagal. Pastikan launcher aktif.','Update check failed. Make sure the launcher is running.'))}finally{guard.current=false;setBusy(false)}
+  }
+  return <section className="panel"><div className="spread"><h2>{L('Status aplikasi & penyimpanan','App & storage status')}</h2><small>Personal Alpha · Phase 7.3</small></div>
     <div className="health-grid">
       <div><small>{L('Mode aplikasi','App mode')}</small><strong>{health.standalone?L('Standalone','Standalone'):L('Browser','Browser')}</strong></div>
       <div><small>Service worker</small><strong>{health.controlled?L('Mengontrol halaman','Controlling page'):L('Belum mengontrol','Not controlling')}</strong></div>
@@ -36,7 +46,7 @@ export function StorageHealth({L}:{L:L}){
       <div><small>{L('Penggunaan origin (perkiraan)','Origin usage (estimate)')}</small><strong>{health.usage===null?'—':(health.usage/1024/1024).toFixed(1)+' MiB'}</strong></div>
     </div>
     <p className="muted">{L('Service worker yang aktif tidak membuktikan semua fitur berjalan offline. Uji tanpa internet sebelum mengandalkan aplikasi. Penyimpanan persisten mengurangi risiko penghapusan otomatis, bukan pengganti backup.','An active service worker does not prove every feature works offline. Test without internet before relying on the app. Persistence reduces eviction risk, not a substitute for backup.')}</p>
-    <div className="actions"><button disabled={busy||health.persistent===true||!navigator.storage?.persist} onClick={()=>void request()}>{L('Minta penyimpanan persisten','Request persistent storage')}</button><button disabled={busy} onClick={()=>void read()}>{L('Periksa ulang','Refresh status')}</button></div>
+    <div className="actions"><button disabled={busy||health.persistent===true||!navigator.storage?.persist} onClick={()=>void request()}>{L('Minta penyimpanan persisten','Request persistent storage')}</button><button disabled={busy} onClick={()=>void read()}>{L('Periksa ulang','Refresh status')}</button><button disabled={busy||!navigator.serviceWorker} onClick={()=>void checkUpdate()}>{L('Periksa pembaruan','Check for update')}</button></div>
     {message&&<p role="status">{message}</p>}
     <p>{L('Jika browser menyediakan opsi instalasi aplikasi, kamu dapat menambahkannya ke layar utama setelah pengujian PWA.','If your browser offers app installation, add it to the home screen after PWA testing.')}</p>
   </section>

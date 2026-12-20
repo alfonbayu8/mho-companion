@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
-import { targetSchema, targetInputSchema, type Target, type TargetInput } from './planner'
+import { targetSchema, targetInputSchema, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
 import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
 import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, ownedKinds } from './hunter'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
@@ -84,6 +84,18 @@ export function parseBackup(input:string):Backup{
     targetIds.add(t.id)
   }
   return b
+}
+
+export type WorkspaceBackup={app:'avenor-mho-companion';workspace_backup_version:1;created_at:string;profiles:Backup[];catalog:Catalog|null}
+export const MAX_WORKSPACE_BACKUP=50*1024*1024
+export function parseWorkspaceBackup(input:string):WorkspaceBackup{
+  if(new Blob([input]).size>MAX_WORKSPACE_BACKUP)throw Error('WORKSPACE_BACKUP_TOO_LARGE')
+  const raw=z.object({app:z.literal('avenor-mho-companion'),workspace_backup_version:z.literal(1),created_at:time,profiles:z.array(z.unknown()).max(50),catalog:z.unknown()}).strict().parse(JSON.parse(input))
+  const profiles=raw.profiles.map(p=>parseBackup(JSON.stringify(p)))
+  if(new Set(profiles.map(p=>p.profile.id)).size!==profiles.length)throw Error('DUPLICATE_PROFILE')
+  const catalog=raw.catalog===null?null:parseCatalog(JSON.stringify(raw.catalog))
+  if(!profiles.length&&!catalog)throw Error('EMPTY_WORKSPACE_BACKUP')
+  return {...raw,profiles,catalog}
 }
 
 export class AvenorDB extends Dexie {
@@ -261,6 +273,42 @@ export class AvenorDB extends Dexie {
       await this.entities.add(created);return created
     })
   }
+  async setupManualResources(pid:string,rows:{name:string;kind:ResourceKind}[]){
+    const entries=z.array(z.object({name,kind}).strict()).min(1).max(100).parse(rows)
+    return this.transaction('rw',this.profiles,this.entities,this.balances,this.ledger,async()=>{
+      const existing=await this.entities.where('profile_id').equals(pid).toArray()
+      const norm=(s:string)=>s.trim().normalize('NFKC').toLowerCase()
+      const keys=new Set(existing.map(e=>norm(e.original_name)))
+      for(const row of entries){const key=norm(row.name);if(keys.has(key))throw Error('DUPLICATE_RESOURCE');keys.add(key)}
+      return this.recordBatch(pid,{existing:[],created:entries.map(row=>({...row,quantity:null,pinned:false}))})
+    })
+  }
+  async setupCatalogResources(pid:string,version:string,rows:{catalogId:string;name:string;kind:ResourceKind;existingId?:string}[]){
+    const list=z.array(z.object({catalogId:z.string().min(1).max(120),name:z.string().min(1).max(160),kind,existingId:id.optional()}).strict()).min(1).max(100).parse(rows)
+    if(new Set(list.map(r=>r.catalogId)).size!==list.length)throw Error('DUPLICATE_RESOURCE')
+    return this.transaction('rw',this.profiles,this.catalog,this.entities,async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      const data=(await this.catalog.get('active'))?.data
+      if(data?.dataset_version!==version)throw Error('STALE_CATALOG')
+      let created=0,linked=0
+      for(const row of list){
+        const entry=data.entities.find(e=>e.id===row.catalogId)
+        if(!entry||entry.original_name!==row.name||entry.kind!==row.kind||['deprecated','conflicting'].includes(entry.verification_status))throw Error('STALE_CATALOG')
+        const all=await this.entities.where('profile_id').equals(pid).toArray(),norm=(s:string)=>s.trim().normalize('NFKC').toLowerCase()
+        const matches=all.filter(e=>norm(e.original_name)===norm(row.name))
+        if(all.some(e=>e.catalog_ref?.id===row.catalogId))throw Error('ALREADY_LINKED')
+        if(row.existingId){
+          const e=matches.length===1?matches[0]:undefined
+          if(!e||e.id!==row.existingId||e.kind!==row.kind||e.catalog_ref)throw Error('RESOURCE_CONFLICT')
+          await this.entities.put(entitySchema.parse({...e,catalog_ref:{id:row.catalogId,dataset_version:version}}));linked++
+        }else{
+          if(matches.length||all.length>=10000)throw Error('RESOURCE_CONFLICT')
+          await this.entities.add(entitySchema.parse({id:uuid(),profile_id:pid,original_name:row.name,kind:row.kind,created_at:now(),status:'user_provided',catalog_ref:{id:row.catalogId,dataset_version:version}}));created++
+        }
+      }
+      return {created,linked}
+    })
+  }
   async addCatalogOwned(pid:string,catalogId:string,version:string){
     return this.transaction('rw',this.profiles,this.catalog,this.hunter,async()=>{
       if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
@@ -304,6 +352,22 @@ export class AvenorDB extends Dexie {
       await this.activity.put(updated);return updated
     })
   }
+  // Create only current, non-covered queue goals explicitly requested by the player.
+  async createQueueGoals(pid:string,resourceIds:string[]){
+    id.parse(pid);z.array(id).min(1).max(200).parse(resourceIds)
+    if(new Set(resourceIds).size!==resourceIds.length)throw Error('DUPLICATE_RESOURCE')
+    return this.transaction('rw',[this.profiles,this.entities,this.targets,this.balances,this.activity],async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      const entities=await this.entities.where('profile_id').equals(pid).toArray(),byId=new Map(entities.map(e=>[e.id,e]))
+      if(resourceIds.some(eid=>!byId.has(eid)))throw Error('PROFILE_MISMATCH')
+      const targets=await this.targets.where('profile_id').equals(pid).toArray(),balances=await this.balances.where('profile_id').equals(pid).toArray()
+      const need=new Set(summarizeQueue(allocateTargets(targets,balances)).filter(r=>r.unknown||r.deficit===null||r.deficit>0).map(r=>r.entity_id))
+      const old=await this.activity.get(pid)??blankActivity(pid),active=new Set(old.farming.filter(f=>f.status==='active'&&f.goal_mode==='upgrade_queue').map(f=>f.resource_id))
+      const additions=resourceIds.filter(eid=>need.has(eid)&&!active.has(eid)).map(eid=>({id:uuid(),name:('Farming '+byId.get(eid)!.original_name).slice(0,100),resource_id:eid,desired:0,goal_mode:'upgrade_queue' as const,rate:null,notes:'',status:'active' as const}))
+      if(additions.length)await this.activity.put(activitySchema.parse({...old,farming:[...old.farming,...additions],revision:old.revision+1}))
+      return {created:additions.length,skipped:resourceIds.length-additions.length}
+    })
+  }
   async getSnapshot(pid:string){
     id.parse(pid)
     return this.transaction('r',[this.profiles,this.entities,this.balances,this.ledger,this.targets,this.hunter,this.activity],async()=>{
@@ -321,6 +385,34 @@ export class AvenorDB extends Dexie {
   async exportProfile(pid:string){
     const snapshot=await this.getSnapshot(pid)
     return JSON.stringify(backupV4.parse({app:'avenor-mho-companion',backup_schema_version:4,created_at:now(),catalog_version:null,...snapshot}),null,2)
+  }
+  async exportWorkspace(){
+    return this.transaction('r',[this.profiles,this.entities,this.balances,this.ledger,this.targets,this.hunter,this.activity,this.catalog],async()=>{
+      const profiles=await this.profiles.toArray(),backups:Backup[]=[]
+      if(profiles.length>50)throw Error('PROFILE_BACKUP_LIMIT')
+      for(const p of profiles)backups.push(parseBackup(await this.exportProfile(p.id)))
+      const raw=JSON.stringify({app:'avenor-mho-companion',workspace_backup_version:1,created_at:now(),profiles:backups,catalog:(await this.catalog.get('active'))?.data??null},null,2)
+      parseWorkspaceBackup(raw)
+      return raw
+    })
+  }
+  async importWorkspace(input:string,restoreCatalog:boolean){
+    const data=parseWorkspaceBackup(input)
+    z.boolean().parse(restoreCatalog)
+    return this.transaction('rw',[this.profiles,this.entities,this.balances,this.ledger,this.preferences,this.targets,this.hunter,this.activity,this.catalog],async()=>{
+      const existing=await this.profiles.count(),prefs=await this.preferences.get('device')??defaults
+      if(existing+data.profiles.length>50)throw Error('PROFILE_BACKUP_LIMIT')
+      const catalogExists=!!(await this.catalog.get('active'))
+      const ids:string[]=[]
+      for(const backup of data.profiles){const p=await this.importProfile(JSON.stringify(backup));ids.push(p.id)}
+      if(ids.length){
+        const active=prefs.active_profile_id&&await this.profiles.get(prefs.active_profile_id)?prefs.active_profile_id:ids[0]
+        await this.preferences.put({...prefs,active_profile_id:active})
+      }
+      const catalogRestored=!!(restoreCatalog&&data.catalog&&!catalogExists)
+      if(catalogRestored)await this.catalog.put({id:'active',data:data.catalog!})
+      return {profiles:ids.length,catalogRestored,catalogSkipped:!!data.catalog&&!catalogRestored}
+    })
   }
   // Restore only as a NEW independent profile. No replace/delete in foundation.
   async importProfile(input:string,nickname?:string){

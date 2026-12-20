@@ -77,3 +77,9 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [x] Five model, SSR and IndexedDB tests: independent groups and favorite previews; deep link and quick-capture filters; inventory exclusion and zero/unknown; metadata correction preserves balance, ledger, target/farming and valid backup; ownership/stale/catalog/shop/duplicate guards.
 - [x] Full production build, SW VM and HTTP smoke.
 - [ ] Actual browser/laptop and tablet: category selection, filter history, dashboard links, quick capture across all groups and changing saved manual category. Test dark/light, ID/EN, long labels, touch/keyboard and narrow widths. Verify update with same origin and old profile.
+
+## Phase 7.3 — integrated workflow and recovery
+- [x] 6 DB/model/SSR tests: opt-in starter and no fabricated balances; cross-category duplicate prevention; atomic catalog link/create and conflict rollback; current deficit batch and no duplicate goals; full workspace restore preserving profiles/active profile/catalog; invalid/duplicate workspace rejection and optional catalog; manual UI disclosure.
+- [x] All 72 tests, strict build, service-worker VM precache and static HTTP artifact smoke. Split validation/storage runtimes and verify each asset is cached and served. No private catalog or actual profile files bundled.
+- [ ] Native browser review: starter modal, catalog import/link/export, deep-linked and batch farming, full backup/restore with multiple profiles, theme and wallpaper, waiting worker update. Browser UI and actual offline behavior have not been tested here.
+- [ ] Validate MHO-specific names, costs, rates, map locations and reset rules in-game. Automatic sync is deliberately off; manual backup/restore is available. No public deployment without explicit consent and separate rights/security review.

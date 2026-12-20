@@ -1,0 +1,6 @@
+# Phase 6.4 — wallpaper (Personal Alpha)
+20 December 2026
+
+User reviewed the laptop web preview and requested more MHO atmosphere without obstructing text. Implemented a subdued, original wilderness background across routes with an opt-out, three levels of intensity, local screenshot selection and a theme-aware live preview in Settings. The screenshot input accepts PNG, JPEG and WebP up to 10 MiB; canvas re-encodes to at most 1920 pixels on the longest side and 2 MiB. This is device-local use, not a game asset distribution mechanism. The player database and backup schema are unchanged; appearance uses its own IndexedDB singleton. The background is fixed and static, non-interactive and hidden from assistive technology. Navigation and data panels remain opaque.
+
+Validation: 55/55 tests (including five new storage, validation and contrast tests); typecheck and production build; SW VM smoke; loopback HTTP artifact smoke (35 files). Contrast calculation tests worst white/black image blends for primary, secondary and accent text; it is not a complete visual accessibility audit. Real browser visual/decode/storage tests and Windows update checks remain pending; no executable Chromium available in the development environment. Keep the PR draft and avoid any public deployment.

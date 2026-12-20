@@ -46,3 +46,6 @@ The five planning v1.0 documents are historical snapshots. This implementation d
 - Next: in-game verification of candidate costs/rates, browser/device QA and private deployment decision.
 - Real game data sourced and verified; no placeholders misrepresented as actual MHO facts.
 - Private deployment consent, privacy and device gate, backup, handover.
+
+### Phase 6.4 — wallpaper
+Settings → Wallpaper offers an original hunting-world wilderness backdrop, optional device-local screenshot, no wallpaper, and three opacity levels. Cards and navigation remain opaque. Light theme uses a lower image blend. User screenshots are decoded/re-encoded locally, never sent to a server or included in profile backups. Wallpaper storage is isolated from player data. The Windows preview must be updated using the same browser profile and loopback origin; follow [the local preview guide](docs/LOCAL_PREVIEW.md).

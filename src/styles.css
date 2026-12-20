@@ -364,3 +364,15 @@ input[type=datetime-local],input[type=time]{max-width:100%;min-width:0;overflow:
 .adjust-modes button.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .adjust-preview{display:grid;gap:4px;padding:13px;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;min-width:0}
 .adjust-preview strong{color:var(--accent);font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+
+/* Wallpaper is decorative and independent of opaque data surfaces. */
+.shell{position:relative;isolation:isolate}
+.wallpaper-layer{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:var(--bg)}
+.wallpaper-layer>img,.wallpaper-preview>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:var(--wallpaper-dark);display:block;pointer-events:none}
+:root[data-theme=light] .wallpaper-layer>img,:root[data-theme=light] .wallpaper-preview>img{opacity:var(--wallpaper-light)}
+.wallpaper-preview{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:165px;display:flex;align-items:center}
+.wallpaper-preview>img{z-index:-1}
+.wallpaper-preview-content{padding:16px;display:grid;gap:6px;width:100%}
+.wallpaper-mini-card{display:grid;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:6px;padding:10px 14px;width:max-content;max-width:100%;color:var(--muted);font-size:12px}
+.wallpaper-mini-card strong{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums}
+.wallpaper-settings input[type=file]::file-selector-button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 8px;margin-right:7px;cursor:pointer}

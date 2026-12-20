@@ -59,3 +59,10 @@ Development branch. This is a test plan, not evidence of device testing.
 - [ ] Real browser and offline PWA install/update tests remain pending; no Android/Pad 6 requirement for the initial laptop review.
 
 Do not mark the release ready until real-device gates pass. If no safe test origin/browser is available, retain draft PR and record the limitation.
+
+## Phase 6.4 — wallpaper review
+- [x] Fake IndexedDB: initial preset, persistence/reopen, switching and deleting custom image, invalid formats and size, independent player data and backup.
+- [x] Worst-case calculated contrast of primary, secondary and accent text against the wallpaper blend at all strengths on both themes ≥ 4.5:1. Does not certify every UI state.
+- [x] Build, SW precache and static HTTP smoke: built-in WebP bundled and available offline via application asset caching.
+- [ ] Real browser: screenshot selection/decoding/compression, error handling, persistence after reload, mode changes while navigating, removal, no unexpected network traffic, light/dark and responsive wallpaper composition.
+- [ ] Windows update from previous version: backup first, restart local server on same origin, wait for SW update and close old tabs, confirm existing profile remains visible. Never clear site data as an update step.

@@ -15,3 +15,7 @@ Date: 20 December 2026. Brand and UI are original; the game and Game8 are refere
 ## Phase 6.3
 - `public/art/{supply-cover,forge-cover,agenda-cover,market-cover}.webp`: four original generated fantasy scenes (provisions, forge, blank journal/timekeeping instruments, marketplace), cropped and optimized to 600×600. Total 354,790 bytes. They illustrate module categories only; no asset depicts an identified MHO item, NPC, location, or UI. No third-party artwork copied or runtime remote image requests.
 - Farming reuses the original Phase 6.1 expedition image. Resource and Inventory intentionally share the supply cover because they share one ledger. Tasks and Events share agenda imagery because both use recorded time.
+
+## Phase 6.4 — wallpaper
+- `public/art/wilderness-wallpaper.webp`: original generated wilderness landscape, imagined forest valley, misty mountains, waterfalls, anonymous expedition traveler, and invented distant horned creature. Optimized 1440 × 960 WebP (about 171 KiB). It is atmospheric art, not a MHO game location, monster, screenshot or real reference. No official game art bundled.
+- Optional user-selected PNG/JPEG/WebP screenshot stays on that device in a separate IndexedDB database after local canvas re-encoding. No upload, copied official image, remote link or exported player backup inclusion.

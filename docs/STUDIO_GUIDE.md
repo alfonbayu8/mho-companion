@@ -1,4 +1,4 @@
-# MHO Database Studio — Phase 8 Alpha
+# MHO Database Studio — Phase 8.3 Alpha
 
 A separate, local-only developer tool. It starts with an empty catalog and does not communicate with the game or the player's MHO Companion profile. No scraped dataset, player data or proprietary game assets are bundled.
 
@@ -11,13 +11,14 @@ A separate, local-only developer tool. It starts with an empty catalog and does 
 ## Workflow
 - Sources: record source ID, title, HTTPS link, observation date, patch and server/region when known. Default rights and verification are unknown/unverified. Do not claim permission or verification without evidence.
 - Bulk import: pick a source, load a CSV/TSV or paste a table. Header: kind,name (optional id,aliases). Kind must be a catalog category. Aliases separated by |. New rows start unverified; ID is stable; identical repeated rows are skipped. Different content at same ID or same normalized category/name blocks the whole batch. Explicit review before committing. No source auto-collection yet; use permitted exports only.
-- JSON: import a schema 1 or 2 catalog. Merge preserves existing records and blocks conflicting IDs; replace is explicitly confirmed. Unknown references and wrong resource kinds for templates are rejected. Import/private drafts stay on this device; keep originals separately.
-- Entries: correct names and aliases, add original descriptions or change reviewed assertions. Existing IDs/kinds are locked to preserve relationships. Relations and upgrade templates can be imported and retained but are not directly editable in this alpha.
+- Structured batches: select Relations, Costs or Events; copy the provided synthetic CSV/TSV example. Use existing entity IDs and one source per batch. Costs aggregate by template/stage; quantities may be blank (unknown), not zero. Events use UTC ISO-8601; rewards/expiry can be added in the schedule editor. Batches are atomic and conflict-aware.
+- JSON: import a schema 1, 2 or 3 (older drafts migrate in memory) catalog. Merge preserves existing records and blocks conflicting IDs; replace is explicitly confirmed. Unknown references and wrong resource kinds for templates are rejected. Import/private drafts stay on this device; keep originals separately.
+- Entries: correct names and aliases, add original descriptions or change reviewed assertions. Existing IDs/kinds are locked to preserve relationships. Relations, upgrade templates and event schedules have dedicated editors. Existing subjects/endpoints are locked; unknown values remain blank. Schedule timestamps must be UTC ISO-8601; region and end time may be unknown. Reward and currency expiry references must be the correct catalog kind.
 - Export: choose dataset version. Local export is compatible with current MHO Companion: Game Database → Import dataset JSON → preview/confirm. An existing Companion catalog is replaced, so export the old catalog first. Player records and balances are not rewritten; stable IDs are important.
 - Public candidate export is blocked for unknown/restricted source rights, unverified/conflicting/deprecated assertions, incomplete costs, empty datasets and duplicate names. This is only a structural gate, not a legal or factual certification. Review evidence before publishing. Nothing is uploaded or published automatically.
 
 ## Source acquisition
-The source directory contains links only, not copied content. Official announcements for event schedules and regional news are the first choice. Third-party sources are discovery/verification candidates; no automated fetching without permission/API/license confirmation. No Game8 scraping. Next work: authorized structured feed adapters, relation editor, evidence/review workflow, event schedule schema, separate dataset releases, OCR/video feasibility. No screenshots or manual entry requested from Pon now.
+The source directory contains links only, not copied content. Official announcements for event schedules and regional news are the first choice. Third-party sources are discovery/verification candidates; no automated fetching without permission/API/license confirmation. No Game8 scraping. Next work: authorized structured feed adapters, richer evidence/review workflow, separate dataset releases, OCR/video feasibility. No screenshots or manual entry requested from Pon now.
 
 ## Dev
 npm run build:studio (no new dependency)

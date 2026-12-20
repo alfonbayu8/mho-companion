@@ -31,7 +31,7 @@ def main():
         bat = (root / "scripts" / "START_STUDIO.cmd").read_text(encoding="utf-8").replace("\n", "\r\n")
         z.writestr(prefix + "START_STUDIO.cmd", bat)
         z.write(root / "docs" / "STUDIO_GUIDE.md", prefix + "BACA_DULU.txt")
-        z.writestr(prefix + "BUILD_INFO.txt", "MHO Database Studio - Phase 8 Alpha\nApplication source commit: " + args.source_commit + "\nNo game dataset or player data is bundled.\n")
+        z.writestr(prefix + "BUILD_INFO.txt", "MHO Database Studio - Phase 8.3 Alpha\nApplication source commit: " + args.source_commit + "\nNo game dataset or player data is bundled.\n")
     print(f"Packaged {args.output.resolve()} ({args.output.stat().st_size:,} bytes)")
 
 if __name__ == "__main__":

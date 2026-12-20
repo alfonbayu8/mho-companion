@@ -13,7 +13,7 @@ const empty:TargetInput={name:'',from_stage:0,to_stage:1,multiplier:1,priority:1
 export function UpgradeScreen({profileId,entities,balances,targets,L}:Props){
   const [editing,setEditing]=useState<TargetInput|null>(null),[targetId,setTargetId]=useState<string>(),[busy,setBusy]=useState(false),[error,setError]=useState(''),guard=useRef(false)
   const catalog=useLiveQuery(()=>db.catalog.get('active').then(x=>x?.data??null),[],undefined)
-  const templates=catalog?.catalog_schema_version===2?catalog.upgrade_templates:[]
+  const templates=catalog&&catalog.catalog_schema_version!==1?catalog.upgrade_templates:[]
   const [templateId,setTemplateId]=useState(''),[from,setFrom]=useState(0),[to,setTo]=useState(1),[templateError,setTemplateError]=useState('')
   const template=templates.find(t=>t.id===templateId),templateSource=catalog?.sources.find(s=>s.id===template?.source_id)
   const numbers=new Intl.NumberFormat(L('id-ID','en-US'))

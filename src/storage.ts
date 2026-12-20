@@ -2,6 +2,7 @@ import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
 import { targetSchema, targetInputSchema, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
 import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
+import {catalogDiff,sameCatalog} from './catalogUpdate'
 import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, ownedKinds } from './hunter'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
 
@@ -319,9 +320,14 @@ export class AvenorDB extends Dexie {
       await this.hunter.put(hunterSchema.parse({...old,owned:[...old.owned,item],revision:old.revision+1}));return item
     })
   }
-  async importCatalog(input:string){
+  async importCatalog(input:string,expected?:Catalog|null){
     const data=parseCatalog(input)
-    await this.catalog.put({id:'active',data})
+    return this.transaction('rw',this.catalog,async()=>{
+      const old=(await this.catalog.get('active'))?.data??null
+      if(expected!==undefined&&!sameCatalog(old,expected))throw Error('STALE_CATALOG')
+      if(catalogDiff(old,data).kindChanges.length)throw Error('CATALOG_KIND_CHANGED')
+      await this.catalog.put({id:'active',data})
+    })
   }
   async saveHunter(pid:string,proposed:Hunter,expectedRevision:number){
     const data=hunterSchema.parse(proposed)

@@ -6,6 +6,7 @@ import type { Art, Module } from './modules'
 import { kindLabel,kindArt } from './resourceKinds'
 import { modules as allModules } from './modules'
 import { HuntChecklist,HuntFarming } from './HuntBrief'
+import {CatalogEventBrief} from './CatalogEvents'
 
 const ArtImage=({art,className=''}:{art:Art;className?:string})=><img className={'art '+className} src={'/art/'+art+'.webp'} alt="" loading="lazy" decoding="async"/>
 const href=(id:string)=>'/resources?item='+encodeURIComponent(id)
@@ -54,7 +55,8 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
           </article>
           <div className="focus-side">
             <HuntChecklist key={snapshot.profile.id} snapshot={snapshot} model={model} L={L}/>
-            <Link className="focus-event" to="/planner/events"><ArtImage art="forest"/><div><small>{L('EVENT AKTIF · BELUM DIKLAIM','ACTIVE · UNCLAIMED EVENTS')}</small><h3>{model.events[0]?.name??L('Tidak ada event aktif tercatat','No active events recorded')}</h3>{model.events[0]&&<small>{L('Berakhir','Ends')}: {new Date(model.events[0].ends_at!).toLocaleString()} {model.events.length>1?' · +'+(model.events.length-1):''}</small>}</div><span className="arrow" aria-hidden="true">›</span></Link>
+            <CatalogEventBrief L={L} at={at}/>
+            <Link className="focus-event" to="/planner/events"><ArtImage art="forest"/><div><small>{L('EVENT PRIBADI · BELUM DIKLAIM','PERSONAL · UNCLAIMED EVENTS')}</small><h3>{model.events[0]?.name??L('Tidak ada event aktif tercatat','No active events recorded')}</h3>{model.events[0]&&<small>{L('Berakhir','Ends')}: {new Date(model.events[0].ends_at!).toLocaleString()} {model.events.length>1?' · +'+(model.events.length-1):''}</small>}</div><span className="arrow" aria-hidden="true">›</span></Link>
             <HuntFarming model={model} L={L} fmt={fmt}/>
           </div>
         </div>

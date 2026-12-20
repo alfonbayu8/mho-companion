@@ -31,7 +31,7 @@
 ## Phase 7.3 — siapkan resource, farming, dan backup
 - Buka Resource Manager → Siapkan daftar resource. Pilih nama contoh yang benar-benar kamu lihat di game atau pilih dari katalog lokal yang sudah diimpor. Pilihan tidak otomatis dicentang. Saldo resource baru belum diketahui; resource manual yang cocok dapat ditautkan ke katalog tanpa menggandakan stok. Gunakan Catat Cepat untuk mencatat angka nyata.
 - Upgrade Planner → Rencanakan farming membuka resource yang relevan. Farming Planner → Buat semua target membuat target terhubung dari kekurangan aktif yang belum memiliki target. Rate dan saldo tetap manual. Resource yang telah tercukupi tidak dibuat ulang secara otomatis.
-- Game Database → Ekspor katalog untuk menyimpan katalog aktif terpisah. Katalog contoh pribadi masih ada di repository private (data/private-reference), tidak disertakan dalam paket atau aset web; statusnya kandidat dan perlu diperiksa di game.
+- Game Database → Ekspor katalog untuk menyimpan katalog aktif terpisah. Katalog kandidat historis ada pada branch pengembangan repository (data/private-reference); hak redistribusinya belum dipastikan, tidak disertakan dalam paket atau aset web; statusnya kandidat dan perlu diperiksa di game.
 - Settings → Backup seluruh data game → Ekspor seluruh data. Satu JSON mencakup semua profil dan katalog aktif jika ada. Batas 50 profil dan 50 MiB; backup per profil sebelumnya tetap tersedia. Wallpaper, tema dan preferensi perangkat tidak termasuk. Simpan file privat di HDD.
 - Pemulihan seluruh data membuat salinan profil baru secara atomik; tidak menimpa profil atau katalog yang sudah ada. Jika ada katalog aktif, tautan yang dipulihkan mungkin merujuk versi katalog berbeda, sehingga periksa sumber. Tidak ada auto-sync.
 - Settings → Status aplikasi & penyimpanan → Periksa pembaruan. Jika versi baru siap, simpan draf, tutup semua tab MHO Companion dan buka lagi. Jangan hapus data situs.
@@ -62,3 +62,9 @@ Verifikasi ZIP dengan `python3 scripts/test-local-preview.py <path.zip>`. Hasil 
 - Aplikasi yang sebelumnya bernama AVENOR kini bernama MHO Companion (aplikasi pendamping tidak resmi).
 - Launcher baru: START_MHO.cmd. Data lama tetap berada pada browser, origin 127.0.0.1:8765, database internal dan format backup yang sama. Jangan hapus penyimpanan browser. Nama profil Hunter tidak berubah.
 - Backup lama tetap dapat diimpor; ekspor baru memakai nama file MHO Companion. Ikon/judul instalasi PWA dapat menunggu pembaruan browser.
+
+## Phase 8.3 — katalog dan kalender event
+- Event Center menampilkan kalender katalog bersama tanpa harus membuka profil; catatan klaim hadiah pribadi tetap terpisah. Filter region, status dan nama. Kandidat belum terverifikasi tetap diberi label; tanggal kosong tidak ditebak.
+- Jadwal menampilkan UTC dan waktu perangkat. Pengingat dapat diunduh (.ics) untuk jadwal mendatang dan batas penggunaan mata uang yang sudah tercatat; impor ke aplikasi kalender sendiri. Alarm satu jam sebelumnya bergantung pada aplikasi kalender. Tidak ada push notification, server sinkronisasi, atau pengambilan event otomatis.
+- Game Database: impor katalog versi 1–3. Tinjau jumlah entri, sumber, relasi, template dan jadwal yang berubah; penghapusan memerlukan persetujuan. Ekspor katalog lama dan backup sebelum mengganti dataset. Saldo dan klaim pemain tidak diubah.
+- Studio terpisah di 8766 dapat mengelola entri, sumber, relasi, biaya upgrade, dan jadwal dalam format katalog v3. Kandidat terpisah untuk penggunaan lokal saja; jangan publikasikan sebelum memeriksa bukti dan hak redistribusi.

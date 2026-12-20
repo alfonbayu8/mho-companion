@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import {test,expect} from 'vitest'
-import {blankCatalog,checked,asV2,parseDelimited,importRows,mergeCatalog,replaceCatalog,saveEntity,saveSource,serializeCatalog,publicBlockers,stableId,type Source} from './studioModel'
+import {blankCatalog,checked,asV3,parseDelimited,importRows,mergeCatalog,replaceCatalog,saveEntity,saveSource,serializeCatalog,publicBlockers,stableId,type Source} from './studioModel'
 import {parseCatalog} from './catalog'
 import {StudioDB} from './studioStorage'
 import {AvenorDB} from './storage'
@@ -33,10 +33,10 @@ test('conflicting ID/name, bad columns and broken refs are rejected; original re
 test('legacy catalog v1 read; merge keeps relations and upgrade templates, collision blocks',()=>{
  const r=importRows(base(),raw,',',source.id).catalog
  const v1={catalog_schema_version:1,dataset_version:'v1',sources:r.sources,entities:r.entities,relations:[]} as const
- expect(replaceCatalog(JSON.stringify(v1)).catalog_schema_version).toBe(2)
+ expect(replaceCatalog(JSON.stringify(v1)).catalog_schema_version).toBe(3)
  const t=checked({...r,upgrade_templates:[{id:'t:1',name:'Demo',subject_id:'test:ore',source_id:source.id,verification_status:'unverified',from_stage:0,steps:[{stage:1,costs_complete:false,costs:[{resource_id:'test:coin',quantity:null}]}]}]})
  expect(mergeCatalog(t,r).catalog.upgrade_templates).toHaveLength(1)
- expect(asV2(parseCatalog(serializeCatalog(t,'2026-demo'))).dataset_version).toBe('2026-demo')
+ expect(asV3(parseCatalog(serializeCatalog(t,'2026-demo'))).dataset_version).toBe('2026-demo')
 })
 test('public export blocks unknown rights and unverified claims; explicit verified data can be candidate',()=>{
  const c=importRows(base(),raw,',',source.id).catalog

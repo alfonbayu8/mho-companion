@@ -96,3 +96,8 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [ ] Test stale draft in two tabs, source/entry edits, JSON replacement confirmation, and export.
 - [ ] Import local Studio JSON into Companion; export prior catalog first, check player balances and links untouched.
 - [ ] Review source licensing/permission and evidence before public release; no scraping of unapproved sites.
+
+## Phase 8.3 — catalog v3 and Event Center
+- [x] Schema/reference/UTC and duplicate validation, legacy import, Studio draft migration, grouped CSV/TSV and atomic conflicts, calendar status/region, linked balances and ICS formatting, catalog change preview and stale transaction, workspace backup.
+- [ ] Actual browser/Windows: Studio edit and import/export, Companion dataset diff, local-time display and currency expiry, calendar app import/alarm behavior, phone and tablet layouts, update from prior build with same origin.
+- [ ] Verify candidate event dates in the game/server. Source rights remain a separate public export gate; no automatic feeds or push notifications.

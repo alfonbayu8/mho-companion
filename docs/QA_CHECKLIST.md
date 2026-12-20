@@ -52,4 +52,10 @@ Development branch. This is a test plan, not evidence of device testing.
 - [ ] Real-device visual checks for new covers, responsive card layout, long amounts/names, zoom, focus, light/dark and reduced motion. UTC picker must be checked on Android browsers.
 - [x] Seven additional model/SSR tests: scoped resource/history, zero vs unknown, queue filter, reset/event ordering, full shop allocation, UTC/countdown, empty activity states.
 
+## Local Windows web preview
+- [x] Optional synthetic demo backup parses and restores as an independent profile; existing profile stays intact.
+- [x] Built ZIP smoke: all 33 assets, correct MIME, loopback-only binding, rejects other host, no served demo/private catalog or write routes.
+- [ ] Launch extracted ZIP on actual Windows laptop with an existing Python runtime, open exact loopback URL in Edge/Chrome, import DEMO profile, navigate/edit/export, close and reopen same origin.
+- [ ] Real browser and offline PWA install/update tests remain pending; no Android/Pad 6 requirement for the initial laptop review.
+
 Do not mark the release ready until real-device gates pass. If no safe test origin/browser is available, retain draft PR and record the limitation.

@@ -33,7 +33,7 @@ try{
    assert.equal(response.status,200,f)
    const actual=Buffer.from(await response.arrayBuffer()),expected=await readFile(join(dist,f))
    assert(actual.equals(expected),f)
-   if(f.endsWith('.js')||f.endsWith('.html')){assert(!actual.includes('2026-12-20-private-starter-v'));assert(!actual.includes('source:core-costs'))}
+   if(f.endsWith('.js')||f.endsWith('.html')){assert(!actual.includes('2026-12-20-private-starter-v'));assert(!actual.includes('source:core-costs'));assert(!actual.includes('DEMO - Contoh Fiktif'))}
  }
  assert.equal((await fetch(base+'/data/private-reference/catalog-2026-12-20-v2.json')).status,404)
  console.log('Release artifact + loopback HTTP smoke passed:',files.length,'files; manifest icons; byte-for-byte assets; private dataset excluded. Not browser or deployment QA.')

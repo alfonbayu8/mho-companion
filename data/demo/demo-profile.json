@@ -1,0 +1,555 @@
+{
+  "app": "avenor-mho-companion",
+  "backup_schema_version": 4,
+  "created_at": "2026-12-20T00:00:00.000Z",
+  "catalog_version": null,
+  "profile": {
+    "id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+    "nickname": "DEMO - Contoh Fiktif",
+    "created_at": "2026-12-20T00:00:00.000Z",
+    "updated_at": "2026-12-20T00:00:00.000Z",
+    "next_sequence": 10
+  },
+  "entities": [
+    {
+      "id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "original_name": "DEMO Coin",
+      "kind": "currency",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "status": "user_provided",
+      "pinned": true
+    },
+    {
+      "id": "97c64850-aafa-4c6f-bd0d-c5b7ec3164ce",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "original_name": "DEMO Crystal",
+      "kind": "material",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "status": "user_provided",
+      "pinned": true
+    },
+    {
+      "id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "original_name": "DEMO Ore",
+      "kind": "material",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "status": "user_provided",
+      "pinned": true
+    },
+    {
+      "id": "52a396c4-1d0e-4e34-aa0d-d0397f490e22",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "original_name": "DEMO Ticket",
+      "kind": "item",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "status": "user_provided",
+      "pinned": true
+    },
+    {
+      "id": "a4079aa0-2feb-42fb-b551-14230ab46a72",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "original_name": "DEMO Unknown Item",
+      "kind": "item",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "status": "user_provided",
+      "pinned": false
+    }
+  ],
+  "balances": [
+    {
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+      "quantity": 140000,
+      "updated_at": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "97c64850-aafa-4c6f-bd0d-c5b7ec3164ce",
+      "quantity": 2250,
+      "updated_at": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+      "quantity": 700,
+      "updated_at": "2026-12-20T00:00:00.000Z"
+    },
+    {
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "52a396c4-1d0e-4e34-aa0d-d0397f490e22",
+      "quantity": 0,
+      "updated_at": "2026-12-20T00:00:00.000Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "d027740d-a954-4c0b-b0d8-239b0437b54a",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+      "sequence": 1,
+      "delta": 120000,
+      "mode": "set",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "994460ce-2400-4a07-bd49-a55867f5d8b3",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+      "sequence": 2,
+      "delta": 30000,
+      "mode": "add",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "76ba6ff3-33ee-4494-96a2-e8355490dfc6",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+      "sequence": 3,
+      "delta": -10000,
+      "mode": "subtract",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "1513c832-b48c-42f0-ac67-dd8fa0c14907",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "97c64850-aafa-4c6f-bd0d-c5b7ec3164ce",
+      "sequence": 4,
+      "delta": 1800,
+      "mode": "set",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "356650e2-4a58-4e86-a85a-fd63cfec3254",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "97c64850-aafa-4c6f-bd0d-c5b7ec3164ce",
+      "sequence": 5,
+      "delta": 450,
+      "mode": "add",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "5c5575d5-e63a-4f5f-83d5-824c5e4abcf3",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+      "sequence": 6,
+      "delta": 600,
+      "mode": "set",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "da3db384-91a3-4cfa-a7de-5b6d98170db8",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+      "sequence": 7,
+      "delta": 200,
+      "mode": "add",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "fe9f14eb-ad1a-4cf4-806b-2264e90beba6",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+      "sequence": 8,
+      "delta": -100,
+      "mode": "subtract",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    },
+    {
+      "id": "199c1426-210e-4d1e-93c7-1a8196ad1a13",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "entity_id": "52a396c4-1d0e-4e34-aa0d-d0397f490e22",
+      "sequence": 9,
+      "delta": 0,
+      "mode": "set",
+      "occurred_at": "2026-12-20T00:00:00.000Z",
+      "reason": "DEMO: synthetic transaction"
+    }
+  ],
+  "targets": [
+    {
+      "id": "d8f02015-cd08-4ade-9e2a-cc42976f1de5",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "name": "DEMO Core Upgrade",
+      "from_stage": 0,
+      "to_stage": 1,
+      "multiplier": 1,
+      "priority": 1,
+      "status": "active",
+      "costs_complete": true,
+      "costs": [
+        {
+          "stage": 1,
+          "entity_id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+          "quantity": 100000
+        },
+        {
+          "stage": 1,
+          "entity_id": "97c64850-aafa-4c6f-bd0d-c5b7ec3164ce",
+          "quantity": 3000
+        }
+      ],
+      "notes": "DEMO: fictional numbers, not actual MHO upgrade costs."
+    },
+    {
+      "id": "672a3031-6bb8-47ae-9924-bf6558a8691c",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "name": "DEMO Gear Enhancement",
+      "from_stage": 0,
+      "to_stage": 1,
+      "multiplier": 1,
+      "priority": 2,
+      "status": "active",
+      "costs_complete": true,
+      "costs": [
+        {
+          "stage": 1,
+          "entity_id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+          "quantity": 400
+        },
+        {
+          "stage": 1,
+          "entity_id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+          "quantity": 5000
+        }
+      ],
+      "notes": "DEMO: fictional numbers, not actual MHO upgrade costs."
+    },
+    {
+      "id": "686a198d-e797-4db8-a5ea-2f86a9c7883d",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "name": "DEMO Next Research",
+      "from_stage": 0,
+      "to_stage": 1,
+      "multiplier": 1,
+      "priority": 3,
+      "status": "active",
+      "costs_complete": false,
+      "costs": [
+        {
+          "stage": 1,
+          "entity_id": "a4079aa0-2feb-42fb-b551-14230ab46a72",
+          "quantity": null
+        }
+      ],
+      "notes": "DEMO: fictional numbers, not actual MHO upgrade costs."
+    },
+    {
+      "id": "7260cc61-3de5-46be-bf33-5dafd220a51c",
+      "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+      "created_at": "2026-12-20T00:00:00.000Z",
+      "name": "DEMO Completed Training",
+      "from_stage": 0,
+      "to_stage": 1,
+      "multiplier": 1,
+      "priority": 4,
+      "status": "done",
+      "costs_complete": true,
+      "costs": [
+        {
+          "stage": 1,
+          "entity_id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+          "quantity": 100
+        }
+      ],
+      "notes": "DEMO: fictional numbers, not actual MHO upgrade costs."
+    }
+  ],
+  "hunter": {
+    "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+    "revision": 0,
+    "info": {
+      "guild": "DEMO",
+      "region": "DEMO",
+      "timezone": "Asia/Jakarta"
+    },
+    "stats": [
+      {
+        "id": "f5ba30a4-543f-493f-8b6a-a47cf4536041",
+        "adventure_rank": 18,
+        "adventure_progress": 1200,
+        "adventure_required": 4000,
+        "ecological_rank": 2,
+        "research_level": 10,
+        "observed_at": "2026-12-18T00:00:00.000Z"
+      },
+      {
+        "id": "44616e11-2f25-41e9-9e84-8a0356f9e612",
+        "adventure_rank": 19,
+        "adventure_progress": 2800,
+        "adventure_required": 4000,
+        "ecological_rank": 3,
+        "research_level": 11,
+        "observed_at": "2026-12-20T00:00:00.000Z"
+      }
+    ],
+    "owned": [
+      {
+        "id": "f12e1f55-308d-4642-a29c-b11748f003ed",
+        "kind": "character",
+        "name": "DEMO Ranger",
+        "element": "Fire",
+        "type": "Example character",
+        "level": 25,
+        "rarity": 5,
+        "power": 2300,
+        "stage": null,
+        "character_id": null,
+        "status": "active",
+        "notes": "DEMO: fictional collection entry.",
+        "created_at": "2026-12-20T00:00:00.000Z"
+      },
+      {
+        "id": "243a9389-0bb5-4a4e-ad37-b94f95904975",
+        "kind": "weapon",
+        "name": "DEMO Heavy Bowgun",
+        "element": "Fire",
+        "type": "Example weapon",
+        "level": 18,
+        "rarity": 4,
+        "power": 1250,
+        "stage": 2,
+        "character_id": "f12e1f55-308d-4642-a29c-b11748f003ed",
+        "status": "active",
+        "notes": "DEMO: fictional collection entry.",
+        "created_at": "2026-12-20T00:00:00.000Z"
+      },
+      {
+        "id": "117d22db-e116-49f9-a3a7-398d109613be",
+        "kind": "weapon",
+        "name": "DEMO Longbow",
+        "element": "Water",
+        "type": "Example weapon",
+        "level": 12,
+        "rarity": 3,
+        "power": 750,
+        "stage": 1,
+        "character_id": null,
+        "status": "active",
+        "notes": "DEMO: fictional collection entry.",
+        "created_at": "2026-12-20T00:00:00.000Z"
+      },
+      {
+        "id": "74103d73-b8ae-43fd-8b5e-4d0206bd83ef",
+        "kind": "equipment",
+        "name": "DEMO Field Armor",
+        "element": "",
+        "type": "Example equipment",
+        "level": 20,
+        "rarity": 3,
+        "power": 600,
+        "stage": null,
+        "character_id": null,
+        "status": "active",
+        "notes": "DEMO: fictional collection entry.",
+        "created_at": "2026-12-20T00:00:00.000Z"
+      },
+      {
+        "id": "d344cbb5-e7e7-4cea-b53b-7334c42a07b0",
+        "kind": "visage",
+        "name": "DEMO Expedition Companion",
+        "element": "Ice",
+        "type": "Example companion",
+        "level": 8,
+        "rarity": 2,
+        "power": 350,
+        "stage": null,
+        "character_id": null,
+        "status": "active",
+        "notes": "DEMO: fictional collection entry.",
+        "created_at": "2026-12-20T00:00:00.000Z"
+      },
+      {
+        "id": "c5c3f047-c017-4892-a246-96e0af181cc7",
+        "kind": "buddy",
+        "name": "DEMO Scout",
+        "element": "",
+        "type": "Example buddy",
+        "level": 5,
+        "rarity": 2,
+        "power": 200,
+        "stage": null,
+        "character_id": null,
+        "status": "active",
+        "notes": "DEMO: fictional collection entry.",
+        "created_at": "2026-12-20T00:00:00.000Z"
+      }
+    ],
+    "builds": [
+      {
+        "id": "47ea8d51-3789-48ba-b7c7-496531c420cb",
+        "name": "DEMO Fire Loadout",
+        "notes": "DEMO: example only, not a game recommendation.",
+        "status": "active",
+        "created_at": "2026-12-20T00:00:00.000Z",
+        "slots": [
+          {
+            "id": "ea76a63a-3cd0-44d7-ac46-82749e67991f",
+            "kind": "character",
+            "label": "Character",
+            "reference": {
+              "mode": "owned",
+              "owned_id": "f12e1f55-308d-4642-a29c-b11748f003ed"
+            }
+          },
+          {
+            "id": "53cf9b87-6d2d-480d-9d24-f144539f27b1",
+            "kind": "weapon",
+            "label": "Weapon",
+            "reference": {
+              "mode": "owned",
+              "owned_id": "243a9389-0bb5-4a4e-ad37-b94f95904975"
+            }
+          },
+          {
+            "id": "c17687be-d526-498d-9cc5-64015514d84b",
+            "kind": "equipment",
+            "label": "Armor",
+            "reference": {
+              "mode": "owned",
+              "owned_id": "74103d73-b8ae-43fd-8b5e-4d0206bd83ef"
+            }
+          },
+          {
+            "id": "c88c3d5b-9bf6-43c4-94bf-cd0836f52ebe",
+            "kind": "buddy",
+            "label": "Buddy",
+            "reference": {
+              "mode": "owned",
+              "owned_id": "c5c3f047-c017-4892-a246-96e0af181cc7"
+            }
+          },
+          {
+            "id": "969fc289-7f65-4ac8-a301-4ebeda3a0c39",
+            "kind": "visage",
+            "label": "Target companion",
+            "reference": {
+              "mode": "planned",
+              "name": "DEMO Planned Companion"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "activity": {
+    "profile_id": "c959e965-ff4f-4b72-b15c-ee0b6636eb04",
+    "revision": 0,
+    "tasks": [
+      {
+        "id": "feff09f2-c7c1-4ae6-a69e-0ac2690cfa90",
+        "name": "DEMO Daily Check",
+        "frequency": "daily",
+        "reset": {
+          "timezone": "Asia/Jakarta",
+          "clock": "04:00",
+          "week_start": 1
+        },
+        "enabled": true,
+        "notes": "DEMO: invented reset, not MHO reset."
+      },
+      {
+        "id": "9a6acced-3d01-4ef1-ae6e-2fe4103bb571",
+        "name": "DEMO Weekly Goal",
+        "frequency": "weekly",
+        "reset": {
+          "timezone": "Asia/Jakarta",
+          "clock": "04:00",
+          "week_start": 1
+        },
+        "enabled": true,
+        "notes": "DEMO: invented reset."
+      },
+      {
+        "id": "72b99645-971c-4230-b7c7-fbc740b93175",
+        "name": "DEMO Test Complete",
+        "frequency": "once",
+        "reset": null,
+        "enabled": true,
+        "notes": "DEMO completed example."
+      }
+    ],
+    "completions": [
+      {
+        "task_id": "72b99645-971c-4230-b7c7-fbc740b93175",
+        "period": "once",
+        "completed_at": "2026-12-20T00:00:00.000Z",
+        "undone_at": null
+      }
+    ],
+    "farming": [
+      {
+        "id": "b8fad52c-bb55-4fdf-83f3-9f45efa9d726",
+        "name": "DEMO Crystal Farming",
+        "resource_id": "97c64850-aafa-4c6f-bd0d-c5b7ec3164ce",
+        "desired": 0,
+        "goal_mode": "upgrade_queue",
+        "rate": 250,
+        "notes": "DEMO: fictional rate.",
+        "status": "active"
+      },
+      {
+        "id": "52a4be1d-d998-4bc1-b9f2-767bc37f207e",
+        "name": "DEMO Ore Reserve",
+        "resource_id": "30156bf0-d5cc-410e-af69-35544d7fef11",
+        "desired": 1200,
+        "goal_mode": "manual",
+        "rate": 150,
+        "notes": "DEMO: fictional rate.",
+        "status": "active"
+      }
+    ],
+    "events": [
+      {
+        "id": "278f889e-88f0-4461-9c5b-8bc78d05a466",
+        "name": "DEMO Practice Event",
+        "starts_at": "2026-12-01T00:00:00.000Z",
+        "ends_at": "2027-01-18T00:00:00.000Z",
+        "notes": "DEMO: invented dates, not a real event.",
+        "claimed": false
+      },
+      {
+        "id": "7620e0ff-465b-45b1-8d37-056f248918d2",
+        "name": "DEMO Upcoming Event",
+        "starts_at": "2027-01-01T00:00:00.000Z",
+        "ends_at": "2027-01-10T00:00:00.000Z",
+        "notes": "DEMO: invented dates.",
+        "claimed": false
+      }
+    ],
+    "offers": [
+      {
+        "id": "6d89dc2e-0ba8-4996-a5de-004355474400",
+        "name": "DEMO Crystal Pack",
+        "currency_id": "a38cfecf-8540-4897-8a23-c6acb246ca9c",
+        "price": 5000,
+        "pack": 200,
+        "limit": 5,
+        "count": 3,
+        "expires_at": "2027-01-18T00:00:00.000Z",
+        "notes": "DEMO: invented price and expiry.",
+        "status": "planned"
+      }
+    ],
+    "locations": [
+      {
+        "id": "9ab82973-b089-432c-b518-fc06a5f349d8",
+        "name": "DEMO Woodland Camp",
+        "area": "Fictional sample area",
+        "notes": "DEMO: not a real MHO location."
+      }
+    ]
+  }
+}

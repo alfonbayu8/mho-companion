@@ -1,0 +1,25 @@
+# AVENOR Personal Alpha — uji web lokal Windows
+
+## Mulai
+1. Ekstrak seluruh ZIP ke satu folder (boleh di HDD eksternal). Jangan jalankan langsung dari ZIP.
+2. Buka `START_AVENOR.cmd`. Launcher menggunakan Python 3.8+ yang **sudah ada** di laptop, tanpa pip, Node, Git, atau instalasi dependency. Jika Python tidak terdeteksi atau kebijakan laptop kerja melarangnya, berhenti dan beri tahu pembuat proyek.
+3. Browser default akan terbuka; jika tidak, buka **http://127.0.0.1:8765/#/** di Chrome atau Edge. Jangan buka `dist/index.html` langsung. Biarkan jendela launcher terbuka saat menggunakan aplikasi.
+4. Opsional: Settings → Backup & Restore → pilih `DEMO_PROFILE.json` → Konfirmasi impor. Profil DEMO berisi data dummy fiktif, bukan data game atau akun pribadi. Untuk akun sendiri, buat profil baru atau pulihkan backup sendiri.
+5. Gunakan tab laptop untuk companion; game tetap di tablet. Seluruh 18 rute tersedia dalam versi pengembangan. Katalog game masih kosong hingga dataset valid diimpor secara terpisah (tidak disertakan dalam ZIP).
+6. Tutup browser tab dan Ctrl+C pada jendela launcher untuk berhenti. Tidak perlu uninstall.
+
+## Penyimpanan
+- Gunakan browser, profil browser, dan URL **yang sama** setiap kali; port 8765 sengaja tetap. Browser menyimpan data lokal (bukan dalam ZIP/HDD proyek). Mode incognito, pembersihan data browser, atau URL/port/profil browser yang berbeda dapat membuat data tidak terlihat atau hilang.
+- Ekspor backup JSON dari Settings secara rutin dan simpan ke HDD eksternal. Jangan bagikan backup pribadi. Profil DEMO terpisah dari data pribadi dan tidak perlu diimpor ulang setiap kali.
+- Tidak ada unggahan atau koneksi ke akun MHO. Server hanya menyediakan berkas hasil build di alamat loopback laptop; tidak dapat dipakai dari tablet atau perangkat lain melalui jaringan. Link sumber katalog hanya dikunjungi saat dipilih pengguna.
+
+## Jika tidak terbuka
+- Periksa apakah file ZIP sudah diekstrak semua dan launcher tidak tertutup.
+- Jika port 8765 digunakan, tutup instance AVENOR lokal sebelumnya; jangan ubah port, agar penyimpanan browser tetap sama.
+- Jangan menonaktifkan antivirus, kebijakan IT, atau memasang Python tanpa izin. Bila Python tidak ada, beri tahu Miku.
+- Ini Personal Alpha untuk review. Tes otomatis dan server HTTP lokal sudah dilakukan pada lingkungan pengembangan, tetapi launcher Windows dan penggunaan browser nyata pada laptopmu belum diuji.
+
+## Pembuatan ulang (developer)
+`npm test && npm run build && npm run test:sw && npm run test:release`
+Lalu jalankan `python3 scripts/package-local-preview.py --output <path.zip> --source-commit <verified-sha>`.
+Verifikasi ZIP dengan `python3 scripts/test-local-preview.py <path.zip>`. Hasil ZIP hanya berisi dist yang diperiksa, server standar Python, launcher, panduan, demo fiktif terpisah dan identitas build. Tidak menyertakan source, node_modules, katalog private-reference, atau backup pengguna.

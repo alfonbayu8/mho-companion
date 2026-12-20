@@ -24,7 +24,7 @@ export function buildCapture(drafts:readonly ExistingDraft[],created:readonly Ne
     // No change, no ledger entry.
     if(balance?.quantity===total)continue
     const live=liveBalances.get(entity.id)
-    if(!liveEntities.has(entity.id)||live?.quantity!==balance?.quantity||live?.updated_at!==balance?.updated_at){issues.set(entity.id,'stale');continue}
+    if(liveEntities.get(entity.id)?.kind!==entity.kind||live?.quantity!==balance?.quantity||live?.updated_at!==balance?.updated_at){issues.set(entity.id,'stale');continue}
     payload.existing.push({entity_id:entity.id,quantity:total,expected:balance?{quantity:balance.quantity,updated_at:balance.updated_at}:null})
     preview.push({label:entity.original_name,kind:entity.kind,id:entity.id,before:balance?.quantity??null,after:total,isNew:false,pinned:!!entity.pinned})
   }

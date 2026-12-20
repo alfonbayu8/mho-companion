@@ -72,3 +72,8 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [x] Production build, SW and loopback HTTP smoke.
 - [ ] On actual laptop, open from dashboard and from Resource/Inventory. Filter/search/pin, enter multiple totals, create rows with blank and zero, review and save; inspect ledger, planner and restore into a separate profile. Verify canceled drafts do not save and profile switching does not carry drafts.
 - [ ] Native browser check on 320/390/768/1280 CSS px: modal scroll/footer and keyboard, long labels, dark/light and ID/EN, invalid/duplicate/stale handling, focus/Escape and close, service-worker update without clearing browser data.
+
+## Phase 7.2 — resource categories
+- [x] Five model, SSR and IndexedDB tests: independent groups and favorite previews; deep link and quick-capture filters; inventory exclusion and zero/unknown; metadata correction preserves balance, ledger, target/farming and valid backup; ownership/stale/catalog/shop/duplicate guards.
+- [x] Full production build, SW VM and HTTP smoke.
+- [ ] Actual browser/laptop and tablet: category selection, filter history, dashboard links, quick capture across all groups and changing saved manual category. Test dark/light, ID/EN, long labels, touch/keyboard and narrow widths. Verify update with same origin and old profile.

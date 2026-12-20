@@ -155,6 +155,24 @@ export class AvenorDB extends Dexie {
       await this.entities.put(entitySchema.parse({...e,pinned}))
     })
   }
+  // Categorization is metadata only. Preserve identity, ledger and target references.
+  async setResourceKind(pid:string,eid:string,nextKind:ResourceKind,expectedKind:ResourceKind){
+    id.parse(pid);id.parse(eid);kind.parse(nextKind);kind.parse(expectedKind)
+    await this.transaction('rw',this.entities,this.activity,async()=>{
+      const e=await this.entities.get(eid)
+      if(!e||e.profile_id!==pid)throw Error('PROFILE_MISMATCH')
+      if(e.kind!==expectedKind)throw Error('STALE_CATEGORY')
+      if(e.kind===nextKind)return
+      if(e.catalog_ref)throw Error('CATALOG_CATEGORY_LOCKED')
+      if(e.kind==='currency'&&nextKind!=='currency'){
+        const activity=await this.activity.get(pid)
+        if(activity?.offers.some(offer=>offer.currency_id===eid))throw Error('SHOP_CURRENCY_IN_USE')
+      }
+      const all=await this.entities.where('profile_id').equals(pid).toArray()
+      if(all.some(row=>row.id!==eid&&resourceNameKey(row.original_name,row.kind)===resourceNameKey(e.original_name,nextKind)))throw Error('DUPLICATE_RESOURCE')
+      await this.entities.put(entitySchema.parse({...e,kind:nextKind}))
+    })
+  }
   async adjust(pid:string,eid:string,mode:AdjustmentMode,amount:number,reason='',requestId=uuid(),expected?:{quantity:number|undefined}){
     id.parse(pid);id.parse(eid);id.parse(requestId);z.enum(['set','add','subtract']).parse(mode);qty.parse(amount);z.string().max(300).parse(reason)
     // No fabricated balance; validate ownership and write ledger + balance atomically.

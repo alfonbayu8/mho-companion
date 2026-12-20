@@ -22,6 +22,12 @@
 - Pilih Tinjau perubahan lalu Simpan semua. Maksimal 100 perubahan per simpan. Nama/kategori duplikat atau konflik saldo ditolak; tidak ada setengah batch tersimpan. Perubahan akan digunakan oleh planner dan riwayat.
 - Input masih draf sebelum simpan. Jangan pindah profil/menutup browser ketika mengisi. Data tidak diambil otomatis dari akun game.
 
+## Kelompok resource (Phase 7.2)
+- Mata uang: alat pembayaran atau penukaran, misalnya Zenny dan coin toko. Material: bahan crafting/upgrade seperti Engraved Gem. Item & lainnya: tiket penggunaan, barang konsumsi, energi atau entri lain. Kategori ditentukan sesuai fungsi di game, bukan hanya kata pada nama.
+- Dashboard, Resource Manager, Inventory dan Catat Cepat menampilkan kelompok terpisah. Inventory tidak mencampur mata uang dengan barang. Pilih kategori untuk memfilter daftar dan riwayat.
+- Untuk memperbaiki kategori entri manual, buka saldo resource, buka bagian Kategori, pilih yang benar → Simpan kategori. ID, saldo, riwayat, target dan farming tetap sama. Resource terkait katalog atau mata uang dengan referensi toko dikunci agar tautan tidak rusak; duplikat kategori/nama ditolak. Tidak ada pemindahan otomatis atau asumsi saldo.
+- Jika baru menambah resource, periksa kategori yang dipilih. Label contoh hanyalah panduan input, bukan data resmi lengkap MHO.
+
 ## Penyimpanan
 - Gunakan browser, profil browser, dan URL **yang sama** setiap kali; port 8765 sengaja tetap. Browser menyimpan data lokal (bukan dalam ZIP/HDD proyek). Mode incognito, pembersihan data browser, atau URL/port/profil browser yang berbeda dapat membuat data tidak terlihat atau hilang.
 - Ekspor backup JSON dari Settings secara rutin dan simpan ke HDD eksternal. Jangan bagikan backup pribadi. Profil DEMO terpisah dari data pribadi dan tidak perlu diimpor ulang setiap kali.

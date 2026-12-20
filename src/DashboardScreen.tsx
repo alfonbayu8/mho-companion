@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { dashboardModel, findModules, targetCoverage, type DashboardSnapshot, type Lang } from './dashboard'
 import { stateLabel } from './planner'
 import type { Art, Module } from './modules'
+import { kindLabel,kindArt } from './resourceKinds'
 
 const ArtImage=({art,className=''}:{art:Art;className?:string})=><img className={'art '+className} src={'/art/'+art+'.webp'} alt="" loading="lazy" decoding="async"/>
 const href=(id:string)=>'/resources?item='+encodeURIComponent(id)
@@ -38,9 +39,12 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
       </section>
       <section className="field-section" aria-labelledby="field-stock-title">
         <div className="field-section-heading"><div><h2 id="field-stock-title">{L('Persediaan','Supplies')}</h2><small>{L('Favorit tampil lebih dulu · saldo manual','Favorites first · manual balances')}</small></div><div className="actions capture-launch"><Link className="button primary" to="/resources?quick=1">{L('Catat cepat','Quick capture')}</Link><Link className="field-link" to="/resources">{L('Semua resource','All resources')} →</Link></div></div>
-        {model.resources.length?<div className="supply-strip">{model.resources.map(({entity,quantity})=><Link className="supply-tile" key={entity.id} to={href(entity.id)}>
-          <ArtImage art={entity.kind==='material'?'material':'journal'}/><div><small>{entity.pinned&&<span className="favorite-star" aria-label={L('Favorit','Favorite')}>★ </span>}{entity.original_name}</small><strong>{quantity===null?'—':fmt(quantity)}</strong><small>{quantity===null?L('Belum diketahui','Unknown'):L('Saldo tercatat','Recorded balance')}</small></div><span className="supply-edit" aria-hidden="true">↗</span>
-        </Link>)}</div>:<div className="field-empty"><ArtImage art="material"/><div><strong>{L('Belum ada persediaan','No supplies yet')}</strong><p>{L('Tambahkan resource dan masukkan saldo sesuai game.','Add a resource and enter the in-game balance.')}</p></div><Link className="button" to="/resources">{L('Tambah','Add')}</Link></div>}
+        <div className="dashboard-supplies">{model.resourceGroups.map(g=><section className="supply-group" key={g.kind} data-kind={g.kind} aria-label={kindLabel(g.kind,L)}>
+          <div className="spread category-heading"><div className="category-title"><ArtImage art={kindArt[g.kind]}/><div><h3>{kindLabel(g.kind,L)}</h3><small>{g.total} {L('jenis','types')}</small></div></div><Link className="field-link" to={'/resources?kind='+g.kind}>{g.total?L('Lihat semua','View all'):L('Tambah','Add')} →</Link></div>
+          {g.rows.length?<div className="supply-strip">{g.rows.map(({entity,quantity})=><Link className="supply-tile" key={entity.id} to={href(entity.id)}>
+            <ArtImage art={kindArt[g.kind]}/><div><small>{entity.pinned&&<span className="favorite-star" aria-label={L('Favorit','Favorite')}>★ </span>}{entity.original_name}</small><strong>{quantity===null?'—':fmt(quantity)}</strong><small>{quantity===null?L('Belum diketahui','Unknown'):L('Saldo tercatat','Recorded balance')}</small></div><span className="supply-edit" aria-hidden="true">↗</span>
+          </Link>)}</div>:<p className="category-empty muted">{L('Belum ada catatan di kategori ini.','Nothing recorded in this category.')}</p>}
+        </section>)}</div>
       </section>
       <section className="field-section" aria-labelledby="field-focus-title">
         <div className="field-section-heading"><h2 id="field-focus-title">{L('Fokus perburuan','Hunt focus')}</h2><Link className="field-link" to="/planner">{L('Semua planner','All planners')} →</Link></div>

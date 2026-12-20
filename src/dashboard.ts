@@ -3,21 +3,24 @@ import { allocateTargets } from './planner'
 import { eventStatus, isComplete } from './activities'
 import { latestStats } from './hunter'
 import { modules, type Module } from './modules'
+import { groupResources } from './resourceKinds'
 
 export type DashboardSnapshot = Awaited<ReturnType<typeof db.getSnapshot>>
 export type Lang = (id:string,en:string)=>string
 
 export function dashboardModel(snapshot:DashboardSnapshot, at:Date) {
   const balances = new Map(snapshot.balances.map(b=>[b.entity_id,b.quantity]))
-  const resources = [...snapshot.entities].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned))
-    .slice(0,4).map(entity=>({entity,quantity:balances.get(entity.id)??null}))
+  const sorted = [...snapshot.entities].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned))
+  const resourceRow=(entity:typeof sorted[number])=>({entity,quantity:balances.get(entity.id)??null})
+  const resources=sorted.slice(0,4).map(resourceRow)
+  const resourceGroups=groupResources(sorted,e=>e.kind).map(g=>({kind:g.kind,total:g.rows.length,rows:g.rows.slice(0,4).map(resourceRow)}))
   const queue = allocateTargets(snapshot.targets,snapshot.balances)
   const tasks = snapshot.activity.tasks.filter(t=>t.enabled)
   const completed = tasks.filter(t=>isComplete(snapshot.activity,t,at)).length
   const events = snapshot.activity.events.filter(e=>!e.claimed&&eventStatus(e,at)==='active')
     .sort((a,b)=>Date.parse(a.ends_at!)-Date.parse(b.ends_at!))
   return {
-    resources, queue, focus:queue[0], tasks:tasks.length, completed, events,
+    resources, resourceGroups, queue, focus:queue[0], tasks:tasks.length, completed, events,
     farms:snapshot.activity.farming.filter(f=>f.status==='active').length,
     stats:latestStats(snapshot.hunter)
   }

@@ -52,3 +52,6 @@ Settings → Wallpaper offers an original hunting-world wilderness backdrop, opt
 
 ### Phase 7.1 — quick capture
 Dashboard and Resource/Inventory Manager have a fast manual batch editor for recurring resource updates. Existing items accept absolute totals (blank skips, zero is known); new items accept a name/category, optional initial total, and optional favorite. Confirm a review list before saving. Up to 100 changes are validated together and committed atomically to the existing profile ledger; cross-profile, duplicate and stale-input writes are rejected. No database/backup schema change, no automated game reads, no new runtime dependency.
+
+### Phase 7.2 — resource categories
+Currencies, materials, and items/other entries are visually separated on Dashboard (up to four per category, favorites first), Resource Manager and Quick Capture. Category deep links filter both resource list and transaction history; Inventory remains material/item only. Manual category correction preserves the existing entity ID and ledger, as well as planner/farming references. Catalog-linked categories, shop-referenced currencies, duplicate names within a category and stale edits are protected. Existing stored types, schema and balances are not automatically changed. No new external data or dependency.

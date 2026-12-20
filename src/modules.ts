@@ -4,8 +4,8 @@ export type Module={id:string;path:string;group:Group;label:string;en:string;des
 export const modules:Module[]=[
 {id:'M01',path:'/',group:'home',label:'Dashboard',en:'Dashboard',desc:['Ringkasan profil dan saldo','Profile and balance summary'],art:'forest',ready:true},
 {id:'M02',path:'/hunter/account',group:'hunter',label:'Profil',en:'Account',desc:['Buat dan ganti profil lokal','Create and switch local profiles'],art:'hunter',ready:true},
-{id:'M03',path:'/resources',group:'home',label:'Resource',en:'Resources',desc:['Saldo dan transaksi material','Resource balances and transactions'],art:'supply-cover',ready:true},
-{id:'M04',path:'/inventory',group:'home',label:'Inventory',en:'Inventory',desc:['Stok item dari ledger yang sama','Item stock from the same ledger'],art:'supply-cover',ready:true},
+{id:'M03',path:'/resources',group:'home',label:'Resource',en:'Resources',desc:['Mata uang, material, dan item','Resource balances and transactions'],art:'supply-cover',ready:true},
+{id:'M04',path:'/inventory',group:'home',label:'Inventory',en:'Inventory',desc:['Material dan item dari ledger yang sama','Item stock from the same ledger'],art:'supply-cover',ready:true},
 {id:'M05',path:'/hunter/characters',group:'hunter',label:'Karakter',en:'Characters',desc:['Koleksi karakter','Character collection'],art:'collection-cover',ready:true},
 {id:'M06',path:'/hunter/weapons',group:'hunter',label:'Senjata',en:'Weapons',desc:['Senjata milik dan target','Owned and planned weapons'],art:'armory-cover',ready:true},
 {id:'M07',path:'/hunter/visage',group:'hunter',label:'Visage & Buddy',en:'Visage & Buddy',desc:['Koleksi pendamping','Companion collection'],art:'monster',ready:true},

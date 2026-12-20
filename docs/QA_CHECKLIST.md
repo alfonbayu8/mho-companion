@@ -89,3 +89,10 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [ ] Mark one task complete on Dashboard; verify current period, undo in Daily & Weekly, reset boundary and stale cross-tab edit.
 - [ ] Verify farming counts for missing/unknown/covered stock, incomplete queue costs, direct resource editor and all-module toggle.
 - [ ] Inspect actual offline/update lifecycle in browser; automated tests are not a substitute for device QA.
+
+## Phase 8 — Studio
+- [ ] Verify Windows launcher and layouts on laptop and tablet/phone browser if needed.
+- [ ] Register a synthetic source, import CSV and repeat with identical IDs; review blocked conflicts and malformed files.
+- [ ] Test stale draft in two tabs, source/entry edits, JSON replacement confirmation, and export.
+- [ ] Import local Studio JSON into Companion; export prior catalog first, check player balances and links untouched.
+- [ ] Review source licensing/permission and evidence before public release; no scraping of unapproved sites.

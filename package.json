@@ -10,7 +10,9 @@
     "build": "npm run typecheck && vite build && node scripts/generate-sw.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "test:sw": "node scripts/test-sw.mjs",
-    "test:release": "node scripts/test-release.mjs"
+    "test:release": "node scripts/test-release.mjs",
+    "build:studio": "npm run typecheck && vite build --config vite.studio.config.ts",
+    "dev:studio": "vite --config vite.studio.config.ts --host 127.0.0.1 --port 8766"
   },
   "dependencies": {
     "dexie": "4.4.7",

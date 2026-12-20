@@ -18,7 +18,7 @@ MIME = {
     ".webmanifest": "application/manifest+json",
 }
 
-def make_server(root, port=PORT):
+def make_server(root, port=PORT, require_pwa=True):
     root = root.resolve()
     # Only the built application is served, never the ZIP directory or a backup.
     allowed = {}
@@ -30,7 +30,7 @@ def make_server(root, port=PORT):
             if path.suffix not in MIME or relative.startswith("data/") or "private-reference" in relative:
                 raise ValueError("Unexpected file in dist: " + relative)
             allowed["/" + relative] = path
-    if "/index.html" not in allowed or "/sw.js" not in allowed or "/manifest.webmanifest" not in allowed:
+    if "/index.html" not in allowed or (require_pwa and ("/sw.js" not in allowed or "/manifest.webmanifest" not in allowed)):
         raise ValueError("Incomplete build: index, service worker or manifest missing")
     allowed["/"] = allowed["/index.html"]
 

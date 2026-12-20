@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AVENOR development preview. Static assets only, fixed IPv4 loopback origin."""
+"""MHO Companion development preview. Static assets only, fixed IPv4 loopback origin."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -35,12 +35,12 @@ def make_server(root, port=PORT):
     allowed["/"] = allowed["/index.html"]
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "AVENOR-Preview"
+        server_version = "MHO-Companion-Preview"
         sys_version = ""
         def serve(self, body):
             expected = HOST + ":" + str(self.server.server_address[1])
             if self.headers.get("Host") != expected:
-                self.send_error(403, "Open the exact loopback URL printed by AVENOR")
+                self.send_error(403, "Open the exact loopback URL printed by MHO Companion")
                 return
             file = allowed.get(urlsplit(self.path).path)
             if file is None:
@@ -76,11 +76,11 @@ def main():
     try:
         server = make_server(root)
     except (OSError, ValueError) as exc:
-        print("AVENOR belum bisa dibuka:", exc, flush=True)
-        print("Pastikan ZIP diekstrak. Jika port 8765 dipakai, tutup instance AVENOR lama.", flush=True)
+        print("MHO Companion belum bisa dibuka:", exc, flush=True)
+        print("Pastikan ZIP diekstrak. Jika port 8765 dipakai, tutup instance MHO Companion lama.", flush=True)
         print("Jangan mengganti port: alamat berbeda memiliki penyimpanan browser yang berbeda.", flush=True)
         return 1
-    print(f"\nAVENOR PERSONAL ALPHA\n{url}\n"
+    print(f"\nMHO COMPANION PERSONAL ALPHA\n{url}\n"
           "Buka URL tersebut di browser laptop. Biarkan jendela ini terbuka.\n"
           "Tekan Ctrl+C untuk menutup server. Data profil tetap di browser.\n"
           "Tidak melayani perangkat lain. Tidak ada koneksi akun MHO.\n", flush=True)
@@ -89,7 +89,7 @@ def main():
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nAVENOR ditutup.", flush=True)
+        print("\nMHO Companion ditutup.", flush=True)
     finally:
         server.server_close()
     return 0

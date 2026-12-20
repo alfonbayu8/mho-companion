@@ -30,4 +30,4 @@ self.addEventListener('fetch',e=>{
  if(PATHS.has(u.pathname))e.respondWith(caches.open(NAME).then(c=>c.match(u.pathname)).then(hit=>hit||fetch(e.request)));
 });`;
 await writeFile('dist/sw.js',code)
-console.log('AVENOR precache:',build,files.length,'assets')
+console.log('MHO Companion precache:',build,files.length,'assets')

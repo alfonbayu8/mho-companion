@@ -1,10 +1,10 @@
-# AVENOR — MHO Companion
+# MHO Companion
 
 > Built for myself. Designed for everyone.
 
 Unofficial, personal-first Monster Hunter Outlanders companion. Private repository; no affiliation with the publisher. Runtime requires no paid AI/API or account. Personal Alpha target is 18 January 2027, not a public-release commitment.
 
-## Current status — Phase 7.4 — Hunt Brief + all 18 module foundations (0.1.0)
+## Current status — Phase 7.5 — MHO Companion branding + all 18 module foundations (0.1.0)
 
 Initial implementation is a **foundation**, not a complete game database or tested release. All 18 module routes exist; Dashboard, local profile creation/switch/rename, manual Resource/Inventory ledger, theme/language preferences and validated backup/import-as-new-profile have working foundation code. Upgrade Planner (M10) now supports user-entered stage costs, priority queue and shared inventory allocation; Dashboard shows active target status. Game Database (M15) supports local validated dataset imports, search, source details and relation navigation. M02 records account ranks and progress history; M05–M08 support independent personal collection instances and archive; M09 supports owned/planned loadout slots and duplication. M11 adds manual farming goals and planner deficits, M12 task recurrence/history, M13 manual event windows, M14 purchase planning, M16 location directory, and M17 history summaries. All eighteen module entry points now have initial functionality; none is declared fully release-tested. A separate starter dataset (41 entries, 16 relationships, 5 references, one unverified candidate upgrade template) is available for manual private import; not bundled in production. Some official factual metadata verified against official website; community figures require in-game verification. No cloud sync, public hosting or deployment. Browser/device QA remains a release gate.
 
@@ -61,3 +61,6 @@ Resource Manager offers an explicitly selected list of example resource names an
 
 ### Phase 7.4 — action-first Hunt Brief
 The Dashboard places hunt focus above supplies. It lists the next three pending checklist tasks with direct one-way completion (same revision and reset-period checks; undo in Daily & Weekly), and prioritizes farming goals by missing, uncertain, then covered stock. Goal counts never sum unlike units. Queue-linked estimates remain uncertain when costs are incomplete; no automatic status change or stock spend. Users can open the exact resource editor or expand all 18 module links. No schema migration, dependencies, or game data collection.
+
+### Phase 7.5 — MHO Companion
+The public-facing name is now **MHO Companion** with an original MHO wordmark, browser/PWA metadata, Windows launcher, export filenames and documentation. It is an unofficial companion; no affiliation with the game publisher is implied. Player nicknames remain personal. Existing IndexedDB database names, service-worker cache namespace, backup JSON app identifiers, PWA manifest ID and loopback URL remain unchanged for compatibility; the existing private GitHub repository and historical plans retain their paths. No new dependencies or schema migration.

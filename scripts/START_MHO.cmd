@@ -1,8 +1,8 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title AVENOR - Personal Alpha
-echo AVENOR membutuhkan Python 3 yang sudah terpasang, tanpa paket tambahan.
+title MHO Companion - Personal Alpha
+echo MHO Companion membutuhkan Python 3 yang sudah terpasang, tanpa paket tambahan.
 echo Tidak ada instalasi atau perubahan pengaturan keamanan.
 where py.exe >nul 2>&1
 if not errorlevel 1 (

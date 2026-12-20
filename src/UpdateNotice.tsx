@@ -20,5 +20,5 @@ export function UpdateNotice({L}:{L:Lang}){
     sw.addEventListener('controllerchange',refresh);window.addEventListener('focus',refresh)
     return()=>{disposed=true;registration?.removeEventListener('updatefound',observeWorker);worker?.removeEventListener('statechange',state);sw.removeEventListener('controllerchange',refresh);window.removeEventListener('focus',refresh)}
   },[])
-  return waiting?<div className="banner update-notice" role="status"><strong>{L('Pembaruan AVENOR siap','AVENOR update is ready')}</strong><p>{L('Simpan pekerjaan, lalu tutup semua tab AVENOR dan buka kembali. Jangan hapus data situs.','Save your work, then close all AVENOR tabs and reopen. Do not clear site data.')}</p></div>:null
+  return waiting?<div className="banner update-notice" role="status"><strong>{L('Pembaruan MHO Companion siap','MHO Companion update is ready')}</strong><p>{L('Simpan pekerjaan, lalu tutup semua tab MHO Companion dan buka kembali. Jangan hapus data situs.','Save your work, then close all MHO Companion tabs and reopen. Do not clear site data.')}</p></div>:null
 }

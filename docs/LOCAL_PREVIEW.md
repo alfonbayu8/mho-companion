@@ -1,17 +1,17 @@
-# AVENOR Personal Alpha — uji web lokal Windows
+# MHO Companion Personal Alpha — uji web lokal Windows
 
 ## Mulai
 1. Ekstrak seluruh ZIP ke satu folder (boleh di HDD eksternal). Jangan jalankan langsung dari ZIP.
-2. Buka `START_AVENOR.cmd`. Launcher menggunakan Python 3.8+ yang **sudah ada** di laptop, tanpa pip, Node, Git, atau instalasi dependency. Jika Python tidak terdeteksi atau kebijakan laptop kerja melarangnya, berhenti dan beri tahu pembuat proyek.
+2. Buka `START_MHO.cmd`. Launcher menggunakan Python 3.8+ yang **sudah ada** di laptop, tanpa pip, Node, Git, atau instalasi dependency. Jika Python tidak terdeteksi atau kebijakan laptop kerja melarangnya, berhenti dan beri tahu pembuat proyek.
 3. Browser default akan terbuka; jika tidak, buka **http://127.0.0.1:8765/#/** di Chrome atau Edge. Jangan buka `dist/index.html` langsung. Biarkan jendela launcher terbuka saat menggunakan aplikasi.
 4. Opsional: Settings → Backup & Restore → pilih `DEMO_PROFILE.json` → Konfirmasi impor. Profil DEMO berisi data dummy fiktif, bukan data game atau akun pribadi. Untuk akun sendiri, buat profil baru atau pulihkan backup sendiri.
 5. Gunakan tab laptop untuk companion; game tetap di tablet. Seluruh 18 rute tersedia dalam versi pengembangan. Katalog game masih kosong hingga dataset valid diimpor secara terpisah (tidak disertakan dalam ZIP).
 6. Tutup browser tab dan Ctrl+C pada jendela launcher untuk berhenti. Tidak perlu uninstall.
 
 ## Update versi (Phase 6.4 dan setelahnya)
-1. Sebelum update, ekspor backup profil dari versi sebelumnya. Tutup semua tab AVENOR dan hentikan launcher lama dengan Ctrl+C.
-2. Ekstrak ZIP baru ke folder berbeda, lalu buka START_AVENOR.cmd di folder baru. Gunakan browser/profil yang sama dan alamat http://127.0.0.1:8765/#/.
-3. Jika tampilan lama masih muncul, tunggu sebentar agar browser menemukan service worker baru. Tutup semua tab/jendela AVENOR, buka kembali pada alamat yang sama. Ulangi bila perlu; jangan hapus data situs atau impor ulang demo.
+1. Sebelum update, ekspor backup profil dari versi sebelumnya. Tutup semua tab MHO Companion dan hentikan launcher lama dengan Ctrl+C.
+2. Ekstrak ZIP baru ke folder berbeda, lalu buka START_MHO.cmd di folder baru. Gunakan browser/profil yang sama dan alamat http://127.0.0.1:8765/#/.
+3. Jika tampilan lama masih muncul, tunggu sebentar agar browser menemukan service worker baru. Tutup semua tab/jendela MHO Companion, buka kembali pada alamat yang sama. Ulangi bila perlu; jangan hapus data situs atau impor ulang demo.
 4. Buka Settings → Wallpaper. Pilih Wilderness bawaan, screenshot sendiri (PNG/JPG/WebP, maksimal 10 MB), atau tanpa wallpaper. Pilih Halus, Seimbang, atau Lebih terlihat. Panel data tetap solid; gambar otomatis diproses lokal dan tidak diunggah.
 5. Screenshot dan pilihan wallpaper bersifat per perangkat/browser, bukan per profil. Screenshot dipisahkan dari backup profil; simpan file aslinya sendiri jika ingin memindahkan wallpaper ke perangkat lain.
 
@@ -34,7 +34,7 @@
 - Game Database → Ekspor katalog untuk menyimpan katalog aktif terpisah. Katalog contoh pribadi masih ada di repository private (data/private-reference), tidak disertakan dalam paket atau aset web; statusnya kandidat dan perlu diperiksa di game.
 - Settings → Backup seluruh data game → Ekspor seluruh data. Satu JSON mencakup semua profil dan katalog aktif jika ada. Batas 50 profil dan 50 MiB; backup per profil sebelumnya tetap tersedia. Wallpaper, tema dan preferensi perangkat tidak termasuk. Simpan file privat di HDD.
 - Pemulihan seluruh data membuat salinan profil baru secara atomik; tidak menimpa profil atau katalog yang sudah ada. Jika ada katalog aktif, tautan yang dipulihkan mungkin merujuk versi katalog berbeda, sehingga periksa sumber. Tidak ada auto-sync.
-- Settings → Status aplikasi & penyimpanan → Periksa pembaruan. Jika versi baru siap, simpan draf, tutup semua tab AVENOR dan buka lagi. Jangan hapus data situs.
+- Settings → Status aplikasi & penyimpanan → Periksa pembaruan. Jika versi baru siap, simpan draf, tutup semua tab MHO Companion dan buka lagi. Jangan hapus data situs.
 
 ## Penyimpanan
 - Gunakan browser, profil browser, dan URL **yang sama** setiap kali; port 8765 sengaja tetap. Browser menyimpan data lokal (bukan dalam ZIP/HDD proyek). Mode incognito, pembersihan data browser, atau URL/port/profil browser yang berbeda dapat membuat data tidak terlihat atau hilang.
@@ -43,7 +43,7 @@
 
 ## Jika tidak terbuka
 - Periksa apakah file ZIP sudah diekstrak semua dan launcher tidak tertutup.
-- Jika port 8765 digunakan, tutup instance AVENOR lokal sebelumnya; jangan ubah port, agar penyimpanan browser tetap sama.
+- Jika port 8765 digunakan, tutup instance MHO Companion lokal sebelumnya; jangan ubah port, agar penyimpanan browser tetap sama.
 - Jangan menonaktifkan antivirus, kebijakan IT, atau memasang Python tanpa izin. Bila Python tidak ada, beri tahu Miku.
 - Ini Personal Alpha untuk review. Tes otomatis dan server HTTP lokal sudah dilakukan pada lingkungan pengembangan, tetapi launcher Windows dan penggunaan browser nyata pada laptopmu belum diuji.
 
@@ -57,3 +57,8 @@ Verifikasi ZIP dengan `python3 scripts/test-local-preview.py <path.zip>`. Hasil 
 - Daily & Weekly: tandai hingga tiga tugas teratas langsung dari ringkasan; pembatalan tersedia di modul Daily & Weekly. Periode reset dan perubahan dari tab lain diperiksa.
 - Farming Planner: target kurang, belum pasti, dan tercukupi dipisahkan. Tombol Catat membuka editor stok resource yang sama. Tidak ada pengeluaran resource otomatis.
 - Jelajahi modul → Semua 18 modul untuk melihat seluruh rute tanpa pencarian.
+
+## Phase 7.5 — nama MHO Companion
+- Aplikasi yang sebelumnya bernama AVENOR kini bernama MHO Companion (aplikasi pendamping tidak resmi).
+- Launcher baru: START_MHO.cmd. Data lama tetap berada pada browser, origin 127.0.0.1:8765, database internal dan format backup yang sama. Jangan hapus penyimpanan browser. Nama profil Hunter tidak berubah.
+- Backup lama tetap dapat diimpor; ekspor baru memakai nama file MHO Companion. Ikon/judul instalasi PWA dapat menunggu pembaruan browser.

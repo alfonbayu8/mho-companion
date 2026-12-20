@@ -8,7 +8,7 @@ const files=(await readdir(dist,{recursive:true,withFileTypes:true})).filter(x=>
 assert(files.includes('index.html'));assert(files.includes('sw.js'))
 assert(!files.some(f=>f.startsWith('data/')||f.endsWith('.map')||/backup|private-reference/i.test(f)))
 const manifest=JSON.parse(await readFile(join(dist,'manifest.webmanifest'),'utf8'))
-assert.equal(manifest.start_url,'/#/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone')
+assert.equal(manifest.name,'MHO Companion');assert.equal(manifest.short_name,'MHO');assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/#/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone')
 for(const i of manifest.icons){
   const png=await readFile(join(dist,i.src.slice(1))),[w,h]=i.sizes.split('x').map(Number)
   assert.equal(png.readUInt32BE(16),w);assert.equal(png.readUInt32BE(20),h)
@@ -27,7 +27,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 try{
  const base='http://127.0.0.1:'+server.address().port
  const root=await fetch(base+'/');assert.equal(root.status,200)
- const html=await root.text();assert(html.includes('manifest.webmanifest'));assert(html.includes('id="root"'))
+ const html=await root.text();assert(html.includes('<title>MHO Companion</title>'));assert(html.includes('manifest.webmanifest'));assert(html.includes('id="root"'))
  for(const f of files){
    const response=await fetch(base+'/'+f)
    assert.equal(response.status,200,f)

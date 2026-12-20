@@ -1,9 +1,9 @@
-# AVENOR foundation assets
+# MHO Companion foundation assets
 
 Date: 20 December 2026. Brand and UI are original; the game and Game8 are references, not sources of copied artwork or text. The Game8 MHO wiki and HBG build guide were observed for information grouping, equipment/skill associations, element selectors and category label/icon relationships. Game8's site indicates reuse of its data/images without permission is prohibited. Do not scrape or redistribute Game8 assets or editorial prose. Link to original source when useful; source/patch/region and distribution permission are separate checks. This is not a legal license determination.
 
 - public/art/{forest,hunter,weapon,material,monster,journal}.webp: 512px crop/optimized assets from original generated generic fantasy art atlas created for Phase 2.1. Depictions are category art, not real MHO characters, weapons, monster portraits, material icons or maps. Do not claim an illustrated entity matches a specific game item. Do not use as factual reference.
-- public/icon192.png, public/icon512.png: original typography-only letter A on charcoal/moss background generated for AVENOR. No game logo or proprietary asset.
+- public/icon192.png, public/icon512.png: original typography-only MHO mark on charcoal/moss background, replacing the historical letter A for the MHO Companion rebrand. No game logo or proprietary asset.
 - No runtime external image requests. No game screenshots in the repository. Actual MHO asset usage is pending provenance and permission review for public distribution.
 
 ## Phase 6.1

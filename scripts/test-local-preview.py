@@ -14,12 +14,12 @@ def main(zip_path):
         names = z.namelist()
         assert all(not PurePosixPath(name).is_absolute() and ".." not in PurePosixPath(name).parts for name in names)
         assert len(names) == len(set(names))
-        assert all(name.startswith("AVENOR-Web-Alpha/") for name in names)
+        assert all(name.startswith("MHO-Companion-Web-Alpha/") for name in names)
         assert all("private-reference" not in name and "node_modules" not in name for name in names)
         z.extractall(tmp)
-        root = Path(tmp)/"AVENOR-Web-Alpha"
+        root = Path(tmp)/"MHO-Companion-Web-Alpha"
         assert (root/"DEMO_PROFILE.json").is_file()
-        assert b"\r\n" in (root/"START_AVENOR.cmd").read_bytes()
+        assert b"\r\n" in (root/"START_MHO.cmd").read_bytes()
         assert (root/"BACA_DULU.txt").is_file()
         dist = root/"dist"
         spec = importlib.util.spec_from_file_location("preview", root/"preview-local.py")

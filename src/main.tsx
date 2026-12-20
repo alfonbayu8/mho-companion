@@ -9,5 +9,5 @@ createRoot(document.getElementById('root')!).render(
 )
 // No automatic activation while editing. Native browser lifecycle handles update.
 if(import.meta.env.PROD && 'serviceWorker' in navigator){
-  window.addEventListener('load',()=>{void navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('AVENOR SW registration failed',err))})
+  window.addEventListener('load',()=>{void navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('MHO Companion SW registration failed',err))})
 }

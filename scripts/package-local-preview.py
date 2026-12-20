@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a private, empty-by-default AVENOR Windows local preview ZIP."""
+"""Create a private, empty-by-default MHO Companion Windows local preview ZIP."""
 import argparse
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -28,16 +28,16 @@ def main():
         raise ValueError("Unexpected symlink")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(args.output, "w", ZIP_DEFLATED, compresslevel=9) as z:
-        prefix = "AVENOR-Web-Alpha/"
+        prefix = "MHO-Companion-Web-Alpha/"
         for p in paths:
             z.write(p, prefix + "dist/" + p.relative_to(dist).as_posix())
         z.write(root / "scripts" / "preview-local.py", prefix+"preview-local.py")
         # CRLF batch file for Windows CMD.
-        bat=(root/"scripts"/"START_AVENOR.cmd").read_text(encoding="utf-8").replace("\n","\r\n")
-        z.writestr(prefix+"START_AVENOR.cmd", bat)
+        bat=(root/"scripts"/"START_MHO.cmd").read_text(encoding="utf-8").replace("\n","\r\n")
+        z.writestr(prefix+"START_MHO.cmd", bat)
         z.write(root/"data"/"demo"/"demo-profile.json",prefix+"DEMO_PROFILE.json")
         z.write(root/"docs"/"LOCAL_PREVIEW.md",prefix+"BACA_DULU.txt")
-        z.writestr(prefix+"BUILD_INFO.txt","AVENOR Personal Alpha - Phase 7.4 (Hunt Brief)\nApplication source commit: "+args.source_commit+"\nNo real player data. No private reference catalog.\n")
+        z.writestr(prefix+"BUILD_INFO.txt","MHO Companion Personal Alpha - Phase 7.5 (Branding)\nApplication source commit: "+args.source_commit+"\nNo real player data. No private reference catalog.\n")
     print(f"Packaged {len(paths)} dist files: {args.output.resolve()} ({args.output.stat().st_size:,} bytes)")
 if __name__=="__main__":
     main()

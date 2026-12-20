@@ -105,5 +105,7 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 ## Web-only scope and catalog lifecycle
 - [x] Automated release envelope checksum/tamper tests, three-version history, stale import/restore, linked identity guard, typed-name batch references and conflict checks, review CSV, provenance-filtered acquisition.
 - [x] Static portal generation, internal links, calculator arithmetic and validation, production sitemap/canonical configuration, preview noindex, separate-origin guard, ads disabled by default and rejected until review; app output security headers.
-- [ ] Native browser/Windows/Android tablet and mobile UI, accessibility, CSP/PWA effects, calculators, real backup across origins, actual device offline lifecycle.
-- [ ] Public hosting origins, source rights and reviewed dataset, original content completeness, correct privacy/consent and ad provider approval. No live ads or income until these gates pass.
+- [x] Live desktop Chromium smoke: app Dashboard, module discovery (18 entries), settings/empty local workspace; portal home and four calculators plus checklist; correct cross-origin app link and noindex metadata.
+- [ ] Remaining browser/Windows/Android tablet and mobile UI, full accessibility, live CSP/response headers, PWA control/offline lifecycle, app data entry and real backup across origins; no controlling service worker observed on initial load, reload blocked by test environment.
+- [x] Cloudflare Pages staging origins deployed successfully and opened over HTTPS; automatic development-branch builds enabled, automatic preview-branch builds disabled. See [deployment record](CLOUDFLARE_DEPLOYMENT.md).
+- [ ] Source rights and reviewed dataset, original content completeness, correct privacy/consent and ad provider approval. No live ads or income until these gates pass.

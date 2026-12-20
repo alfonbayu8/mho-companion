@@ -117,3 +117,7 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [ ] Browser smoke: import a vetted local catalog; open a weapon/material detail, follow the template, link a missing resource, return, and confirm draft creation requires manual review. Check mobile and tablet layout.
 - [x] Automated: selected-stage bulk setup lists only required IDs, rejects stale versions and ambiguous names, retains existing balances, creates no ledger entries or target, and hides unrelated starter suggestions.
 - [ ] Browser smoke: open "Set up together", review selection, save once, check linked statuses and unchanged balances, then create the upgrade draft separately.
+
+### Profile timezone UX
+- [x] Automated: Indonesian timezone picker offers valid IANA IDs; preserves supported existing/device choices and optional blank profile timezone; profile rank/EXP saves with valid timezone, invalid bare city remains rejected.
+- [ ] Device/browser smoke: edit a profile and choose WIB; confirm EXP validation and recurring task timezone selection.

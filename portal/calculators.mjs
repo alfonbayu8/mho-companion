@@ -13,3 +13,17 @@ export function energyEstimate({stock,target,available,runCost,reward}){
  if(!Number.isSafeInteger(gain)||!Number.isSafeInteger(stock+gain))throw Error('Angka hasil terlalu besar.')
  return {runs,need,required,gain,remaining:Math.max(0,need-gain)}
 }
+
+export function shopEstimate({budget,price,packSize,limit,desired}){
+ budget=integer(budget,'Saldo bebas');price=integer(price,'Harga paket');packSize=integer(packSize,'Isi paket');limit=integer(limit,'Batas paket');desired=integer(desired,'Target barang')
+ if(!packSize)throw Error('Isi paket harus lebih dari nol.')
+ const affordable=price===0?limit:Math.min(limit,Math.floor(budget/price)),needed=Math.ceil(desired/packSize),packs=Math.min(affordable,needed),items=packs*packSize,spent=packs*price
+ if(!Number.isSafeInteger(items)||!Number.isSafeInteger(spent))throw Error('Angka hasil terlalu besar.')
+ return {affordable,packs,items,spent,balance:budget-spent,deficit:Math.max(0,desired-items)}
+}
+export function parseUtcInput(raw){
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw))throw Error('Isi tanggal dan jam UTC.')
+ const value=new Date(raw+':00Z')
+ if(!Number.isFinite(value.getTime())||value.toISOString().slice(0,16)!==raw)throw Error('Tanggal atau jam tidak valid.')
+ return value
+}

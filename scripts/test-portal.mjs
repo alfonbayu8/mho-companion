@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {spawnSync} from 'node:child_process'
-import {upgradeEstimate,energyEstimate} from '../portal/calculators.mjs'
+import {upgradeEstimate,energyEstimate,shopEstimate,parseUtcInput} from '../portal/calculators.mjs'
 const env={...process.env};for(const k of ['MHO_WEB_PRODUCTION','MHO_PORTAL_ORIGIN','MHO_APP_ORIGIN','MHO_ENABLE_ADS'])delete env[k]
 const run=extra=>spawnSync(process.execPath,['scripts/build-portal.mjs'],{env:{...env,...extra},encoding:'utf8'})
 assert.deepEqual(upgradeEstimate({stock:100,reserved:25,cost:100,perRun:10}),{free:75,deficit:25,runs:3})
@@ -12,6 +12,11 @@ assert.throws(()=>upgradeEstimate({stock:1,reserved:0,cost:1,perRun:0}))
 assert.deepEqual(energyEstimate({stock:50,target:100,available:45,runCost:20,reward:20}),{runs:2,need:50,required:3,gain:40,remaining:10})
 assert.throws(()=>energyEstimate({stock:0,target:100,available:45,runCost:0,reward:20}))
 assert.throws(()=>energyEstimate({stock:0,target:1,available:1e9,runCost:1,reward:1e9}))
+assert.deepEqual(shopEstimate({budget:1000,price:50,packSize:200,limit:10,desired:550}),{affordable:10,packs:3,items:600,spent:150,balance:850,deficit:0})
+assert.deepEqual(shopEstimate({budget:0,price:0,packSize:3,limit:2,desired:10}),{affordable:2,packs:2,items:6,spent:0,balance:0,deficit:4})
+assert.throws(()=>shopEstimate({budget:100,price:10,packSize:0,limit:2,desired:10}))
+assert.equal(parseUtcInput('2026-12-24T20:00').toISOString(),'2026-12-24T20:00:00.000Z')
+assert.throws(()=>parseUtcInput('2026-02-30T20:00'))
 assert.equal(run({MHO_WEB_PRODUCTION:'1'}).status,1)
 assert.equal(run({MHO_ENABLE_ADS:'1'}).status,1)
 assert.equal(run({MHO_WEB_PRODUCTION:'1',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://public.example.invalid'}).status,1)
@@ -23,7 +28,7 @@ assert(home.includes('https://app.example.invalid/#/'));assert(home.includes('re
 assert((await readFile('dist-portal/sitemap.xml','utf8')).includes('/guides/zenny-energy/'))
 const preview=run({});assert.equal(preview.status,0,preview.stderr)
 const files=(await readdir('dist-portal',{recursive:true,withFileTypes:true})).filter(x=>x.isFile())
-const html=files.filter(x=>x.name.endsWith('.html'));assert.equal(html.length,8)
+const html=files.filter(x=>x.name.endsWith('.html'));assert.equal(html.length,10)
 for(const file of html){const data=await readFile(file.parentPath+'/'+file.name,'utf8');assert(data.includes('noindex,nofollow'));assert(data.includes('http://127.0.0.1:8765/#/'));assert(!data.includes('adsbygoogle'));assert(!data.includes('source:core-costs'));assert(data.includes('<main id="main"'));for(const m of data.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)){let path=m[1];if(path.endsWith('/'))path+='index.html';await readFile('dist-portal'+path)}}
 assert((await readFile('dist-portal/robots.txt','utf8')).includes('Disallow: /'))
 assert(!(await readdir('dist-portal')).includes('sitemap.xml'))

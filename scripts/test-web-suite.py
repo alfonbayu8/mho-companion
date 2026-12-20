@@ -24,7 +24,7 @@ with TemporaryDirectory() as tmp:
     thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
     url=f"http://127.0.0.1:{server.server_port}"
     try:
-        for path in ('/','/guides/upgrade-planner/','/guides/zenny-energy/','/guides/event-checklist/','/guides/local-backup/','/about/','/privacy/','/tools.mjs','/portal.css','/robots.txt','/art/wilderness-wallpaper.webp'):
+        for path in ('/','/guides/upgrade-planner/','/guides/zenny-energy/','/guides/event-checklist/','/guides/local-backup/','/guides/season-shop/','/guides/server-time/','/about/','/privacy/','/tools.mjs','/portal.css','/robots.txt','/art/wilderness-wallpaper.webp'):
             with urlopen(url+path,timeout=5) as res:
                 assert res.status==200
                 assert "connect-src 'none'" in res.headers["Content-Security-Policy"]

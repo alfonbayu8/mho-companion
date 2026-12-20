@@ -68,3 +68,8 @@ Verifikasi ZIP dengan `python3 scripts/test-local-preview.py <path.zip>`. Hasil 
 - Jadwal menampilkan UTC dan waktu perangkat. Pengingat dapat diunduh (.ics) untuk jadwal mendatang dan batas penggunaan mata uang yang sudah tercatat; impor ke aplikasi kalender sendiri. Alarm satu jam sebelumnya bergantung pada aplikasi kalender. Tidak ada push notification, server sinkronisasi, atau pengambilan event otomatis.
 - Game Database: impor katalog versi 1–3. Tinjau jumlah entri, sumber, relasi, template dan jadwal yang berubah; penghapusan memerlukan persetujuan. Ekspor katalog lama dan backup sebelum mengganti dataset. Saldo dan klaim pemain tidak diubah.
 - Studio terpisah di 8766 dapat mengelola entri, sumber, relasi, biaya upgrade, dan jadwal dalam format katalog v3. Kandidat terpisah untuk penggunaan lokal saja; jangan publikasikan sebelum memeriksa bukti dan hak redistribusi.
+
+## Web-only checkpoint
+- START_PORTAL.cmd opens the separate public-guide preview on 127.0.0.1:8767. Companion (8765) and Studio (8766) retain existing origin/data. Portal has original guides and calculators, no ads or analytics yet; local preview is noindex. Open Companion via its own launcher before using the portal app link.
+- Companion accepts both plain catalog JSON and SHA-256 release envelopes. Up to three previous local catalog versions appear under Game Database → Riwayat katalog, restore only via normal comparison and confirmation. Internal history is not included in the workspace backup; export important releases separately. Private and public data remain separate.
+- When moved to the eventual new HTTPS origin, import a backup from the old local origin; browser data does not transfer automatically. No EXE/APK workflow planned.

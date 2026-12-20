@@ -26,3 +26,8 @@ python3 scripts/package-studio.py --output <path.zip> --source-commit <verified-
 python3 scripts/test-studio-release.py <path.zip>
 
 Regression tests use synthetic data only. Windows launcher and actual browser UI remain manual QA gates.
+
+## Review and release
+- Review data: filter the issue queue by category and priority; open the source or editor and export a CSV checklist. A cleared queue is not proof of accuracy or licensing. Status changes still require evidence.
+- Structured batch references may be an existing stable ID, `name:kind:Exact name or alias` (resolve existing only), or `new:kind:Exact name` (explicitly create an unverified candidate if missing). Ambiguity, wrong kinds and existing conflicts block the full batch. New rows use the selected source and do not alter existing assertions. Use the correct category; no guessing.
+- Export release lokal (SHA-256) wraps a validated v3 catalog in an integrity envelope. Import plain catalog or release JSON back into Studio/Companion. An intact hash does not verify source rights or authenticity and is not a digital signature.

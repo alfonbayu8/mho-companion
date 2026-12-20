@@ -180,3 +180,7 @@ mho-companion-workspace-*.json
 mho-companion-catalog-*.json
 mho-local-catalog-*.json
 mho-public-candidate-*.json
+
+/dist-portal/
+/dist-web-app/
+mho-release-*.json

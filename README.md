@@ -4,13 +4,13 @@
 
 Unofficial, personal-first Monster Hunter Outlanders companion. Private repository; no affiliation with the publisher. Runtime requires no paid AI/API or account. Personal Alpha target is 18 January 2027, not a public-release commitment.
 
-## Current status — Phase 7.5 — MHO Companion branding + all 18 module foundations (0.1.0)
+## Current status — web-first Companion + Database Studio + public portal (0.1.0)
 
 Initial implementation is a **foundation**, not a complete game database or tested release. All 18 module routes exist; Dashboard, local profile creation/switch/rename, manual Resource/Inventory ledger, theme/language preferences and validated backup/import-as-new-profile have working foundation code. Upgrade Planner (M10) now supports user-entered stage costs, priority queue and shared inventory allocation; Dashboard shows active target status. Game Database (M15) supports local validated dataset imports, search, source details and relation navigation. M02 records account ranks and progress history; M05–M08 support independent personal collection instances and archive; M09 supports owned/planned loadout slots and duplication. M11 adds manual farming goals and planner deficits, M12 task recurrence/history, M13 manual event windows, M14 purchase planning, M16 location directory, and M17 history summaries. All eighteen module entry points now have initial functionality; none is declared fully release-tested. A separate starter dataset (41 entries, 16 relationships, 5 references, one unverified candidate upgrade template) is available for manual private import; not bundled in production. Some official factual metadata verified against official website; community figures require in-game verification. No cloud sync, public hosting or deployment. Browser/device QA remains a release gate.
 
 ## Development (cloud workspace or optional local environment)
 
-Node.js 24 LTS + npm, React + TypeScript/Vite, HashRouter, Dexie/IndexedDB, Zod. Do not install development dependencies on the owner's work laptop unless requested; cloud development is preferred. No GitHub Actions or hosting service configured.
+Node.js 24 LTS + npm, React + TypeScript/Vite, HashRouter, Dexie/IndexedDB, Zod. Do not install development dependencies on the owner's work laptop unless requested; cloud development is preferred. No GitHub Actions or hosting service configured. Web-only direction supersedes prior native APK/EXE plans; see [web monetization architecture](docs/WEB_MONETIZATION.md).
 
 ```sh
 npm ci
@@ -70,3 +70,6 @@ See [source and architecture audit](docs/adr/PHASE8_1_REPORT.md) and [Studio gui
 
 ### Phase 8.3 — shared Event Center and structured Studio
 Catalog v3 adds region-aware event schedules, source links, reward references and independent currency expiry. It remains backward-compatible with v1/v2 imports. Companion shows candidate/verified schedules, local time and UTC, downloadable calendar reminders, and a catalog update diff; individual player records remain separate. Studio supports direct relationship, staged upgrade cost and schedule editing, plus structured CSV/TSV imports. No automated source retrieval, bundled real game dataset, external notifications, or new runtime dependencies. See [report](docs/adr/PHASE8_3_REPORT.md).
+
+### Web-only distribution and catalog release workflow
+The project now focuses exclusively on browser web/PWA. Local preview remains supported; native EXE/APK work is discontinued by owner decision. Public portal and private-data player application must use distinct origins. The portal has original HTML guides, calculators, a checklist, production canonical/sitemap configuration, and privacy/about pages; ads are deliberately disabled until account, rights, consent and site approval. The Studio remains local. Catalog release envelopes include SHA-256 integrity verification, not digital signatures. Companion retains up to three previous local catalog versions for confirmed restore; private profiles remain unaffected. Studio review queue identifies incomplete claims and supports typed-name batch import with opt-in unverified entity creation. See [web plan](docs/WEB_MONETIZATION.md).

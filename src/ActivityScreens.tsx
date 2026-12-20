@@ -10,6 +10,7 @@ import {activityPresentation,activityStatusLabel,utcPickerValue,parseUtcPicker,t
 import {DailyStatus,Deadline,StatStrip} from './DailyCards'
 import {groupResources,kindLabel,kindArt} from './resourceKinds'
 import {useBusy,LocalError} from './LocalUI'
+import {AcquisitionPanel} from './AcquisitionPanel'
 import {CatalogEventPanel} from './CatalogEvents'
 type Snapshot=Awaited<ReturnType<typeof db.getSnapshot>>
 type Lang=(id:string,en:string)=>string
@@ -69,8 +70,7 @@ export function FarmingScreen({snapshot,L}:Props){
  function sources(resource:string){
    const ref=snapshot.entities.find(e=>e.id===resource)?.catalog_ref?.id
    if(!ref||!catalog)return null
-   const rows=catalog.relations.filter(r=>r.to_entity_id===ref&&catalog.entities.some(e=>e.id===r.from_entity_id&&e.kind==='farming'))
-   return rows.length?<div className="banner"><strong>{L('Referensi sumber farming','Farming source references')}</strong>{rows.map(r=>{const source=catalog.sources.find(s=>s.id===r.source_id);return <div className="cost-row" key={r.id}><span>{catalog.entities.find(e=>e.id===r.from_entity_id)?.original_name}</span><small>{r.verification_status} · {source?.title}</small>{source?.url&&<a href={source.url} target="_blank" rel="noreferrer">{L('Buka sumber','Open source')}</a>}</div>})}<small>{L('Rate dan ketersediaan belum diverifikasi.','Rates and availability are not verified.')}</small></div>:null
+   return <AcquisitionPanel catalog={catalog} entryId={ref} L={L}/>
  }
 
  return <RecordEditor<Farm> snapshot={snapshot} L={L} section="farming" title="Farming Planner" art="forest" cover="expedition" desc={L('Target stok dan estimasi berdasarkan rate manual, bukan drop rate terverifikasi.','Stock goals and estimates using manual rates, not verified drops.')} create={()=>({id:uid(),name:'',resource_id:'',desired:0,goal_mode:'manual',rate:null,notes:'',status:'active'})}

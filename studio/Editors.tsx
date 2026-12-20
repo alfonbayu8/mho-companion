@@ -3,7 +3,7 @@ import {eventTypes,type CatalogEvent,type UpgradeTemplate} from '../src/catalog'
 import {saveSchedule,saveRelation,saveTemplate,type CatalogV3,type CatalogRelation,type CatalogEntity} from '../src/studioModel'
 
 const statuses=['unverified','verified','conflicting','deprecated','user_provided'] as const
-type Props={catalog:CatalogV3;busy:boolean;commit:(c:CatalogV3,message:string)=>Promise<boolean>;fail:(e:unknown)=>void}
+type Props={initialId?:string;catalog:CatalogV3;busy:boolean;commit:(c:CatalogV3,message:string)=>Promise<boolean>;fail:(e:unknown)=>void}
 type Status=CatalogEntity['verification_status']
 const blankRelation=():CatalogRelation=>({id:'',from_entity_id:'',to_entity_id:'',relation_type:'',source_id:'',verification_status:'unverified'})
 const blankEvent=():CatalogEvent=>({id:'',event_id:'',type:'event',region:null,starts_at:null,ends_at:null,source_id:'',verification_status:'unverified',notes:'',rewards:[],currency_deadlines:[]})
@@ -22,16 +22,18 @@ const idOf=(prefix:string)=>prefix+':'+crypto.randomUUID()
 const resources=(c:CatalogV3)=>c.entities.filter(e=>['currency','material','item'].includes(e.kind))
 const display=(c:CatalogV3,id:string)=>c.entities.find(e=>e.id===id)?.original_name??id
 
-export function RelationEditor({catalog:c,busy,commit,fail}:Props){
- const [edit,setEdit]=useState(blankRelation),[locked,setLocked]=useState(false),[query,setQuery]=useState(''),[limit,setLimit]=useState(40)
+export function RelationEditor({catalog:c,busy,commit,fail,initialId}:Props){
+ const initial=c.relations.find(r=>r.id===initialId)
+ const [edit,setEdit]=useState(()=>initial??blankRelation()),[locked,setLocked]=useState(!!initial),[query,setQuery]=useState(''),[limit,setLimit]=useState(40)
  const list=c.relations.filter(r=>[r.id,r.relation_type,display(c,r.from_entity_id),display(c,r.to_entity_id)].some(s=>s.toLowerCase().includes(query.trim().toLowerCase())))
  const patch=(p:Partial<CatalogRelation>)=>setEdit(v=>({...v,...p}))
  async function submit(e:FormEvent){e.preventDefault();if(busy)return;try{const id=edit.id||idOf('relation');if(!locked&&c.relations.some(x=>x.id===id))throw Error('ID_EXISTS');if(await commit(saveRelation(c,{...edit,id}),'Relasi tersimpan.')){setEdit(v=>({...v,id}));setLocked(true)}}catch(e){fail(e)}}
  return <><section className="panel"><div className="spread"><h2>Relasi ({list.length})</h2><button onClick={()=>{setEdit(blankRelation());setLocked(false)}}>Relasi baru</button></div><label>Cari relasi<input value={query} onChange={e=>{setQuery(e.target.value);setLimit(40)}}/></label>{list.slice(0,limit).map(r=><article className="record" key={r.id}><div><strong>{display(c,r.from_entity_id)} → {display(c,r.to_entity_id)}</strong><small>{r.relation_type} · {r.verification_status}</small></div><button onClick={()=>{setEdit(r);setLocked(true)}}>Edit</button></article>)}{list.length>limit&&<button onClick={()=>setLimit(n=>n+40)}>Tampilkan lagi</button>}{!list.length&&<p className="muted">Belum ada relasi yang cocok.</p>}</section>
  <section className="panel"><h2>{locked?'Edit relasi':'Relasi baru'}</h2><form className="form-grid" onSubmit={submit}><label>ID stabil (kosong = otomatis)<input disabled={locked} value={edit.id} onChange={e=>patch({id:e.target.value})}/></label><label>Tipe relasi<input required value={edit.relation_type} onChange={e=>patch({relation_type:e.target.value})} placeholder="drops / requires / found_at"/></label><SelectEntity label="Dari entri" entries={c.entities} value={edit.from_entity_id} onChange={v=>patch({from_entity_id:v})} disabled={locked}/><SelectEntity label="Ke entri" entries={c.entities} value={edit.to_entity_id} onChange={v=>patch({to_entity_id:v})} disabled={locked}/><SourceStatus catalog={c} source={edit.source_id} status={edit.verification_status} change={patch}/><button className="primary wide" disabled={busy||!c.sources.length||c.entities.length<2}>Simpan relasi</button></form></section></>
 }
-export function TemplateEditor({catalog:c,busy,commit,fail}:Props){
- const [edit,setEdit]=useState(blankTemplate),[locked,setLocked]=useState(false),[query,setQuery]=useState(''),[limit,setLimit]=useState(30)
+export function TemplateEditor({catalog:c,busy,commit,fail,initialId}:Props){
+ const initial=c.upgrade_templates.find(r=>r.id===initialId)
+ const [edit,setEdit]=useState(()=>initial??blankTemplate()),[locked,setLocked]=useState(!!initial),[query,setQuery]=useState(''),[limit,setLimit]=useState(30)
  const patch=(p:Partial<UpgradeTemplate>)=>setEdit(v=>({...v,...p}))
  const stepPatch=(i:number,p:Partial<UpgradeTemplate['steps'][number]>)=>setEdit(v=>({...v,steps:v.steps.map((s,j)=>i===j?{...s,...p}:s)}))
  const costPatch=(i:number,j:number,p:Partial<UpgradeTemplate['steps'][number]['costs'][number]>)=>setEdit(v=>({...v,steps:v.steps.map((s,k)=>i===k?{...s,costs:s.costs.map((r,l)=>j===l?{...r,...p}:r)}:s)}))
@@ -43,8 +45,9 @@ export function TemplateEditor({catalog:c,busy,commit,fail}:Props){
  {edit.steps.map((s,i)=><article className="editor-card" key={i}><div className="spread"><h3>Stage {s.stage}</h3>{i===edit.steps.length-1&&edit.steps.length>1&&<button type="button" onClick={()=>patch({steps:edit.steps.slice(0,-1)})}>Hapus stage terakhir</button>}</div><label className="check"><input type="checkbox" checked={s.costs_complete} onChange={e=>stepPatch(i,{costs_complete:e.target.checked})}/>Biaya lengkap (sudah ditinjau)</label>{s.costs.map((cost,j)=><div className="cost-editor" key={j}><SelectEntity label="Resource" entries={resources(c)} value={cost.resource_id} onChange={v=>costPatch(i,j,{resource_id:v})}/><label>Jumlah (kosong = tidak diketahui)<input type="number" min={0} max={100000000} step={1} value={cost.quantity??''} onChange={e=>costPatch(i,j,{quantity:e.target.value===''?null:Number(e.target.value)})}/></label><button type="button" onClick={()=>stepPatch(i,{costs:s.costs.filter((_,k)=>k!==j)})}>Hapus</button></div>)}<button type="button" disabled={allCost>=100} onClick={()=>stepPatch(i,{costs:[...s.costs,{resource_id:'',quantity:null}],costs_complete:false})}>+ Tambah biaya</button></article>)}
  <div className="actions"><button type="button" disabled={edit.from_stage+edit.steps.length>=100} onClick={()=>patch({steps:[...edit.steps,{stage:edit.from_stage+edit.steps.length+1,costs_complete:false,costs:[]}]})}>+ Stage berikutnya</button><button className="primary" disabled={busy||!c.sources.length||!c.entities.length}>Simpan template</button></div><small>Jumlah kosong tidak sama dengan nol. Companion tetap meminta pemetaan resource dan tinjauan biaya sebelum dipakai.</small></form></section></>
 }
-export function ScheduleEditor({catalog:c,busy,commit,fail}:Props){
- const [edit,setEdit]=useState(blankEvent),[locked,setLocked]=useState(false),[query,setQuery]=useState(''),[limit,setLimit]=useState(30)
+export function ScheduleEditor({catalog:c,busy,commit,fail,initialId}:Props){
+ const initial=c.event_schedules.find(r=>r.id===initialId)
+ const [edit,setEdit]=useState(()=>initial??blankEvent()),[locked,setLocked]=useState(!!initial),[query,setQuery]=useState(''),[limit,setLimit]=useState(30)
  const patch=(p:Partial<CatalogEvent>)=>setEdit(v=>({...v,...p}))
  const list=c.event_schedules.filter(s=>[display(c,s.event_id),s.region??'',s.type].some(v=>v.toLowerCase().includes(query.trim().toLowerCase())))
  const events=c.entities.filter(e=>e.kind==='event')

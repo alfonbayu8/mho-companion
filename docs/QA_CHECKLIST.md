@@ -101,3 +101,9 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [x] Schema/reference/UTC and duplicate validation, legacy import, Studio draft migration, grouped CSV/TSV and atomic conflicts, calendar status/region, linked balances and ICS formatting, catalog change preview and stale transaction, workspace backup.
 - [ ] Actual browser/Windows: Studio edit and import/export, Companion dataset diff, local-time display and currency expiry, calendar app import/alarm behavior, phone and tablet layouts, update from prior build with same origin.
 - [ ] Verify candidate event dates in the game/server. Source rights remain a separate public export gate; no automatic feeds or push notifications.
+
+## Web-only scope and catalog lifecycle
+- [x] Automated release envelope checksum/tamper tests, three-version history, stale import/restore, linked identity guard, typed-name batch references and conflict checks, review CSV, provenance-filtered acquisition.
+- [x] Static portal generation, internal links, calculator arithmetic and validation, production sitemap/canonical configuration, preview noindex, separate-origin guard, ads disabled by default and rejected until review; app output security headers.
+- [ ] Native browser/Windows/Android tablet and mobile UI, accessibility, CSP/PWA effects, calculators, real backup across origins, actual device offline lifecycle.
+- [ ] Public hosting origins, source rights and reviewed dataset, original content completeness, correct privacy/consent and ad provider approval. No live ads or income until these gates pass.

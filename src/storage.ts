@@ -99,6 +99,8 @@ export function parseWorkspaceBackup(input:string):WorkspaceBackup{
   return {...raw,profiles,catalog}
 }
 
+export type CatalogHistoryRow={id:string;data:Catalog;installed_at?:string}
+const historyIds=['history:1','history:2','history:3'] as const
 export class AvenorDB extends Dexie {
   profiles!:Table<Profile,string>
   entities!:Table<Entity,string>
@@ -106,7 +108,7 @@ export class AvenorDB extends Dexie {
   ledger!:Table<LedgerEntry,string>
   preferences!:Table<Preferences,string>
   targets!:Table<Target,string>
-  catalog!:Table<{id:string;data:Catalog},string>
+  catalog!:Table<CatalogHistoryRow,string>
   hunter!:Table<Hunter,string>
   activity!:Table<Activity,string>
 
@@ -320,13 +322,26 @@ export class AvenorDB extends Dexie {
       await this.hunter.put(hunterSchema.parse({...old,owned:[...old.owned,item],revision:old.revision+1}));return item
     })
   }
+  async catalogHistory(){
+    const rows=await this.catalog.bulkGet([...historyIds])
+    return rows.filter((r):r is CatalogHistoryRow=>!!r)
+  }
   async importCatalog(input:string,expected?:Catalog|null){
     const data=parseCatalog(input)
-    return this.transaction('rw',this.catalog,async()=>{
-      const old=(await this.catalog.get('active'))?.data??null
+    return this.transaction('rw',[this.catalog,this.entities,this.hunter],async()=>{
+      const current=await this.catalog.get('active'),old=current?.data??null
       if(expected!==undefined&&!sameCatalog(old,expected))throw Error('STALE_CATALOG')
-      if(catalogDiff(old,data).kindChanges.length)throw Error('CATALOG_KIND_CHANGED')
-      await this.catalog.put({id:'active',data})
+      if(sameCatalog(old,data))return
+      const history=await this.catalogHistory()
+      // Stable IDs cannot be reassigned across retained revisions or linked player records.
+      if([old,...history.map(h=>h.data)].some(v=>catalogDiff(v,data).kindChanges.length))throw Error('CATALOG_KIND_CHANGED')
+      const kinds=new Map(data.entities.map(e=>[e.id,e.kind]))
+      const linked=[...(await this.entities.toArray()),...(await this.hunter.toArray()).flatMap(h=>h.owned)]
+      if(linked.some(e=>e.catalog_ref&&kinds.has(e.catalog_ref.id)&&kinds.get(e.catalog_ref.id)!==e.kind))throw Error('CATALOG_KIND_CHANGED')
+      const saved=[...(current?[current]:[]),...history].filter(h=>!sameCatalog(h.data,data)).slice(0,historyIds.length)
+      await this.catalog.bulkDelete([...historyIds])
+      await this.catalog.bulkPut(saved.map((h,i)=>({...h,id:historyIds[i]})))
+      await this.catalog.put({id:'active',data,installed_at:now()})
     })
   }
   async saveHunter(pid:string,proposed:Hunter,expectedRevision:number){
@@ -416,7 +431,7 @@ export class AvenorDB extends Dexie {
         await this.preferences.put({...prefs,active_profile_id:active})
       }
       const catalogRestored=!!(restoreCatalog&&data.catalog&&!catalogExists)
-      if(catalogRestored)await this.catalog.put({id:'active',data:data.catalog!})
+      if(catalogRestored)await this.catalog.put({id:'active',data:data.catalog!,installed_at:now()})
       return {profiles:ids.length,catalogRestored,catalogSkipped:!!data.catalog&&!catalogRestored}
     })
   }

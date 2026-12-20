@@ -153,20 +153,43 @@ export function importStructuredRows(base:CatalogV3,raw:string,delimiter:','|'\t
  if(new Set(heads).size!==heads.length||expected.required.some(h=>!heads.includes(h))||heads.some(h=>![...expected.required,...expected.optional].includes(h)))throw Error('INVALID_HEADER')
  const fields=(r:string[],i:number)=>{if(r.length!==heads.length)throw Error('COLUMN_COUNT row '+(i+2));return (k:string)=>r[heads.indexOf(k)]?.trim()??''}
  const number=(s:string)=>{if(!/^\d+$/.test(s)||!Number.isSafeInteger(Number(s)))throw Error('INVALID_INTEGER');return Number(s)}
- const batch={...blankCatalog(),sources:base.sources,entities:base.entities}
+ const batch={...blankCatalog(),sources:base.sources,entities:[...base.entities]}
+ // Typed names are explicit (name:kind:Name or new:kind:Name); plain strings remain IDs.
+ // A new: reference can create an unverified entry in this very batch, never guess its kind.
+ const byId=new Map(batch.entities.map(e=>[e.id,e]))
+ const byName=new Map<string,Map<string,CatalogEntity>>()
+ const index=(e:CatalogEntity)=>{for(const n of [e.original_name,...e.aliases]){const key=e.kind+':'+normalized(n),group=byName.get(key)??new Map<string,CatalogEntity>();group.set(e.id,e);byName.set(key,group)}}
+ batch.entities.forEach(index)
+ const resolve=(value:string,allowed?:CatalogEntity['kind'][])=>{
+   // IDs already present take precedence over the explicit-name syntax.
+   const id=byId.get(value)
+   if(id){if(allowed&&!allowed.includes(id.kind))throw Error('WRONG_REFERENCE_KIND '+value);return value}
+   const match=/^(name|new):([^:]+):(.+)$/.exec(value)
+   if(!match)throw Error('REFERENCE_NOT_FOUND '+value)
+   const [,mode,rawKind,rawName]=match,name=rawName.trim(),kind=rawKind as CatalogEntity['kind']
+   if(!catalogKinds.includes(kind)||!name||allowed&&!allowed.includes(kind))throw Error('WRONG_REFERENCE_KIND '+value)
+   const found=[...(byName.get(kind+':'+normalized(name))?.values()??[])]
+   if(found.length>1)throw Error('AMBIGUOUS_REFERENCE '+value)
+   if(found.length===1)return found[0].id
+   if(mode!=='new')throw Error('REFERENCE_NOT_FOUND '+value)
+   const entry:CatalogEntity={id:stableId(kind,name),kind,original_name:name,aliases:[],description:null,source_id:sourceId,verification_status:'unverified'}
+   if(byId.has(entry.id))throw Error('ID_COLLISION '+entry.id)
+   batch.entities.push(entry);byId.set(entry.id,entry);index(entry)
+   return entry.id
+ }
  // The batch contains referenced entities/sources only for structural validation. Exclude
  // their identical matches from the summary once merged. New content is always unverified.
  let repeated=0
  if(type==='relations'){
-  const relations:CatalogRelation[]=rows.map((r,i)=>{const f=fields(r,i),from=f('from_id'),to=f('to_id'),kind=f('type');return {id:f('id')||stableId('relation',JSON.stringify([from,to,kind,sourceId])),from_entity_id:from,to_entity_id:to,relation_type:kind,source_id:sourceId,verification_status:'unverified'}})
+  const relations:CatalogRelation[]=rows.map((r,i)=>{const f=fields(r,i),from=resolve(f('from_id')),to=resolve(f('to_id')),kind=f('type');return {id:f('id')||stableId('relation',JSON.stringify([from,to,kind,sourceId])),from_entity_id:from,to_entity_id:to,relation_type:kind,source_id:sourceId,verification_status:'unverified'}})
   const distinct=combine([],relations,'batch relation');batch.relations=distinct.items;repeated+=distinct.skipped
  }else if(type==='events'){
-  const events:CatalogEvent[]=rows.map((r,i)=>{const f=fields(r,i),event=f('event_id'),region=f('region')||null,start=f('starts_at')||null,end=f('ends_at')||null;return {id:f('id')||stableId('schedule',JSON.stringify([event,region,start,end])),event_id:event,type:f('type') as CatalogEvent['type'],region,starts_at:start,ends_at:end,notes:f('notes'),source_id:sourceId,verification_status:'unverified',rewards:[],currency_deadlines:[]}})
+  const events:CatalogEvent[]=rows.map((r,i)=>{const f=fields(r,i),event=resolve(f('event_id'),['event']),region=f('region')||null,start=f('starts_at')||null,end=f('ends_at')||null;return {id:f('id')||stableId('schedule',JSON.stringify([event,region,start,end])),event_id:event,type:f('type') as CatalogEvent['type'],region,starts_at:start,ends_at:end,notes:f('notes'),source_id:sourceId,verification_status:'unverified',rewards:[],currency_deadlines:[]}})
   const distinct=combine([],events,'batch schedule');batch.event_schedules=distinct.items;repeated+=distinct.skipped
  }else{
   const templates=new Map<string,UpgradeTemplate>(),emptyStages=new Set<string>()
   for(const [i,r] of rows.entries()){
-   const f=fields(r,i),id=f('template_id'),name=f('template_name'),subject=f('subject_id'),from=number(f('from_stage')),stage=number(f('stage')),resource=f('resource_id'),quantity=f('quantity'),complete=f('costs_complete').toLowerCase()
+   const f=fields(r,i),id=f('template_id'),name=f('template_name'),subject=resolve(f('subject_id')),from=number(f('from_stage')),stage=number(f('stage')),resource=f('resource_id')?resolve(f('resource_id'),['currency','material','item']):'',quantity=f('quantity'),complete=f('costs_complete').toLowerCase()
    if(!id||!name||!subject||!['true','false'].includes(complete)||!resource&&quantity)throw Error('INVALID_COST_ROW '+(i+2))
    let t=templates.get(id)
    if(!t){t={id,name,subject_id:subject,source_id:sourceId,verification_status:'unverified',from_stage:from,steps:[]};templates.set(id,t)}

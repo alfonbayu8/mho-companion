@@ -4,7 +4,7 @@
 
 Unofficial, personal-first Monster Hunter Outlanders companion. Private repository; no affiliation with the publisher. Runtime requires no paid AI/API or account. Personal Alpha target is 18 January 2027, not a public-release commitment.
 
-## Current status — Phase 5.2 — Private reference dataset & upgrade templates + all 18 module foundations (0.1.0)
+## Current status — Phase 5.3 — Linked farming goals & storage readiness + all 18 module foundations (0.1.0)
 
 Initial implementation is a **foundation**, not a complete game database or tested release. All 18 module routes exist; Dashboard, local profile creation/switch/rename, manual Resource/Inventory ledger, theme/language preferences and validated backup/import-as-new-profile have working foundation code. Upgrade Planner (M10) now supports user-entered stage costs, priority queue and shared inventory allocation; Dashboard shows active target status. Game Database (M15) supports local validated dataset imports, search, source details and relation navigation. M02 records account ranks and progress history; M05–M08 support independent personal collection instances and archive; M09 supports owned/planned loadout slots and duplication. M11 adds manual farming goals and planner deficits, M12 task recurrence/history, M13 manual event windows, M14 purchase planning, M16 location directory, and M17 history summaries. All eighteen module entry points now have initial functionality; none is declared fully release-tested. A separate starter dataset (41 entries, 16 relationships, 5 references, one unverified candidate upgrade template) is available for manual private import; not bundled in production. Some official factual metadata verified against official website; community figures require in-game verification. No cloud sync, public hosting or deployment. Browser/device QA remains a release gate.
 
@@ -18,6 +18,7 @@ npm run dev
 npm test
 npm run build
 node scripts/test-sw.mjs
+npm run test:release
 npm run preview
 ```
 
@@ -26,7 +27,7 @@ The preview command serves the built app on localhost:4173 for authorized local 
 ## Documentation
 
 - [Master plan](docs/MASTER_PLAN.md), [18 module specifications](docs/FEATURES.md), [logical data schema](docs/DATABASE_SCHEMA.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md)
-- [Technology decisions](docs/adr/TECH_STACK.md), [Phase 1 spike](docs/adr/SPIKE_REPORT.md), [Phase 3 foundation report](docs/adr/PHASE3_REPORT.md), [Phase 4.1 report](docs/adr/PHASE4_1_REPORT.md), [Phase 4.2 report](docs/adr/PHASE4_2_REPORT.md), [Phase 4.3 report](docs/adr/PHASE4_3_REPORT.md), [Phase 5.1 report](docs/adr/PHASE5_1_REPORT.md), [Phase 5.2 report](docs/adr/PHASE5_2_REPORT.md)
+- [Technology decisions](docs/adr/TECH_STACK.md), [Phase 1 spike](docs/adr/SPIKE_REPORT.md), [Phase 3 foundation report](docs/adr/PHASE3_REPORT.md), [Phase 4.1 report](docs/adr/PHASE4_1_REPORT.md), [Phase 4.2 report](docs/adr/PHASE4_2_REPORT.md), [Phase 4.3 report](docs/adr/PHASE4_3_REPORT.md), [Phase 5.1 report](docs/adr/PHASE5_1_REPORT.md), [Phase 5.2 report](docs/adr/PHASE5_2_REPORT.md), [Phase 5.3 report](docs/adr/PHASE5_3_REPORT.md), [Personal Alpha QA checklist](docs/QA_CHECKLIST.md)
 - [UI/UX handoff](docs/design/UI_UX.md), [visual prototype](docs/design/AVENOR-visual-prototype.html), [asset provenance](docs/design/ASSET_PROVENANCE.md)
 
 The five planning v1.0 documents are historical snapshots. This implementation does not change scope or validate future deployment automatically.
@@ -42,6 +43,6 @@ The five planning v1.0 documents are historical snapshots. This implementation d
 ## Next gates
 
 - Actual browser/mobile/tablet behavior (install, reload, offline, service worker waiting/rollback, accessibility, responsive overflow, storage eviction).
-- Next: in-game verification of candidate costs/rates, additional source-backed templates and deeper functionality, then device QA.
+- Next: in-game verification of candidate costs/rates, browser/device QA and private deployment decision.
 - Real game data sourced and verified; no placeholders misrepresented as actual MHO facts.
 - Private deployment consent, privacy and device gate, backup, handover.

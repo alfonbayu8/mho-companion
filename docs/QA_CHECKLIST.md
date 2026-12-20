@@ -1,0 +1,31 @@
+# Personal Alpha QA checklist
+Development branch. This is a test plan, not evidence of device testing.
+
+## Automated gates
+- [x] TypeScript strict / Vite production build.
+- [x] Unit and fake-IndexedDB tests, migration and restore.
+- [x] SW VM smoke, generated precache covers assets, failed install safe.
+- [x] Built artifact and loopback HTTP smoke, PNG dimensions, private dataset excluded.
+- [ ] Native browser tests (Chromium wrapper exists but executable absent in this workspace).
+- [ ] Android handset and Xiaomi Pad 6 manual QA with consent and private HTTPS origin.
+
+## Device/browser matrix
+- Redmi mobile portrait: 360–420 CSS px widths; landscape as available.
+- Xiaomi Pad 6: portrait and landscape (actual CSS viewport from device, not assumed resolution).
+- Laptop: desktop navigation and keyboard focus.
+- Test dark and light, ID and EN, large text, zoom, keyboard, focus and scrolling dialogs.
+
+## Critical flow
+1. Create two synthetic profiles, switch between them; ensure no private data leakage.
+2. Add Zenny and material resource with unknown balances; set known zero, add and subtract; invalid negative and stale changes rejected.
+3. Pin favorites; Dashboard opens the correct balance editor and displays same number as Inventory. Reload.
+4. Import starter JSON privately; confirm preview and source labels. Link existing same-name resource without duplicating stock. Add owned collection and duplicate build.
+5. Draft selected engraving stages via linked resource IDs; candidate costs remain incomplete until manually reviewed. Plan two targets; same stock allocated once.
+6. In Farming Planner create queue-linked goal; change balance and active target costs and verify live deficit. Manual goal remains independent. Unknown inputs never become definite readiness.
+7. Configure a synthetic daily/weekly reset; toggle, undo, cross boundary, keep history. Event/shop date and unknown states correct. Shop plan does not spend.
+8. Export JSON, restore as new profile, compare balances, targets, favorites, linked farm goals, collection and builds. Reject invalid payload; no replacement.
+9. Check PWA status and optionally request persistent storage; browser permission result is not guarantee. Download a backup.
+10. On a dedicated private secure origin, install supported PWA, fully load and reload; ensure service worker controls page, turn off internet, open every route including lazy chunks and write/update local records, reload. Restore connectivity. Test service worker waiting, closing old tabs, update, fallback and backup recovery.
+11. Confirm no public deployment, private dataset or personal data embedded in application bundle. Inspect networking for unexpected calls and review access/privacy before any real account data.
+
+Do not mark the release ready until real-device gates pass. If no safe test origin/browser is available, retain draft PR and record the limitation.

@@ -12,7 +12,7 @@ const qty=z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 const delta=z.number().int().min(-Number.MAX_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER)
 const kind=z.enum(['currency','material','item'])
 const profileSchema=z.object({id,nickname:name,created_at:time,updated_at:time,next_sequence:qty}).strict()
-const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided'),catalog_ref:catalogReferenceSchema.optional()}).strict()
+const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided'),catalog_ref:catalogReferenceSchema.optional(),pinned:z.boolean().optional()}).strict()
 const balanceSchema=z.object({profile_id:id,entity_id:id,quantity:qty,updated_at:time}).strict()
 const txSchema=z.object({id,profile_id:id,entity_id:id,sequence:qty.min(1),delta,mode:z.enum(['set','add','subtract']),occurred_at:time,reason:z.string().max(300)}).strict()
 const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light'])}).strict()
@@ -141,6 +141,14 @@ export class AvenorDB extends Dexie {
       await this.entities.add(e)
     })
     return e
+  }
+  async setResourcePinned(pid:string,eid:string,pinned:boolean){
+    id.parse(pid);id.parse(eid);z.boolean().parse(pinned)
+    await this.transaction('rw',this.entities,async()=>{
+      const e=await this.entities.get(eid)
+      if(!e||e.profile_id!==pid)throw Error('PROFILE_MISMATCH')
+      await this.entities.put(entitySchema.parse({...e,pinned}))
+    })
   }
   async adjust(pid:string,eid:string,mode:AdjustmentMode,amount:number,reason='',requestId=uuid(),expected?:{quantity:number|undefined}){
     id.parse(pid);id.parse(eid);id.parse(requestId);z.enum(['set','add','subtract']).parse(mode);qty.parse(amount);z.string().max(300).parse(reason)

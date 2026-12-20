@@ -7,7 +7,7 @@ export const taskSchema=z.object({id,name,frequency:z.enum(['once','daily','week
 export type Task=z.infer<typeof taskSchema>
 const completion=z.object({task_id:id,period:z.string().regex(/^(once|\d{4}-\d\d-\d\d)$/),completed_at:time,undone_at:optTime}).strict().refine(c=>c.undone_at===null||c.undone_at>=c.completed_at)
 export type Completion=z.infer<typeof completion>
-export const farmingSchema=z.object({id,name,resource_id:id,desired:qty,rate:qty.nullable(),notes:note,status:z.enum(['active','done'])}).strict()
+export const farmingSchema=z.object({id,name,resource_id:id,desired:qty,goal_mode:z.enum(['manual','upgrade_queue']).optional(),rate:qty.nullable(),notes:note,status:z.enum(['active','done'])}).strict()
 export type Farm=z.infer<typeof farmingSchema>
 export const eventSchema=z.object({id,name,starts_at:optTime,ends_at:optTime,notes:note,claimed:z.boolean()}).strict().refine(e=>e.starts_at===null||e.ends_at===null||e.starts_at<e.ends_at,'EVENT_RANGE')
 export type Event=z.infer<typeof eventSchema>
@@ -25,6 +25,8 @@ export const activitySchema=z.object({
   const active=new Set<string>()
   let invalid=false
   for(const c of a.completions){const key=c.task_id+':'+c.period;if(!taskIds.has(c.task_id)||(c.undone_at===null&&active.has(key)))invalid=true;if(c.undone_at===null)active.add(key)}
+  const queueGoals=a.farming.filter(f=>f.status==='active'&&f.goal_mode==='upgrade_queue')
+  if(new Set(queueGoals.map(f=>f.resource_id)).size!==queueGoals.length)invalid=true
   if(invalid||![a.tasks,a.farming,a.events,a.offers,a.locations].every(unique))ctx.addIssue({code:'custom',message:'INVALID_ACTIVITY_REFERENCE'})
 })
 export type Activity=z.infer<typeof activitySchema>
@@ -77,4 +79,16 @@ export function shopQueue(offers:Offer[],balances:{entity_id:string;quantity:num
 export function remapActivity(a:Activity,pid:string,resources:Map<string,string>):Activity{
   const tasks=new Map(a.tasks.map(t=>[t.id,crypto.randomUUID()]))
   return activitySchema.parse({...a,profile_id:pid,revision:0,tasks:a.tasks.map(t=>({...t,id:tasks.get(t.id)})),completions:a.completions.map(c=>({...c,task_id:tasks.get(c.task_id)})),farming:a.farming.map(f=>({...f,id:crypto.randomUUID(),resource_id:resources.get(f.resource_id)})),events:a.events.map(e=>({...e,id:crypto.randomUUID()})),offers:a.offers.map(o=>({...o,id:crypto.randomUUID(),currency_id:resources.get(o.currency_id)})),locations:a.locations.map(l=>({...l,id:crypto.randomUUID()}))})
+}
+
+// A queue-linked goal derives live requirements; it is never a second reservation of stock.
+export function estimateQueueFarm(resourceId:string,queue:{target:{costs_complete:boolean};rows:{entity_id:string;needed:number;unknown:boolean}[]}[],balance:number|undefined,rate:number|null){
+  let desired=0,unknown=false
+  for(const entry of queue){
+    unknown ||= !entry.target.costs_complete
+    const row=entry.rows.find(r=>r.entity_id===resourceId)
+    if(row){desired+=row.needed;unknown ||= row.unknown}
+  }
+  const {deficit,days}=desired===0&&!unknown?{deficit:0,days:0}:estimateFarm(desired,balance,rate)
+  return {desired,deficit,days,unknown}
 }

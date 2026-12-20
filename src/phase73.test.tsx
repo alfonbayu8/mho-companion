@@ -3,7 +3,7 @@ import {afterEach,beforeEach,expect,test} from 'vitest'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {MemoryRouter} from 'react-router-dom'
 import {AvenorDB,parseWorkspaceBackup,parseBackup} from './storage'
-import {catalogRows,starterRows} from './resourceSetup'
+import {catalogRows,starterRows,scopedCatalogRows} from './resourceSetup'
 import {ResourceSetup} from './ResourceSetup'
 import {FarmingScreen} from './ActivityScreens'
 import {WorkspaceBackup} from './DeviceArchive'
@@ -86,4 +86,31 @@ test('setup and full backup interfaces are clearly manual and private',async()=>
   expect(html).toContain('Zenny');expect(html).toContain('Primal Engraved Gem');expect(html).toContain('saldo belum diketahui');expect(html).toContain('0 dipilih')
   const backup=renderToStaticMarkup(<WorkspaceBackup L={L}/>)
   expect(backup).toContain('Backup seluruh data game');expect(backup).toContain('screenshot wallpaper')
+})
+
+test('scoped setup includes only selected catalog requirements and blocks ambiguous names or stale catalogs',async()=>{
+  const p=await db.createProfile('Synthetic'),coin=await db.addEntity(p.id,'Synthetic coin','currency')
+  const scope={version:catalog.dataset_version,ids:['c:coin','m:gem']}
+  const rows=scopedCatalogRows(catalog,[coin],scope)
+  expect(rows.map(r=>[r.id,r.state])).toEqual([['c:coin','link'],['m:gem','create']])
+  expect(scopedCatalogRows(catalog,[coin],{...scope,version:'stale'})).toEqual([])
+  const duplicate=parseCatalog(JSON.stringify({...catalog,entities:[...catalog.entities,{...catalog.entities[1],id:'m:duplicate'}]}))
+  expect(scopedCatalogRows(duplicate,[],{...scope,ids:['m:gem','m:duplicate']}).map(r=>r.state)).toEqual(['conflict','conflict'])
+})
+test('scoped bulk setup does not create unrelated resources or overwrite existing balances',async()=>{
+  const p=await db.createProfile('Synthetic'),coin=await db.addEntity(p.id,'Synthetic coin','currency')
+  await db.adjust(p.id,coin.id,'set',42);await db.importCatalog(JSON.stringify(catalog))
+  const rows=scopedCatalogRows(catalog,[coin],{version:catalog.dataset_version,ids:['c:coin','m:gem']})
+  const payload=rows.map(r=>({catalogId:r.id,name:r.name,kind:r.kind,existingId:r.existingId}))
+  expect(await db.setupCatalogResources(p.id,catalog.dataset_version,payload)).toEqual({created:1,linked:1})
+  const s=await db.getSnapshot(p.id)
+  expect(s.entities.map(e=>e.catalog_ref?.id).sort()).toEqual(['c:coin','m:gem'])
+  expect(s.balances).toHaveLength(1);expect(s.balances[0].quantity).toBe(42)
+  expect(s.transactions).toHaveLength(1);expect(s.targets).toEqual([])
+  expect(scopedCatalogRows(catalog,s.entities,{version:catalog.dataset_version,ids:['c:coin','m:gem']}).every(r=>r.state==='existing')).toBe(true)
+})
+test('scoped setup has a requirement-only selection instead of starter suggestions',()=>{
+  const html=renderToStaticMarkup(<MemoryRouter><ResourceSetup profileId="example" entities={[]} inventory={false} initialKind="all" scope={{version:catalog.dataset_version,ids:['m:gem']}} L={L} close={()=>{}} onSaved={()=>{}}/></MemoryRouter>)
+  expect(html).toContain('Siapkan resource upgrade');expect(html).toContain('Pilih semua yang tersedia')
+  expect(html).not.toContain('Primal Engraved Gem');expect(html).not.toContain('Daftar awal')
 })

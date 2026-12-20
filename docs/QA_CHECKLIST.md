@@ -115,3 +115,5 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [x] Automated: catalog relationship cards open the relevant template range; guests are directed to profile creation.
 - [x] Automated: encoded return links preserve selected stages and malformed ranges fall back safely.
 - [ ] Browser smoke: import a vetted local catalog; open a weapon/material detail, follow the template, link a missing resource, return, and confirm draft creation requires manual review. Check mobile and tablet layout.
+- [x] Automated: selected-stage bulk setup lists only required IDs, rejects stale versions and ambiguous names, retains existing balances, creates no ledger entries or target, and hides unrelated starter suggestions.
+- [ ] Browser smoke: open "Set up together", review selection, save once, check linked statuses and unchanged balances, then create the upgrade draft separately.

@@ -491,3 +491,8 @@ input[type=datetime-local],input[type=time]{max-width:100%;min-width:0;overflow:
 .template-link-row>div,.template-resource-row>div,.planner-return>div{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
 .planner-return{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:480px){.template-link-row,.template-resource-row{grid-template-columns:44px minmax(0,1fr)}.template-link-row img,.template-resource-row img{width:44px;height:44px}.template-link-row .button,.template-resource-row .button{grid-column:1/-1;justify-content:center;width:100%}.planner-return .button{width:100%;justify-content:center}}
+.template-scope-intro{background:var(--panel-alt,rgba(110,130,102,.12));border:1px solid var(--line,rgba(129,142,116,.3));border-radius:14px;padding:14px;display:grid;gap:8px}
+.template-scope-intro p{margin:0;color:var(--muted);font-size:.9rem}
+.template-scope-intro button{justify-self:start}
+.template-readiness>.spread{gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:540px){.template-scope-intro button{width:100%}.template-readiness>.spread>button{width:100%}}

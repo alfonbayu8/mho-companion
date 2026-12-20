@@ -28,3 +28,14 @@ export function catalogRows(catalog:Catalog,entities:readonly Entity[]):SetupRow
     return {id:e.id,name,kind,state,existingId:one?.id,verification:e.verification_status}
   })
 }
+
+// Limit setup to an explicit template snapshot. Ambiguous catalog names cannot
+// be bulk-linked, even when the player has no matching local resource yet.
+export type CatalogSetupScope={version:string;ids:readonly string[]}
+export function scopedCatalogRows(catalog:Catalog,entities:readonly Entity[],scope:CatalogSetupScope):SetupRow[]{
+  if(catalog.dataset_version!==scope.version)return []
+  const ids=new Set(scope.ids),rows=catalogRows(catalog,entities).filter(r=>ids.has(r.id))
+  const counts=new Map<string,number>()
+  for(const r of rows){const key=norm(r.name);counts.set(key,(counts.get(key)??0)+1)}
+  return rows.map(r=>r.state!=='existing'&&(counts.get(norm(r.name))??0)>1?{...r,state:'conflict'}:r)
+}

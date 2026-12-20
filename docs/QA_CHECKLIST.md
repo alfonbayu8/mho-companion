@@ -35,4 +35,12 @@ Development branch. This is a test plan, not evidence of device testing.
 - [ ] Verify unknown cost/stock and incomplete queue never receive a determinate coverage meter; event and checklist change at explicit reset periods.
 - [x] Unit and server-render smoke test coverage: dashboard lookup, null vs zero, priority focus, per-resource coverage, task reset, unclaimed event sort, guest CTA and correct resource links.
 
+## Phase 6.2 collection/database visual gates (manual, not yet checked)
+- [ ] Open Character, Weapon, Equipment and Visage/Buddy with empty and populated profiles. Test gallery/list, search, element and category filters, reset, archive toggle, pagination and level/power/rarity ordering (unknown last).
+- [ ] Test 320/360/390 px phones, tablet portrait/landscape and desktop; long names, high values, duplicate names, zoom, dark/light and ID/EN, focus, touch and reduced-motion.
+- [ ] Edit, archive and switch profile; record duplicate names as independent instances; open duplicate build; preserve linked references; ensure no stale editor overwrites.
+- [ ] Verify ownership meter refers only to active owned slot references, not damage, compatibility, or completion of a game build. Planned/archived references remain clearly distinguished.
+- [ ] Import a valid and invalid local dataset, close import UI, browse/category/verification filter, open relationships, link resource without duplicating stock, add a catalog-owned instance. Source claims and rights remain separate from verification. Check private data excluded.
+- [x] Model and SSR tests for collection filter/sort, unknown vs zero, duplicate identity, build slot statuses, and catalog filters/category counts.
+
 Do not mark the release ready until real-device gates pass. If no safe test origin/browser is available, retain draft PR and record the limitation.

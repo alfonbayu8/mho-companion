@@ -8,3 +8,6 @@ Date: 20 December 2026. Brand and UI are original; the game and Game8 are refere
 
 ## Phase 6.1
 - `public/art/expedition.webp`: original generated generic fantasy wilderness (an anonymous traveler, river valley and mountain trail), 1200 × 800 WebP, optimized from a 1536 × 1024 original. It is not a Monster Hunter Outlanders location, character or screenshot. Used as atmosphere on the dashboard only, with no runtime remote fetches. No third-party art added.
+
+## Phase 6.2
+- `public/art/{collection-cover,armory-cover,loadout-cover,archive-cover}.webp`: original four-scene generated fantasy atlas, cropped into 600×600 WebP covers. Scenes are a generic expedition camp, an invented armory, a parchment planning table, and a fantasy natural-history library. Used for module covers and matching navigation tiles. The artwork is illustrative only, not specific MHO characters, weapons, locations, items, or Game8 art. No runtime remote image requests.

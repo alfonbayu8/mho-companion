@@ -1,0 +1,30 @@
+// Read-only editorial bulletin. Independent factual summaries; no third-party artwork,
+// no writes to the user's catalog or profile. Times not confirmed for SEA stay candidates.
+import {catalogSchema,type Catalog,type CatalogEvent} from './catalog'
+import type {Lang} from './collectionPresentation'
+type Row={id:string;name:string;source:'guide'|'season'|'radiant';type:CatalogEvent['type'];start:string|null;end:string|null;description:[string,string];note?:[string,string];rewards?:string[];rewardAmounts?:Record<string,number>}
+const nearEnd='2026-12-24T19:59:00Z',laterEnd='2027-01-22T02:59:00Z',trialStart='2026-11-27T03:00:00Z'
+const rows:Row[]=[
+ {id:'double-material',name:'2x Material Drops Event',source:'guide',type:'event',start:null,end:nearEnd,description:['Gandakan hasil material dari Hunt Request dan Free Hunt pada kesempatan bonus harian.','Bonus attempts double material rewards from Hunt Requests and Free Hunts.'],note:['Waktu mulai belum dicatat. Cek kuota dan server sebelum berburu.','Start not recorded. Check remaining attempts and server before hunting.']},
+ {id:'camp-supply',name:'Camp Supply Plan',source:'guide',type:'event',start:'2026-11-26T20:00:00Z',end:nearEnd,description:['Klaim hadiah login dengan memenuhi jumlah hari masuk.','Log in on enough days to unlock attendance rewards.'],rewards:['Standard Contract'],rewardAmounts:{'Standard Contract':10}},
+ {id:'heart-thaw',name:'Heart of the Thaw',source:'guide',type:'event',start:trialStart,end:nearEnd,description:['Coba Stylia melalui tantangan trial dan selesaikan stage untuk hadiah.','Play the trial stage as Stylia to earn its rewards.'],rewards:['Rutacoin']},
+ {id:'trial-blade',name:'Trial of the Blade',source:'guide',type:'event',start:trialStart,end:laterEnd,description:['Selesaikan Trial Quests lalu tukarkan Dragonflame Coins di toko event.','Complete Trial Quests and trade Dragonflame Coins in the event exchange.'],rewards:['Featured Contract'],rewardAmounts:{'Featured Contract':10},note:['Periksa batas penukaran koin langsung di toko.','Confirm the coin exchange deadline in the shop.']},
+ {id:'ember-artifice',name:'Ember Artifice',source:'guide',type:'event',start:trialStart,end:laterEnd,description:['Progress Rumbling Furnace membuka hadiah Buddy Aryo.','Rumbling Furnace progression unlocks Buddy Aryo rewards.'],note:['Aryo adalah Buddy, bukan material. Kondisi hadiah harus dicek di game.','Aryo is a Buddy, not a material. Check reward conditions in game.']},
+ {id:'crimson-authority',name:'Crimson Authority',source:'guide',type:'event',start:trialStart,end:laterEnd,description:['Gunakan Freya versi trial untuk menyelesaikan stage berhadiah.','Complete the reward stage using the trial version of Freya.'],rewards:['Rutacoin']},
+ {id:'season-one',name:'S1 · Molten Sun & Spark of Blue',source:'season',type:'season',start:null,end:null,description:['Update diumumkan untuk 25 Desember 2026. Magma Lake dan perubahan Ruger Aidal menjadi bagian dari pembaruan.','The update is announced for December 25, 2026, featuring Magma Lake and a change to Ruger Aidal.'],note:['Tanggal diumumkan; jam UTC dan jadwal akhir per server belum dipastikan.','Date announced; UTC opening time and end time per server are not confirmed.']},
+ {id:'radiant-tobi-exchange',name:'Radiant Tobi-Kadachi · Reward Exchange',source:'radiant',type:'shop',start:null,end:null,description:['Tukarkan Hunting Coins dari Radiant Hunt dengan Resonance Crystal, Zenny, atau hadiah lain.','Trade Radiant Hunt Hunting Coins for Resonance Crystals, Zenny, or other rewards.'],note:['Pengumuman: hunt 18–21 Desember, penukaran hingga 25 Desember 04:59 (waktu server). Zona UTC belum dipastikan; countdown dinonaktifkan.','Announcement: hunt Dec 18–21, exchange through Dec 25 at 04:59 server time. UTC offset unconfirmed; countdown disabled.'],rewards:['Resonance Crystal','Zenny']}
+]
+const resourceKinds:Record<string,'currency'|'material'|'item'>={'Standard Contract':'item','Featured Contract':'item','Rutacoin':'currency','Resonance Crystal':'material','Zenny':'currency'}
+const idOf=(name:string)=>'bulletin:reward:'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')
+const observed='2026-12-21T00:00:00Z'
+export function publicEventBulletin(L:Lang):Catalog{
+ const sources=[
+ {id:'bulletin:guide',title:'GameWith · Events: Rewards and End Dates',url:'https://gamewith.ai/monster-hunter-outlanders/en/articles/event-list',observed_at:observed,patch:'2026-12-18'},
+ {id:'bulletin:season',title:'Monster Hunter Outlanders · S1 PV',url:'https://www.youtube.com/watch?v=a5AlDtzseWc',observed_at:observed,patch:'2026-12-18'},
+ {id:'bulletin:radiant',title:'Monster Hunter Outlanders · Radiant Hunt notice',url:'https://www.youtube.com/watch?v=Z-ObmL7BJqc',observed_at:observed,patch:'2026-12-17'}].map(s=>({...s,region:null,redistribution_status:'unknown',verification_status:'unverified'}))
+ const entities=[...rows.map(r=>({id:'bulletin:event:'+r.id,kind:'event',original_name:r.name,aliases:[],description:L(...r.description),source_id:'bulletin:'+r.source,verification_status:'unverified'})),...Object.entries(resourceKinds).map(([name,kind])=>({id:idOf(name),kind,original_name:name,aliases:[],description:null,source_id:['Resonance Crystal','Zenny'].includes(name)?'bulletin:radiant':'bulletin:guide',verification_status:'unverified'}))]
+ // Explicit listed reward counts are source candidates, not guaranteed player claims; otherwise unknown.
+ const event_schedules=rows.map(r=>({id:'bulletin:schedule:'+r.id,event_id:'bulletin:event:'+r.id,type:r.type,region:null,starts_at:r.start,ends_at:r.end,source_id:'bulletin:'+r.source,verification_status:'unverified',notes:r.note?L(...r.note):'',rewards:(r.rewards??[]).map(name=>({resource_id:idOf(name),quantity:r.rewardAmounts?.[name]??null})),currency_deadlines:[]}))
+ return catalogSchema.parse({catalog_schema_version:3,dataset_version:'Public reference · 2026-12-21',sources,entities,relations:[],upgrade_templates:[],event_schedules})
+}
+export function hasEventSchedules(catalog:Catalog|null|undefined):boolean{return catalog?.catalog_schema_version===3&&catalog.event_schedules.length>0}

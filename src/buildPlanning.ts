@@ -22,3 +22,14 @@ export function selectableEntries(catalog:Catalog|null|undefined,kind:OwnedKind|
  const names=new Set(skills.map(s=>skillNameKey(s.name))),refs=new Set(skills.map(s=>s.catalog_ref?.id))
  return catalog.entities.filter(e=>e.kind===kind&&e.original_name.trim().length<=100&&e.original_name.trim()&&!blocked(e.verification_status)&&!blocked(sources.get(e.source_id)?.verification_status)&&!names.has(skillNameKey(e.original_name))&&!refs.has(e.id)).sort((a,b)=>a.original_name.localeCompare(b.original_name)||a.id.localeCompare(b.id))
 }
+
+export function compareSkillRows(a:readonly BuildSkill[],b:readonly BuildSkill[]){
+ // Only identical catalog identities or two explicit manual names align.
+ // A linked skill and a manually named skill must not be treated as equivalent.
+ const key=(s:BuildSkill)=>s.catalog_ref?'catalog:'+s.catalog_ref.id:'manual:'+skillNameKey(s.name)
+ const left=new Map(a.map(s=>[key(s),s])),right=new Map(b.map(s=>[key(s),s]))
+ return [...new Set([...left.keys(),...right.keys()])].map(id=>{
+  const first=left.get(id),second=right.get(id)
+  return {id,name:first?.name??second!.name,first,second,linked:id.startsWith('catalog:')}
+ }).sort((x,y)=>x.name.localeCompare(y.name)||x.id.localeCompare(y.id))
+}

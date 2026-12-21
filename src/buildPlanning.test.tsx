@@ -3,7 +3,7 @@ import {test,expect} from 'vitest'
 import {MemoryRouter} from 'react-router-dom'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {buildSchema,blankHunter,type Build,type BuildSkill} from './hunter'
-import {basicLoadoutSlots,skillState,skillSummary,selectableEntries} from './buildPlanning'
+import {basicLoadoutSlots,skillState,skillSummary,selectableEntries,compareSkillRows} from './buildPlanning'
 import {describeBuild} from './collectionPresentation'
 import {globalSearch} from './globalSearch'
 import {BuildScreen} from './HunterScreens'
@@ -87,4 +87,16 @@ test('build search links target a single personal build, including its manual sk
   const html=renderToStaticMarkup(<MemoryRouter initialEntries={['/hunter/builds?build='+b.id]}><BuildScreen state={snapshot.hunter} L={L}/></MemoryRouter>)
   expect(html).toContain('Test loadout');expect(html).not.toContain('Another build');expect(html).toContain('Lihat semua build')
  }finally{await db.delete()}
+})
+
+test('comparison matches stable catalog identity and manual names only, without treating missing skills as zero',()=>{
+ const ref={id:'skill:one',dataset_version:'test'}
+ const a=[{...skill('Old label',1,2),catalog_ref:ref},skill('Other skill',null,2),skill('Same label',0,1)]
+ const b=[{...skill('New label',2,2),catalog_ref:{...ref,dataset_version:'test2'}},skill('OTHER SKILL',0,1),{...skill('Same label',1,1),catalog_ref:{id:'skill:two',dataset_version:'test2'}}]
+ const rows=compareSkillRows(a,b)
+ expect(rows).toHaveLength(4)
+ expect(rows.find(r=>r.id==='catalog:skill:one')).toMatchObject({first:{name:'Old label',current_level:1},second:{name:'New label',current_level:2}})
+ expect(rows.find(r=>r.id==='manual:other skill')).toMatchObject({first:{current_level:null},second:{current_level:0}})
+ expect(rows.find(r=>r.id==='manual:same label')?.second).toBeUndefined()
+ expect(rows.find(r=>r.id==='catalog:skill:two')?.first).toBeUndefined()
 })

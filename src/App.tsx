@@ -76,7 +76,7 @@ function Shell({prefs,profiles,snapshot}:{prefs:Preferences;profiles:Profile[];s
     <header className="app-header">
      <div className="topbar">
       <Brand mobile/><CurrentLocation pathname={loc.pathname} L={L}/>
-      <button type="button" className="topbar-search" aria-label={L('Cari di MHO Companion','Search MHO Companion')} onClick={()=>setSearchOpen(true)}><span className="search-symbol" aria-hidden="true"/><span className="topbar-search-label">{L('Cari','Search')}</span><kbd>Ctrl K</kbd></button>
+      <button type="button" className="topbar-search" aria-label={L('Cari di MHO Companion','Search MHO Companion')} onClick={()=>setSearchOpen(true)}><span className="search-symbol" aria-hidden="true"/><span className="topbar-search-label">{L('Cari monster, material, atau alat…','Search monsters, materials, or tools…')}</span><kbd>Ctrl K</kbd></button>
       <div className="profile-switch"><span className="local-dot" aria-hidden="true"/><span>{L('Lokal','Local')}</span>{profiles.length>0?<select aria-label={L('Profil aktif','Active profile')} disabled={op.busy} value={prefs.active_profile_id??''} onChange={e=>{if(e.target.value)void op.run(()=>db.selectProfile(e.target.value))}}><option value="" disabled>{L('Pilih profil','Select profile')}</option>{profiles.map(p=><option key={p.id} value={p.id}>{p.nickname}</option>)}</select>:<Link className="guest-profile-link" to="/hunter/account">{L('Buat profil','Create profile')}</Link>}</div>
      </div>
      <ModuleNavigation pathname={loc.pathname} L={L} mobile/>

@@ -212,7 +212,116 @@ addGear('Radiant Legiana Vambraces VI','Arms',['Scale','Claw','Webbing','Plate']
 addGear('Radiant Legiana Coil VI','Waist',['Scale','Hide'],armor,false)
 addGear('Radiant Legiana Greaves VI','Legs',['Scale','Claw','Tail Webbing'],armor,false)
 
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.1',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Batch 2: individual recipe sources, including transitions between names.
+// Only numerical ingredients published in the reference are recorded.
+type Ingredient=readonly [string,number]
+type StepRow=readonly [number,readonly Ingredient[],string?]
+const jade=(grade:string,n:number):Ingredient=>["Hunter's Jade "+grade,n]
+const crystal=(n:number):Ingredient=>['Radiant Crystal',n]
+const run=(from:number,to:number,fn:(r:number)=>readonly Ingredient[]):StepRow[]=>Array.from({length:to-from+1},(_,i)=>[from+i,fn(from+i)])
+for(const [i,grade] of ['I','II','III','IV'].entries()){
+ const src=source('jade-'+grade.toLowerCase(),'GameWith — Hunter’s Jade '+grade,'items/hunters-jade-'+(i+1))
+ rewards(farming('Free Hunt: Difficulty '+grade,src),["Hunter's Jade "+grade],src,'possible task reward')
+}
+const radDiablosSrc=source('radiant-diablos-drops','GameWith — Radiant Diablos rewards','monsters/radiant-diablos')
+const radBlackSrc=source('radiant-black-diablos-drops','GameWith — Radiant Black Diablos rewards','monsters/radiant-black-diablos')
+const radPinkSrc=source('radiant-pink-rathian-drops','GameWith — Radiant Pink Rathian rewards','monsters/radiant-pink-rathian')
+const radAnjaSrc=source('radiant-anjanath-drops','GameWith — Radiant Anjanath rewards','monsters/radiant-anjanath')
+const recordDrops=(monsterName:string,src:string,parts:readonly string[],grade:string,rank:string)=>{
+ for(const part of parts){
+  const m=mat(part+' '+grade,src,'Reported ★'+rank+' reward; inspect source for carve, capture or part-break method. Quantity varies.')
+  relate(referenceId('monster',monsterName),m,'possible material source',src)
+ }
+}
+for(const grade of ['V','VI']){
+ recordDrops('Radiant Diablos',radDiablosSrc,['Radiant Diablos Shell','Radiant Diablos Fang','Radiant Twisted Horn','Radiant Diablos Ridge','Radiant Diablos Marrow','Radiant Diablos Tailcase'],grade,grade==='V'?'13–15':'16')
+ recordDrops('Radiant Pink Rathian',radPinkSrc,['Radiant Pink Rathian Scale+','Radiant Pink Rathian Carapace','Radiant Rathian Shell','Radiant Rathian Plate','Radiant Rathian Webbing','Radiant Rathian Spike'],grade,grade==='V'?'14–15':'16')
+}
+recordDrops('Radiant Black Diablos',radBlackSrc,['Radiant Black Diablos Carapace','Radiant Black Diablos Spiral Horn+','Radiant Black Diablos Ridge+','Radiant Diablos Fang','Radiant Diablos Marrow','Radiant Diablos Tailcase'],'VI','16')
+for(const [grade,rank] of [['II','5–9'],['III','10–11'],['IV','12–13'],['V','14–15'],['VI','16']])
+ recordDrops('Radiant Anjanath',radAnjaSrc,['Scale','Pelt','Nosebone','Fang','Tail','Plate'].map(p=>'Radiant Anjanath '+p),grade,rank)
+function recipe(name:string,src:string,rows:readonly StepRow[],opts:{weaponType?:WikiGear['weapon_type'];attribute?:WikiGear['attribute'];slot?:WikiGear['slot'];set?:string;effect?:string;skills?:readonly [string,number,number][];aliases?:string[];monster?:string;description?:string}){
+ const initial=rows[0][0],max=rows[rows.length-1][0],type=opts.slot?'armor':'weapon'
+ const id=entry(type==='armor'?'equipment':'weapon',name,src,opts.description??('Rarity '+initial+' → '+max+'. Candidate ingredient quantities; Zenny not yet documented.'),opts.aliases??[name.replace(/ VI$/,''),...(!opts.slot?[opts.weaponType!,opts.attribute!]:[])])
+ const stages=rows.map(([rarity,ingredients,stageSrc])=>{
+  const costs:WikiGear['stages'][number]['costs']=ingredients.map(([n,quantity])=>{
+   const material=mat(n,stageSrc??src)
+   relate(id,material,'requires material',stageSrc??src)
+   return {name:n,quantity,kind:'material',sources:[]}
+  })
+  costs.push({name:'Zenny',quantity:null,kind:'currency',sources:[]})
+  return {label:rarity===initial?'Craft R'+rarity:'R'+(rarity-1)+' → R'+rarity,rarity,type:rarity===initial?'craft' as const:'upgrade' as const,costs,complete:false}
+ })
+ if(opts.monster)relate(referenceId('monster',opts.monster),id,'equipment family',src)
+ for(const [skill] of opts.skills??[])relate(id,referenceId('skill',skill),'armor skill',src)
+ if(opts.effect)relate(id,referenceId('skill',"Pink Rathian's Rampage"),'two-piece set effect',src)
+ gear.push({id,name,type,weapon_type:opts.weaponType??null,attribute:opts.attribute??null,slot:opts.slot??null,set:opts.set??null,initial_rarity:initial,max_rarity:max,stages,skills:opts.skills?rows.map(([rarity])=>({rarity,skills:opts.skills!.map(([name,level,max])=>({name,level,max}))})):[],set_effect:opts.effect??null,source:sources.find(s=>s.id===src)!.url!,patch:null,verification:'candidate'})
+}
+function radiantFour(parts:readonly string[]):StepRow[]{
+ return run(11,14,r=>[jade(r<=12?'V':'VI',4),...parts.map((p):Ingredient=>[p+' '+(r===14?'VI':'V'),4]),...(r>11?[crystal([12,15,20][r-12])]:[])])
+}
+for(const [name,path,weaponType] of [
+ ['Radiant Frost Blaze VI','radiant-frost-blaze','Great Sword'],
+ ['Radiant Stealer VI','radiant-stealer','Long Sword'],
+ ['Radiant Freeze Chain VI','radiant-freeze-chain','Dual Blades'],
+ ['Radiant Legiana Halberd VI','radiant-legiana-halberd','Lance'],
+ ['Radiant Snowfletcher VI','radiant-snowfletcher','Bow'],
+ ['Radiant Gigafrost VI','radiant-gigafrost','Charge Blade']
+] as const){
+ const src=source('weapon-'+path,'GameWith — '+name,'weapons/'+path)
+ recipe(name,src,radiantFour(['Radiant Legiana Hide','Radiant Legiana Claw']),{weaponType,attribute:'Ice',monster:'Radiant Legiana'})
+}
+const radiantDual=source('weapon-radiant-dual-threat','GameWith — Radiant Dual Threat','weapons/radiant-dual-threat')
+recipe('Radiant Dual Threat VI',radiantDual,radiantFour(['Radiant Diablos Shell','Radiant Diablos Fang']),{weaponType:'Heavy Bowgun',attribute:'Water',monster:'Radiant Diablos'})
+for(const [name,path,weaponType] of [
+ ['Radiant Griffon Blazooka VI','radiant-griffon-blazooka','Heavy Bowgun'],
+ ['Radiant Diablos Tyrannis VI','radiant-diablos-tyrannis','Charge Blade'],
+ ['Radiant Cera Coilbender VI','radiant-cera-coilbender','Bow']
+] as const){
+ const src=source('weapon-'+path,'GameWith — '+name,'weapons/'+path)
+ recipe(name,src,[[14,[jade('VI',4),['Radiant Black Diablos Carapace VI',4],['Radiant Diablos Fang VI',4],crystal(20)]]],{weaponType,attribute:'Dragon',monster:'Radiant Black Diablos'})
+}
+const shatterEarly=source('weapon-shattercryst-early','GameWith — Shattercryst R8–9','weapons/shattercryst')
+const shatterPlus=source('weapon-shattercryst-plus','GameWith — Shattercryst+ R10–14','weapons/shattercryst-plus')
+function evolvedRows(parts:readonly string[],start:number):StepRow[]{
+ return run(start,14,r=>{
+  const grade=r<=9?'III':r<=11?'IV':r<=13?'V':'VI',j=r===8?'III':r<=10?'IV':r<=12?'V':'VI',n=r<=10?3:4
+  return [jade(j,r<=10?2:4),...parts.map((p):Ingredient=>[p+' '+grade,n]),...(r>=12?[crystal([12,15,20][r-12])]:[])]
+ })
+}
+recipe('Shattercryst+ VI',shatterPlus,evolvedRows(['Legiana Hide','Legiana Claw'],8).map(([r,c])=>[r,c,r<10?shatterEarly:shatterPlus]),{weaponType:'Heavy Bowgun',attribute:'Ice',monster:'Legiana',aliases:['Shattercryst','Shattercryst III','Shattercryst+','Heavy Bowgun','Ice'],description:'One continuous family: Shattercryst at R8–9, Shattercryst+ at R10–14. Zenny unknown.'})
+relate(referenceId('monster','Legiana'),referenceId('weapon','Shattercryst+ VI'),'early craft source',shatterEarly)
+const hammerEarly=source('weapon-radiant-blazing-hammer','GameWith — Radiant Blazing Hammer R5–7','weapons/radiant-blazing-hammer')
+const hammerLate=source('weapon-radiant-anja-striker','GameWith — Radiant Anja Striker R8–14','weapons/radiant-anja-striker')
+const hammerParts=['Radiant Anjanath Pelt','Radiant Anjanath Fang']
+const hammerRows:StepRow[]=[...run(5,7,r=>[jade(r===7?'III':'II',r===7?2:1),...hammerParts.map((p):Ingredient=>[p+' II',r===7?3:2])]).map(([r,c]):StepRow=>[r,c,hammerEarly]),...evolvedRows(hammerParts,8)]
+recipe('Radiant Anja Striker VI',hammerLate,hammerRows,{weaponType:'Hammer',attribute:'Fire',monster:'Radiant Anjanath',aliases:['Radiant Blazing Hammer','Radiant Anja Striker','Hammer','Fire'],description:'Continuous R5–14 recipe: Radiant Blazing Hammer R5–7 evolves into Radiant Anja Striker R8–14. Zenny unknown.'})
+relate(referenceId('monster','Radiant Anjanath'),referenceId('weapon','Radiant Anja Striker VI'),'early craft source',hammerEarly)
+const guildWater=source('weapon-guild-crimson-crest-hbg-water','GameWith — Guild Crimson Crest Heavy Bowgun (Water)','weapons/guild-crimson-crest-heavy-bowgun-water')
+recipe('Guild Crimson Crest Heavy Bowgun (Water) VI',guildWater,run(1,14,r=>{
+ const grade=r<=4?'I':r<=6?'II':r<=8?'III':r<=10?'IV':r<=12?'V':'VI'
+ return [jade(grade,r<=6?1:r<=10?2:4),['Iron Ore',r<=4?1:r<=6?2:r<=10?3:4],...(r>=12?[crystal([12,15,20][r-12])]:[])]
+}),{weaponType:'Heavy Bowgun',attribute:'Water'})
+const pinkArmor=source('armor-radiant-pink-rathian','GameWith — Radiant Pink Rathian armor','armor/radiant-pink-rathian')
+for(const [name,max] of [['Unshaken Resolve',3],['Critical Element',3],['Grace Under Pressure',3],['Recovery Booster',3],['Poison Resistance',3],['Capacity Boost',7]] as const){
+ const src=source('skill-'+slug(name),'GameWith — '+name,'skills/'+slug(name))
+ entry('skill',name,src,'Reported armor skill maximum: '+max+'.')
+}
+entry('skill',"Pink Rathian's Rampage",pinkArmor,'Two matching armor parts: Radiant Frenzy +1. Confirm in game.')
+const pinkEffect="Pink Rathian's Rampage (+1 Radiant Frenzy at 2 pieces; not included in base totals)"
+const pinkPieces:readonly {name:string;slot:NonNullable<WikiGear['slot']>;parts:readonly string[];skills:readonly [string,number,number][]}[]=[
+ {name:'Helm',slot:'Head',parts:['Radiant Pink Rathian Scale+','Radiant Pink Rathian Carapace','Radiant Rathian Plate'],skills:[['Unshaken Resolve',1,3],['Critical Element',2,3],['Grace Under Pressure',1,3]]},
+ {name:'Mail',slot:'Chest',parts:['Radiant Pink Rathian Scale+','Radiant Rathian Shell'],skills:[['Unshaken Resolve',2,3],['Grace Under Pressure',1,3],['Critical Element',1,3]]},
+ {name:'Braces',slot:'Arms',parts:['Radiant Pink Rathian Scale+','Radiant Rathian Webbing'],skills:[['Insight',2,7],['Unshaken Resolve',1,3],['Grace Under Pressure',1,3]]},
+ {name:'Coil',slot:'Waist',parts:['Radiant Rathian Shell','Radiant Rathian Spike'],skills:[['Recovery Booster',1,3],['Poison Resistance',2,3]]},
+ {name:'Greaves',slot:'Legs',parts:['Radiant Rathian Shell'],skills:[['Recovery Booster',1,3],['Capacity Boost',3,7]]}
+]
+for(const p of pinkPieces){
+ const name='Radiant Rath Heart '+p.name+' VI'
+ recipe(name,pinkArmor,run(12,14,r=>[jade(r===12?'V':'VI',4),...p.parts.map((part):Ingredient=>[part+' '+(r===14?'VI':'V'),4])]),{slot:p.slot,set:'Radiant Pink Rathian',effect:pinkEffect,skills:p.skills,monster:'Radiant Pink Rathian',aliases:[name.replace(/ VI$/,' V'),name.replace(/ VI$/,''),'Radiant Pink Rathian']})
+}
+
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.2',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 export const referenceGear:readonly WikiGear[]=gear.map(g=>({...g,stages:g.stages.map(s=>({...s,costs:s.costs.map(c=>({...c,sources:acquisitionRows(referenceCatalog,referenceId(c.kind,c.name)).map(a=>a.entry.original_name)}))}))}))
 export function withReferenceGear(data:WikiDataset):WikiDataset{
  const norm=(s:string)=>s.trim().toLowerCase().replace(/ (?:iii|iv|v|vi)$/,'')

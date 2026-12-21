@@ -27,6 +27,7 @@ export function ModuleNavigation({pathname,L,mobile=false}:{pathname:string;L:La
  const parent=tabs.find(t=>t.group===group)!
  return <nav ref={ref} className={mobile?'context-nav-mobile':'context-nav-desktop'} aria-label={L('Modul ','Modules: ')+parent.label}>
   {!mobile&&<span className="context-nav-heading">{parent.label}</span>}
+  {(group==='database'||group==='planner')&&<Link to="/database/wiki" className={'context-link '+(pathname.startsWith('/database/wiki')?'active':'')} aria-current={pathname.startsWith('/database/wiki')?'page':undefined}>{!mobile&&<img src="/art/archive-cover.webp" alt="" width={29} height={29} loading="lazy"/>}<span>{L('Wiki & Kalkulator','Wiki & Calculators')}</span></Link>}
   {list.map(m=><Link key={m.id} to={m.path} data-group={m.group} aria-current={pathname===m.path?'page':undefined} className={'context-link '+(pathname===m.path?'active':'')}>
    {!mobile&&<img src={'/art/'+m.art+'.webp'} alt="" width={29} height={29} loading="lazy"/>}<span>{L(m.label,m.en)}</span>{!mobile&&pathname===m.path&&<span className="context-current" aria-hidden="true"/>}
   </Link>)}
@@ -34,6 +35,7 @@ export function ModuleNavigation({pathname,L,mobile=false}:{pathname:string;L:La
 }
 export function CurrentLocation({pathname,L}:{pathname:string;L:Lang}){
  const group=groupFor(pathname),parent=tabs.find(t=>t.group===group)!,module=modules.find(m=>m.path===pathname)
+ if(pathname.startsWith('/database/wiki'))return <nav className="route-context" aria-label={L('Lokasi halaman','Page location')}><Link to="/database">Database</Link><span aria-hidden="true">/</span><span aria-current="page">Wiki</span></nav>
  const nested=module&&parent.path!==pathname
  return <nav className="route-context" aria-label={L('Lokasi halaman','Page location')}>
   {nested?<><Link to={parent.path}>{parent.label}</Link><span aria-hidden="true">/</span><span aria-current="page">{L(module.label,module.en)}</span></>:<span aria-current="page">{module?L(module.label,module.en):parent.label}</span>}

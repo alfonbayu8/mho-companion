@@ -49,15 +49,16 @@ test('guest search resolves reference entries with explicit source routing',()=>
  expect(r?.title).toBe('Radiant Shattercryst+ VI')
 })
 
-test('all eight weapon types are represented and each family has a continuous rarity path',()=>{
+test('all eight weapon types and 49 armor sets are represented; gaps remain explicitly incomplete',()=>{
  const weapons=referenceGear.filter(g=>g.type==='weapon')
  expect(new Set(weapons.map(g=>g.weapon_type)).size).toBe(8)
- expect(referenceGear).toHaveLength(24)
- expect(wikiDatasetSchema.parse(withReferenceGear(emptyWiki())).gear).toHaveLength(24)
+ expect(referenceGear).toHaveLength(332)
+ expect(wikiDatasetSchema.parse(withReferenceGear(emptyWiki())).gear).toHaveLength(332)
  for(const g of referenceGear){
-  expect(g.stages.map(s=>s.rarity)).toEqual(Array.from({length:g.max_rarity-g.initial_rarity+1},(_,i)=>i+g.initial_rarity))
+  const missing=Array.from({length:g.max_rarity-g.initial_rarity+1},(_,i)=>i+g.initial_rarity).filter(r=>!g.stages.some(s=>s.rarity===r))
+  if(missing.length){const p=gearPlan(g,0,g.max_rarity);for(const r of missing)expect(p.steps[r-g.initial_rarity]).toMatchObject({complete:false,costs:[]});expect(planComplete(p)).toBe(false)}
   expect(g.stages.filter(s=>s.type==='craft')).toHaveLength(1)
-  for(const s of g.stages)for(const c of s.costs)expect(referenceCatalog.entities.some(e=>e.id===referenceId(c.kind,c.name))).toBe(true)
+  for(const s of g.stages)for(const c of s.costs)expect(referenceCatalog.entities.find(e=>e.id===referenceId(c.kind,c.name))?.original_name).toBe(c.name)
  }
 })
 test('R1 starter, name-changing R8 and R5 gear, and direct R14 craft count only selected stages',()=>{
@@ -77,7 +78,38 @@ test('five Rath Heart pieces begin at R12, report exact ingredient totals and ca
  const mixed=armorSkills(pieces.map(g=>({g,rarity:14})))
  expect(mixed.skills.find(s=>s.name==='Unshaken Resolve')).toMatchObject({level:4,max:3,effective:3})
  expect(mixed.skills.find(s=>s.name==='Capacity Boost')).toMatchObject({level:3,max:7,effective:3})
- expect(mixed.sets).toEqual([['Radiant Pink Rathian',{count:5,effect:expect.stringContaining('Radiant Frenzy')} ]])
+ expect(mixed.sets).toEqual([['Radiant Pink Rathian',{count:5,pieces:2,effect:expect.stringContaining('Radiant Frenzy')} ]])
  expect(armorSkills([{g:pieces[0],rarity:12}]).sets).toEqual([])
  expect(acquisitionRows(referenceCatalog,referenceId('material','Radiant Diablos Fang VI')).map(r=>r.entry.original_name)).toEqual(expect.arrayContaining(['Radiant Diablos','Radiant Black Diablos']))
+})
+
+test('batch 3 includes all 49 indexed sets with exactly five slots and preserves candidate provenance',()=>{
+ const armor=referenceGear.filter(g=>g.type==='armor'),weapons=referenceGear.filter(g=>g.type==='weapon')
+ expect(armor).toHaveLength(245);expect(weapons).toHaveLength(87)
+ const sets=new Set(armor.map(g=>g.set));expect(sets.size).toBe(49)
+ for(const set of sets)expect(new Set(armor.filter(g=>g.set===set).map(g=>g.slot)).size).toBe(5)
+ expect(referenceGear.every(g=>g.verification==='candidate')).toBe(true)
+ expect(referenceGear.reduce((s,g)=>s+g.stages.length,0)).toBe(3108)
+ expect(armor.reduce((s,g)=>s+g.skills.length,0)).toBe(2205)
+})
+test('armor unlocks new skills at actual rarity and candidate three-piece effects never activate at two',()=>{
+ const head=referenceGear.find(g=>g.name==="Hunter's Headgear VI")!
+ expect(armorSkills([{g:head,rarity:2}]).skills.map(s=>s.name)).toEqual(['Insight'])
+ expect(armorSkills([{g:head,rarity:14}]).skills.map(s=>s.name)).toEqual(['Insight','Geo Expert','Health Recovery'])
+ const parts=referenceGear.filter(g=>g.set==='Radiant Diablos')
+ expect(armorSkills(parts.slice(0,2).map(g=>({g,rarity:14}))).sets).toEqual([])
+ expect(armorSkills(parts.slice(0,3).map(g=>({g,rarity:14}))).sets).toEqual([['Radiant Diablos',{count:3,pieces:3,effect:expect.stringContaining('Battle Spirit +1')}]])
+ expect(armorSkills([{g:parts[0],rarity:14},{g:{...parts[1],set_effect_pieces:2},rarity:14},{g:parts[2],rarity:14}]).sets).toEqual([])
+ const guild=referenceGear.find(g=>g.name==='Guild Helm')!
+ expect(armorSkills([{g:guild,rarity:11}]).incomplete).toBe(true)
+})
+test('direct R14 armor material totals and renamed weapon path do not double-charge craft',()=>{
+ const black=referenceGear.filter(g=>g.set==='Radiant Black Diablos')
+ expect(Object.fromEntries(aggregate(black.map(g=>gearPlan(g,0,14))).map(c=>[c.name,c.quantity]))).toMatchObject({"Hunter's Jade VI":20,'Radiant Black Diablos Carapace VI':12,'Radiant Diablos Fang VI':12,Zenny:null})
+ const w=referenceGear.find(g=>g.name==='Radiant Flammenkanone VI')!
+ expect(w.initial_rarity).toBe(5);expect(w.stages.filter(s=>s.type==='craft')).toHaveLength(1)
+ expect(gearPlan(w,7,14).steps).toHaveLength(7)
+ expect(gearPlan(w,7,14).steps[0].label).toBe('R7 → R8')
+ const gap=referenceGear.find(g=>g.name==='Radiant Jagras Cannon VI')!
+ expect(gearPlan(gap,9,10).steps[0]).toMatchObject({complete:false,costs:[]})
 })

@@ -6,6 +6,7 @@ import {catalogDiff,sameCatalog} from './catalogUpdate'
 import {collectionCatalogRows} from './collectionCatalog'
 import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, ownedKinds } from './hunter'
 import {wikiDatasetSchema,type WikiDataset} from './wikiDataset'
+import {makeWikiBundle,sameVisage,type WikiPhoto} from './wikiMedia'
 import type {Plan} from './wikiEngine'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
 
@@ -116,7 +117,8 @@ export class AvenorDB extends Dexie {
   catalog!:Table<CatalogHistoryRow,string>
   hunter!:Table<Hunter,string>
   activity!:Table<Activity,string>
-  wikiCatalog!:Table<{id:'active';data:WikiDataset},string>
+  wikiCatalog!:Table<{id:'active';data:WikiDataset;revision?:string},string>
+  wikiMedia!:Table<WikiPhoto,string>
 
   constructor(dbName='avenor-personal'){
     super(dbName)
@@ -131,6 +133,7 @@ export class AvenorDB extends Dexie {
     this.version(3).stores({hunter:'profile_id'})
     this.version(4).stores({activity:'profile_id'})
     this.version(5).stores({wikiCatalog:'id'})
+    this.version(6).stores({wikiMedia:'visage_id'})
   }
   async createProfile(nickname:string){
     const date=now(), p=profileSchema.parse({id:uuid(),nickname,created_at:date,updated_at:date,next_sequence:1})
@@ -268,12 +271,26 @@ export class AvenorDB extends Dexie {
       return target
     })
   }
-  async installWiki(data:WikiDataset,expected:WikiDataset|null){
-    const next=wikiDatasetSchema.parse(data)
-    return this.transaction('rw',this.wikiCatalog,async()=>{
-      const current=(await this.wikiCatalog.get('active'))?.data??null
-      if(JSON.stringify(current)!==JSON.stringify(expected))throw Error('STALE_WIKI')
-      await this.wikiCatalog.put({id:'active',data:next})
+  async exportWiki(){
+    return this.transaction('r',[this.wikiCatalog,this.wikiMedia],async()=>{
+      const current=await this.wikiCatalog.get('active')
+      return current?makeWikiBundle(current.data,await this.wikiMedia.toArray()):null
+    })
+  }
+  async installWiki(data:WikiDataset,expected:WikiDataset|null,photos:WikiPhoto[]|null=null,expectedRevision?:string|null){
+    const next=wikiDatasetSchema.parse(data),bundle=photos===null?null:makeWikiBundle(next,photos)
+    return this.transaction('rw',[this.wikiCatalog,this.wikiMedia],async()=>{
+      const row=await this.wikiCatalog.get('active'),current=row?.data??null
+      if(JSON.stringify(current)!==JSON.stringify(expected)||expectedRevision!==undefined&&(row?.revision??null)!==expectedRevision)throw Error('STALE_WIKI')
+      if(bundle){
+        await this.wikiMedia.clear()
+        if(bundle.photos.length)await this.wikiMedia.bulkAdd(bundle.photos)
+      }else{
+        const oldBy=new Map((current?.visages??[]).map(v=>[v.id,v])),newBy=new Map(next.visages.map(v=>[v.id,v]))
+        const ids=(await this.wikiMedia.toCollection().primaryKeys()).filter(id=>!sameVisage(oldBy.get(id),newBy.get(id)))
+        if(ids.length)await this.wikiMedia.bulkDelete(ids)
+      }
+      await this.wikiCatalog.put({id:'active',data:next,revision:uuid()})
     })
   }
   async saveWikiPlans(pid:string,plans:readonly Plan[]){

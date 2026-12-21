@@ -12,11 +12,12 @@ const frequencyLabel=(f:string,L:Lang)=>f==='daily'?L('Harian','Daily'):f==='wee
 
 export function HuntChecklist({snapshot,model,L}:Props&{snapshot:DashboardSnapshot}){
  const op=useBusy(),[notice,setNotice]=useState('')
- return <section className="focus-check hunt-checklist">
-   <div className="focus-check-heading"><img className="art" src="/art/journal.webp" alt="" loading="lazy"/><div><h3>Daily & Weekly</h3><small>{L('Checklist periode berjalan','Current-period checklist')}</small></div><Link className="field-link" to="/planner/tasks">{L('Kelola','Manage')} →</Link></div>
-   <div className="check-number"><strong>{model.completed}</strong><span> / {model.tasks}</span></div>
+ return <section className="focus-check hunt-checklist atlas-column">
+   <div className="atlas-section-heading"><h2>{L('Agenda hari ini','Today’s agenda')}</h2><Link className="field-link" to="/planner/tasks">{L('Kelola','Manage')} →</Link></div>
+   <div className="check-number"><strong>{model.completed}/{model.tasks}</strong> {L('selesai','complete')}</div>
    {model.tasks>0?<progress value={model.completed} max={model.tasks} aria-label={L('Checklist selesai','Completed checklists')}/>:<Link to="/planner/tasks" className="button">{L('Siapkan checklist','Set up checklist')}</Link>}
-   {model.pendingTasks.length>0?<ul className="hunt-mini-list">{model.pendingTasks.slice(0,3).map(({task,period})=><li key={task.id}>
+   {model.completedTasks.length>0&&<ul className="hunt-mini-list atlas-completed">{model.completedTasks.slice(0,3).map(task=><li key={task.id}><div className="hunt-mini-copy"><strong>{task.name}</strong><small>{frequencyLabel(task.frequency,L)} · {L('Selesai','Complete')}</small></div></li>)}</ul>}
+   {model.pendingTasks.length>0?<ul className="hunt-mini-list">{model.pendingTasks.slice(0,6).map(({task,period})=><li key={task.id}>
     <div className="hunt-mini-copy"><strong>{task.name}</strong><small>{frequencyLabel(task.frequency,L)} · {period==='once'?L('Tanpa reset','No reset'):period}</small></div>
     <button type="button" className="hunt-complete" disabled={op.busy} aria-label={L('Tandai selesai: ','Mark complete: ')+task.name} onClick={()=>{setNotice('');void op.run(async()=>{
       const now=new Date()
@@ -26,7 +27,7 @@ export function HuntChecklist({snapshot,model,L}:Props&{snapshot:DashboardSnapsh
       setNotice(L('Tugas selesai. Undo tersedia di Daily & Weekly.','Task completed. Undo is available in Daily & Weekly.'))
     })}}>✓ <span>{L('Selesai','Done')}</span></button>
    </li>)}</ul>:model.tasks>0?<p className="positive">{L('Semua tugas periode ini selesai.','All current-period tasks are complete.')}</p>:null}
-   {model.pendingTasks.length>3&&<Link className="field-link" to="/planner/tasks">{model.pendingTasks.length-3} {L('tugas lain','more tasks')} →</Link>}
+   {model.pendingTasks.length>6&&<Link className="field-link" to="/planner/tasks">{model.pendingTasks.length-6} {L('tugas lain','more tasks')} →</Link>}
    {notice&&<small role="status">{notice}</small>}{op.error&&<LocalError L={L}>{L('Checklist belum tersimpan. Periksa perubahan terbaru dan coba lagi.','Checklist not saved. Check the latest changes and retry.')}</LocalError>}
  </section>
 }

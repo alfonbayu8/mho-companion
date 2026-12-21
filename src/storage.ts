@@ -5,6 +5,8 @@ import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
 import {catalogDiff,sameCatalog} from './catalogUpdate'
 import {collectionCatalogRows} from './collectionCatalog'
 import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, ownedKinds } from './hunter'
+import {wikiDatasetSchema,type WikiDataset} from './wikiDataset'
+import type {Plan} from './wikiEngine'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
 
 const id=z.string().uuid()
@@ -114,6 +116,7 @@ export class AvenorDB extends Dexie {
   catalog!:Table<CatalogHistoryRow,string>
   hunter!:Table<Hunter,string>
   activity!:Table<Activity,string>
+  wikiCatalog!:Table<{id:'active';data:WikiDataset},string>
 
   constructor(dbName='avenor-personal'){
     super(dbName)
@@ -127,6 +130,7 @@ export class AvenorDB extends Dexie {
     this.version(2).stores({targets:'id,profile_id',catalog:'id'})
     this.version(3).stores({hunter:'profile_id'})
     this.version(4).stores({activity:'profile_id'})
+    this.version(5).stores({wikiCatalog:'id'})
   }
   async createProfile(nickname:string){
     const date=now(), p=profileSchema.parse({id:uuid(),nickname,created_at:date,updated_at:date,next_sequence:1})
@@ -262,6 +266,41 @@ export class AvenorDB extends Dexie {
       const target=targetSchema.parse({...data,id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now()})
       await this.targets.put(target)
       return target
+    })
+  }
+  async installWiki(data:WikiDataset,expected:WikiDataset|null){
+    const next=wikiDatasetSchema.parse(data)
+    return this.transaction('rw',this.wikiCatalog,async()=>{
+      const current=(await this.wikiCatalog.get('active'))?.data??null
+      if(JSON.stringify(current)!==JSON.stringify(expected))throw Error('STALE_WIKI')
+      await this.wikiCatalog.put({id:'active',data:next})
+    })
+  }
+  async saveWikiPlans(pid:string,plans:readonly Plan[]){
+    const parsed=z.array(z.object({name,steps:z.array(z.object({label:z.string().min(1).max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),costs:z.array(z.object({name,kind,quantity:z.number().int().min(0).max(100000000).nullable(),sources:z.array(z.string()).optional()})).max(100)})).min(1).max(100),note:z.string().optional()})).min(1).max(20).parse(plans)
+    if(!parsed.some(p=>p.steps.some(s=>s.costs.length)))throw Error('NO_COST_DATA')
+    return this.transaction('rw',[this.profiles,this.preferences,this.entities,this.targets],async()=>{
+      if(!await this.profiles.get(pid)||(await this.preferences.get('device'))?.active_profile_id!==pid)throw Error('PROFILE_MISMATCH')
+      const entries=await this.entities.where('profile_id').equals(pid).toArray(),existing=await this.targets.where('profile_id').equals(pid).toArray(),created:Entity[]=[],targets:Target[]=[]
+      if(existing.length+parsed.length>1000)throw Error('TARGET_LIMIT')
+      const date=now(),index=new Map<string,Entity[]>()
+      for(const e of entries){const k=resourceNameKey(e.original_name,e.kind);index.set(k,[...(index.get(k)??[]),e])}
+      let priority=Math.max(0,...existing.map(t=>t.priority))
+      for(const p of parsed){
+        const costs:TargetInput['costs']=[]
+        for(const [i,s] of p.steps.entries())for(const row of s.costs){
+          const k=resourceNameKey(row.name,row.kind),matches=index.get(k)??[]
+          if(matches.length>1)throw Error('AMBIGUOUS_RESOURCE')
+          let e=matches[0]
+          if(!e){e=entitySchema.parse({id:uuid(),profile_id:pid,original_name:row.name,kind:row.kind,created_at:date,status:'user_provided'});created.push(e);index.set(k,[e])}
+          costs.push({stage:i+1,entity_id:e.id,quantity:row.quantity})
+        }
+        targets.push(targetSchema.parse({id:uuid(),profile_id:pid,name:p.name,created_at:date,from_stage:0,to_stage:p.steps.length,priority:Math.min(++priority,10000),multiplier:1,status:'active',costs_complete:false,costs,notes:('Wiki draft · Review costs. '+p.steps.map((s,i)=>(i+1)+': '+s.label).join('; ')+' · '+(p.note??'')).slice(0,300)}))
+      }
+      if(entries.length+created.length>10000)throw Error('RESOURCE_LIMIT')
+      if(created.length)await this.entities.bulkAdd(created)
+      await this.targets.bulkAdd(targets)
+      return targets
     })
   }
   async addCatalogResource(pid:string,catalogId:string,version:string,existingId?:string){

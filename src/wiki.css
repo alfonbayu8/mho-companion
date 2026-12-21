@@ -1,0 +1,31 @@
+/* Atlas chapter pages: original covers, readable opaque surfaces, compact responsive tables. */
+.wiki-intro{margin-block:1.35rem .85rem}.wiki-intro p{max-width:72ch;color:var(--muted)}
+.wiki-topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:20px}
+.wiki-topic-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--feature-radius);background:var(--panel);text-decoration:none;color:var(--text);transition:border-color .18s,transform .18s}
+.wiki-topic-card:hover,.wiki-topic-card:focus-visible{border-color:var(--tone-database);transform:translateY(-2px)}
+.wiki-topic-card>img{width:100%;height:136px;object-fit:cover;filter:saturate(.88)}
+.wiki-topic-card>div{padding:16px;flex:1;display:flex;flex-direction:column;gap:7px}
+.wiki-topic-card h3,.wiki-topic-card p{margin:0}.wiki-topic-card p{font-size:.88rem;color:var(--muted);flex:1}.wiki-topic-card span{color:var(--tone-database);font-weight:700;font-size:.84rem;margin-top:8px}
+.wiki-topic-nav{display:flex;gap:7px;overflow:auto;padding:6px 2px 13px;margin-bottom:8px;scrollbar-width:thin}
+.wiki-topic-nav a,.wiki-pill-list span{padding:9px 13px;border:1px solid var(--line);background:var(--surface-low);white-space:nowrap;border-radius:6px;color:var(--text);text-decoration:none;font-weight:650}
+.wiki-topic-nav a.active{border-color:var(--tone-database);color:var(--tone-database);background:var(--raised)}
+.wiki-guide,.wiki-calculator,.wiki-manager{margin-block:12px;min-width:0}.wiki-calculator{scroll-margin-top:110px}
+.wiki-guide h3,.wiki-calculator h3{margin-block:18px 8px}.wiki-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.wiki-section-head h2,.wiki-section-head h3{margin:0}
+.wiki-note{background:var(--surface-low);border:1px solid var(--line);border-left:3px solid var(--tone-database);padding:12px;border-radius:6px;margin-block:12px}
+.wiki-note p:last-child{margin-bottom:0}.wiki-evidence{display:inline-block;font-size:.74rem;font-weight:700;white-space:normal;border:1px solid var(--line);border-radius:4px;padding:3px 7px;color:var(--muted);background:var(--surface-low)}
+.wiki-observed{color:var(--tone-material)}.wiki-candidate{color:var(--amber)}.wiki-conflicting{color:var(--danger)}
+.wiki-table-scroll{overflow:auto;max-width:100%;margin:12px 0;scrollbar-width:thin;border:1px solid var(--line);border-radius:5px}.wiki-table{width:100%;min-width:360px;border-collapse:collapse;background:var(--surface-low);font-size:.9rem}
+.wiki-table th,.wiki-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.wiki-table th{background:var(--raised);font-size:.78rem;color:var(--muted)}.wiki-table tbody tr:last-child td{border-bottom:none}
+.wiki-source{display:block;color:var(--muted);margin-top:4px;line-height:1.4}.wiki-resource-currency{color:var(--tone-currency)}.wiki-resource-material{color:var(--tone-material)}.wiki-resource-item{color:var(--tone-item)}
+.wiki-fields,.wiki-progress-grid,.wiki-set-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:start;margin:12px 0}
+.wiki-fields label{min-width:0}.wiki-fields label select,.wiki-fields label input:not([type=checkbox]){width:100%;min-width:0}
+.wiki-goal,.wiki-progress-card,.wiki-set-grid details{padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--surface-low);margin-block:10px}.wiki-set-grid details{margin:0}
+.wiki-progress-card{margin:0}.wiki-progress-card>progress,.wiki-note>progress{width:100%;display:block;margin:9px 0}
+.wiki-pill-list,.wiki-segment{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.wiki-segment button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.wiki-guide details,.wiki-results details,.wiki-calculator>details{border-bottom:1px solid var(--line);padding:10px 0}.wiki-guide summary,.wiki-results summary,.wiki-manager summary,.wiki-calculator summary{font-weight:700;cursor:pointer;min-height:34px;align-content:center}.wiki-guide details>p{margin-block:6px}
+.wiki-results{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.wiki-result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.wiki-result-stats>div{background:var(--surface-low);border:1px solid var(--line);padding:12px;border-radius:6px;min-width:0}.wiki-result-stats small,.wiki-result-stats strong{display:block}.wiki-result-stats small{color:var(--muted)}.wiki-result-stats strong{font-size:clamp(.91rem,2vw,1.5rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wiki-save{margin-top:16px;padding:14px;border:1px solid var(--line);background:var(--raised);border-radius:7px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.wiki-save>div:first-child{flex:1 1 220px}.wiki-save p{margin:5px 0}.wiki-save .actions{width:100%}
+.wiki-entry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-block:12px}.wiki-entry-grid article{display:flex;gap:12px;background:var(--surface-low);border:1px solid var(--line);border-radius:6px;padding:10px;min-width:0}.wiki-entry-grid img{width:55px;height:68px;border-radius:4px;object-fit:cover}.wiki-entry-grid article>div{min-width:0;flex:1}.wiki-entry-grid h4,.wiki-entry-grid p{margin:3px 0;overflow-wrap:anywhere}
+@media(max-width:600px){.wiki-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wiki-topic-card>img{height:92px}.wiki-topic-card>div{padding:11px}.wiki-topic-card h3{font-size:1rem}.wiki-topic-card p{font-size:.81rem}.wiki-topic-card span{font-size:.77rem}.wiki-fields,.wiki-progress-grid{grid-template-columns:1fr}.wiki-result-stats>div{padding:8px}.wiki-result-stats small{font-size:.72rem}.wiki-save button,.wiki-save>.button{width:100%}.wiki-table th,.wiki-table td{padding:9px}.wiki-topic-nav a{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.wiki-topic-card{transition:none}.wiki-topic-card:hover{transform:none}}

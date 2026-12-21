@@ -8,6 +8,12 @@ export function scheduleState(s:CatalogEvent,at:Date):ScheduleState{
  return start!==null&&end!==null?'active':'unknown'
 }
 export type CalendarRow={schedule:CatalogEvent;entity:Catalog['entities'][number];source:Catalog['sources'][number];state:ScheduleState;verified:boolean}
+export function scheduleDeadline(row:CalendarRow):{iso:string|null;kind:'start'|'end'|'unknown'}{
+ if([row.schedule.verification_status,row.entity.verification_status,row.source.verification_status].some(v=>v==='deprecated'||v==='conflicting'))return {iso:null,kind:'unknown'}
+ if(row.state==='upcoming'&&row.schedule.starts_at)return {iso:row.schedule.starts_at,kind:'start'}
+ if(row.schedule.ends_at)return {iso:row.schedule.ends_at,kind:'end'}
+ return {iso:null,kind:'unknown'}
+}
 export function calendarModel(catalog:Catalog|null|undefined,at:Date,region='all'):{rows:CalendarRow[];regions:string[];version:string|null}{
  if(catalog?.catalog_schema_version!==3)return {rows:[],regions:[],version:catalog?.dataset_version??null}
  const entities=new Map(catalog.entities.map(e=>[e.id,e])),sources=new Map(catalog.sources.map(s=>[s.id,s]))

@@ -1,6 +1,7 @@
 import {Link} from 'react-router-dom'
 import type {Entity} from './storage'
 import {stateLabel} from './planner'
+import {kindArt} from './resourceKinds'
 import {activityStatusLabel,deadlineInfo,deadlineText,type ActivityStatus,type QueueEntry} from './dailyPresentation'
 import type {Lang} from './collectionPresentation'
 type NumberFormatter=(n:number)=>string
@@ -21,9 +22,10 @@ export function UpgradeCard({entry,entities,L,fmt,onEdit,disabled=false}:{entry:
   <div className="upgrade-plan-head"><div><small>{L('Prioritas','Priority')} {t.priority} · ×{t.multiplier}</small><h3>{t.name}</h3><div className="upgrade-stage"><span>{L('Tahap','Stage')} <strong>{t.from_stage}</strong></span><span aria-hidden="true">→</span><span>{L('Target','Target')} <strong>{t.to_stage}</strong></span></div></div><button type="button" disabled={disabled} onClick={onEdit}>Edit</button></div>
   <div className="spread"><span className={'daily-status '+(state==='ready'?'daily-good':state==='missing'?'daily-attention':'daily-neutral')}>{stateLabel(state,L)}</span><small>{rows.length} {L('jenis resource','resource types')}</small></div>
   {uncertain&&<p className="warning">{L('Biaya atau alokasi sebelumnya belum pasti. Angka adalah kebutuhan minimum; bukan hasil final.','Costs or earlier allocation are uncertain. Numbers are minimums, not final results.')}</p>}
-  {rows.length>0?<div className="requirement-list">{rows.map(r=><div className="requirement-row" key={r.entity_id}><div className="requirement-name"><img className="art" src={'/art/'+(entities.get(r.entity_id)?.kind==='currency'?'supply-cover':'material')+'.webp'} alt="" loading="lazy"/><Link to={'/resources?item='+encodeURIComponent(r.entity_id)}>{entities.get(r.entity_id)?.original_name??'—'} ↗</Link></div>
+  {rows.length>0?<div className="requirement-list">{rows.map(r=><div className="requirement-row" key={r.entity_id}><div className="requirement-name"><img className="art" src={'/art/'+kindArt[entities.get(r.entity_id)?.kind??'material']+'.webp'} alt="" loading="lazy"/><Link to={'/resources?item='+encodeURIComponent(r.entity_id)}>{entities.get(r.entity_id)?.original_name??'—'} ↗</Link></div>
     <StatStrip values={[{label:L('Butuh','Need'),value:fmt(r.needed)+(r.unknown?' + ?':'')},{label:L('Dialokasi','Allocated'),value:r.allocated===null?'—':fmt(r.allocated)},{label:L('Kurang','Missing'),value:r.deficit===null?'—':fmt(r.deficit)+(uncertain?' + ?':''),attention:r.deficit!==null&&r.deficit>0}]}/>
     {!uncertain&&!r.unknown&&r.allocated!==null&&r.needed>0&&<progress max={r.needed} value={r.allocated} aria-label={L('Alokasi ','Allocation ')+(entities.get(r.entity_id)?.original_name??L('resource','resource'))}/>}
+    {(r.deficit===null||r.deficit>0||r.unknown)&&<Link className="field-link" to={'/planner/farming?resource='+encodeURIComponent(r.entity_id)}>{L('Lihat sumber & farming','View sources & farming')} →</Link>}
   </div>)}</div>:<small>{t.costs_complete?L('Tidak ada biaya resource yang dicatat; ditandai lengkap secara manual.','No resource costs recorded; manually marked complete.'):L('Belum ada biaya lengkap.','Costs not complete yet.')}</small>}
   {t.template_ref&&<small>{L('Berdasarkan template','Based on template')}: {t.template_ref.id} · {t.template_ref.dataset_version}</small>}{t.notes&&<p className="muted plan-notes">{t.notes}</p>}
  </article>

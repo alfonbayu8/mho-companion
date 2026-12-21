@@ -12,3 +12,10 @@
 - Remaining checklist: capture same-state dashboard in a desktop viewport; compare typography, composition, contrast, imagery and labels with approved image; examine mobile/tablet breakpoints and touch targets; test checklist, quick capture, search, rank editor and navigation; fix observed visual discrepancies before deployment.
 
 final result: blocked
+
+## Wiki + Calculators extension
+- Added illustrated Wiki chapter navigation in the existing Atlas visual system (eight chapter pages, six calculators, Build Library and source index), using the same opaque surfaces, typography, colors and original artwork.
+- Added a lazy-loaded Wiki route and separate responsive stylesheet. Both themes continue using Atlas tokens; narrow screens use two-column covers, stacked forms and horizontally scrolling data tables. No copyrighted third-party UI or copied game artwork added.
+- QA: TypeScript, 144 unit/SSR tests (including 14 new calculator, storage, dataset and chapter tests), 120 contrast pairs, production build, service worker VM smoke and release/loopback HTTP checks passed. Private datasets excluded. No actual browser/device screenshot available, so interaction and visual match to mobile and tablet remain unverified.
+- Wiki figures are explicitly candidate/conflicting where not player-observed; this is not a complete game dataset. Full Visage/gear/build entries remain an import workflow, not invented content.
+- Avoid deploying the production site before real-device visual review; keep work in a separate review branch.

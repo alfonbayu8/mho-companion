@@ -1,4 +1,4 @@
-import {useEffect,useRef} from 'react'
+import {Fragment,useEffect,useRef} from 'react'
 import {Link} from 'react-router-dom'
 import {groupFor,modules,tabs} from './modules'
 import type {Lang} from './collectionPresentation'
@@ -9,7 +9,7 @@ export function Brand({mobile=false}:{mobile?:boolean}){
 export function PrimaryNavigation({pathname,L,mobile=false}:{pathname:string;L:Lang;mobile?:boolean}){
  const group=groupFor(pathname)
  return <nav className={mobile?'bottomnav':'primary-navigation'} aria-label={mobile?L('Navigasi utama seluler','Mobile main navigation'):L('Navigasi utama','Main navigation')}>
-  {tabs.map(t=><Link key={t.group} to={t.path} data-group={t.group} className={'nav-item '+(t.group===group?'active':'')} aria-current={pathname===t.path?'page':t.group===group?'location':undefined}><span className="nav-symbol nav-glyph" data-icon={t.group} aria-hidden="true"/><span>{t.label}</span></Link>)}
+  {tabs.map(t=><Fragment key={t.group}><Link to={t.path} data-group={t.group} className={'nav-item '+(t.group===group?'active':'')} aria-current={pathname===t.path?'page':t.group===group?'location':undefined}><span className="nav-symbol nav-glyph" data-icon={t.group} aria-hidden="true"/><span>{t.group==='home'?L('Beranda','Home'):t.group==='settings'?L('Pengaturan','Settings'):t.label}</span></Link>{!mobile&&t.group==='hunter'&&<Link to="/planner/tasks" className={'nav-item agenda-link '+(pathname==='/planner/tasks'?'active':'')} aria-current={pathname==='/planner/tasks'?'page':undefined}><img className="agenda-nav-art" src="/art/agenda-cover.webp" alt=""/><span>{L('Agenda','Agenda')}</span></Link>}</Fragment>)}
  </nav>
 }
 export function ModuleNavigation({pathname,L,mobile=false}:{pathname:string;L:Lang;mobile?:boolean}){

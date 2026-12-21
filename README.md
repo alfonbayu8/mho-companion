@@ -79,3 +79,6 @@ Hunter collection modules now support explicit multi-selection of catalog entrie
 
 ### Additive catalog updates
 When a local catalog already exists, importing another valid JSON defaults to an additive preview. Identical rows are skipped, new rows are added, and changed IDs or semantic duplicates block the merge. A deterministic local merge version distinguishes the combined data. A separately selected replacement preview remains available for full reviewed dataset releases; original checksum applies only to the incoming file. No network upload or automatic update; profiles and balances are retained.
+
+### Global search
+The top bar now provides a local search dialog (Ctrl/Cmd+K on desktop). Results cover all modules, active-profile resources and owned instances, imported catalog names and aliases, and upgrade templates. No cloud search or telemetry. Direct links open resource editors, focused collection entries, catalog details or accessible template stages. Search result groups show up to eight matches; refine the query for further matches.

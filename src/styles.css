@@ -513,3 +513,21 @@ input[type=datetime-local],input[type=time]{max-width:100%;min-width:0;overflow:
 .import-mode-grid>button small{white-space:normal;line-height:1.4}
 .import-mode-grid>button.selected{border-color:var(--accent);background:var(--accent-soft)}
 @media(max-width:560px){.import-mode-grid{grid-template-columns:1fr}.import-mode-grid>button{min-height:64px}}
+.topbar-search{display:flex;align-items:center;gap:8px;margin-right:auto;min-height:40px;padding:8px 12px;text-align:left}
+.search-symbol{display:inline-block;position:relative;width:16px;height:16px;border:2px solid currentColor;border-radius:50%;margin:0 4px 4px 0;flex:none}
+.search-symbol::after{content:"";position:absolute;width:8px;height:2px;background:currentColor;left:11px;top:12px;transform:rotate(45deg);transform-origin:left center}
+.topbar-search kbd{font-size:.73rem;color:var(--muted);padding:2px 6px;border:1px solid var(--line);border-radius:5px;white-space:nowrap}
+.global-search-dialog{width:min(94vw,720px);max-height:88dvh;overscroll-behavior:contain;padding:20px}
+.global-search-input{display:grid;gap:8px;margin:12px 0}
+.global-search-input input{min-height:48px}
+.global-search-results{display:grid;gap:18px;margin-top:16px}
+.global-search-results section{min-width:0}
+.global-search-results h3{margin:0;font-size:.94rem}
+.global-search-group{display:grid;gap:6px;margin-top:8px}
+.global-search-row{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:var(--raised);border-radius:10px;padding:9px;color:var(--text);text-decoration:none;min-height:64px}
+.global-search-row:hover,.global-search-row:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
+.global-search-row img{width:50px;height:48px;object-fit:cover;border-radius:7px;flex:none}
+.global-search-row>div{display:grid;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
+.global-search-row>span{font-size:1.4rem;flex:none}
+@media(max-width:1023px){.topbar-search{margin-right:0;min-width:44px;min-height:44px;justify-content:center}.topbar-search kbd,.topbar-search-label{display:none}.mobile-brand{min-width:0;flex:1}.profile-switch{min-width:0}.profile-switch select{max-width:34vw}}
+@media(max-width:480px){.topbar{gap:8px;padding-inline:10px}.mobile-brand{font-size:clamp(13px,4.1vw,18px);letter-spacing:.02em}.global-search-dialog{padding:14px}.global-search-row img{width:44px;height:44px}}

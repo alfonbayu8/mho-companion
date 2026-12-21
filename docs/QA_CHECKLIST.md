@@ -131,3 +131,7 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 - [x] Automated: additive merge retains existing records, skips identical entries, promotes schema, generates a deterministic local merge version, blocks changed IDs/source assertions and semantic duplicates, preserves unknown upgrade costs, and avoids no-op version churn.
 - [x] Automated: guarded merge import retains linked balances and prior catalog history; stale previews rejected.
 - [ ] Device/browser smoke: import a supplementary catalog, review Add records/Replace dataset modes, verify conflicts do not overwrite by default, inspect incoming checksum labeling, confirm additions and restore from history.
+
+### Global companion search
+- [x] Automated: normalized exact/prefix/alias and multiword matches, bounded result groups, correct resource (known zero vs unknown), personal collection, catalog and template deep links, active profile isolation, guest fallback, archived focused collection and invalid cross-category links.
+- [ ] Browser/device smoke: open search from each module and with Ctrl/Cmd+K; verify keyboard focus, touch layout, link navigation and no unwanted interaction with other open dialogs. Current hosted browser access restricted; automated rendering is not native browser QA.

@@ -152,3 +152,68 @@
 @media(max-width:760px){.wiki-feature{grid-template-columns:1fr}.wiki-feature-hero{min-height:245px}.wiki-feature-aside{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.wiki-feature-aside .wiki-topic-card{display:flex;min-height:0}.wiki-feature-aside .wiki-topic-card>img{height:95px}.wiki-page .wiki-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visage-set-directory,.visage-effects-grid{grid-template-columns:1fr}.visage-loadout-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wiki-page{gap:12px}.wiki-page .wiki-intro{align-items:flex-start;flex-direction:column}.wiki-feature-hero{min-height:265px}.wiki-guide-cta{flex-wrap:wrap}.wiki-guide-cta>img{width:72px;height:74px}.wiki-guide-cta>button{width:100%}.wiki-feature-aside .wiki-topic-card>div,.wiki-page .wiki-topic-card>div{padding:10px}.wiki-page .wiki-topic-card>img{height:92px}.wiki-view-nav>button{padding-inline:11px;font-size:.84rem}.visage-library-head{align-items:flex-start}.visage-library-head h2{font-size:1.22rem}.visage-library-head button{padding:8px;font-size:.82rem;white-space:nowrap}.visage-empty{grid-template-columns:1fr}.visage-empty>img{height:138px;min-height:0}.visage-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.visage-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}.visage-filter-panel label:nth-child(2){grid-column:1/-1}.visage-card-info{padding:9px;gap:4px}.visage-card h3{font-size:.92rem}.visage-card p,.visage-set-label{font-size:.75rem}.visage-recommendations{grid-template-columns:1fr}.visage-detail-head{gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.visage-core-slot{grid-template-columns:94px minmax(0,1fr)}.visage-stat-list>div{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.visage-card{transition:none}.visage-card:hover{transform:none}}
+
+/* Calculator workbench: compact actionable chapter cards, visual upgrade path
+ * and resource-specific requirement cards; no mixed-unit totals. */
+.wiki-topic-cover{display:block;min-width:0;overflow:hidden}
+.wiki-topic-cover img{display:block;width:100%;height:clamp(110px,12vw,160px);object-fit:cover}
+.wiki-feature-aside .wiki-topic-cover img{height:100%;min-height:134px}
+.wiki-topic-card h3>a{color:var(--text);text-decoration:none}
+.wiki-topic-card:focus-within{border-color:var(--tone-database)}
+.wiki-topic-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto}
+.wiki-topic-actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;font-size:.82rem;font-weight:750;text-decoration:none}
+.wiki-quick-calc{margin-left:auto;border:1px solid var(--line);border-radius:5px;background:var(--surface-low);padding:5px 9px;color:var(--tone-database)}
+.wiki-quick-calc:hover{border-color:var(--tone-database)}
+.wiki-view-nav{scroll-margin-top:100px}
+.wiki-ingredients{display:grid;gap:18px;margin:18px 0}
+.wiki-ingredient-group{min-width:0}
+.wiki-ingredient-group>.wiki-section-head{padding:0 0 7px}
+.wiki-ingredient-group h4{font-size:1rem;margin:0;color:var(--text)}
+.wiki-ingredient-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;align-items:stretch}
+.wiki-ingredient{display:grid;align-content:start;gap:10px;min-width:0;background:var(--surface-low);border:1px solid var(--line);border-left:3px solid var(--tone-material);padding:12px;border-radius:8px}
+.wiki-ingredient-group[data-kind=currency] .wiki-ingredient{border-left-color:var(--tone-currency)}
+.wiki-ingredient-group[data-kind=item] .wiki-ingredient{border-left-color:var(--tone-item)}
+.wiki-ingredient-head{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:9px}
+.wiki-ingredient-head>img{width:48px;height:48px;object-fit:cover;border-radius:5px}
+.wiki-ingredient-head>div{display:grid;gap:3px}
+.wiki-ingredient-head strong{font-size:1rem;overflow-wrap:anywhere}
+.wiki-ingredient-head small{font-size:.76rem;color:var(--muted)}
+.wiki-ingredient-short .wiki-ingredient-head small{color:var(--amber)}
+.wiki-ingredient-covered .wiki-ingredient-head small{color:var(--tone-material)}
+.wiki-ingredient-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.wiki-ingredient-metrics>div{min-width:0;border-right:1px solid var(--line);padding-right:5px}
+.wiki-ingredient-metrics>div:last-child{border:0}
+.wiki-ingredient-metrics dt{font-size:.73rem;color:var(--muted);line-height:1.3}
+.wiki-ingredient-metrics dd{font-size:clamp(14px,1.8vw,20px);font-weight:750;line-height:1.2;margin:5px 0 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wiki-ingredient>progress{width:100%;height:8px;accent-color:var(--tone-material)}
+.wiki-ingredient-source{line-height:1.5;overflow-wrap:anywhere;color:var(--muted)}
+.wiki-ingredient-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:2px}
+.wiki-ingredient-actions a{min-height:40px;display:inline-flex;align-items:center;font-size:.8rem;font-weight:700}
+.wiki-ingredients-empty{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface-low);padding:12px;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.wiki-ingredients-empty>img{width:78px;height:86px;border-radius:5px;object-fit:cover}
+.wiki-ingredients-empty>div{flex:1 1 180px;min-width:0}
+.wiki-ingredients-empty p{margin:4px 0 10px;color:var(--muted);font-size:.88rem}
+.wiki-progression{display:grid;gap:12px;margin:14px 0;padding:14px;background:var(--surface-low);border:1px solid var(--line);border-radius:8px}
+.wiki-progression .wiki-section-head>strong{color:var(--tone-database);font-variant-numeric:tabular-nums;font-size:1.2rem}
+.wiki-trail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:7px;list-style:none;margin:0;padding:0}
+.wiki-trail li{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;padding:7px;background:var(--panel);min-width:0}
+.wiki-trail-dot{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;border:1px solid var(--line);font-size:.83rem;color:var(--muted)}
+.wiki-trail-planned{border-color:var(--tone-database)!important}
+.wiki-trail-planned .wiki-trail-dot{border-color:var(--tone-database);color:var(--tone-database)}
+.wiki-trail-done .wiki-trail-dot{border-color:var(--tone-material);color:var(--tone-material)}
+.wiki-trail li>div{display:grid;min-width:0;gap:3px}
+.wiki-trail li strong{font-size:.77rem;line-height:1.25;overflow-wrap:anywhere}
+.wiki-trail li small{font-size:.68rem;color:var(--muted)}
+.wiki-source-directory{display:grid;gap:12px}
+.wiki-category-filter{display:flex;gap:6px;flex-wrap:wrap}
+.wiki-category-filter button{display:flex;gap:6px;align-items:center;min-height:44px;padding:6px 11px;font-size:.84rem}
+.wiki-category-filter button[aria-pressed=true]{border-color:var(--tone-database);color:var(--tone-database);background:var(--raised)}
+.wiki-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.wiki-source-grid article{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-low);overflow:hidden}
+.wiki-source-grid article>img{width:72px;height:100%;min-height:108px;object-fit:cover}
+.wiki-source-grid article>div{padding:11px 10px 11px 0;min-width:0}
+.wiki-source-grid article h3{font-weight:700;line-height:1.25;margin:5px 0 6px;overflow-wrap:anywhere;font-family:inherit;font-size:1rem}
+.wiki-source-grid article ul{padding-left:15px;margin:6px 0;color:var(--muted);font-size:.81rem;overflow-wrap:anywhere}
+.wiki-source-grid article p{font-size:.81rem;color:var(--muted);margin:6px 0}
+@media(max-width:760px){.wiki-feature-aside .wiki-topic-cover img{height:95px;min-height:0}.wiki-topic-actions a{padding:5px 4px;font-size:.78rem}.wiki-view-nav{scroll-margin-top:120px}}
+@media(max-width:520px){.wiki-page .wiki-topic-cover img{height:92px;min-height:0}.wiki-topic-actions{gap:2px}.wiki-quick-calc{margin-left:0}.wiki-ingredient-grid,.wiki-source-grid{grid-template-columns:1fr}.wiki-ingredient-metrics dd{font-size:1rem}.wiki-ingredient-actions a{min-height:44px}.wiki-progression{padding:10px}.wiki-trail{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.wiki-trail li{padding:6px;gap:5px}.wiki-trail-dot{flex-basis:21px;height:21px}.wiki-trail li strong{font-size:.72rem}}

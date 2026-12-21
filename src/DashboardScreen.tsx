@@ -28,7 +28,7 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
       <div className="hero-copy">
         <h1>{L('Siap berburu?','Ready to hunt?')}</h1>
         <p>{snapshot?L('Selamat datang, ','Welcome, ')+snapshot.profile.nickname+'. '+L('Siapkan agenda, pantau persediaan, dan rencanakan upgrade berikutnya.','Review your agenda, supplies and next upgrade.'):L('Catat progres, koleksi, dan kebutuhan upgrade dalam satu tempat.','Track progress, collections, and upgrades in one place.')}</p>
-        <div className="hero-actions">{snapshot?<><Link className="button hero-action" to="/planner/tasks">{L('Lihat agenda hari ini','View today’s agenda')} <span aria-hidden="true">→</span></Link></>:<Link className="button hero-action" to="/hunter/account">{L('Buat profil','Create profile')} <span aria-hidden="true">→</span></Link>}</div>
+        <div className="hero-actions">{snapshot?<><Link className="button hero-action" to="/planner/tasks">{L('Lihat agenda hari ini','View today’s agenda')} <span aria-hidden="true">→</span></Link></>:<Link className="button hero-action" to="/hunter/account">{L('Buat profil','Create profile')} <span aria-hidden="true">→</span></Link>}<Link className="button hero-action" to="/database/wiki">Wiki &amp; {L('Kalkulator','Calculators')} →</Link></div>
       </div>
       <span className="hero-local"><span className="local-dot" aria-hidden="true"/>{L('Data lokal','Local data')}</span>
     </section>

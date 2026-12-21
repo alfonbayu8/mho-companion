@@ -17,7 +17,8 @@ export function dashboardModel(snapshot:DashboardSnapshot, at:Date) {
   const queue = allocateTargets(snapshot.targets,snapshot.balances)
   const tasks = snapshot.activity.tasks.filter(t=>t.enabled)
   const pendingTasks=tasks.filter(t=>!isComplete(snapshot.activity,t,at)).map(task=>({task,period:taskPeriod(task,at)}))
-  const completed=tasks.length-pendingTasks.length
+  const completedTasks=tasks.filter(t=>isComplete(snapshot.activity,t,at))
+  const completed=completedTasks.length
   const farmGoals=snapshot.activity.farming.filter(f=>f.status==='active').map(goal=>{
     const balance=balances.get(goal.resource_id)
     const linked=goal.goal_mode==='upgrade_queue'
@@ -32,7 +33,7 @@ export function dashboardModel(snapshot:DashboardSnapshot, at:Date) {
     .sort((a,b)=>Date.parse(a.ends_at!)-Date.parse(b.ends_at!))
   return {
     resources, resourceGroups, queue, focus:queue[0], tasks:tasks.length, completed, events,
-    farms:farmGoals.length, pendingTasks, farmGoals, farmCounts,
+    farms:farmGoals.length, pendingTasks, completedTasks, farmGoals, farmCounts,
     stats:latestStats(snapshot.hunter)
   }
 }

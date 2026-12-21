@@ -1,4 +1,5 @@
 import type {Catalog} from './catalog'
+import {referenceCatalog,referenceEntryPath} from './referenceCatalog'
 import type {DashboardSnapshot} from './dashboard'
 import type {Art} from './modules'
 import {modules} from './modules'
@@ -44,9 +45,11 @@ export function globalSearch(query:string,snapshot:SearchSnapshot|undefined,cata
    add('builds',L('Build pribadi','Personal builds'),snapshot.hunter.builds.flatMap(b=>scores({key:'build:'+b.id,title:b.name,detail:L('Build','Build')+' · '+(b.status==='archived'?L('Arsip','Archived'):L('Aktif','Active')),terms:[b.notes,...(b.skills??[]).map(s=>s.name),...b.slots.flatMap(s=>[s.label,s.reference.mode==='planned'?s.reference.name:s.reference.mode==='owned'?owned.get(s.reference.owned_id)??'':''])],art:'loadout-cover',to:'/hunter/builds?'+new URLSearchParams({build:b.id})})))
   }
  }
- if(catalog){
-  const rows=catalog.entities.flatMap(e=>scores({key:'entry:'+e.id,title:e.original_name,detail:catalogKindLabel(e.kind,L)+' · '+verificationLabel(e.verification_status,L),terms:[...e.aliases,catalogKindLabel(e.kind,L),e.kind],art:catalogArt(e.kind),to:'/database?'+new URLSearchParams({entry:e.id})}))
-  if(catalog.catalog_schema_version!==1)rows.push(...catalog.upgrade_templates.flatMap(t=>scores({key:'upgrade-template:'+t.id,title:t.name,detail:L('Template upgrade','Upgrade template')+' · '+verificationLabel(t.verification_status,L),terms:['upgrade','template',catalog.entities.find(e=>e.id===t.subject_id)?.original_name??''],art:'forge-cover',to:snapshot?templatePath(t.id):'/database?'+new URLSearchParams({entry:t.subject_id})})))
+ {
+  const rows=(catalog?.entities??[]).flatMap(e=>scores({key:'entry:'+e.id,title:e.original_name,detail:catalogKindLabel(e.kind,L)+' · '+verificationLabel(e.verification_status,L),terms:[...e.aliases,catalogKindLabel(e.kind,L),e.kind],art:catalogArt(e.kind),to:'/database?'+new URLSearchParams({entry:e.id})}))
+  if(catalog&&catalog.catalog_schema_version!==1)rows.push(...catalog.upgrade_templates.flatMap(t=>scores({key:'upgrade-template:'+t.id,title:t.name,detail:L('Template upgrade','Upgrade template')+' · '+verificationLabel(t.verification_status,L),terms:['upgrade','template',catalog.entities.find(e=>e.id===t.subject_id)?.original_name??''],art:'forge-cover',to:snapshot?templatePath(t.id):'/database?'+new URLSearchParams({entry:t.subject_id})})))
+  const installed=new Set((catalog?.entities??[]).map(e=>e.kind+':'+normalize(e.original_name)))
+  rows.push(...referenceCatalog.entities.filter(e=>!installed.has(e.kind+':'+normalize(e.original_name))).flatMap(e=>scores({key:'public:'+e.id,title:e.original_name,detail:catalogKindLabel(e.kind,L)+' · '+L('Referensi publik','Public reference')+' · '+verificationLabel(e.verification_status,L),terms:[...e.aliases,catalogKindLabel(e.kind,L),e.kind],art:catalogArt(e.kind),to:referenceEntryPath(e.id)}).map(r=>({...r,score:r.score+(catalog?10:0)}))))
   add('database','Game Database',rows)
  }
  return groups

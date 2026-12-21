@@ -5,7 +5,8 @@ import {MemoryRouter} from 'react-router-dom'
 import {countdownParts,LiveCountdown,TaskBoard,shopCurrencyRows,resourceTrend,AnalyticsDesk,BuildDesk} from './AgendaUI'
 import {publicEventBulletin,hasEventSchedules} from './eventBulletin'
 import {calendarModel,scheduleDeadline} from './eventCatalog'
-import {EventCatalogCard,CatalogEventPanel} from './CatalogEvents'
+import {EventCatalogCard,CatalogEventPanel,OfficialNoticeDetail,eventGroups} from './CatalogEvents'
+import {officialNotices,noticeState,noticeDeadline,nextMaintenance} from './officialNotices'
 import {AvenorDB} from './storage'
 import {blankActivity,toggleTask,type Task} from './activities'
 const L=(id:string)=>id,at=new Date('2026-12-21T07:00:00Z')
@@ -24,11 +25,11 @@ test('public bulletin is independent, region-uncertain, sourced and only has cou
  const m=calendarModel(c,at),double=m.rows.find(r=>r.schedule.id.endsWith('double-material'))!,s1=m.rows.find(r=>r.schedule.id.endsWith('season-one'))!,radiant=m.rows.find(r=>r.schedule.id.endsWith('radiant-tobi-exchange'))!
  expect(m.rows).toHaveLength(8);expect(m.rows.every(r=>!r.verified&&r.schedule.region===null)).toBe(true)
  expect(double.state).toBe('unknown');expect(scheduleDeadline(double)).toEqual({iso:'2026-12-24T19:59:00Z',kind:'end'})
- expect(scheduleDeadline(s1).iso).toBeNull();expect(scheduleDeadline(radiant).iso).toBeNull()
+ expect(scheduleDeadline(s1).iso).toBe('2026-12-24T20:00:00Z');expect(scheduleDeadline(radiant).iso).toBeNull()
  expect(scheduleDeadline({...double,source:{...double.source,verification_status:'conflicting'}}).iso).toBeNull()
  expect(render(<EventCatalogCard row={double} catalog={c} at={at} L={L}/>)).toContain('Gandakan hasil material')
  const html=render(<EventCatalogCard row={s1} catalog={c} at={at} L={L}/>)
- expect(html).toContain('25 Desember 2026');expect(html).toContain('Waktu belum diketahui');expect(html).toContain('youtube.com/watch?v=a5AlDtzseWc')
+ expect(html).toContain('25 Desember 2026');expect(html).toContain('Dimulai dalam');expect(html).toContain('monsterhunteroutlanders.com/detail.html')
  const panel=render(<CatalogEventPanel L={L}/>);expect(panel).toContain('Referensi publik');expect(panel).toContain('jam server SEA belum dikonfirmasi')
 })
 test('task group counts use current reset period and exclude disabled tasks',()=>{
@@ -69,4 +70,40 @@ test('nearest deadline ignores elapsed, missing and conflicting schedules and ho
  expect(nextCalendarDeadline(model.rows,new Date('2027-02-01T00:00:00Z'))).toBeNull()
  const bad=model.rows.map(row=>({...row,source:{...row.source,verification_status:'conflicting' as const}}))
  expect(nextCalendarDeadline(bad,at)).toBeNull()
+})
+
+test('event desk separates active, upcoming, unknown and ended schedules, and retains the selected event detail',()=>{
+ const c=publicEventBulletin(L),groups=eventGroups(calendarModel(c,at).rows)
+ expect(groups.find(g=>g.state==='upcoming')?.rows.map(r=>r.schedule.id)).toContain('bulletin:schedule:season-one')
+ expect(groups.find(g=>g.state==='active')?.rows.length).toBeGreaterThan(0)
+ expect(groups.find(g=>g.state==='unknown')?.rows.length).toBeGreaterThan(0)
+ expect(eventGroups(calendarModel(c,new Date('2027-02-01T00:00:00Z')).rows).find(g=>g.state==='ended')?.rows.length).toBeGreaterThan(0)
+ const html=renderToStaticMarkup(<MemoryRouter initialEntries={['/planner/events?source=public&event=bulletin%3Aschedule%3Aseason-one']}><CatalogEventPanel L={L}/></MemoryRouter>)
+ expect(html).toContain('event-desk-detail-open')
+ expect(html).toContain('Sedang berlangsung')
+ expect(html).toContain('Event mendatang')
+ expect(html).toContain('S1 · Molten Sun')
+ expect(html).toContain('aria-pressed="true"')
+})
+test('official notices link verified domains, preserve schedule provenance, and maintenance transitions on UTC boundaries',()=>{
+ const n=officialNotices.find(n=>n.id==='s1-maintenance')!
+ expect(officialNotices.every(n=>new URL(n.url).hostname==='monsterhunteroutlanders.com')).toBe(true)
+ expect(noticeState(n,new Date('2026-12-22T18:59:59Z'))).toBe('upcoming')
+ expect(noticeDeadline(n,new Date('2026-12-22T18:59:59Z'))).toBe(n.start)
+ expect(noticeState(n,new Date('2026-12-22T19:00:00Z'))).toBe('active')
+ expect(noticeDeadline(n,new Date('2026-12-22T19:00:00Z'))).toBe(n.end)
+ expect(noticeState(n,new Date('2026-12-23T02:00:00Z'))).toBe('ended')
+ expect(nextMaintenance(new Date('2026-12-23T02:00:00Z'))).toBeUndefined()
+ expect(nextMaintenance(at)?.id).toBe(n.id)
+ const html=render(<OfficialNoticeDetail notice={n} at={at} L={L}/>)
+ expect(html).toContain('300 Rutacoin')
+ expect(html).toContain('Jadwal terlapor')
+ expect(html).toContain('Maintenance dimulai dalam')
+ expect(html).toContain('2026-12-22T19:00:00Z')
+ const panel=renderToStaticMarkup(<MemoryRouter initialEntries={['/planner/events?tab=notice&notice=stylia']}><CatalogEventPanel L={L}/></MemoryRouter>)
+ expect(panel).toContain('Rangkuman pengumuman resmi')
+ expect(panel).toContain('Skill Overview: Stylia')
+ expect(panel).toContain('news--skill-overview-stylia-mobile.html')
+ expect(panel).not.toContain('Jadwal, cara ikut')
+ expect(panel).toContain('belum tersinkron otomatis')
 })

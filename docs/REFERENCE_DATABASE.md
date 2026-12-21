@@ -207,3 +207,54 @@ Outstanding standard path ingredient gaps:
 - Wyvern Blade "Blood" VI: R11, R12
 - Wyvern Blade "Holly" VI: R9, R10, R11, R12, R13, R14
 - Wyvern Blade "Verde" VI: R8
+
+## Batch 5 — player-confirmed standard equipment cost (2026-12-21)
+
+User confirmed directly that standard Weapon and Armor craft **and** every
+rarity upgrade cost zero Zenny; Apex Weapon requires Zenny. The bundled
+standard gear rows now explicitly store Zenny = 0 and mark their documented
+material rows complete. This is a player-observed rule, not independent
+verification of the candidate ingredient quantities. The engine excludes
+zero-cost items from requirements and planner drafts; a missing material
+rarity row remains incomplete, including identity-only weapons. The calculator
+shows Zenny 0 even when material stages are missing. Apex keeps its separate
+cost model, including the still-unknown initial craft Zenny amount.
+Installed local catalogs, user-edited imports and existing personal targets
+are not silently rewritten.
+
+The Batch 4 gap register remains applicable: 27 standard weapon paths and
+25 armor pieces still have missing material rows. Armor skill/set thresholds
+remain candidate data, including the Radiant Diablos threshold discrepancy.
+
+## Event Center / Notice redesign (2026-12-21)
+
+- Two tabs, Event and Notice, with searchable compact list and one selected
+  detail panel. Desktop/tablet layouts use a left index and right details;
+  narrow screens switch between list and detail. Personal events and claims
+  remain in a collapsible local journal.
+- Event grouping is derived from absolute UTC instants (ongoing, upcoming,
+  uncertain, ended/archive); missing schedules are not guessed.
+- Notice is a curated editorial snapshot of the official MHO website.
+  Initial entries: Season 1 update notice and update intel, Stylia guide,
+  creator winners, Fair Play notice and the November update notice. Each
+  entry links to the original official page. No official article images or
+  full article body are copied.
+- The official Version Update Notice title/publication date were indexed;
+  its body was unavailable in the live scrape. The schedule from the
+  official-account post mirror reports maintenance 2026-12-22 19:00 UTC
+  through 2026-12-23 02:00 UTC for all servers, with 300 Rutacoin compensation
+  and an estimated end. The Notice explicitly labels this as reported and
+  links the corroborating source. Season 1 reported start:
+  2026-12-24 20:00 UTC. Calendar countdowns use exact reported instants;
+  no claim that every server schedule is verified. Dashboard shows an
+  upcoming/active maintenance alert and hides it at the reported end.
+- Not an automated live feed: manual editorial updates until an approved,
+  reliable official feed can be identified; stale data is labeled with a
+  review date. No background scraping or paid service introduced.
+- Roadmap: reserve optional, responsive ad components after database and
+  public-release QA; no ad scripts or advertising enabled yet.
+
+Official notice index: https://monsterhunteroutlanders.com/en/news.html
+Official update notice:
+https://monsterhunteroutlanders.com/detail.html?content_id=7dce1eeca9910a4b10a8487a05fa7b71b488&father_content_id=7dce1eeca9910a4b10a8487a05fa7b71b488
+Corroborating official-account post mirror: https://www.teapawt.net/mho_english

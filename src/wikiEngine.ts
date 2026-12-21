@@ -4,7 +4,7 @@ import {apexRarityCosts,buddyRows,characterRows,engravingGroups,pigmentValues,be
 import type {WikiGear,WikiVisage,WikiDataset} from './wikiDataset'
 export type Cost={name:string;kind:ResourceKind;quantity:number|null;sources?:string[]}
 export type Step={label:string;costs:Cost[];complete:boolean;evidence:Evidence}
-export type Plan={name:string;steps:Step[];note?:string}
+export type Plan={name:string;steps:Step[];note?:string;zennyFree?:boolean}
 export const cost=(name:string,quantity:number|null,kind?:ResourceKind,sources?:string[]):Cost=>({name,quantity,kind:kind??resourceDefinitions[name]?.kind??'material',sources:sources??resourceDefinitions[name]?.sources})
 const step=(label:string,costs:Cost[],evidence:Evidence='candidate',complete=true):Step=>({label,costs:costs.filter(c=>c.quantity!==0),complete,evidence})
 export const resourceKey=(r:Pick<Cost,'name'|'kind'>)=>r.kind+':'+r.name.trim().normalize('NFKC').toLowerCase()
@@ -99,7 +99,7 @@ export function gearPlan(g:WikiGear,from:number,to:number):Plan{
  if(!(from===0||bound(from,g.initial_rarity,g.max_rarity))||!bound(to,Math.max(g.initial_rarity,from),g.max_rarity))throw Error('RANGE')
  const start=from===0?g.initial_rarity:from+1,steps:Step[]=[]
  for(let r=start;r<=to;r++){const found=g.stages.find(s=>s.rarity===r&&s.type===(from===0&&r===g.initial_rarity?'craft':'upgrade'));steps.push(found?step(found.label,found.costs,g.verification,found.complete):step((r===g.initial_rarity?'Craft ':'Upgrade to ')+'R'+r,[],'candidate',false))}
- return {name:(g.name+' · '+(from===0?'Craft':'R'+from)+' → R'+to).slice(0,100),steps,note:g.source+' · '+(g.patch??'Patch unknown')}
+ return {name:(g.name+' · '+(from===0?'Craft':'R'+from)+' → R'+to).slice(0,100),steps,zennyFree:g.zenny_free===true,note:g.source+' · '+(g.patch??'Patch unknown')+(g.zenny_free?' · Standard gear: no Zenny for craft or upgrade (player observation).':'')}
 }
 export function catalogPlan(t:UpgradeTemplate,c:Catalog,from:number,to:number):Plan{
  if(!bound(from,t.from_stage,t.steps.at(-1)!.stage)||!bound(to,from,t.steps.at(-1)!.stage))throw Error('RANGE')

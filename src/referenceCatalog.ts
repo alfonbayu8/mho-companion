@@ -191,18 +191,18 @@ for(const [name,max] of [['Ice Damage Up',7],['Blessing',5],['Charged Power Shot
 const setSkill=entry('skill','Legiana Blessing',armor,'Two matching armor pieces: Blessing +1; check in game.')
 const gear:WikiGear[]=[]
 function addGear(name:string,slot:WikiGear['slot'],parts:string[],src:string,crystals:boolean){
- const id=entry(slot?'equipment':'weapon',name,src,'Rarity 11 → 14. Reported ingredient quantities; Zenny not documented.',slot?[name.replace(/ VI$/,' V'),name.replace(/ VI$/,'')]:['Radiant Shattercryst+','Heavy Bowgun','Ice'])
+ const id=entry(slot?'equipment':'weapon',name,src,'Rarity 11 → 14. Reported ingredient quantities; standard equipment requires no Zenny (player observation).',slot?[name.replace(/ VI$/,' V'),name.replace(/ VI$/,'')]:['Radiant Shattercryst+','Heavy Bowgun','Ice'])
  if(slot){for(const [name] of skillRows[slot])relate(id,referenceId('skill',name),'armor skill',src);relate(id,setSkill,'two-piece set effect',src)}
  const stages=[11,12,13,14].map(rarity=>{
   const names=["Hunter's Jade "+(rarity<=12?'V':'VI'),...parts.map(p=>'Radiant Legiana '+p+' '+(rarity===14?'VI':'V'))]
   const costs:WikiGear['stages'][number]['costs']=names.map(n=>({name:n,quantity:4,kind:'material',sources:[]}))
   if(crystals&&rarity>11)costs.push({name:'Radiant Crystal',quantity:[12,15,20][rarity-12],kind:'material',sources:[]})
-  costs.push({name:'Zenny',quantity:null,kind:'currency',sources:[]})
+  costs.push({name:'Zenny',quantity:0,kind:'currency',sources:[]})
   for(const c of costs){
    const material=referenceId(c.kind,c.name)
    if(c.kind==='material')relate(id,material,'requires material',src)
   }
-  return {label:rarity===11?'Craft R11':'R'+(rarity-1)+' → R'+rarity,rarity,type:rarity===11?'craft' as const:'upgrade' as const,costs,complete:false}
+  return {label:rarity===11?'Craft R11':'R'+(rarity-1)+' → R'+rarity,rarity,type:rarity===11?'craft' as const:'upgrade' as const,costs,complete:costs.every(c=>c.quantity!==null)}
  })
  relate(rad,id,'equipment family',src)
  gear.push({id,name,type:slot?'armor':'weapon',weapon_type:slot?null:'Heavy Bowgun',attribute:slot?null:'Ice',slot,set:slot?'Radiant Legiana':null,initial_rarity:11,max_rarity:14,stages,skills:slot?[11,12,13,14].map(rarity=>({rarity,skills:skillRows[slot].map(([name,level,max])=>({name,level,max}))})):[],set_effect:slot?'Legiana Blessing (+1 Blessing at 2 pieces; not included in base totals)':null,source:sources.find(s=>s.id===src)!.url!,patch:null,verification:'candidate'})
@@ -244,15 +244,15 @@ for(const [grade,rank] of [['II','5–9'],['III','10–11'],['IV','12–13'],['V
  recordDrops('Radiant Anjanath',radAnjaSrc,['Scale','Pelt','Nosebone','Fang','Tail','Plate'].map(p=>'Radiant Anjanath '+p),grade,rank)
 function recipe(name:string,src:string,rows:readonly StepRow[],opts:{weaponType?:WikiGear['weapon_type'];attribute?:WikiGear['attribute'];slot?:WikiGear['slot'];set?:string;effect?:string;skills?:readonly [string,number,number][];aliases?:string[];monster?:string;description?:string}){
  const initial=rows[0][0],max=rows[rows.length-1][0],type=opts.slot?'armor':'weapon'
- const id=entry(type==='armor'?'equipment':'weapon',name,src,opts.description??('Rarity '+initial+' → '+max+'. Candidate ingredient quantities; Zenny not yet documented.'),opts.aliases??[name.replace(/ VI$/,''),...(!opts.slot?[opts.weaponType!,opts.attribute!]:[])])
+ const id=entry(type==='armor'?'equipment':'weapon',name,src,opts.description??('Rarity '+initial+' → '+max+'. Candidate ingredient quantities; standard equipment requires no Zenny (player observation).'),opts.aliases??[name.replace(/ VI$/,''),...(!opts.slot?[opts.weaponType!,opts.attribute!]:[])])
  const stages=rows.map(([rarity,ingredients,stageSrc])=>{
   const costs:WikiGear['stages'][number]['costs']=ingredients.map(([n,quantity])=>{
    const material=mat(n,stageSrc??src)
    relate(id,material,'requires material',stageSrc??src)
    return {name:n,quantity,kind:'material',sources:[]}
   })
-  costs.push({name:'Zenny',quantity:null,kind:'currency',sources:[]})
-  return {label:rarity===initial?'Craft R'+rarity:'R'+(rarity-1)+' → R'+rarity,rarity,type:rarity===initial?'craft' as const:'upgrade' as const,costs,complete:false}
+  costs.push({name:'Zenny',quantity:0,kind:'currency',sources:[]})
+  return {label:rarity===initial?'Craft R'+rarity:'R'+(rarity-1)+' → R'+rarity,rarity,type:rarity===initial?'craft' as const:'upgrade' as const,costs,complete:costs.every(c=>c.quantity!==null)}
  })
  if(opts.monster)relate(referenceId('monster',opts.monster),id,'equipment family',src)
  for(const [skill] of opts.skills??[])relate(id,referenceId('skill',skill),'armor skill',src)
@@ -291,13 +291,13 @@ function evolvedRows(parts:readonly string[],start:number):StepRow[]{
   return [jade(j,r<=10?2:4),...parts.map((p):Ingredient=>[p+' '+grade,n]),...(r>=12?[crystal([12,15,20][r-12])]:[])]
  })
 }
-recipe('Shattercryst+ VI',shatterPlus,evolvedRows(['Legiana Hide','Legiana Claw'],8).map(([r,c])=>[r,c,r<10?shatterEarly:shatterPlus]),{weaponType:'Heavy Bowgun',attribute:'Ice',monster:'Legiana',aliases:['Shattercryst','Shattercryst III','Shattercryst+','Heavy Bowgun','Ice'],description:'One continuous family: Shattercryst at R8–9, Shattercryst+ at R10–14. Zenny unknown.'})
+recipe('Shattercryst+ VI',shatterPlus,evolvedRows(['Legiana Hide','Legiana Claw'],8).map(([r,c])=>[r,c,r<10?shatterEarly:shatterPlus]),{weaponType:'Heavy Bowgun',attribute:'Ice',monster:'Legiana',aliases:['Shattercryst','Shattercryst III','Shattercryst+','Heavy Bowgun','Ice'],description:'One continuous family: Shattercryst at R8–9, Shattercryst+ at R10–14. No Zenny for standard equipment (player observation).'})
 relate(referenceId('monster','Legiana'),referenceId('weapon','Shattercryst+ VI'),'early craft source',shatterEarly)
 const hammerEarly=source('weapon-radiant-blazing-hammer','GameWith — Radiant Blazing Hammer R5–7','weapons/radiant-blazing-hammer')
 const hammerLate=source('weapon-radiant-anja-striker','GameWith — Radiant Anja Striker R8–14','weapons/radiant-anja-striker')
 const hammerParts=['Radiant Anjanath Pelt','Radiant Anjanath Fang']
 const hammerRows:StepRow[]=[...run(5,7,r=>[jade(r===7?'III':'II',r===7?2:1),...hammerParts.map((p):Ingredient=>[p+' II',r===7?3:2])]).map(([r,c]):StepRow=>[r,c,hammerEarly]),...evolvedRows(hammerParts,8)]
-recipe('Radiant Anja Striker VI',hammerLate,hammerRows,{weaponType:'Hammer',attribute:'Fire',monster:'Radiant Anjanath',aliases:['Radiant Blazing Hammer','Radiant Anja Striker','Hammer','Fire'],description:'Continuous R5–14 recipe: Radiant Blazing Hammer R5–7 evolves into Radiant Anja Striker R8–14. Zenny unknown.'})
+recipe('Radiant Anja Striker VI',hammerLate,hammerRows,{weaponType:'Hammer',attribute:'Fire',monster:'Radiant Anjanath',aliases:['Radiant Blazing Hammer','Radiant Anja Striker','Hammer','Fire'],description:'Continuous R5–14 recipe: Radiant Blazing Hammer R5–7 evolves into Radiant Anja Striker R8–14. No Zenny for standard equipment (player observation).'})
 relate(referenceId('monster','Radiant Anjanath'),referenceId('weapon','Radiant Anja Striker VI'),'early craft source',hammerEarly)
 const guildWater=source('weapon-guild-crimson-crest-hbg-water','GameWith — Guild Crimson Crest Heavy Bowgun (Water)','weapons/guild-crimson-crest-heavy-bowgun-water')
 recipe('Guild Crimson Crest Heavy Bowgun (Water) VI',guildWater,run(1,14,r=>{
@@ -335,7 +335,7 @@ function batchSource(url:string){
 for(const d of [...batch3Gear,...auditGear]){
  const src=batchSource(d.source),kind=d.slot?'equipment':'weapon'
  const entityAliases=[...new Set([...d.aliases,...(d.set?[d.set]:[d.weaponType!,d.attribute!])])].filter(n=>n!==d.name).slice(0,20)
- const id=entry(kind,d.name,src,'Documented rarity '+d.initial+'–'+d.max+'; candidate costs and skills. Missing stages and Zenny are unknown.',entityAliases)
+ const id=entry(kind,d.name,src,'Documented rarity '+d.initial+'–'+d.max+'; candidate costs and skills. Missing material stages are unknown; standard equipment requires no Zenny (player observation).',entityAliases)
  if(gear.some(g=>g.id===id))throw Error('DUPLICATE_REFERENCE_GEAR '+d.name)
  const stages:WikiGear['stages']=d.stages.map(s=>{
   const stageSrc=batchSource(s.source)
@@ -345,7 +345,8 @@ for(const d of [...batch3Gear,...auditGear]){
    if(resourceKind==='material')relate(id,material,'requires material',stageSrc)
    return {name,quantity,kind:resourceKind,sources:[]}
   })
-  if(!costs.some(c=>c.kind==='currency'&&c.name==='Zenny'))costs.push({name:'Zenny',quantity:null,kind:'currency',sources:[]})
+  if(costs.some(c=>c.kind==='currency'&&c.name==='Zenny'&&c.quantity!==0))throw Error('STANDARD_ZENNY_CONFLICT '+d.name)
+  if(!costs.some(c=>c.kind==='currency'&&c.name==='Zenny'))costs.push({name:'Zenny',quantity:0,kind:'currency',sources:[]})
   return {source:s.source,label:s.rarity===d.initial?'Craft R'+s.rarity:'R'+(s.rarity-1)+' → R'+s.rarity,rarity:s.rarity,type:s.rarity===d.initial?'craft':'upgrade',costs,complete:costs.every(c=>c.quantity!==null)}
  })
  if(d.monster)relate(entry('monster',d.monster,src,'Associated with an armor family; drop ranks and quantities not inferred.'),id,'equipment family',src)
@@ -372,7 +373,7 @@ for(const a of apexCandidates){
  const id=entry('weapon',a.name,apexIdx,'Apex weapon · '+a.weaponType+' · '+a.attribute+' · R9–R14. Candidate index; use the Apex calculator.',[a.weaponType,a.attribute,'Apex weapon'])
  for(const n of ['Radiant Gem','Radiant Crystal'])relate(id,referenceId('material',n),'requires material',apex)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.4',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.5',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 function knownAcquisition(kind:Kind,name:string){
@@ -380,7 +381,7 @@ function knownAcquisition(kind:Kind,name:string){
  if(!rows){rows=acquisitionRows(referenceCatalog,id).map(a=>a.entry.original_name);acquisitionCache.set(id,rows)}
  return rows
 }
-export const referenceGear:readonly WikiGear[]=gear.map(g=>({...g,stages:g.stages.map(s=>({...s,costs:s.costs.map(c=>({...c,sources:knownAcquisition(c.kind,c.name)}))}))}))
+export const referenceGear:readonly WikiGear[]=gear.map(g=>({...g,zenny_free:true,stages:g.stages.map(s=>({...s,costs:s.costs.map(c=>({...c,sources:knownAcquisition(c.kind,c.name)}))}))}))
 export function withReferenceGear(data:WikiDataset):WikiDataset{
  const norm=(s:string)=>s.trim().toLowerCase().replace(/ (?:iii|iv|v|vi)$/,'')
  const localNames=new Set(data.gear.map(g=>g.type+':'+norm(g.name)))

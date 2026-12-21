@@ -127,12 +127,12 @@ export function visageLoadout(items:readonly (WikiVisage|null)[],dataset:WikiDat
  return {total,valid:items.length<=5&&total<=12&&new Set(actual.map(v=>v.id)).size===actual.length,core:items[0]?.core_effect??null,sets}
 }
 export function armorSkills(selected:readonly {g:WikiGear;rarity:number}[]){
- const values=new Map<string,{name:string;level:number;max:number;conflict:boolean}>(),sets=new Map<string,{count:number;effect:string|null}>()
+ const values=new Map<string,{name:string;level:number;max:number;conflict:boolean}>(),sets=new Map<string,{count:number;effect:string|null;pieces:number|null}>()
  let incomplete=false
  for(const {g,rarity} of selected){
   const row=g.skills.find(s=>s.rarity===rarity);if(!row)incomplete=true
   for(const k of row?.skills??[]){const v=values.get(k.name.toLowerCase())??{...k,level:0,conflict:false};v.level+=k.level;v.conflict||=v.max!==k.max;values.set(k.name.toLowerCase(),v)}
-  if(g.set){const v=sets.get(g.set)??{count:0,effect:g.set_effect};v.count++;if(v.effect!==g.set_effect)v.effect=null;sets.set(g.set,v)}
+  if(g.set){const pieces=g.set_effect_pieces===undefined?2:g.set_effect_pieces;const v=sets.get(g.set)??{count:0,effect:g.set_effect,pieces};v.count++;if(v.effect!==g.set_effect||v.pieces!==pieces){v.effect=null;v.pieces=null;incomplete=true}sets.set(g.set,v)}
  }
- return {skills:[...values.values()].map(v=>({...v,effective:v.conflict?null:Math.min(v.level,v.max)})),sets:[...sets].filter(([,v])=>v.count>=2),incomplete}
+ return {skills:[...values.values()].map(v=>({...v,effective:v.conflict?null:Math.min(v.level,v.max)})),sets:[...sets].filter(([,v])=>v.pieces!==null&&v.count>=v.pieces),incomplete}
 }

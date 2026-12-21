@@ -98,3 +98,16 @@
 .field-route-step:hover,.field-secondary-card:hover{border-color:var(--accent)}
 @media(max-width:980px){.field-route-board{grid-template-columns:repeat(2,minmax(0,1fr))}.field-secondary-grid{grid-template-columns:1fr}}
 @media(max-width:550px){.field-route-step{grid-template-rows:90px 1fr}.field-route-step h3{font-size:16px}.field-planner-hero{min-height:170px}}
+/* Keep actual stock and farming rows closer to the top on small screens. */
+.resource-switch-panel{padding:7px 12px;gap:0}
+.resource-switch-panel .resource-switch{justify-content:flex-start;gap:8px}
+.resource-switch-panel .resource-switch .field-link{margin-left:auto}
+.field-need-overview .field-need-cover{min-height:190px}
+.field-need-overview .field-need-body{gap:8px;padding:12px 15px}
+.field-need-overview .field-shortages>a{min-height:44px;padding:4px 0}
+.field-need-overview .field-counts>div{padding-block:3px}
+.field-farming-board .field-status-filters button{min-height:62px}
+@media(max-width:680px){
+ .field-need-overview .field-need-cover{min-height:135px}
+ .field-need-overview .field-need-body{padding:10px}
+}

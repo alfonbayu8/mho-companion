@@ -5,6 +5,7 @@
 import {catalogSchema,type Catalog} from './catalog'
 import {acquisitionRows} from './catalogAcquisition'
 import type {WikiDataset,WikiGear} from './wikiDataset'
+import {batch3Gear} from './referenceGearData'
 
 const sources:Catalog['sources']=[]
 const entities:Catalog['entities']=[]
@@ -321,8 +322,48 @@ for(const p of pinkPieces){
  recipe(name,pinkArmor,run(12,14,r=>[jade(r===12?'V':'VI',4),...p.parts.map((part):Ingredient=>[part+' '+(r===14?'VI':'V'),4])]),{slot:p.slot,set:'Radiant Pink Rathian',effect:pinkEffect,skills:p.skills,monster:'Radiant Pink Rathian',aliases:[name.replace(/ VI$/,' V'),name.replace(/ VI$/,''),'Radiant Pink Rathian']})
 }
 
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.2',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
-export const referenceGear:readonly WikiGear[]=gear.map(g=>({...g,stages:g.stages.map(s=>({...s,costs:s.costs.map(c=>({...c,sources:acquisitionRows(referenceCatalog,referenceId(c.kind,c.name)).map(a=>a.entry.original_name)}))}))}))
+// Batch 3: preserve earlier reference IDs, add independently sourced rarity
+// rows. No inferred prices, drop amounts, or missing upgrade stages.
+const skillIndex=source('armor-skill-index','GameWith — armor skill caps','skills')
+function batchSource(url:string){
+ const prev=sources.find(s=>s.url===url);if(prev)return prev.id
+ const path=url.replace(base,'')
+ return source('batch3-'+slug(path),'GameWith — '+path.replace(/^(armor|weapons)\//,'').replace(/-/g,' '),url)
+}
+for(const d of batch3Gear){
+ const src=batchSource(d.source),kind=d.slot?'equipment':'weapon'
+ const entityAliases=[...new Set([...d.aliases,...(d.set?[d.set]:[d.weaponType!,d.attribute!])])].filter(n=>n!==d.name)
+ const id=entry(kind,d.name,src,'Documented rarity '+d.initial+'–'+d.max+'; candidate costs and skills. Missing stages and Zenny are unknown.',entityAliases)
+ if(gear.some(g=>g.id===id))throw Error('DUPLICATE_REFERENCE_GEAR '+d.name)
+ const stages:WikiGear['stages']=d.stages.map(s=>{
+  const stageSrc=batchSource(s.source)
+  const costs:WikiGear['stages'][number]['costs']=s.ingredients.map(([name,quantity])=>{
+   const resourceKind=name==='Zenny'?'currency':'material'
+   const material=entry(resourceKind,name,stageSrc)
+   if(resourceKind==='material')relate(id,material,'requires material',stageSrc)
+   return {name,quantity,kind:resourceKind,sources:[]}
+  })
+  if(!costs.some(c=>c.kind==='currency'&&c.name==='Zenny'))costs.push({name:'Zenny',quantity:null,kind:'currency',sources:[]})
+  return {label:s.rarity===d.initial?'Craft R'+s.rarity:'R'+(s.rarity-1)+' → R'+s.rarity,rarity:s.rarity,type:s.rarity===d.initial?'craft':'upgrade',costs,complete:costs.every(c=>c.quantity!==null)}
+ })
+ if(d.monster)relate(entry('monster',d.monster,src,'Associated with an armor family; drop ranks and quantities not inferred.'),id,'equipment family',src)
+ for(const row of d.skills)for(const k of row.skills){
+  const skill=entry('skill',k.name,skillIndex,'Reported armor skill maximum: '+k.max+'.')
+  relate(id,skill,'armor skill',src)
+ }
+ if(d.effectName&&d.pieces)relate(id,entry('skill',d.effectName,src,'Candidate set effect: '+d.pieces+' matching pieces.'),d.pieces+'-piece set effect',src)
+ gear.push({id,name:d.name,type:d.slot?'armor':'weapon',weapon_type:d.weaponType,attribute:d.attribute,slot:d.slot,set:d.set,initial_rarity:d.initial,max_rarity:d.max,stages,skills:d.skills,set_effect:d.effect,set_effect_pieces:d.pieces,source:d.source,patch:null,verification:'candidate'})
+}
+
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.3',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Acquisition is reused across thousands of recipe stages; cache by stable ID.
+const acquisitionCache=new Map<string,string[]>()
+function knownAcquisition(kind:Kind,name:string){
+ const id=referenceId(kind,name);let rows=acquisitionCache.get(id)
+ if(!rows){rows=acquisitionRows(referenceCatalog,id).map(a=>a.entry.original_name);acquisitionCache.set(id,rows)}
+ return rows
+}
+export const referenceGear:readonly WikiGear[]=gear.map(g=>({...g,stages:g.stages.map(s=>({...s,costs:s.costs.map(c=>({...c,sources:knownAcquisition(c.kind,c.name)}))}))}))
 export function withReferenceGear(data:WikiDataset):WikiDataset{
  const norm=(s:string)=>s.trim().toLowerCase().replace(/ (?:iii|iv|v|vi)$/,'')
  const localNames=new Set(data.gear.map(g=>g.type+':'+norm(g.name)))

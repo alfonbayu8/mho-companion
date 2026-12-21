@@ -82,3 +82,6 @@ When a local catalog already exists, importing another valid JSON defaults to an
 
 ### Global search
 The top bar now provides a local search dialog (Ctrl/Cmd+K on desktop). Results cover all modules, active-profile resources and owned instances, imported catalog names and aliases, and upgrade templates. No cloud search or telemetry. Direct links open resource editors, focused collection entries, catalog details or accessible template stages. Search result groups show up to eight matches; refine the query for further matches.
+
+### UI/UX refinement (web)
+The existing 18-module route set now has contextual desktop and mobile navigation, a compact dashboard with direct quick capture, a progress-first account screen, consistent illustrated module headers, clearer guest states, expandable category browsing and compact catalog results. Keyboard skip/focus navigation, stable catalog detail return anchors, and sticky modal headers are included. No new game facts, data schema, database publication, portal changes, or paid dependencies. Automated rendering and release checks cover the implementation; visual and interaction verification on real Android/tablet browsers remains a release gate.

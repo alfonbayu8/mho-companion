@@ -9,5 +9,5 @@ export function LocalError({children,L}:{children?:ReactNode;L:Lang}){return <p 
 export function LocalModal({title,close,children,L,className}:{title:string;close:()=>void;children:ReactNode;L:Lang;className?:string}){
   const ref=useRef<HTMLDialogElement>(null)
   useEffect(()=>{const el=ref.current;el?.showModal();return()=>el?.close()},[])
-  return <dialog ref={ref} className={className} onCancel={e=>{e.preventDefault();close()}} aria-label={title}><div className="spread"><h2>{title}</h2><button className="icon-btn" aria-label={L('Tutup','Close')} onClick={close}>×</button></div>{children}</dialog>
+  return <dialog ref={ref} className={className} onCancel={e=>{e.preventDefault();close()}} aria-label={title}><div className="spread dialog-head"><h2>{title}</h2><button type="button" className="icon-btn" aria-label={L('Tutup','Close')} onClick={close}>×</button></div>{children}</dialog>
 }

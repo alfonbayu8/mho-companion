@@ -4,7 +4,7 @@ import { dashboardModel, findModules, targetCoverage, type DashboardSnapshot, ty
 import { stateLabel } from './planner'
 import type { Art, Module } from './modules'
 import { kindLabel,kindArt } from './resourceKinds'
-import { modules as allModules } from './modules'
+import { modules as allModules,tabs } from './modules'
 import { HuntChecklist,HuntFarming } from './HuntBrief'
 import {CatalogEventBrief} from './CatalogEvents'
 
@@ -22,13 +22,12 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
   const model=useMemo(()=>snapshot?dashboardModel(snapshot,at):undefined,[snapshot,at])
   const modules=showAll&&!query.trim()?allModules:findModules(query)
   return <>
-    <section className="hero field-hero">
+    <section className={'hero field-hero '+(snapshot?'profile-hero':'guest-hero')}>
       <img className="art" src="/art/expedition.webp" alt="" fetchPriority="high" decoding="async"/>
       <div className="hero-copy">
-        <span className="eyebrow">{L('JURNAL HUNTER','HUNTER JOURNAL')}</span>
         <h1>{snapshot?L('Halo, ','Hello, ')+snapshot.profile.nickname:L('Selamat datang, Hunter','Welcome, Hunter')}</h1>
         <p>{snapshot?L('Siapkan perburuan berikutnya dari catatanmu.','Prepare for the next hunt from your journal.'):L('Catat progres, koleksi, dan kebutuhan upgrade dalam satu tempat.','Track progress, collections, and upgrades in one place.')}</p>
-        <Link className="button hero-action" to={snapshot?'/planner':'/hunter/account'}>{snapshot?L('Buka Planner','Open Planner'):L('Buat profil','Create profile')} <span aria-hidden="true">→</span></Link>
+        <div className="hero-actions">{snapshot?<><Link className="button hero-action" to="/resources?quick=1">{L('Catat cepat','Quick capture')} <span aria-hidden="true">→</span></Link><Link className="button hero-secondary" to="/planner">{L('Planner','Planner')}</Link></>:<Link className="button hero-action" to="/hunter/account">{L('Buat profil','Create profile')} <span aria-hidden="true">→</span></Link>}</div>
       </div>
       <span className="hero-local"><span className="local-dot" aria-hidden="true"/>{L('Data lokal','Local data')}</span>
     </section>
@@ -74,7 +73,7 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
     <section className="field-section" aria-labelledby="field-explore-title">
       <div className="field-section-heading"><h2 id="field-explore-title">{L('Jelajahi modul','Explore modules')}</h2><button type="button" className="button" aria-pressed={showAll&&!query.trim()} onClick={()=>{setQuery('');setShowAll(v=>query.trim()?true:!v)}}>{showAll&&!query.trim()?L('Akses cepat','Quick access'):L('Semua 18 modul','All 18 modules')}</button></div>
       <label className="module-search">{L('Cari modul','Search modules')}<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={L('Contoh: senjata, resource, peta','e.g. weapons, resources, map')}/></label>
-      <div className={'field-grid '+(!query.trim()&&!showAll?'quick-field-grid':'')}>{modules.map((m,i)=><FieldTile key={m.id} m={m} L={L} featured={!query.trim()&&!showAll&&i===0}/>)}</div>
+      {showAll&&!query.trim()?<div className="module-groups">{tabs.map(t=><section className="module-group" key={t.group}><div className="module-group-title"><h3>{t.label}</h3><small>{allModules.filter(m=>m.group===t.group).length} {L('modul','modules')}</small></div><div className="field-grid all-modules-grid">{allModules.filter(m=>m.group===t.group).map(m=><FieldTile key={m.id} m={m} L={L}/>)}</div></section>)}</div>:<div className={'field-grid '+(!query.trim()&&!showAll?'quick-field-grid':'')}>{modules.map((m,i)=><FieldTile key={m.id} m={m} L={L} featured={!query.trim()&&!showAll&&i===0}/>)}</div>}
       {!modules.length&&<p className="empty">{L('Tidak ada modul yang cocok.','No matching modules.')}</p>}
     </section>
   </>

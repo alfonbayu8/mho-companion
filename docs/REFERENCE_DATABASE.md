@@ -85,3 +85,47 @@ Selected references (full provenance attached to each catalogue record):
 
 No user-created Visage workbook or photos imported in this batch. No changes to
 personal data, installed catalogue, production deployment, or application theme.
+
+## Batch 3 — armor directory and weapon families (2026-12-21)
+
+Dataset `public-reference-2026-12-21.3`: **1,391 entries, 4,915 relationships,
+207 source records; 332 gear entries, 3,108 recipe stages and 2,205 armor
+skill-by-rarity rows**. Adds 235 armor pieces (47 sets) and 73 weapon
+families to the previous batch. The total is 245 armor pieces in 49 sets and
+87 weapon families across eight weapon classes. The 49 sets match the
+December 4 GameWith armor index; this is index coverage, not verified live-game
+completion or a percentage of all equipment.
+
+The compact factual tables are split by set and normalized using name/source
+dictionaries in `src/referenceGearNames.json`. Each row stores only gear
+identifiers, rarity, ingredient quantities and skill levels/caps. Source URLs
+are recorded with each family and predecessor stage. No source descriptions,
+art, price assumptions or third-party UI copied.
+
+- Armor includes documented 2- and 3-piece set thresholds. Set bonuses remain
+  separate from base skill levels; mismatched thresholds do not activate.
+  Example: Radiant Diablos reports 3 pieces, not 2; verify against the game.
+- Rarity-specific skill rows are preserved (e.g. Hunter's Headgear R2 vs R14).
+  Guild skills above the referenced cap conflict and are omitted until reviewed;
+  the Planner explicitly marks missing rows incomplete.
+- Five incomplete armor families: Kadachi, Radiant Kulu-Ya-Ku, Radiant Great
+  Girros, Radiant Tzitzi-Ya-Ku (each one missing recipe/skill rarity), plus
+  Adventurers' Guild (only craft materials stated; progression costs unknown).
+  Radiant Jagras Cannon is missing R10. No stage quantities are interpolated.
+- Adds individually sourced Guild Crimson Crest weapon variants across all eight
+  classes, plus monster and other weapon families. Eight documented predecessor
+  chains are represented continuously; craft is counted once.
+- All candidate rows need in-game verification; Zenny remains unknown wherever
+  not published. Apex stays in the separate Apex calculator. Monster drop
+  source/rank data will come from the separately reviewed workbook; no random
+  Free Hunt yield, expected quantity or guaranteed runs are inferred.
+- Calculator filters now include name/alias search and explicit five-piece set
+  selection; users may still set current and target rarity independently.
+- Earlier catalogue records and local-first data remain unchanged. No private
+  workbook or photographs are included.
+
+References:
+- https://gamewith.ai/monster-hunter-outlanders/en/armor
+- https://gamewith.ai/monster-hunter-outlanders/en/skills
+- https://gamewith.ai/monster-hunter-outlanders/en/weapons/type/heavy-bowgun
+- Individual recipe URLs in the normalized source dictionary.

@@ -16,3 +16,14 @@ test('Wiki hub and eight chapters render as guest with safe empty/candidate stat
   if(path.endsWith('/character'))expect(html).toContain('Biaya belum lengkap')
  }
 })
+
+test('direct calculator and farming deep links render actionable requirements and selected category',()=>{
+ const render=(path:string)=>renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Routes><Route path="/database/wiki" element={<WikiScreen L={L} fmt={fmt}/>}/><Route path="/database/wiki/:topic" element={<WikiScreen L={L} fmt={fmt}/>}/></Routes></MemoryRouter>)
+ expect(render('/database/wiki')).toContain('/database/wiki/character?view=calculator')
+ const calc=render('/database/wiki/character?view=calculator')
+ expect(calc).toContain('Jalur upgrade');expect(calc).toContain('13 / 13')
+ expect(calc).toContain('/database/wiki/farming?kind=material&amp;q=Verdant%20Dew')
+ expect(calc).toContain('Stok belum dicatat');expect(calc).toContain('Biaya belum lengkap')
+ const farming=render('/database/wiki/farming?kind=material&q=Verdant%20Dew')
+ expect(farming).toContain('1 resource ditemukan');expect(farming).toContain('Verdant Dew');expect(farming).not.toContain('Shimmer Amber')
+})

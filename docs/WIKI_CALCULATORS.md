@@ -27,3 +27,7 @@ See [Visage data-entry guide](WIKI_VISAGE_DATA_ENTRY.md) for the collection form
 4. Engraving costs per character and Apex material sources/season restrictions.
 5. Visage per-level XP, per-step Zenny Sketch, reroll rules, and stat ranges.
 6. Populate curated builds; continue to omit damage calculations until formulas are available.
+
+## Atlas UI improvements
+The Wiki home now focuses on Visage Atlas (collection and set planner), with separate Build Library and Farming links, illustrated guide covers and calculator entry from Upgrade Planner. Visage has Collection, Guide, Upgrade Calculator, Set Effects and Set Planner views. Other calculators have separate Guide and Calculator views, preserving inputs while switching. A photo-based collection gallery offers search across names, sets, core effects and acquisition sources, quality/cost/set filters, detail dialogs, and an explicit new-calculator action. The five-slot Visage board features a cost meter and independent core/set effect summaries. No placeholder photo is used as a real Visage image.
+The supplemental illustrated bundle, stored in IndexedDB separately from player data, can be exported with photos. See the Visage data-entry guide for review and conversion. A saved calculation remains latched until the user explicitly prepares another draft; queue updates cannot silently re-enable the Save targets button.

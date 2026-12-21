@@ -1,11 +1,12 @@
-import {useEffect,useMemo,useRef,useState} from 'react'
-import {Link} from 'react-router-dom'
+import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
+import {Link,useSearchParams} from 'react-router-dom'
 import {db} from './storage'
 import {TimezoneField} from './TimezoneField'
 import {ModuleMasthead} from './ModuleMasthead'
 import {OwnedCard,BuildCard} from './CollectionCards'
 import {availableElements,collectionCounts,filterCollection,normalized,type CollectionSort} from './collectionPresentation'
 import {latestStats,ownedKinds,type Hunter,type Owned,type OwnedKind,type Build,type BuildSlot,type Stats} from './hunter'
+const CollectionSetup=lazy(()=>import('./CollectionSetup').then(m=>({default:m.CollectionSetup})))
 type L=(id:string,en:string)=>string
 type Props={state:Hunter;L:L}
 const uid=()=>crypto.randomUUID(), now=()=>new Date().toISOString()
@@ -45,6 +46,9 @@ export function RankSummary({state,L}:Props){
 }
 function newOwned(kind:OwnedKind):Owned{return {id:uid(),kind,name:'',element:'',type:'',level:null,rarity:null,power:null,stage:null,character_id:null,status:'active',notes:'',created_at:now()}}
 export function CollectionScreen({state,L,kinds}:{state:Hunter;L:L;kinds:OwnedKind[]}){
+  const [params,setParams]=useSearchParams(),catalogPick=params.get('catalogPick')??''
+  const [catalogOpen,setCatalogOpen]=useState(false),[catalogNotice,setCatalogNotice]=useState('')
+  const closeCatalog=()=>{setCatalogOpen(false);if(catalogPick){const next=new URLSearchParams(params);next.delete('catalogPick');setParams(next,{replace:true})}}
   const [query,setQuery]=useState(''),[filter,setFilter]=useState<OwnedKind|'all'>('all'),[showArchived,setShowArchived]=useState(false),[element,setElement]=useState('*'),[sort,setSort]=useState<CollectionSort>('recent'),[view,setView]=useState<'gallery'|'list'>('gallery'),[limit,setLimit]=useState(24),[edit,setEdit]=useState<Owned|null>(null),[base,setBase]=useState<Hunter|null>(null),op=useSave(L),form=useRef<HTMLElement>(null)
   const counts=collectionCounts(state.owned,kinds)
   const elements=availableElements(state.owned,kinds,filter,showArchived)
@@ -58,7 +62,10 @@ export function CollectionScreen({state,L,kinds}:{state:Hunter;L:L;kinds:OwnedKi
   const title=kinds.length>1?'Visage & Buddy':kindName(kinds[0],L)
   const cover=kinds[0]==='character'?'collection-cover':kinds[0]==='weapon'||kinds[0]==='equipment'?'armory-cover':'monster'
   const clear=()=>{setQuery('');setFilter('all');setElement('*');setShowArchived(false);setSort('recent');setLimit(24)}
-  return <><ModuleMasthead title={title} description={L('Koleksi pribadi · pencatatan manual','Personal collection · manual tracking')} art={cover} stats={[{label:L('Aktif','Active'),value:counts.active},{label:L('Arsip','Archived'),value:counts.archived}]} action={<button className="primary" disabled={op.busy} onClick={()=>open()}>+ {L('Tambah','Add')}</button>}/>
+  return <><ModuleMasthead title={title} description={L('Koleksi pribadi · pencatatan manual','Personal collection · manual tracking')} art={cover} stats={[{label:L('Aktif','Active'),value:counts.active},{label:L('Arsip','Archived'),value:counts.archived}]} action={<button className="primary" disabled={op.busy||catalogOpen||!!catalogPick} onClick={()=>open()}>+ {L('Tambah manual','Add manually')}</button>}/>
+    <section className="collection-catalog-launch"><img src="/art/archive-cover.webp" alt="" loading="lazy"/><div><strong>{L('Isi dari Game Database','Add from Game Database')}</strong><small>{L('Pilih karakter, senjata, atau gear yang kamu miliki tanpa mengetik ulang.','Select owned characters, weapons or gear without retyping names.')}</small></div><button type="button" disabled={op.busy||!!edit} onClick={()=>{setCatalogNotice('');setCatalogOpen(true)}}>{L('Pilih dari katalog','Choose from catalog')} →</button></section>
+    {catalogNotice&&<p role="status" className="panel">{catalogNotice}</p>}
+    {(catalogOpen||!!catalogPick)&&<Suspense fallback={<p role="status">{L('Memuat katalog…','Loading catalog…')}</p>}><CollectionSetup key={state.profile_id+catalogPick} state={state} kinds={kinds} initialId={catalogPick||undefined} L={L} close={closeCatalog} onSaved={(created,linked)=>{closeCatalog();clear();setCatalogNotice(L(`Tersimpan: ${created} instansi baru · ${linked} ditautkan. Statistik lama tidak diubah.`,`Saved: ${created} new instances · ${linked} linked. Existing stats unchanged.`))}}/></Suspense>}
     <section className="panel collection-tools">
       <label>{L('Cari nama, tipe, elemen atau catatan','Search name, type, element or notes')}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(24)}} placeholder={L('Cari koleksi…','Search collection…')}/></label>
       <div className="collection-filters">
@@ -69,7 +76,7 @@ export function CollectionScreen({state,L,kinds}:{state:Hunter;L:L;kinds:OwnedKi
     </section>
     {edit&&base&&<section className="panel" ref={form}><h2>{base.owned.some(o=>o.id===edit.id)?L('Edit koleksi','Edit collection'):L('Koleksi baru','New collection')}</h2><form onSubmit={e=>{e.preventDefault();const owned=base.owned.some(o=>o.id===edit.id)?base.owned.map(o=>o.id===edit.id?edit:o):[...base.owned,edit];void op.save(base,{...base,owned},()=>setEdit(null))}}><fieldset disabled={op.busy}>
     {kinds.length>1&&!base.owned.some(o=>o.id===edit.id)&&<label>{L('Kategori','Category')}<select value={edit.kind} onChange={e=>patch({kind:e.target.value as OwnedKind})}>{kinds.map(k=><option key={k} value={k}>{kindName(k,L)}</option>)}</select></label>}
-    <label>{L('Nama','Name')}<input required maxLength={100} value={edit.name} onChange={e=>patch({name:e.target.value})}/></label><div className="detail-grid"><label>{edit.kind==='equipment'?L('Slot / tipe','Slot / type'):L('Tipe / peran','Type / role')}<input maxLength={100} value={edit.type} onChange={e=>patch({type:e.target.value})}/></label><label>{L('Elemen','Element')}<input maxLength={100} value={edit.element} onChange={e=>patch({element:e.target.value})}/></label><NumberField label="Level" value={edit.level} onChange={v=>patch({level:v})}/><NumberField label="Rarity" value={edit.rarity} onChange={v=>patch({rarity:v})}/><NumberField label="Power" value={edit.power} onChange={v=>patch({power:v})}/><NumberField label={L('Tahap upgrade','Upgrade stage')} value={edit.stage} onChange={v=>patch({stage:v})}/></div>
+    {edit.catalog_ref&&<p><Link to={'/database?entry='+encodeURIComponent(edit.catalog_ref.id)}>{L('Lihat detail di Game Database','View Game Database detail')} →</Link></p>}<label>{L('Nama','Name')}<input required maxLength={100} value={edit.name} onChange={e=>patch({name:e.target.value})}/></label><div className="detail-grid"><label>{edit.kind==='equipment'?L('Slot / tipe','Slot / type'):L('Tipe / peran','Type / role')}<input maxLength={100} value={edit.type} onChange={e=>patch({type:e.target.value})}/></label><label>{L('Elemen','Element')}<input maxLength={100} value={edit.element} onChange={e=>patch({element:e.target.value})}/></label><NumberField label="Level" value={edit.level} onChange={v=>patch({level:v})}/><NumberField label="Rarity" value={edit.rarity} onChange={v=>patch({rarity:v})}/><NumberField label="Power" value={edit.power} onChange={v=>patch({power:v})}/><NumberField label={L('Tahap upgrade','Upgrade stage')} value={edit.stage} onChange={v=>patch({stage:v})}/></div>
     {edit.kind==='weapon'&&<label>{L('Karakter terkait (opsional)','Linked character (optional)')}<select value={edit.character_id??''} onChange={e=>patch({character_id:e.target.value||null})}><option value="">—</option>{base.owned.filter(o=>o.kind==='character'&&(o.status==='active'||o.id===edit.character_id)).map(o=><option key={o.id} value={o.id}>{o.name}{o.status==='archived'?' (Archive)':''}</option>)}</select></label>}
     <label>{L('Catatan / skill / atribut','Notes / skills / attributes')}<textarea maxLength={500} value={edit.notes} onChange={e=>patch({notes:e.target.value})}/></label>
     <label>Status<select value={edit.status} onChange={e=>patch({status:e.target.value as Owned['status']})}><option value="active">{L('Aktif','Active')}</option><option value="archived">{L('Arsip (referensi build tetap ada)','Archived (build references kept)')}</option></select></label><p className="muted">{L('Nilai kosong berarti belum diketahui. Nama sama boleh disimpan sebagai instansi yang berbeda.','Blank values are unknown. Items with the same name can be separate instances.')}</p>

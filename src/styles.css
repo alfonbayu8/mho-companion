@@ -496,3 +496,20 @@ input[type=datetime-local],input[type=time]{max-width:100%;min-width:0;overflow:
 .template-scope-intro button{justify-self:start}
 .template-readiness>.spread{gap:10px;align-items:center;flex-wrap:wrap}
 @media(max-width:540px){.template-scope-intro button{width:100%}.template-readiness>.spread>button{width:100%}}
+.collection-catalog-launch,.collection-setup-summary{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);background:var(--raised);border-radius:14px;min-width:0}
+.collection-catalog-launch>img,.collection-setup-summary>img{width:72px;height:62px;flex:none;object-fit:cover;border-radius:10px}
+.collection-catalog-launch>div,.collection-setup-summary>div{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.collection-catalog-launch>button{flex:none;min-height:44px}
+.collection-setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.collection-setup-row{align-items:center;min-width:0}
+.collection-setup-row>img{width:54px;height:62px;object-fit:cover;border-radius:8px;flex:none}
+.collection-setup-review{max-height:140px;overflow:auto;padding-left:22px;margin:6px 0 10px}
+.collection-setup .capture-footer .spread>div:first-child{display:grid;gap:3px}
+@media(max-width:650px){.collection-setup-grid{grid-template-columns:1fr}.collection-catalog-launch{flex-wrap:wrap}.collection-catalog-launch>button{width:100%}.collection-catalog-launch>img{width:60px;height:54px}}
+.catalog-import-modes{display:grid;gap:8px;margin-block:14px}
+.catalog-import-modes h3{margin:0;font-size:1rem}
+.import-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.import-mode-grid>button{display:grid;text-align:left;gap:5px;min-height:86px;justify-content:start;align-content:start;padding:13px}
+.import-mode-grid>button small{white-space:normal;line-height:1.4}
+.import-mode-grid>button.selected{border-color:var(--accent);background:var(--accent-soft)}
+@media(max-width:560px){.import-mode-grid{grid-template-columns:1fr}.import-mode-grid>button{min-height:64px}}

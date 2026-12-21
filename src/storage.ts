@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { targetSchema, targetInputSchema, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
 import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
 import {catalogDiff,sameCatalog} from './catalogUpdate'
+import {collectionCatalogRows} from './collectionCatalog'
 import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, ownedKinds } from './hunter'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
 
@@ -312,11 +313,39 @@ export class AvenorDB extends Dexie {
       return {created,linked}
     })
   }
+  async setupCatalogOwned(pid:string,revision:number,expected:Catalog,ids:string[]){
+    const chosen=z.array(z.string().min(1).max(120)).min(1).max(100).parse(ids)
+    if(new Set(chosen).size!==chosen.length)throw Error('DUPLICATE_CATALOG_SELECTION')
+    return this.transaction('rw',this.profiles,this.catalog,this.hunter,async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      const data=(await this.catalog.get('active'))?.data
+      if(!data||!sameCatalog(data,expected))throw Error('STALE_CATALOG')
+      const old=await this.hunter.get(pid)??blankHunter(pid)
+      if(old.revision!==revision)throw Error('STALE_HUNTER')
+      const rows=new Map(collectionCatalogRows(data,old.owned).map(row=>[row.id,row]))
+      const selected=chosen.map(key=>rows.get(key))
+      if(selected.some(row=>!row||!['create','link'].includes(row.state)))throw Error('COLLECTION_CONFLICT')
+      const owned=[...old.owned];let created=0,linked=0
+      for(const row of selected){
+        if(!row)throw Error('COLLECTION_CONFLICT')
+        const ref={id:row.id,dataset_version:data.dataset_version}
+        if(row.state==='link'){
+          const i=owned.findIndex(o=>o.id===row.existingId)
+          if(i<0||owned[i].catalog_ref)throw Error('COLLECTION_CONFLICT')
+          owned[i]=ownedSchema.parse({...owned[i],catalog_ref:ref});linked++
+        }else{
+          owned.push(ownedSchema.parse({id:uuid(),kind:row.kind,name:row.name,element:'',type:'',level:null,rarity:null,power:null,stage:null,catalog_ref:ref,character_id:null,status:'active',notes:'',created_at:now()}));created++
+        }
+      }
+      await this.hunter.put(hunterSchema.parse({...old,owned,revision:old.revision+1}))
+      return {created,linked}
+    })
+  }
   async addCatalogOwned(pid:string,catalogId:string,version:string){
     return this.transaction('rw',this.profiles,this.catalog,this.hunter,async()=>{
       if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
       const data=(await this.catalog.get('active'))?.data,entry=data?.entities.find(e=>e.id===catalogId)
-      if(data?.dataset_version!==version||!entry||!ownedKinds.some(k=>k===entry.kind))throw Error('STALE_CATALOG')
+      if(data?.dataset_version!==version||!entry||!ownedKinds.some(k=>k===entry.kind)||['conflicting','deprecated'].includes(entry.verification_status)||data.sources.some(s=>s.id===entry.source_id&&['conflicting','deprecated'].includes(s.verification_status)))throw Error('STALE_CATALOG')
       const old=await this.hunter.get(pid)??blankHunter(pid)
       const item=ownedSchema.parse({id:uuid(),kind:entry.kind,name:entry.original_name,element:'',type:'',level:null,rarity:null,power:null,stage:null,catalog_ref:{id:catalogId,dataset_version:version},character_id:null,status:'active',notes:'',created_at:now()})
       await this.hunter.put(hunterSchema.parse({...old,owned:[...old.owned,item],revision:old.revision+1}));return item

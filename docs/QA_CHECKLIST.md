@@ -121,3 +121,13 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 ### Profile timezone UX
 - [x] Automated: Indonesian timezone picker offers valid IANA IDs; preserves supported existing/device choices and optional blank profile timezone; profile rank/EXP saves with valid timezone, invalid bare city remains rejected.
 - [ ] Device/browser smoke: edit a profile and choose WIB; confirm EXP validation and recurring task timezone selection.
+
+### Catalog collection setup
+- [x] Automated: only owned catalog categories, unique normalized exact matches, source/entry conflict and archive handling, ambiguous catalog names, encoded picker routes.
+- [x] Automated: atomic confirmed collection setup preserves existing instance ID, stats, notes and build references; new instances have unknown stats; no resource ledger writes; stale profile, changed catalog (even same version), duplicate selections and already-recorded entries rejected.
+- [ ] Device/browser smoke: with a locally imported catalog, open a Hunter collection, choose several owned entries and review; confirm existing link and new instance, then open catalog details and explicit additional instance flow. Check narrow phone dialog scrolling. Current hosted browser access restricted; no claim of native smoke.
+
+### Additive catalog import
+- [x] Automated: additive merge retains existing records, skips identical entries, promotes schema, generates a deterministic local merge version, blocks changed IDs/source assertions and semantic duplicates, preserves unknown upgrade costs, and avoids no-op version churn.
+- [x] Automated: guarded merge import retains linked balances and prior catalog history; stale previews rejected.
+- [ ] Device/browser smoke: import a supplementary catalog, review Add records/Replace dataset modes, verify conflicts do not overwrite by default, inspect incoming checksum labeling, confirm additions and restore from history.

@@ -88,3 +88,7 @@ The existing 18-module route set now has contextual desktop and mobile navigatio
 
 ### Field journal visual system
 `src/visual.css` is the presentation refinement layer over the existing local-first UI. Dark/light palettes share semantic tokens; navigation, module families and resource categories have distinct tonal accents (never in-game rarity labels). The desktop dashboard puts the illustrated greeting and rank summary side by side, while tablets and phones stack them with readable touch targets. The module mastheads retain the existing original category artwork, and resource and collection cards retain all recorded values and status labels. `npm run test:visual` checks contrast on 120 solid-surface color pairs across both themes, without claiming accessibility compliance or real-browser/device rendering. No extra image downloads, font libraries, data-schema changes, game facts, or changes to the calculator portal.
+
+## Wiki & Calculators (review)
+Database → Wiki contains the in-app guide, upgrade calculators and material sources. Calculations can be sent to Upgrade Planner as a local draft.
+See [Wiki & calculator implementation](docs/WIKI_CALCULATORS.md) and [Visage data-entry guide](docs/WIKI_VISAGE_DATA_ENTRY.md).

@@ -7,6 +7,7 @@ import {acquisitionRows} from './catalogAcquisition'
 import type {WikiDataset,WikiGear} from './wikiDataset'
 import {batch3Gear} from './referenceGearData'
 import {auditGear,auditArmorSkills,apexCandidates,apexIndexSource} from './referenceGearAudit'
+import {gearRepairs,guildRecipeSource,guildSkillRepairs} from './referenceGearRepairs'
 
 const sources:Catalog['sources']=[]
 const entities:Catalog['entities']=[]
@@ -29,6 +30,8 @@ const acorns=source('acorns','GameWith — buddy ascension materials','articles/
 const gems=source('gems','GameWith — engraved gems','articles/engraved-gems-guide')
 const visage=source('visage','GameWith — visage growth and materials','articles/visage-guide')
 const apex=source('apex','GameWith — apex weapon growth','articles/apex-weapons','Season 0')
+const apexCostsSource=source('apex-costs-season0','MHO Builds — Apex cost review','https://mhobuilds.com/apex-weapons/','Season 0')
+const apexForgeSource=source('apex-forge-season0','MH Outlanders Build — forge observation','https://mhoutlandersbuild.com/news/monster-hunter-outlanders-apex-challenge-guide','Season 0')
 const apexChallenge=source('apex-challenge','GameWith — Apex Challenge','articles/apex-challenge','Season 0')
 const bond=source('bond','GameWith — adventurer bond rewards','articles/bond-level-guide')
 const ruta=source('rutacoin','GameWith — Rutacoin sources','articles/how-to-farm-rutacoin')
@@ -205,7 +208,7 @@ function addGear(name:string,slot:WikiGear['slot'],parts:string[],src:string,cry
   return {label:rarity===11?'Craft R11':'R'+(rarity-1)+' → R'+rarity,rarity,type:rarity===11?'craft' as const:'upgrade' as const,costs,complete:costs.every(c=>c.quantity!==null)}
  })
  relate(rad,id,'equipment family',src)
- gear.push({id,name,type:slot?'armor':'weapon',weapon_type:slot?null:'Heavy Bowgun',attribute:slot?null:'Ice',slot,set:slot?'Radiant Legiana':null,initial_rarity:11,max_rarity:14,stages,skills:slot?[11,12,13,14].map(rarity=>({rarity,skills:skillRows[slot].map(([name,level,max])=>({name,level,max}))})):[],set_effect:slot?'Legiana Blessing (+1 Blessing at 2 pieces; not included in base totals)':null,source:sources.find(s=>s.id===src)!.url!,patch:null,verification:'candidate'})
+ gear.push({id,name,type:slot?'armor':'weapon',weapon_type:slot?null:'Heavy Bowgun',attribute:slot?null:'Ice',slot,set:slot?'Radiant Legiana':null,initial_rarity:11,max_rarity:14,stages,skills:slot?[11,12,13,14].map(rarity=>({rarity,skills:skillRows[slot].map(([name,level,max])=>({name,level,max}))})):[],set_effect:slot?'Legiana Blessing (+1 Blessing at 2 pieces; not included in base totals)':null,set_effect_pieces:slot?2:null,source:sources.find(s=>s.id===src)!.url!,patch:null,verification:'candidate'})
 }
 addGear('Radiant Shattercryst+ VI',null,['Hide','Claw'],weapon,true)
 addGear('Radiant Legiana Helm VI','Head',['Scale','Hide'],armor,false)
@@ -257,7 +260,7 @@ function recipe(name:string,src:string,rows:readonly StepRow[],opts:{weaponType?
  if(opts.monster)relate(referenceId('monster',opts.monster),id,'equipment family',src)
  for(const [skill] of opts.skills??[])relate(id,referenceId('skill',skill),'armor skill',src)
  if(opts.effect)relate(id,referenceId('skill',"Pink Rathian's Rampage"),'two-piece set effect',src)
- gear.push({id,name,type,weapon_type:opts.weaponType??null,attribute:opts.attribute??null,slot:opts.slot??null,set:opts.set??null,initial_rarity:initial,max_rarity:max,stages,skills:opts.skills?rows.map(([rarity])=>({rarity,skills:opts.skills!.map(([name,level,max])=>({name,level,max}))})):[],set_effect:opts.effect??null,source:sources.find(s=>s.id===src)!.url!,patch:null,verification:'candidate'})
+ gear.push({id,name,type,weapon_type:opts.weaponType??null,attribute:opts.attribute??null,slot:opts.slot??null,set:opts.set??null,initial_rarity:initial,max_rarity:max,stages,skills:opts.skills?rows.map(([rarity])=>({rarity,skills:opts.skills!.map(([name,level,max])=>({name,level,max}))})):[],set_effect:opts.effect??null,set_effect_pieces:opts.effect?2:null,source:sources.find(s=>s.id===src)!.url!,patch:null,verification:'candidate'})
 }
 function radiantFour(parts:readonly string[]):StepRow[]{
  return run(11,14,r=>[jade(r<=12?'V':'VI',4),...parts.map((p):Ingredient=>[p+' '+(r===14?'VI':'V'),4]),...(r>11?[crystal([12,15,20][r-12])]:[])])
@@ -366,14 +369,53 @@ for(const a of auditArmorSkills){
  g.skills=[...g.skills,{...a.row,source:a.source}].sort((a,b)=>a.rarity-b.rarity)
  for(const k of a.row.skills)relate(g.id,entry('skill',k.name,skillIndex,'Reported armor skill maximum: '+k.max+'.'),'armor skill',src)
 }
+const repairMonsters:Record<string,string[]>={
+ 'kadachi':['Tobi-Kadachi'],'radiant-kulu-ya-ku':['Radiant Kulu-Ya-Ku'],'radiant-great-girros':['Radiant Great Girros'],'radiant-tzitzi-ya-ku':['Radiant Tzitzi-Ya-Ku'],
+ 'cera-coilbender':['Black Diablos','Diablos'],'diablos-tyrannis':['Black Diablos','Diablos'],'griffon-blazooka':['Black Diablos','Diablos'],
+ 'radiant-jagras-cannon':['Radiant Great Jagras'],'radiant-blood-drinker-chainblade':['Radiant Odogaron'],'dazzling-flash':['Tzitzi-Ya-Ku'],'garon-dhara':['Odogaron'],
+ 'jagras-hacker':['Great Jagras'],'kulu-hasta':['Kulu-Ya-Ku'],'wyvern-blade-verde':['Rathian'],'blood-drinker-chainblade':['Odogaron'],'radiant-water-shot':['Radiant Jyuratodus'],'wyvern-blade-blood':['Rathalos']
+}
+// Batch 6: only fill explicit gaps, never overwrite independent source rows.
+for(const row of gearRepairs){
+ const g=gear.find(g=>g.name===row.name)
+ if(!g||row.rarity<g.initial_rarity||row.rarity>g.max_rarity||g.stages.some(s=>s.rarity===row.rarity))throw Error('REPAIR_OVERLAP '+row.name+' R'+row.rarity)
+ if(row.checkRarity){
+  const next=g.stages.find(s=>s.rarity===row.checkRarity)
+  const actual=next?.costs.filter(c=>c.kind==='material').map(c=>[c.name,c.quantity]).sort()
+  if(JSON.stringify(actual)!==JSON.stringify([...row.ingredients].sort()))throw Error('REPAIR_CROSSCHECK '+row.name)
+ }
+ const src=batchSource(row.source)
+ const costs:WikiGear['stages'][number]['costs']=row.ingredients.map(([name,quantity])=>{
+  if(!Number.isInteger(quantity)||quantity<=0)throw Error('REPAIR_QUANTITY')
+  const material=entry('material',name,src)
+  relate(g.id,material,'requires material',src)
+  for(const monster of repairMonsters[row.source.split('/').filter(Boolean).at(-1)??'']??[])if(name.startsWith(monster+' ')||monster==='Black Diablos'&&name==='Diablos Fang VI')relate(entry('monster',monster,src),material,'possible material source',src)
+  return {name,quantity,kind:'material',sources:[]}
+ })
+ costs.push({name:'Zenny',quantity:0,kind:'currency',sources:[]})
+ const craft=row.rarity===g.initial_rarity
+ g.stages=[...g.stages,{rarity:row.rarity,source:row.source,type:craft?'craft':'upgrade',label:craft?'Craft R'+row.rarity:'R'+(row.rarity-1)+' → R'+row.rarity,costs,complete:true}].sort((a,b)=>a.rarity-b.rarity) as WikiGear['stages']
+}
+// Known guild combat skills from R9–R11. Guild Might remains disputed.
+for(const [name,...names] of guildSkillRepairs){
+ const g=gear.find(g=>g.name===name&&g.type==='armor')!
+ const src=batchSource(guildRecipeSource)
+ const skills=names.map(n=>{const prior=g.skills.find(s=>s.rarity===8)?.skills.find(k=>k.name===n);if(!prior)throw Error('GUILD_SKILL_CAP '+n);return {...prior,level:1}})
+ for(const rarity of [9,10,11]){
+  if(g.skills.some(s=>s.rarity===rarity))throw Error('GUILD_SKILL_OVERLAP')
+  g.skills.push({rarity,source:guildRecipeSource,complete:false,skills})
+ }
+ for(const k of skills)relate(g.id,entry('skill',k.name,skillIndex),'armor skill',src)
+}
 // Apex identity index is separate from the ordinary forge tree. Shared R9–R14
 // calculations stay in apexPlan; free-text remains available for patch additions.
 const apexIdx=batchSource(apexIndexSource)
 for(const a of apexCandidates){
  const id=entry('weapon',a.name,apexIdx,'Apex weapon · '+a.weaponType+' · '+a.attribute+' · R9–R14. Candidate index; use the Apex calculator.',[a.weaponType,a.attribute,'Apex weapon'])
- for(const n of ['Radiant Gem','Radiant Crystal'])relate(id,referenceId('material',n),'requires material',apex)
+ for(const n of ['Radiant Gem','Radiant Crystal'])relate(id,referenceId('material',n),'requires material',apexForgeSource)
+ relate(id,referenceId('material','Lucent Crystallite'),'awakening material',apexCostsSource)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.5',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.6',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 function knownAcquisition(kind:Kind,name:string){

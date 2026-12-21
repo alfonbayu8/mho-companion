@@ -258,3 +258,80 @@ Official notice index: https://monsterhunteroutlanders.com/en/news.html
 Official update notice:
 https://monsterhunteroutlanders.com/detail.html?content_id=7dce1eeca9910a4b10a8487a05fa7b71b488&father_content_id=7dce1eeca9910a4b10a8487a05fa7b71b488
 Corroborating official-account post mirror: https://www.teapawt.net/mho_english
+
+## Batch 6 — focused Weapon & Armor recipe audit (2026-12-21)
+
+Preserves Batch 5 design, local-first data, and zero Zenny for all standard
+gear. No personal data or installed local catalog is overwritten.
+
+- **107 additional numerical recipes**, 4,606 total: 37 weapon rows and
+  70 armor rows. 231/243 standard weapon paths now have every documented
+  rarity stage (95.1% of the compared index). All 245 grouped armor pieces
+  across 49 sets have material stages for their recorded rarity range
+  (2,240 armor and 2,366 weapon recipe rows). Guild armor remains R1–R11,
+  not R14. Coverage is not live-game verification.
+- Armor R11: all 20 Kadachi, Radiant Kulu-Ya-Ku, Radiant Great Girros and
+  Radiant Tzitzi-Ya-Ku pieces. Per-piece cumulative R10 and R11 totals
+  were subtracted, with independent R12 deltas checked against existing
+  R12 recipes. Guild pieces: each piece's R1 through R11 totals opened
+  individually; each R2–R11 difference added. Full Guild set to R11:
+  Jade I 20, II 10, III 20, IV 20, V 20, Iron Ore 120, Zenny 0.
+- Weapon repair method: selected each displayed rarity in the cumulative
+  recipe card. The difference between successive totals identifies
+  a single stage, including first rarity forge where explicitly shown.
+  Repaired the 15 paths in referenceGearRepairs.ts; existing rows were
+  preserved. Source links on calculator steps expose the specific evidence.
+- 15 Guild combat skill rows at R9–R11 added as **partial**. Guild Might
+  is omitted by MHO Builds and the older GameWith cap is 8, while Gacha.gg
+  lists levels through 11. Do not fabricate the missing Guild Might
+  levels/cap. Total 2,240 skill-by-rarity rows including those partial rows.
+- 49 set effect names, bonus skills, and 2/3-piece thresholds cross-checked
+  against the MHO Builds armor index; all match the current candidate
+  data. Two legacy sets now explicitly store their 2-piece threshold.
+  Radiant Diablos' 3-piece threshold remains a candidate rather than
+  universal user-observed two-piece behavior.
+- Hunterpedia 297 armor list: 26 repeated base-name records after stripping
+  rank suffixes; 271 distinct base names. The 26 names outside the 245
+  grouped names are 21 BH-prefixed entries and 5 Kushala names (Glare,
+  Cista, Grip, Cocoon, Crus). They are not in its 49 grouped series;
+  current craft availability, progression, and requirements have not
+  been confirmed. Exclude them from production calculators rather than
+  count them as forgeable pieces. Beta-era sources are not live recipes.
+- Apex Season 0 forge R9: 1 Radiant Gem + 12 Radiant Crystal, **0 Zenny**.
+  Both the published cost guide and a gameplay observation agree.
+  Upgrade R9→R14: 65 Crystal and 650,000 Zenny; 5 Awakening: 90 Lucent
+  Crystallite and 450,000 Zenny; forge to full Awakening total 1 Gem,
+  77 Crystal, 90 Crystallite, 1,100,000 Zenny, before optional Tempering.
+  All 48 variants use the season-specific shared model; future seasons
+  must be checked independently.
+- Material acquisition leads on repaired rows linked only to named source
+  monsters; no guaranteed quantity or drop probability inferred.
+
+Remaining weapon stage gaps (12 paths / 52 stages):
+- Radiant Wyvern Blade "Holly" VI: R12–14
+- Wyvern Blade "Holly" VI: R9–14
+- Diablos Clubs VI: R13–14
+- Radiant Diablos Clubs VI: R14
+- Radiant Twin Flames VI: R11–14
+- Twin Flames VI: R6–13
+- Diablos Shatterer VI: R13–14
+- Huracan Hammer VI: R6–13
+- Radiant Buon Fiore VI: R4–13
+- Radiant Diablos Shatterer VI: R14
+- Radiant Huracan Hammer VI: R11–14
+- Radiant Rosen Arrow VI: R12–14
+
+MHO Builds lacks the exact named paths above, while other public references
+show identity or incomplete totals, or use obsolete beta names. Do not
+conflate Diablos Clubs with Hatchets or Shatterer with Sledge. Missing
+steps remain incomplete and are not counted as free.
+
+Sources:
+- https://mhobuilds.com/weapons/
+- https://mhobuilds.com/armor/
+- https://mhobuilds.com/armor/adventurers-guild/
+- https://mhobuilds.com/apex-weapons/
+- https://mhoutlandersbuild.com/news/monster-hunter-outlanders-apex-challenge-guide
+- https://thehunterpedia.com/monster-hunter-outlanders/armor
+- https://www.gacha.gg/monster-hunter-outlanders/skills
+- Individual recipe sources in src/referenceGearRepairs.ts.

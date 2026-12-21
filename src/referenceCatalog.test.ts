@@ -92,12 +92,12 @@ test('five Rath Heart pieces begin at R12, report exact ingredient totals and ca
 
 test('gear audit includes all 49 indexed sets with exactly five slots and preserves candidate provenance',()=>{
  const armor=referenceGear.filter(g=>g.type==='armor'),weapons=referenceGear.filter(g=>g.type==='weapon')
- expect(armor).toHaveLength(245);expect(weapons).toHaveLength(243)
+ expect(armor).toHaveLength(245);expect(armor.every(g=>planComplete(gearPlan(g,0,g.max_rarity)))).toBe(true);expect(weapons).toHaveLength(243)
  const sets=new Set(armor.map(g=>g.set));expect(sets.size).toBe(49)
  for(const set of sets)expect(new Set(armor.filter(g=>g.set===set).map(g=>g.slot)).size).toBe(5)
  expect(referenceGear.every(g=>g.verification==='candidate')).toBe(true)
- expect(referenceGear.reduce((s,g)=>s+g.stages.length,0)).toBe(4499)
- expect(armor.reduce((s,g)=>s+g.skills.length,0)).toBe(2225)
+ expect(referenceGear.reduce((s,g)=>s+g.stages.length,0)).toBe(4606)
+ expect(armor.reduce((s,g)=>s+g.skills.length,0)).toBe(2240)
 })
 test('armor unlocks new skills at actual rarity and candidate three-piece effects never activate at two',()=>{
  const head=referenceGear.find(g=>g.name==="Hunter's Headgear VI")!
@@ -118,12 +118,12 @@ test('direct R14 armor material totals and renamed weapon path do not double-cha
  expect(gearPlan(w,7,14).steps).toHaveLength(7)
  expect(gearPlan(w,7,14).steps[0].label).toBe('R7 → R8')
  const gap=referenceGear.find(g=>g.name==='Radiant Jagras Cannon VI')!
- expect(gearPlan(gap,9,10).steps[0]).toMatchObject({complete:false,costs:[]})
+ expect(gearPlan(gap,9,10).steps[0]).toMatchObject({complete:true,source:'https://mhobuilds.com/weapons/radiant-jagras-cannon/'})
 })
 
 test('cross-index audit registers 243 standard paths and 48 separate named Apex variants',()=>{
  const weapons=referenceGear.filter(g=>g.type==='weapon')
- expect(weapons.filter(g=>g.stages.length===g.max_rarity-g.initial_rarity+1)).toHaveLength(216)
+ expect(weapons.filter(g=>g.stages.length===g.max_rarity-g.initial_rarity+1)).toHaveLength(231)
  expect(weapons.filter(g=>g.stages.length===0)).toHaveLength(9)
  expect(apexCandidates).toHaveLength(48)
  expect(new Set(apexCandidates.map(a=>a.name)).size).toBe(48)
@@ -135,29 +135,54 @@ test('cross-index audit registers 243 standard paths and 48 separate named Apex 
  const blood=weapons.find(g=>g.name==='Blood-drinker Chainblade VI')!
  expect(blood.initial_rarity).toBe(7)
  expect(gearPlan(blood,0,14).steps[0].costs).toEqual(expect.arrayContaining([expect.objectContaining({name:'Odogaron Sinew III',quantity:3})]))
- expect(gearPlan(blood,7,14).steps.every(s=>!s.complete&&!s.costs.length)).toBe(true)
+ expect(planComplete(gearPlan(blood,7,14))).toBe(true)
  const identity=weapons.find(g=>g.name==='Radiant Water Shot VI')!
- expect(identity.stages.map(s=>s.rarity)).toEqual([6,7])
- expect(gearPlan(identity,7,14).steps.every(s=>!s.complete&&!s.costs.length)).toBe(true)
+ expect(identity.stages.map(s=>s.rarity)).toEqual([6,7,8,9,10,11,12,13,14])
+ expect(planComplete(gearPlan(identity,7,14))).toBe(true)
 })
-test('independent R11 skill repairs preserve item-level source and do not invent recipes',()=>{
+test('independent R11 skill and recipe repairs preserve item-level source',()=>{
  const affected=referenceGear.filter(g=>g.skills.some(s=>s.source?.startsWith('https://mhobuilds.com/')))
- expect(affected).toHaveLength(20)
+ expect(affected).toHaveLength(25)
  for(const g of affected){
   expect(g.skills.find(s=>s.rarity===11)?.source).toContain('https://mhobuilds.com/armor/')
-  expect(armorSkills([{g,rarity:11}]).incomplete).toBe(false)
-  expect(gearPlan(g,10,11).steps[0]).toMatchObject({complete:false,costs:[]})
+  expect(armorSkills([{g,rarity:11}]).incomplete).toBe(g.name.startsWith('Guild '))
+  expect(gearPlan(g,10,11).steps[0]).toMatchObject({complete:true,source:g.skills.find(s=>s.rarity===11)?.source})
  }
  expect(armorSkills([{g:affected.find(g=>g.name==='Kadachi Helm VI')!,rarity:11}]).skills).toEqual(expect.arrayContaining([expect.objectContaining({name:'Thunder Damage Up',level:3})]))
 })
 
 test('ordinary reference equipment requires no Zenny including incomplete gear, Apex still requires Zenny',()=>{
  expect(referenceGear.every(g=>g.zenny_free===true&&g.stages.every(s=>s.costs.find(c=>c.name==='Zenny')?.quantity===0))).toBe(true)
- const incomplete=referenceGear.find(g=>g.name==='Radiant Jagras Cannon VI')!
+ const incomplete=referenceGear.find(g=>g.name==='Radiant Buon Fiore VI')!
  const p=gearPlan(incomplete,9,11)
  expect(p.zennyFree).toBe(true);expect(planComplete(p)).toBe(false)
  expect(aggregate([p]).some(c=>c.name==='Zenny')).toBe(false)
  const apex=apexPlan('Scintillant Bayard',9,14,0,0,0,0)
  expect(aggregate([apex]).find(c=>c.name==='Zenny')?.quantity).toBe(650000)
  expect(apex.zennyFree).toBeUndefined()
+})
+
+test('Batch 6 recipe repairs allow the actual full Guild set without double charging craft',()=>{
+ const guild=referenceGear.filter(g=>g.set==="Adventurers' Guild")
+ expect(guild).toHaveLength(5)
+ const totals=(from:number)=>Object.fromEntries(aggregate(guild.map(g=>gearPlan(g,from,11))).map(c=>[c.name,c.quantity]))
+ expect(totals(0)).toEqual({"Hunter's Jade I":20,"Hunter's Jade II":10,"Hunter's Jade III":20,"Hunter's Jade IV":20,"Hunter's Jade V":20,'Iron Ore':120})
+ expect(totals(10)).toEqual({"Hunter's Jade V":20,'Iron Ore':20})
+ const skills=armorSkills(guild.map(g=>({g,rarity:11})))
+ expect(skills.incomplete).toBe(true) // Guild Might cap is disputed, not zero.
+ expect(skills.skills.find(s=>s.name==='Recovery Booster')?.level).toBe(3)
+ expect(skills.sets[0]?.[1]).toMatchObject({pieces:2,count:5})
+})
+test('Batch 6 full weapon path totals reproduce the independently inspected cumulative totals',()=>{
+ const totals=(n:string,from=0)=>Object.fromEntries(aggregate([gearPlan(referenceGear.find(g=>g.name===n)!,from,14)]).map(c=>[c.name,c.quantity]))
+ expect(totals('Cera Coilbender VI')).toEqual({"Hunter's Jade VI":8,'Black Diablos Carapace VI':8,'Diablos Fang VI':8,'Radiant Crystal':35})
+ expect(totals('Cera Coilbender VI',13)).toEqual({"Hunter's Jade VI":4,'Black Diablos Carapace VI':4,'Diablos Fang VI':4,'Radiant Crystal':20})
+ expect(totals('Alloy Bow VI')).toMatchObject({'Iron Ore':36,'Radiant Crystal':47})
+ expect(totals('Blood-drinker Chainblade VI',7)).toMatchObject({'Odogaron Scale III':6,'Odogaron Sinew III':6,'Odogaron Scale IV':7,'Odogaron Sinew IV':7,'Radiant Crystal':47})
+ const armor=referenceGear.find(g=>g.name==='Kadachi Helm VI')!
+ expect(gearPlan(armor,10,11).steps[0].costs.find(c=>c.name==='Tobi-Kadachi Electrode V')?.sources).toContain('Tobi-Kadachi')
+ const gaps=referenceGear.filter(g=>g.stages.length!==g.max_rarity-g.initial_rarity+1)
+ expect(gaps).toHaveLength(12)
+ expect(gaps.every(g=>g.type==='weapon')).toBe(true)
+ expect(gaps.reduce((count,g)=>count+g.max_rarity-g.initial_rarity+1-g.stages.length,0)).toBe(52)
 })

@@ -14,12 +14,14 @@ test('gear craft vs already crafted and missing stages',()=>{
  expect(planComplete(incomplete)).toBe(false);expect(incomplete.steps).toHaveLength(3)
  expect(qty([incomplete],'Synthetic ore')?.known).toBe(2)
 })
-test('Apex starts R9 and never fabricates a craft Zenny value',()=>{
+test('Apex forge R9 has no Zenny, upgrades and awakening cost Zenny',()=>{
  const p=apexPlan('Synthetic Apex',0,14,0,0,0,0)
  expect(qty([p],'Radiant Crystal')?.known).toBe(77)
  expect(qty([p],'Radiant Gem')?.known).toBe(1)
- expect(qty([p],'Zenny')).toMatchObject({known:650000,quantity:null,unknown:true})
- expect(planComplete(p)).toBe(false)
+ expect(qty([p],'Zenny')).toMatchObject({known:650000,quantity:650000,unknown:false})
+ expect(planComplete(p)).toBe(true)
+ expect(qty([apexPlan('Apex',0,9,0,0,0,0)],'Zenny')).toBeUndefined()
+ expect(qty([apexPlan('Apex',0,14,0,5,0,0)],'Zenny')?.known).toBe(1100000)
  const crafted=apexPlan('Synthetic Apex',9,14,0,5,0,0)
  expect(qty([crafted],'Radiant Crystal')?.known).toBe(65)
  expect(qty([crafted],'Lucent Crystallite')?.known).toBe(90)

@@ -3,10 +3,10 @@ import type {Balance,Entity,ResourceKind} from './storage'
 import {apexRarityCosts,buddyRows,characterRows,engravingGroups,pigmentValues,berryValues,progressionLabels,replenishFamilies,resourceDefinitions,temperCosts,visageQuality,visageXp,visageSets,type Evidence,type Quality} from './wikiData'
 import type {WikiGear,WikiVisage,WikiDataset} from './wikiDataset'
 export type Cost={name:string;kind:ResourceKind;quantity:number|null;sources?:string[]}
-export type Step={label:string;costs:Cost[];complete:boolean;evidence:Evidence}
+export type Step={label:string;costs:Cost[];complete:boolean;evidence:Evidence;source?:string}
 export type Plan={name:string;steps:Step[];note?:string;zennyFree?:boolean}
 export const cost=(name:string,quantity:number|null,kind?:ResourceKind,sources?:string[]):Cost=>({name,quantity,kind:kind??resourceDefinitions[name]?.kind??'material',sources:sources??resourceDefinitions[name]?.sources})
-const step=(label:string,costs:Cost[],evidence:Evidence='candidate',complete=true):Step=>({label,costs:costs.filter(c=>c.quantity!==0),complete,evidence})
+const step=(label:string,costs:Cost[],evidence:Evidence='candidate',complete=true,source?:string):Step=>({label,costs:costs.filter(c=>c.quantity!==0),complete,evidence,...(source?{source}:{})})
 export const resourceKey=(r:Pick<Cost,'name'|'kind'>)=>r.kind+':'+r.name.trim().normalize('NFKC').toLowerCase()
 export function aggregate(plans:readonly Plan[]){
  const map=new Map<string,Cost&{known:number;unknown:boolean}>()
@@ -89,16 +89,16 @@ export function visagePlans(goals:readonly VisageGoal[],mode:string,stock:Stock)
 export function apexPlan(name:string,current:number,target:number,awakened:number,desiredAwakening:number,locks:number,rolls:number):Plan{
  if(!(current===0||bound(current,9,14))||!bound(target,Math.max(9,current),14)||!bound(awakened,0,Math.max(0,current-9))||!bound(desiredAwakening,awakened,target-9)||!bound(rolls,0,99)||!bound(locks,0,4)||rolls>0&&desiredAwakening!==5)throw Error('RANGE')
  const steps:Step[]=[]
- if(current===0)steps.push(step('Craft R9',[cost('Radiant Gem',1),cost('Radiant Crystal',12),cost('Zenny',null)],'candidate',false))
- for(let r=Math.max(current,9)+1;r<=target;r++){const n=apexRarityCosts[r-10];steps.push(step('R'+(r-1)+' → R'+r,[cost('Radiant Crystal',n),cost('Zenny',n*10000)]))}
- for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost('Lucent Crystallite',18),cost('Zenny',90000)]))
- if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost('Lucent Crystallite',temperCosts[locks]*rolls),cost('Zenny',temperCosts[locks]*10000*rolls)]))
- return {name:name+' · Apex',steps,note:'Season-specific community reference; verify every recipe, Tempering and season. No dismantle refund assumed.'}
+ if(current===0)steps.push(step('Craft R9',[cost('Radiant Gem',1),cost('Radiant Crystal',12),cost('Zenny',0)],'candidate',true,'https://mhoutlandersbuild.com/news/monster-hunter-outlanders-apex-challenge-guide'))
+ for(let r=Math.max(current,9)+1;r<=target;r++){const n=apexRarityCosts[r-10];steps.push(step('R'+(r-1)+' → R'+r,[cost('Radiant Crystal',n),cost('Zenny',n*10000)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))}
+ for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost('Lucent Crystallite',18),cost('Zenny',90000)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))
+ if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost('Lucent Crystallite',temperCosts[locks]*rolls),cost('Zenny',temperCosts[locks]*10000*rolls)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))
+ return {name:name+' · Apex',steps,note:'Season 0 (Ruger Aidal) community reference; forge R9 has no Zenny cost, rarity upgrades and Awakening do. Verify against current season. No dismantle refund assumed.'}
 }
 export function gearPlan(g:WikiGear,from:number,to:number):Plan{
  if(!(from===0||bound(from,g.initial_rarity,g.max_rarity))||!bound(to,Math.max(g.initial_rarity,from),g.max_rarity))throw Error('RANGE')
  const start=from===0?g.initial_rarity:from+1,steps:Step[]=[]
- for(let r=start;r<=to;r++){const found=g.stages.find(s=>s.rarity===r&&s.type===(from===0&&r===g.initial_rarity?'craft':'upgrade'));steps.push(found?step(found.label,found.costs,g.verification,found.complete):step((r===g.initial_rarity?'Craft ':'Upgrade to ')+'R'+r,[],'candidate',false))}
+ for(let r=start;r<=to;r++){const found=g.stages.find(s=>s.rarity===r&&s.type===(from===0&&r===g.initial_rarity?'craft':'upgrade'));steps.push(found?step(found.label,found.costs,g.verification,found.complete,found.source??g.source):step((r===g.initial_rarity?'Craft ':'Upgrade to ')+'R'+r,[],'candidate',false))}
  return {name:(g.name+' · '+(from===0?'Craft':'R'+from)+' → R'+to).slice(0,100),steps,zennyFree:g.zenny_free===true,note:g.source+' · '+(g.patch??'Patch unknown')+(g.zenny_free?' · Standard gear: no Zenny for craft or upgrade (player observation).':'')}
 }
 export function catalogPlan(t:UpgradeTemplate,c:Catalog,from:number,to:number):Plan{
@@ -130,7 +130,7 @@ export function armorSkills(selected:readonly {g:WikiGear;rarity:number}[]){
  const values=new Map<string,{name:string;level:number;max:number;conflict:boolean}>(),sets=new Map<string,{count:number;effect:string|null;pieces:number|null}>()
  let incomplete=false
  for(const {g,rarity} of selected){
-  const row=g.skills.find(s=>s.rarity===rarity);if(!row)incomplete=true
+  const row=g.skills.find(s=>s.rarity===rarity);if(!row||row.complete===false)incomplete=true
   for(const k of row?.skills??[]){const v=values.get(k.name.toLowerCase())??{...k,level:0,conflict:false};v.level+=k.level;v.conflict||=v.max!==k.max;values.set(k.name.toLowerCase(),v)}
   if(g.set){const pieces=g.set_effect_pieces===undefined?2:g.set_effect_pieces;const v=sets.get(g.set)??{count:0,effect:g.set_effect,pieces};v.count++;if(v.effect!==g.set_effect||v.pieces!==pieces){v.effect=null;v.pieces=null;incomplete=true}sets.set(g.set,v)}
  }

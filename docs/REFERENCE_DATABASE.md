@@ -129,3 +129,81 @@ References:
 - https://gamewith.ai/monster-hunter-outlanders/en/skills
 - https://gamewith.ai/monster-hunter-outlanders/en/weapons/type/heavy-bowgun
 - Individual recipe URLs in the normalized source dictionary.
+
+## Batch 4 — cross-index coverage audit (2026-12-21)
+
+Compared GameWith's 363 named weapon forms (not 363 distinct final weapons)
+against a separate community index of 291 final weapon entries (243 standard
+paths and 48 Apex variants; independent snapshot dated November 1). Re-fetched
+the 87 previously included paths and found no differences in their recorded
+ingredient quantities against the same primary reference. The update preserves
+the prior 87 and adds 156 standard paths, of which 130 have every rarity
+ingredient row represented, 17 have partial rows and 9 have no ingredient
+rows. The resulting 243 standard paths include 216 with all rarity ingredient
+rows and 27 with gaps (including 3 previously/otherwise incomplete paths).
+This is coverage of the compared index, **not a claim that the live game is
+100% documented**.
+
+- 245 grouped armor pieces / 49 named armor sets retained. A separate wiki
+  lists 297 armor records including entries not tied to those grouped sets;
+  these 52 additional candidates are not confirmed to be distinct craftable
+  equipment. The 245-piece count must not be presented as a live-game total.
+- 4,499 documented recipe rows across standard weapons and armor.
+- 2,225 armor skill-by-rarity rows. MHO Builds supplies missing R11 skills
+  for all five slots in Kadachi, Radiant Kulu-Ya-Ku, Radiant Great Girros
+  and Radiant Tzitzi-Ya-Ku. Existing skill caps retained; per-row source
+  recorded. Their R11 ingredient rows remain unknown.
+- Guild armor (five pieces) still lacks all 13 upgrade ingredient rows
+  beyond craft, plus R9–R14 skill rows. Conflicting skill caps are not
+  resolved by guessing.
+- Apex index includes 8 weapon classes × 6 attributes, independently
+  selectable in the Apex calculator. Apex paths start at R9, with a shared
+  R9–R14 recipe model. Apex identities are not counted as standard paths.
+- Weapon rarity gaps are surfaced beside the selector and through
+  incomplete planner steps. Zenny is unknown wherever not published;
+  "all rarity rows" does not mean the recipe is verified or full-cost.
+- No estimated Free Hunt drop counts, no inferred upgrade ingredients,
+  and no private workbook contents or source artwork bundled.
+- Rarity-level source URLs recorded in the normalized audit files; R11
+  armor skill sources recorded on the specific rows. New paths with
+  ambiguities use only individually documented ingredient rows.
+
+Sources:
+- https://gamewith.ai/monster-hunter-outlanders/en/weapons
+- https://gamewith.ai/monster-hunter-outlanders/en/armor
+- https://monsterhunteroutlanders.cc/weapons/
+- https://wiki.eso-ui.com/index.php/Monster_Hunter_Outlanders:Blood-drinker_Chainblade
+- https://mhobuilds.com/armor/kadachi/
+- https://mhobuilds.com/armor/radiant-kulu-ya-ku/
+- https://mhobuilds.com/armor/radiant-great-girros/
+- https://mhobuilds.com/armor/radiant-tzitzi-ya-ku/
+- Individual stage sources in `src/referenceWeaponAuditNames.json`.
+
+Outstanding standard path ingredient gaps:
+- Alloy Bow VI: R7, R8, R9, R10, R11, R12, R13, R14
+- Blood-drinker Chainblade VI: R8, R9, R10, R11, R12, R13, R14
+- Cera Coilbender VI: R13
+- Chrome Razor VI: R12
+- Dazzling Flash VI: R8
+- Diablos Clubs VI: R13, R14
+- Diablos Shatterer VI: R13, R14
+- Diablos Tyrannis VI: R13
+- Garon Dhara VI: R7
+- Griffon Blazooka VI: R13
+- Huracan Hammer VI: R6, R7, R8, R9, R10, R11, R12, R13
+- Jagras Hacker VI: R7, R8
+- Kulu Hasta VI: R7, R8
+- Radiant Blood-drinker Chainblade VI: R10
+- Radiant Buon Fiore VI: R4, R5, R6, R7, R8, R9, R10, R11, R12, R13
+- Radiant Diablos Clubs VI: R14
+- Radiant Diablos Shatterer VI: R14
+- Radiant Huracan Hammer VI: R11, R12, R13, R14
+- Radiant Jagras Cannon VI: R10
+- Radiant Rosen Arrow VI: R12, R13, R14
+- Radiant Twin Flames VI: R11, R12, R13, R14
+- Radiant Water Shot VI: R8, R9, R10, R11, R12, R13, R14
+- Radiant Wyvern Blade "Holly" VI: R12, R13, R14
+- Twin Flames VI: R6, R7, R8, R9, R10, R11, R12, R13
+- Wyvern Blade "Blood" VI: R11, R12
+- Wyvern Blade "Holly" VI: R9, R10, R11, R12, R13, R14
+- Wyvern Blade "Verde" VI: R8

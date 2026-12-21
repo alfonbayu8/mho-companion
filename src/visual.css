@@ -1,55 +1,58 @@
 /*
- * MHO Companion — field journal visual system.
+ * MHO Companion — Hunter Expedition Atlas visual system.
  * Theme tokens describe presentation only. No category color implies an
  * in-game rarity, element, strength, verification status, or ownership.
  * All data surfaces stay opaque to preserve wallpaper readability.
  */
 :root {
-  --bg:#111915;
-  --shell:#151f1a;
-  --panel:#1c2822;
-  --surface-low:#17221c;
-  --raised:#29392f;
-  --line:#485b4e;
+  --bg:#111619;
+  --shell:#151a1e;
+  --panel:#1d2429;
+  --surface-low:#181e23;
+  --raised:#2a343a;
+  --line:#455057;
   --text:#f5f2e8;
-  --muted:#bac9bc;
-  --accent:#c7df9f;
-  --on-accent:#1d3020;
-  --accent-soft:#344b37;
-  --amber:#f0c787;
+  --muted:#bec8cc;
+  --accent:#f1b96e;
+  --on-accent:#22180d;
+  --accent-soft:#493622;
+  --amber:#f3c98d;
   --danger:#ffbdb2;
   --shadow:#0005;
-  --tone-home:#c7df9f;
-  --tone-hunter:#efcb92;
+  --tone-home:#f1b96e;
+  --tone-hunter:#f1cca1;
   --tone-planner:#a4d7d7;
   --tone-database:#cfbee9;
-  --tone-settings:#bdcdbd;
+  --tone-settings:#c0cace;
   --tone-currency:#f1ce81;
-  --tone-material:#b8dfa5;
+  --tone-material:#9bdfd4;
   --tone-item:#a9d2f1;
   --tone-event:#f0b5d9;
   --section-tone:var(--tone-home);
-  --cover-tone:#d7e6b2;
+  --cover-tone:#f0c58f;
   --card-tone:var(--section-tone);
-  --radius:15px;
-  --feature-radius:21px;
+  --radius:9px;
+  --feature-radius:10px;
+  --field-wash:var(--surface-low);
+  --field-edge:var(--line);
+  --field-gold:var(--tone-hunter);
 }
 :root[data-theme=light] {
-  --bg:#f0f2e9;
-  --shell:#f5f6ef;
+  --bg:#f5f1e8;
+  --shell:#f8f4eb;
   --panel:#ffffff;
-  --surface-low:#f7f9f2;
-  --raised:#e7ede3;
-  --line:#bac9b8;
-  --text:#233126;
-  --muted:#536458;
-  --accent:#326543;
+  --surface-low:#faf8f1;
+  --raised:#e8e4da;
+  --line:#b5b4ab;
+  --text:#252b2c;
+  --muted:#4c585b;
+  --accent:#825013;
   --on-accent:#ffffff;
-  --accent-soft:#e0eddc;
+  --accent-soft:#f0e3cb;
   --amber:#76500b;
   --danger:#912e27;
   --shadow:#172e1b16;
-  --tone-home:#326543;
+  --tone-home:#825013;
   --tone-hunter:#81530e;
   --tone-planner:#28636b;
   --tone-database:#67468f;
@@ -58,8 +61,11 @@
   --tone-material:#2e6c47;
   --tone-item:#285d83;
   --tone-event:#934875;
+  --field-wash:var(--surface-low);
+  --field-edge:var(--line);
+  --field-gold:var(--tone-hunter);
 }
-[data-group=home] { --section-tone:var(--tone-home); --cover-tone:#d7e6b2; }
+[data-group=home] { --section-tone:var(--tone-home); --cover-tone:#f0c58f; }
 [data-group=hunter] { --section-tone:var(--tone-hunter); --cover-tone:#f4d69e; }
 [data-group=planner] { --section-tone:var(--tone-planner); --cover-tone:#b9deda; }
 [data-group=database] { --section-tone:var(--tone-database); --cover-tone:#e0d1f7; }
@@ -287,3 +293,125 @@ small,.muted { line-height:1.45; }
 .category-select { border-left:3px solid var(--card-tone); }
 .category-select.selected { border-color:var(--card-tone); box-shadow:inset 0 -2px var(--card-tone); }
 .category-select.selected strong { color:var(--card-tone); }
+
+/* Hunter Expedition Atlas — approved cinematic concept.
+   Hero imagery and category art are original, existing local assets. */
+body { background:var(--bg); }
+.visually-hidden { position:absolute!important; width:1px;height:1px;padding:0; margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+@media(min-width:1024px) {
+ .shell { grid-template-columns:202px minmax(0,1fr); }
+ .sidebar { padding:18px 10px 14px; }
+ .sidebar .app-brand { flex-direction:column;gap:8px;padding:8px 2px; }
+ .sidebar .app-brand>img { width:55px;height:55px; }
+ .sidebar .app-brand>span { white-space:normal;text-align:center;font:700 25px/1 Georgia,serif;color:var(--text);max-width:170px; }
+ .sidebar .brand-note { padding:0 8px;text-align:center;font-size:11px; }
+ .sidebar .primary-navigation { margin-top:24px;gap:3px; }
+ .sidebar .nav-item { min-height:50px;font:600 16px/1.25 Georgia,serif;padding:10px 13px;border-radius:5px; }
+ .sidebar .nav-item.active { color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),var(--surface-low));border-color:var(--line);box-shadow:inset 3px 0 var(--accent); }
+ .sidebar .nav-item[data-group=settings] { margin-top:14px;border-top-color:var(--line); }
+ .sidebar .context-nav-desktop { margin-top:16px;padding-top:9px; }
+ .sidebar .context-link { min-height:38px;font-size:12px;padding:4px 8px; }
+ .sidebar .context-link img { width:25px;height:25px; }
+ .agenda-nav-art { width:24px;height:24px;object-fit:cover;border-radius:4px;flex:none; }
+ .app-header .topbar { min-height:61px; padding:8px 26px; }
+ .route-context [aria-current] { font:700 clamp(20px,2vw,27px)/1.1 Georgia,serif; }
+ .app-header .topbar-search { border-radius:24px;min-height:40px;max-width:min(390px,36vw);font-weight:450; }
+ .app-header .topbar-search-label { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+}
+.content { gap:22px; }
+.content[data-route=M01] { padding-top:0; }
+.dashboard-top.dashboard-top-profile,.dashboard-top.dashboard-top-guest { display:grid;grid-template-columns:minmax(0,1fr);gap:0; }
+.dashboard-top .field-hero { border:0;border-radius:0;box-shadow:none;min-height:clamp(260px,28vw,390px);align-items:center;background:#111619; }
+.dashboard-top .field-hero>.art { object-position:63% 49%; }
+.dashboard-top .field-hero:after { background:linear-gradient(90deg,#111619fb 0%,#111619e8 29%,#11161988 49%,#11161905 84%),linear-gradient(0deg,#111619e8 0%,transparent 35%); }
+.dashboard-top .field-hero .hero-copy { padding:clamp(20px,3vw,36px);max-width:min(66%,630px);gap:15px; }
+.dashboard-top .field-hero h1 { font:700 italic clamp(39px,4.6vw,66px)/1.05 Georgia,serif;letter-spacing:-.045em;text-wrap:balance; }
+.dashboard-top .field-hero .hero-copy p { max-width:410px;color:#f2eee7;font-size:15px;line-height:1.55; }
+.dashboard-top .hero-action { background:#f1b96e;color:#22180d;border:1px solid #f6d299;border-radius:6px;font:700 17px/1.3 Georgia,serif;padding:12px 19px; }
+.dashboard-top .hero-local { right:12px;top:12px;background:#101619dd;border-color:#69747b;color:#f2ece3; }
+.dashboard-top .hero-local .local-dot { background:#f1b96e; }
+.dashboard-top .field-rank { position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--surface-low);box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 12px; }
+.dashboard-top.dashboard-top-profile .rank-stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch; }
+.dashboard-top.dashboard-top-profile .rank-stats>.atlas-rank-cell { display:flex;align-items:center;gap:10px;min-width:0;grid-column:auto;padding:8px 13px!important;background:none;border:0;border-radius:0;border-left:1px solid var(--line); }
+.dashboard-top.dashboard-top-profile .rank-stats>.atlas-rank-cell:first-child { border-left:0; }
+.atlas-rank-cell>.art { width:34px;height:34px;border:0;border-radius:5px; }
+.atlas-rank-copy { flex:1;min-width:0; }
+.atlas-rank-copy .spread { gap:6px;align-items:center; }
+.atlas-rank-copy small { color:var(--text);font-size:12px; }
+.dashboard-top .rank-stats .atlas-rank-cell strong { color:var(--tone-hunter);font:700 29px/1.15 Georgia,serif; }
+.dashboard-top .rank-exp { grid-column:auto;border:0;background:none;padding:5px 0 0;border-radius:0;gap:2px; }
+.rank-exp small { text-align:right;color:var(--muted);font-size:10px; }
+.atlas-edit-profile { text-align:center;padding:0 5px;font-size:12px; }
+.atlas-workspace { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1fr);align-items:start;gap:0;border-bottom:1px solid var(--line);background:var(--surface-low);min-width:0; }
+.atlas-column { display:grid;align-content:start;gap:10px;padding:0 16px 18px;min-width:0;border-left:1px solid var(--line); }
+.atlas-column:first-child { border-left:0; }
+.atlas-section-heading { display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:56px;flex-wrap:wrap; }
+.atlas-section-heading h2,.atlas-followup h2,.field-section-heading h2 { font:700 clamp(19px,1.8vw,26px)/1.18 Georgia,serif;letter-spacing:-.015em; }
+.atlas-section-heading .field-link { font-size:12px;flex-shrink:0;color:var(--accent);min-height:32px; }
+.atlas-workspace .hunt-checklist,.atlas-workspace .focus-upgrade { border:0;border-radius:0;box-shadow:none;background:none;padding:0 16px 18px; }
+.atlas-workspace .focus-upgrade { border-left:1px solid var(--line); }
+.atlas-workspace .check-number { color:var(--muted);font-size:13px; }
+.atlas-workspace .check-number strong { font:700 18px/1.2 system-ui,sans-serif;color:var(--text); }
+.atlas-workspace progress { accent-color:var(--tone-material);height:9px; }
+.atlas-workspace .hunt-mini-list { gap:0; }
+.atlas-workspace .hunt-mini-list>li { background:none;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:6px 0;min-height:55px; }
+.atlas-workspace .hunt-mini-list .hunt-mini-copy strong { font-size:14px;font-weight:550; }
+.atlas-completed .hunt-mini-copy strong { text-decoration:line-through;color:var(--muted); }
+.atlas-completed .hunt-mini-copy small { color:var(--tone-material); }
+.atlas-workspace .hunt-complete { background:var(--raised);border-radius:5px;color:var(--tone-material);min-width:44px; }
+.atlas-workspace .dashboard-supplies { display:grid;gap:11px; }
+.atlas-workspace .supply-group { border:0;background:none;box-shadow:none;border-radius:0;padding:0;display:grid;gap:1px; }
+.atlas-workspace .category-title h3 { font:700 16px/1.25 Georgia,serif;color:var(--card-tone); }
+.atlas-workspace .category-heading .field-link { min-height:34px;font-size:11px; }
+.atlas-workspace .supply-strip { display:grid;grid-template-columns:minmax(0,1fr);gap:0; }
+.atlas-workspace .supply-tile { display:flex;align-items:center;gap:8px;min-height:48px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:6px 0; }
+.atlas-workspace .supply-tile:hover { background:var(--raised);transform:none; }
+.atlas-workspace .supply-tile>.art { align-self:center;width:29px;height:29px;border-radius:5px; }
+.atlas-workspace .supply-tile>div { display:flex;flex:1;justify-content:space-between;align-items:center;gap:8px;padding:0;min-width:0; }
+.atlas-workspace .supply-tile small { color:var(--text);font-size:13px;min-width:0;overflow-wrap:anywhere; }
+.atlas-workspace .supply-tile strong { color:var(--text);font-size:15px;white-space:normal;text-align:right; }
+.atlas-workspace .category-empty { padding:6px 0 10px;font-size:12px;color:var(--muted); }
+.atlas-workspace .focus-art { display:block;padding:0;min-height:0;background:none;color:var(--text);isolation:auto; }
+.atlas-workspace .focus-art:after { display:none; }
+.atlas-workspace .focus-art>.art { position:static;width:100%;height:clamp(125px,12vw,175px);object-position:50% 53%;z-index:auto;border-radius:5px; }
+.atlas-workspace .focus-art h3 { font:700 22px/1.25 Georgia,serif;color:var(--text);padding:10px 0 0; }
+.atlas-workspace .focus-body { padding:0;gap:10px; }
+.atlas-workspace .focus-cost { min-height:42px;padding:8px 0; }
+.atlas-workspace .focus-body>.button { align-self:start; }
+.atlas-planning-grid { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+.atlas-events { display:grid;gap:10px;align-content:start;min-width:0; }
+.panel,.upgrade-card,.field-empty,.owned-card,.loadout-card,.daily-record,.upgrade-plan-card,.resource-tile,.catalog-result-card { background:var(--panel);box-shadow:none; }
+.panel h2,.module-masthead h1,.group-hero h1,.heading h1 { font-family:Georgia,serif; }
+.module-masthead,.group-hero { min-height:200px;border-color:var(--line);border-radius:8px;box-shadow:none; }
+.module-masthead:after,.group-hero:after { background:linear-gradient(90deg,#111619f7,#111619d0 43%,#11161920 90%),linear-gradient(0deg,#111619cc,transparent 65%); }
+.field-tile,.resource-tile,.catalog-result-card,.owned-card { border-radius:8px;box-shadow:none; }
+.field-tile-copy h3{font-family:Georgia,serif;font-size:18px;}
+@media(max-width:1170px) {
+ .atlas-workspace { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .atlas-workspace .focus-upgrade { grid-column:1/-1;border-left:0;border-top:1px solid var(--line); }
+ .atlas-workspace .focus-art>.art { height:185px; }
+ .dashboard-top .field-rank { grid-template-columns:minmax(0,1fr); }
+ .atlas-edit-profile { justify-self:end;min-height:34px; }
+}
+@media(max-width:700px) {
+ .content[data-route=M01] { padding-top:0; }
+ .dashboard-top .field-hero { min-height:300px;align-items:flex-end; }
+ .dashboard-top .field-hero .hero-copy { padding:56px 16px 20px;max-width:100%; }
+ .dashboard-top .field-hero h1 { font-size:clamp(34px,8.8vw,45px); }
+ .dashboard-top .field-hero:after { background:linear-gradient(0deg,#111619fa 0%,#111619c9 45%,#11161915 95%),linear-gradient(90deg,#11161988,transparent); }
+ .dashboard-top .field-rank { padding:9px 0;gap:4px; }
+ .dashboard-top.dashboard-top-profile .rank-stats>.atlas-rank-cell { padding:9px 6px!important;display:block; }
+ .atlas-rank-cell>.art { display:none; }
+ .atlas-rank-copy .spread { display:grid;gap:5px; }
+ .atlas-rank-copy small { font-size:11px; }
+ .dashboard-top .rank-stats .atlas-rank-cell strong { font-size:26px; }
+ .atlas-workspace { grid-template-columns:minmax(0,1fr); }
+ .atlas-workspace .atlas-column { border:0;border-bottom:1px solid var(--line);padding:0 13px 16px; }
+ .atlas-workspace .focus-upgrade { grid-column:auto; }
+ .atlas-section-heading { min-height:56px; }
+ .atlas-section-heading h2 { font-size:23px; }
+ .atlas-workspace .supply-tile { min-height:49px; }
+ .atlas-workspace .focus-art>.art { height:185px; }
+ .atlas-planning-grid { grid-template-columns:1fr; }
+ .module-masthead:after,.group-hero:after { background:linear-gradient(0deg,#111619f9,#111619cf 56%,#11161934); }
+}

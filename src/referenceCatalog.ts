@@ -6,6 +6,7 @@ import {catalogSchema,type Catalog} from './catalog'
 import {acquisitionRows} from './catalogAcquisition'
 import type {WikiDataset,WikiGear} from './wikiDataset'
 import {batch3Gear} from './referenceGearData'
+import {auditGear,auditArmorSkills,apexCandidates,apexIndexSource} from './referenceGearAudit'
 
 const sources:Catalog['sources']=[]
 const entities:Catalog['entities']=[]
@@ -328,11 +329,12 @@ const skillIndex=source('armor-skill-index','GameWith — armor skill caps','ski
 function batchSource(url:string){
  const prev=sources.find(s=>s.url===url);if(prev)return prev.id
  const path=url.replace(base,'')
- return source('batch3-'+slug(path),'GameWith — '+path.replace(/^(armor|weapons)\//,'').replace(/-/g,' '),url)
+ const title=url.startsWith(base)?'GameWith — '+path.replace(/^(armor|weapons)\//,'').replace(/-/g,' '):url.includes('mhobuilds.com')?'MHO Builds — '+new URL(url).pathname:url.includes('eso-ui.com')?'Hunterpedia — weapon forging':'MH Outlanders Wiki — weapon index'
+ return source('batch3-'+slug(path),title,url)
 }
-for(const d of batch3Gear){
+for(const d of [...batch3Gear,...auditGear]){
  const src=batchSource(d.source),kind=d.slot?'equipment':'weapon'
- const entityAliases=[...new Set([...d.aliases,...(d.set?[d.set]:[d.weaponType!,d.attribute!])])].filter(n=>n!==d.name)
+ const entityAliases=[...new Set([...d.aliases,...(d.set?[d.set]:[d.weaponType!,d.attribute!])])].filter(n=>n!==d.name).slice(0,20)
  const id=entry(kind,d.name,src,'Documented rarity '+d.initial+'–'+d.max+'; candidate costs and skills. Missing stages and Zenny are unknown.',entityAliases)
  if(gear.some(g=>g.id===id))throw Error('DUPLICATE_REFERENCE_GEAR '+d.name)
  const stages:WikiGear['stages']=d.stages.map(s=>{
@@ -344,7 +346,7 @@ for(const d of batch3Gear){
    return {name,quantity,kind:resourceKind,sources:[]}
   })
   if(!costs.some(c=>c.kind==='currency'&&c.name==='Zenny'))costs.push({name:'Zenny',quantity:null,kind:'currency',sources:[]})
-  return {label:s.rarity===d.initial?'Craft R'+s.rarity:'R'+(s.rarity-1)+' → R'+s.rarity,rarity:s.rarity,type:s.rarity===d.initial?'craft':'upgrade',costs,complete:costs.every(c=>c.quantity!==null)}
+  return {source:s.source,label:s.rarity===d.initial?'Craft R'+s.rarity:'R'+(s.rarity-1)+' → R'+s.rarity,rarity:s.rarity,type:s.rarity===d.initial?'craft':'upgrade',costs,complete:costs.every(c=>c.quantity!==null)}
  })
  if(d.monster)relate(entry('monster',d.monster,src,'Associated with an armor family; drop ranks and quantities not inferred.'),id,'equipment family',src)
  for(const row of d.skills)for(const k of row.skills){
@@ -355,7 +357,22 @@ for(const d of batch3Gear){
  gear.push({id,name:d.name,type:d.slot?'armor':'weapon',weapon_type:d.weaponType,attribute:d.attribute,slot:d.slot,set:d.set,initial_rarity:d.initial,max_rarity:d.max,stages,skills:d.skills,set_effect:d.effect,set_effect_pieces:d.pieces,source:d.source,patch:null,verification:'candidate'})
 }
 
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.3',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Fill only the observed R11 skill gaps; independent source, no inferred costs.
+for(const a of auditArmorSkills){
+ const g=gear.find(g=>g.name===a.name&&g.type==='armor')
+ if(!g||g.skills.some(r=>r.rarity===a.row.rarity))throw Error('AUDIT_ARMOR_SKILL_OVERLAP '+a.name)
+ const src=batchSource(a.source)
+ g.skills=[...g.skills,{...a.row,source:a.source}].sort((a,b)=>a.rarity-b.rarity)
+ for(const k of a.row.skills)relate(g.id,entry('skill',k.name,skillIndex,'Reported armor skill maximum: '+k.max+'.'),'armor skill',src)
+}
+// Apex identity index is separate from the ordinary forge tree. Shared R9–R14
+// calculations stay in apexPlan; free-text remains available for patch additions.
+const apexIdx=batchSource(apexIndexSource)
+for(const a of apexCandidates){
+ const id=entry('weapon',a.name,apexIdx,'Apex weapon · '+a.weaponType+' · '+a.attribute+' · R9–R14. Candidate index; use the Apex calculator.',[a.weaponType,a.attribute,'Apex weapon'])
+ for(const n of ['Radiant Gem','Radiant Crystal'])relate(id,referenceId('material',n),'requires material',apex)
+}
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.4',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 function knownAcquisition(kind:Kind,name:string){

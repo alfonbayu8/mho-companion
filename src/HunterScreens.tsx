@@ -7,6 +7,7 @@ import {BuildCompare} from './BuildCompare'
 import {basicLoadoutSlots} from './buildPlanning'
 import {TimezoneField} from './TimezoneField'
 import {ModuleMasthead} from './ModuleMasthead'
+import {CollectionWikiLinks} from './FieldWorkflow'
 import {OwnedCard,BuildCard} from './CollectionCards'
 import {availableElements,collectionCounts,filterCollection,normalized,type CollectionSort} from './collectionPresentation'
 import {latestStats,skillNameKey,type Hunter,type Owned,type OwnedKind,type Build,type BuildSlot,type Stats} from './hunter'
@@ -69,6 +70,7 @@ export function CollectionScreen({state,L,kinds}:{state:Hunter;L:L;kinds:OwnedKi
   const cover=kinds[0]==='character'?'collection-cover':kinds[0]==='weapon'||kinds[0]==='equipment'?'armory-cover':'monster'
   const clear=()=>{setQuery('');setFilter('all');setElement('*');setShowArchived(false);setSort('recent');setLimit(24);if(focusedId){const next=new URLSearchParams(params);next.delete('owned');setParams(next,{replace:true})}}
   return <><ModuleMasthead title={title} description={L('Koleksi pribadi · pencatatan manual','Personal collection · manual tracking')} art={cover} stats={[{label:L('Aktif','Active'),value:counts.active},{label:L('Arsip','Archived'),value:counts.archived}]} action={<button className="primary" disabled={op.busy||catalogOpen||!!catalogPick||!!focusedId} onClick={()=>open()}>+ {L('Tambah manual','Add manually')}</button>}/>
+    <CollectionWikiLinks kinds={kinds} L={L}/>
     <section className="collection-catalog-launch"><img src="/art/archive-cover.webp" alt="" loading="lazy"/><div><strong>{L('Isi dari Game Database','Add from Game Database')}</strong><small>{L('Pilih karakter, senjata, atau gear yang kamu miliki tanpa mengetik ulang.','Select owned characters, weapons or gear without retyping names.')}</small></div><button type="button" disabled={op.busy||!!edit||!!focusedId} onClick={()=>{setCatalogNotice('');setCatalogOpen(true)}}>{L('Pilih dari katalog','Choose from catalog')} →</button></section>
     {catalogNotice&&<p role="status" className="panel">{catalogNotice}</p>}
     {(catalogOpen||!!catalogPick)&&<Suspense fallback={<p role="status">{L('Memuat katalog…','Loading catalog…')}</p>}><CollectionSetup key={state.profile_id+catalogPick} state={state} kinds={kinds} initialId={catalogPick||undefined} L={L} close={closeCatalog} onSaved={(created,linked)=>{closeCatalog();clear();setCatalogNotice(L(`Tersimpan: ${created} instansi baru · ${linked} ditautkan. Statistik lama tidak diubah.`,`Saved: ${created} new instances · ${linked} linked. Existing stats unchanged.`))}}/></Suspense>}

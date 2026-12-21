@@ -73,7 +73,7 @@ describe('versioned backup',()=>{
     await db.adjust(a.id,e.id,'set',20)
     await db.adjust(a.id,e.id,'subtract',10)
     const raw=await db.exportProfile(a.id)
-    const bad=[(x:any)=>{x.backup_schema_version=5},(x:any)=>{x.balances[0].quantity=99},(x:any)=>{x.entities[0].profile_id=crypto.randomUUID()},(x:any)=>{x.transactions[0].delta=-10;x.transactions[1].delta=20;x.transactions[1].mode='add'},(x:any)=>{x.transactions[1].id=x.transactions[0].id},(x:any)=>{x.transactions[0].sequence=2},(x:any)=>{x.balances=[]}]
+    const bad=[(x:any)=>{x.backup_schema_version=999},(x:any)=>{x.balances[0].quantity=99},(x:any)=>{x.entities[0].profile_id=crypto.randomUUID()},(x:any)=>{x.transactions[0].delta=-10;x.transactions[1].delta=20;x.transactions[1].mode='add'},(x:any)=>{x.transactions[1].id=x.transactions[0].id},(x:any)=>{x.transactions[0].sequence=2},(x:any)=>{x.balances=[]}]
     for(const mutate of bad){const x=JSON.parse(raw);mutate(x);await expect(db.importProfile(JSON.stringify(x))).rejects.toThrow()}
     expect(await db.profiles.count()).toBe(1)
     expect((await db.getSnapshot(a.id)).balances[0].quantity).toBe(10)

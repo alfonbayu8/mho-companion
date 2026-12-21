@@ -11,10 +11,17 @@ export const ownedSchema=z.object({
 export type Owned=z.infer<typeof ownedSchema>
 const slotSchema=z.object({id,kind:z.enum(ownedKinds),label:optionalText,reference:z.discriminatedUnion('mode',[
   z.object({mode:z.literal('owned'),owned_id:id}).strict(),
-  z.object({mode:z.literal('planned'),name}).strict()
+  z.object({mode:z.literal('planned'),name,catalog_ref:catalogReferenceSchema.optional()}).strict(),
+  z.object({mode:z.literal('empty')}).strict()
 ])}).strict()
 export type BuildSlot=z.infer<typeof slotSchema>
-export const buildSchema=z.object({id,name,notes,slots:z.array(slotSchema).max(30),status:z.enum(['active','archived']),created_at:time}).strict()
+export const skillNameKey=(value:string)=>value.trim().normalize('NFKC').toLowerCase()
+export const buildSkillSchema=z.object({id,name,current_level:number,target_level:number,catalog_ref:catalogReferenceSchema.optional()}).strict()
+export type BuildSkill=z.infer<typeof buildSkillSchema>
+export const buildSchema=z.object({id,name,notes,slots:z.array(slotSchema).max(30),skills:z.array(buildSkillSchema).max(100).optional(),status:z.enum(['active','archived']),created_at:time}).strict().superRefine((b,ctx)=>{
+  const skills=b.skills??[],refs=skills.flatMap(s=>s.catalog_ref?[s.catalog_ref.id]:[])
+  if(new Set(skills.map(s=>s.id)).size!==skills.length||new Set(skills.map(s=>skillNameKey(s.name))).size!==skills.length||new Set(refs).size!==refs.length)ctx.addIssue({code:'custom',message:'DUPLICATE_BUILD_SKILL'})
+})
 export type Build=z.infer<typeof buildSchema>
 const statFields={adventure_rank:number,adventure_progress:number,adventure_required:number,ecological_rank:number,research_level:number}
 export const statsSchema=z.object({...statFields,observed_at:time,id}).strict().refine(s=>s.adventure_progress===null||s.adventure_required===null||s.adventure_progress<=s.adventure_required,'PROGRESS_EXCEEDS_REQUIRED')
@@ -32,5 +39,5 @@ export const blankHunter=(profile_id:string):Hunter=>({profile_id,revision:0,inf
 export function latestStats(hunter:Hunter){return hunter.stats.at(-1)}
 export function remapHunter(h:Hunter,pid:string):Hunter{
   const ids=new Map(h.owned.map(o=>[o.id,crypto.randomUUID()]))
-  return hunterSchema.parse({...h,profile_id:pid,revision:0,stats:h.stats.map(s=>({...s,id:crypto.randomUUID()})),owned:h.owned.map(o=>({...o,id:ids.get(o.id),character_id:o.character_id?ids.get(o.character_id):null})),builds:h.builds.map(b=>({...b,id:crypto.randomUUID(),slots:b.slots.map(s=>({...s,id:crypto.randomUUID(),reference:s.reference.mode==='owned'?{mode:'owned',owned_id:ids.get(s.reference.owned_id)}:s.reference}))}))})
+  return hunterSchema.parse({...h,profile_id:pid,revision:0,stats:h.stats.map(s=>({...s,id:crypto.randomUUID()})),owned:h.owned.map(o=>({...o,id:ids.get(o.id),character_id:o.character_id?ids.get(o.character_id):null})),builds:h.builds.map(b=>({...b,id:crypto.randomUUID(),...(b.skills?{skills:b.skills.map(s=>({...s,id:crypto.randomUUID()}))}:{}),slots:b.slots.map(s=>({...s,id:crypto.randomUUID(),reference:s.reference.mode==='owned'?{mode:'owned',owned_id:ids.get(s.reference.owned_id)}:s.reference}))}))})
 }

@@ -41,16 +41,17 @@ export function elementTone(value:string){
   default:return 'neutral'
  }
 }
-export type SlotView={slot:BuildSlot;name:string;state:'owned'|'planned'|'archived'|'missing';item?:Owned}
+export type SlotView={slot:BuildSlot;name:string;state:'owned'|'planned'|'archived'|'missing'|'empty';item?:Owned}
 export function describeBuild(build:Build,owned:readonly Owned[]){
  const byId=new Map(owned.map(o=>[o.id,o]))
  const slots:SlotView[]=build.slots.map(slot=>{
+   if(slot.reference.mode==='empty')return {slot,name:'—',state:'empty'}
    if(slot.reference.mode==='planned')return {slot,name:slot.reference.name,state:'planned'}
    const item=byId.get(slot.reference.owned_id)
    if(!item||item.kind!==slot.kind)return {slot,name:'—',state:'missing'}
    return {slot,name:item.name,state:item.status==='archived'?'archived':'owned',item}
  })
- return {slots,total:slots.length,owned:slots.filter(s=>s.state==='owned').length,planned:slots.filter(s=>s.state==='planned').length,archived:slots.filter(s=>s.state==='archived').length,missing:slots.filter(s=>s.state==='missing').length}
+ return {slots,total:slots.length,owned:slots.filter(s=>s.state==='owned').length,planned:slots.filter(s=>s.state==='planned').length,empty:slots.filter(s=>s.state==='empty').length,archived:slots.filter(s=>s.state==='archived').length,missing:slots.filter(s=>s.state==='missing').length}
 }
 export type CatalogKind=typeof catalogKinds[number]
 export type Verification=Catalog['entities'][number]['verification_status']

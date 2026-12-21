@@ -28,7 +28,8 @@ export type Preferences=z.infer<typeof preferencesSchema>
 const backupV2=backupV1.extend({backup_schema_version:z.literal(2),targets:z.array(targetSchema).max(1000)})
 const backupV3=backupV2.extend({backup_schema_version:z.literal(3),hunter:hunterSchema})
 const backupV4=backupV3.extend({backup_schema_version:z.literal(4),activity:activitySchema})
-export type Backup=z.infer<typeof backupV4>
+const backupV5=backupV4.extend({backup_schema_version:z.literal(5)})
+export type Backup=z.infer<typeof backupV5>
 export type ResourceKind=z.infer<typeof kind>
 export type AdjustmentMode=LedgerEntry['mode']
 const batchExistingSchema=z.object({entity_id:id,quantity:qty,expected:z.object({quantity:qty,updated_at:time}).strict().nullable()}).strict()
@@ -56,7 +57,8 @@ export function parseBackup(input:string):Backup{
   const raw=JSON.parse(input)
   const legacy=raw?.backup_schema_version===1?{...backupV1.parse(raw),backup_schema_version:2 as const,targets:[]}:raw?.backup_schema_version===2?backupV2.parse(raw):null
   const v3=legacy?{...legacy,backup_schema_version:3 as const,hunter:blankHunter(legacy.profile.id)}:raw?.backup_schema_version===3?backupV3.parse(raw):null
-  const b:Backup=v3?{...v3,backup_schema_version:4,activity:blankActivity(v3.profile.id)}:backupV4.parse(raw), pid=b.profile.id
+  const v4=v3?{...v3,backup_schema_version:4 as const,activity:blankActivity(v3.profile.id)}:raw?.backup_schema_version===4?backupV4.parse(raw):null
+  const b:Backup=v4?{...v4,backup_schema_version:5}:backupV5.parse(raw), pid=b.profile.id
   if(b.hunter.profile_id!==pid||b.activity.profile_id!==pid)throw Error('INVALID_PROFILE')
   const catalogIds=new Set<string>()
   const entities=new Set<string>(),balanceIds=new Set<string>(),txIds=new Set<string>(),sums=new Map<string,number>()
@@ -365,7 +367,11 @@ export class AvenorDB extends Dexie {
       // Stable IDs cannot be reassigned across retained revisions or linked player records.
       if([old,...history.map(h=>h.data)].some(v=>catalogDiff(v,data).kindChanges.length))throw Error('CATALOG_KIND_CHANGED')
       const kinds=new Map(data.entities.map(e=>[e.id,e.kind]))
-      const linked=[...(await this.entities.toArray()),...(await this.hunter.toArray()).flatMap(h=>h.owned)]
+      const hunters=await this.hunter.toArray()
+      const linked=[...(await this.entities.toArray()),...hunters.flatMap(h=>h.owned),...hunters.flatMap(h=>h.builds.flatMap(b=>[
+        ...b.slots.flatMap(s=>s.reference.mode==='planned'?[{kind:s.kind,catalog_ref:s.reference.catalog_ref}]:[]),
+        ...(b.skills??[]).map(s=>({kind:'skill',catalog_ref:s.catalog_ref}))
+      ]))]
       if(linked.some(e=>e.catalog_ref&&kinds.has(e.catalog_ref.id)&&kinds.get(e.catalog_ref.id)!==e.kind))throw Error('CATALOG_KIND_CHANGED')
       const saved=[...(current?[current]:[]),...history].filter(h=>!sameCatalog(h.data,data)).slice(0,historyIds.length)
       await this.catalog.bulkDelete([...historyIds])
@@ -376,10 +382,18 @@ export class AvenorDB extends Dexie {
   async saveHunter(pid:string,proposed:Hunter,expectedRevision:number){
     const data=hunterSchema.parse(proposed)
     if(data.profile_id!==pid||data.revision!==expectedRevision)throw Error('PROFILE_MISMATCH')
-    return this.transaction('rw',this.profiles,this.hunter,async()=>{
+    return this.transaction('rw',this.profiles,this.hunter,this.catalog,async()=>{
       if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
       const old=await this.hunter.get(pid)??blankHunter(pid)
       if(old.revision!==expectedRevision)throw Error('STALE_HUNTER')
+      // A catalog may change while a draft is open. Keep historical/missing links,
+      // but never save a planned link that now points at a different entity kind.
+      const catalog=(await this.catalog.get('active'))?.data
+      if(catalog){
+        const kinds=new Map(catalog.entities.map(e=>[e.id,e.kind]))
+        const incompatible=(kind:string,ref?:{id:string})=>!!ref&&kinds.has(ref.id)&&kinds.get(ref.id)!==kind
+        if(data.builds.some(b=>b.slots.some(s=>s.reference.mode==='planned'&&incompatible(s.kind,s.reference.catalog_ref))||(b.skills??[]).some(s=>incompatible('skill',s.catalog_ref))))throw Error('CATALOG_KIND_CHANGED')
+      }
       if(old.stats.some((s,i)=>JSON.stringify(s)!==JSON.stringify(data.stats[i])))throw Error('STATS_HISTORY_IMMUTABLE')
       if(old.owned.some(o=>!data.owned.some(n=>n.id===o.id&&n.kind===o.kind))||old.builds.some(b=>!data.builds.some(n=>n.id===b.id)))throw Error('ARCHIVE_NOT_DELETE')
       const updated=hunterSchema.parse({...data,revision:old.revision+1})
@@ -434,7 +448,7 @@ export class AvenorDB extends Dexie {
   }
   async exportProfile(pid:string){
     const snapshot=await this.getSnapshot(pid)
-    return JSON.stringify(backupV4.parse({app:'avenor-mho-companion',backup_schema_version:4,created_at:now(),catalog_version:null,...snapshot}),null,2)
+    return JSON.stringify(backupV5.parse({app:'avenor-mho-companion',backup_schema_version:5,created_at:now(),catalog_version:null,...snapshot}),null,2)
   }
   async exportWorkspace(){
     return this.transaction('r',[this.profiles,this.entities,this.balances,this.ledger,this.targets,this.hunter,this.activity,this.catalog],async()=>{

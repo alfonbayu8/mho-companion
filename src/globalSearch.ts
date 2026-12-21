@@ -8,7 +8,7 @@ import {collectionRoute} from './collectionCatalog'
 import {templatePath} from './templateNavigation'
 
 export type SearchResult={key:string;title:string;detail:string;art:Art;to:string;score:number}
-export type SearchGroup={id:'modules'|'resources'|'collection'|'database';label:string;total:number;results:SearchResult[]}
+export type SearchGroup={id:'modules'|'resources'|'collection'|'builds'|'database';label:string;total:number;results:SearchResult[]}
 export type SearchSnapshot=Pick<DashboardSnapshot,'profile'|'entities'|'balances'|'hunter'>
 const normalize=(s:string)=>s.trim().normalize('NFKC').toLowerCase().replace(/\s+/g,' ')
 export function searchScore(title:string,other:readonly string[],query:string):number|null{
@@ -38,6 +38,10 @@ export function globalSearch(query:string,snapshot:SearchSnapshot|undefined,cata
   const balances=new Map(snapshot.balances.filter(b=>b.profile_id===snapshot.profile.id).map(b=>[b.entity_id,b.quantity]))
   add('resources',L('Resource pribadi','Personal resources'),snapshot.entities.filter(e=>e.profile_id===snapshot.profile.id).flatMap(e=>scores({key:e.id,title:e.original_name,detail:kindLabel(e.kind,L)+' · '+(balances.has(e.id)?fmt(balances.get(e.id)!):L('Saldo belum diketahui','Unknown balance')),terms:[kindLabel(e.kind,L),e.kind],art:kindArt[e.kind],to:'/resources?'+new URLSearchParams({item:e.id})})))
   if(snapshot.hunter.profile_id===snapshot.profile.id)add('collection',L('Koleksi pribadi','Personal collection'),snapshot.hunter.owned.flatMap(o=>scores({key:o.id,title:o.name,detail:[ownedKindName(o.kind,L),o.element,o.type,o.status==='archived'?L('Arsip','Archived'):L('Aktif','Active'),o.id.slice(0,6)].filter(Boolean).join(' · '),terms:[ownedKindName(o.kind,L),o.kind,o.element,o.type,o.notes],art:catalogArt(o.kind),to:collectionRoute(o.kind)+'?'+new URLSearchParams({owned:o.id})})))
+  if(snapshot.hunter.profile_id===snapshot.profile.id){
+   const owned=new Map(snapshot.hunter.owned.map(o=>[o.id,o.name]))
+   add('builds',L('Build pribadi','Personal builds'),snapshot.hunter.builds.flatMap(b=>scores({key:'build:'+b.id,title:b.name,detail:L('Build','Build')+' · '+(b.status==='archived'?L('Arsip','Archived'):L('Aktif','Active')),terms:[b.notes,...(b.skills??[]).map(s=>s.name),...b.slots.flatMap(s=>[s.label,s.reference.mode==='planned'?s.reference.name:s.reference.mode==='owned'?owned.get(s.reference.owned_id)??'':''])],art:'loadout-cover',to:'/hunter/builds?'+new URLSearchParams({build:b.id})})))
+  }
  }
  if(catalog){
   const rows=catalog.entities.flatMap(e=>scores({key:'entry:'+e.id,title:e.original_name,detail:catalogKindLabel(e.kind,L)+' · '+verificationLabel(e.verification_status,L),terms:[...e.aliases,catalogKindLabel(e.kind,L),e.kind],art:catalogArt(e.kind),to:'/database?'+new URLSearchParams({entry:e.id})}))

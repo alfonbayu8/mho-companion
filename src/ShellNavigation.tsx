@@ -9,7 +9,7 @@ export function Brand({mobile=false}:{mobile?:boolean}){
 export function PrimaryNavigation({pathname,L,mobile=false}:{pathname:string;L:Lang;mobile?:boolean}){
  const group=groupFor(pathname)
  return <nav className={mobile?'bottomnav':'primary-navigation'} aria-label={mobile?L('Navigasi utama seluler','Mobile main navigation'):L('Navigasi utama','Main navigation')}>
-  {tabs.map(t=><Link key={t.group} to={t.path} className={'nav-item '+(t.group===group?'active':'')} aria-current={pathname===t.path?'page':t.group===group?'location':undefined}><span className="nav-symbol" aria-hidden="true">{t.icon}</span><span>{t.label}</span></Link>)}
+  {tabs.map(t=><Link key={t.group} to={t.path} data-group={t.group} className={'nav-item '+(t.group===group?'active':'')} aria-current={pathname===t.path?'page':t.group===group?'location':undefined}><span className="nav-symbol nav-glyph" data-icon={t.group} aria-hidden="true"/><span>{t.label}</span></Link>)}
  </nav>
 }
 export function ModuleNavigation({pathname,L,mobile=false}:{pathname:string;L:Lang;mobile?:boolean}){
@@ -27,7 +27,7 @@ export function ModuleNavigation({pathname,L,mobile=false}:{pathname:string;L:La
  const parent=tabs.find(t=>t.group===group)!
  return <nav ref={ref} className={mobile?'context-nav-mobile':'context-nav-desktop'} aria-label={L('Modul ','Modules: ')+parent.label}>
   {!mobile&&<span className="context-nav-heading">{parent.label}</span>}
-  {list.map(m=><Link key={m.id} to={m.path} aria-current={pathname===m.path?'page':undefined} className={'context-link '+(pathname===m.path?'active':'')}>
+  {list.map(m=><Link key={m.id} to={m.path} data-group={m.group} aria-current={pathname===m.path?'page':undefined} className={'context-link '+(pathname===m.path?'active':'')}>
    {!mobile&&<img src={'/art/'+m.art+'.webp'} alt="" width={29} height={29} loading="lazy"/>}<span>{L(m.label,m.en)}</span>{!mobile&&pathname===m.path&&<span className="context-current" aria-hidden="true"/>}
   </Link>)}
  </nav>

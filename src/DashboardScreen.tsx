@@ -11,7 +11,7 @@ import {CatalogEventBrief} from './CatalogEvents'
 const ArtImage=({art,className=''}:{art:Art;className?:string})=><img className={'art '+className} src={'/art/'+art+'.webp'} alt="" loading="lazy" decoding="async"/>
 const href=(id:string)=>'/resources?item='+encodeURIComponent(id)
 export function FieldTile({m,L,featured=false}:{m:Module;L:Lang;featured?:boolean}){
-  return <Link className={'field-tile '+(featured?'field-featured':'')} to={m.path}>
+  return <Link className={'field-tile '+(featured?'field-featured':'')} data-group={m.group} data-module={m.id} to={m.path}>
     <ArtImage art={m.art}/><div className="field-tile-copy"><h3>{L(m.label,m.en)}</h3><p>{L(...m.desc)}</p><span className="field-arrow" aria-hidden="true">↗</span></div>
   </Link>
 }
@@ -22,6 +22,7 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
   const model=useMemo(()=>snapshot?dashboardModel(snapshot,at):undefined,[snapshot,at])
   const modules=showAll&&!query.trim()?allModules:findModules(query)
   return <>
+    <div className={'dashboard-top '+(snapshot&&model?'dashboard-top-profile':'dashboard-top-guest')}>
     <section className={'hero field-hero '+(snapshot?'profile-hero':'guest-hero')}>
       <img className="art" src="/art/expedition.webp" alt="" fetchPriority="high" decoding="async"/>
       <div className="hero-copy">
@@ -31,14 +32,15 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
       </div>
       <span className="hero-local"><span className="local-dot" aria-hidden="true"/>{L('Data lokal','Local data')}</span>
     </section>
-    {snapshot&&model ? <>
-      <section className="field-rank" aria-labelledby="field-rank-title">
+    {snapshot&&model&&<section className="field-rank" aria-labelledby="field-rank-title">
         <div className="field-rank-identity"><ArtImage art="hunter"/><div><h2 id="field-rank-title">{L('Progres Hunter','Hunter progress')}</h2><Link to="/hunter/account">{L('Profil & rank','Profile & ranks')} →</Link></div></div>
         <div className="rank-stats">
-          {([['adventure_rank','Adventure Rank'],['ecological_rank','Ecological Rank'],['research_level','Research Lv']] as const).map(([key,label])=><div key={key}><small>{label}</small><strong>{model.stats?.[key]==null?'—':fmt(model.stats[key])}</strong></div>)}
+          {([['adventure_rank','Adventure Rank'],['ecological_rank','Ecological Rank'],['research_level','Research Lv']] as const).map(([key,label])=><div key={key} data-rank={key}><small>{label}</small><strong>{model.stats?.[key]==null?'—':fmt(model.stats[key])}</strong></div>)}
         </div>
         {model.stats?.adventure_progress!=null&&model.stats.adventure_required!=null&&model.stats.adventure_required>0&&<div className="rank-exp"><div className="spread"><small>Adventure EXP</small><small>{fmt(model.stats.adventure_progress)} / {fmt(model.stats.adventure_required)}</small></div><progress max={model.stats.adventure_required} value={model.stats.adventure_progress} aria-label="Adventure EXP"/></div>}
-      </section>
+      </section>}
+    </div>
+    {snapshot&&model ? <>
       <section className="field-section" aria-labelledby="field-focus-title">
         <div className="field-section-heading"><h2 id="field-focus-title">{L('Fokus perburuan','Hunt focus')}</h2><Link className="field-link" to="/planner">{L('Semua planner','All planners')} →</Link></div>
         <div className="focus-board">
@@ -73,7 +75,7 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
     <section className="field-section" aria-labelledby="field-explore-title">
       <div className="field-section-heading"><h2 id="field-explore-title">{L('Jelajahi modul','Explore modules')}</h2><button type="button" className="button" aria-pressed={showAll&&!query.trim()} onClick={()=>{setQuery('');setShowAll(v=>query.trim()?true:!v)}}>{showAll&&!query.trim()?L('Akses cepat','Quick access'):L('Semua 18 modul','All 18 modules')}</button></div>
       <label className="module-search">{L('Cari modul','Search modules')}<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={L('Contoh: senjata, resource, peta','e.g. weapons, resources, map')}/></label>
-      {showAll&&!query.trim()?<div className="module-groups">{tabs.map(t=><section className="module-group" key={t.group}><div className="module-group-title"><h3>{t.label}</h3><small>{allModules.filter(m=>m.group===t.group).length} {L('modul','modules')}</small></div><div className="field-grid all-modules-grid">{allModules.filter(m=>m.group===t.group).map(m=><FieldTile key={m.id} m={m} L={L}/>)}</div></section>)}</div>:<div className={'field-grid '+(!query.trim()&&!showAll?'quick-field-grid':'')}>{modules.map((m,i)=><FieldTile key={m.id} m={m} L={L} featured={!query.trim()&&!showAll&&i===0}/>)}</div>}
+      {showAll&&!query.trim()?<div className="module-groups">{tabs.map(t=><section className="module-group" data-group={t.group} key={t.group}><div className="module-group-title"><h3>{t.label}</h3><small>{allModules.filter(m=>m.group===t.group).length} {L('modul','modules')}</small></div><div className="field-grid all-modules-grid">{allModules.filter(m=>m.group===t.group).map(m=><FieldTile key={m.id} m={m} L={L}/>)}</div></section>)}</div>:<div className={'field-grid '+(!query.trim()&&!showAll?'quick-field-grid':'')}>{modules.map((m,i)=><FieldTile key={m.id} m={m} L={L} featured={!query.trim()&&!showAll&&i===0}/>)}</div>}
       {!modules.length&&<p className="empty">{L('Tidak ada modul yang cocok.','No matching modules.')}</p>}
     </section>
   </>

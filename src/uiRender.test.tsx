@@ -45,5 +45,11 @@ test('core screens render with a fresh local profile and no invented game values
   expect(profile).not.toContain('<strong>0</strong>')
   const dash=renderToStaticMarkup(<MemoryRouter><DashboardScreen snapshot={s} L={L} fmt={fmt}/></MemoryRouter>)
   expect(dash).toContain('/resources?quick=1')
+  expect(dash).toContain('dashboard-top-profile')
+  expect(dash).toContain('data-rank="adventure_rank"')
+  expect(dash).toContain('data-group="hunter"')
+  const guest=renderToStaticMarkup(<MemoryRouter><DashboardScreen L={L} fmt={fmt}/></MemoryRouter>)
+  expect(guest).toContain('dashboard-top-guest')
+  expect(guest).not.toContain('dashboard-top-profile')
  }finally{await db.delete()}
 })

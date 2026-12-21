@@ -12,7 +12,13 @@ test('all 18 module paths remain available through the contextual or main naviga
   else expect(nav).toContain('href="'+m.path+'"')
   expect(nav).toContain('aria-current="page"')
  }
- for(const tab of tabs)expect(render(<PrimaryNavigation pathname="/" L={L} mobile/>)).toContain('href="'+tab.path+'"')
+ for(const tab of tabs){
+   const mobile=render(<PrimaryNavigation pathname="/" L={L} mobile/>)
+   expect(mobile).toContain('href="'+tab.path+'"')
+   expect(mobile).toContain('data-icon="'+tab.group+'"')
+   expect(mobile).toContain('data-group="'+tab.group+'"')
+ }
+
 })
 test('context navigation only presents the relevant group, with current route and distinct accessible label',()=>{
  const desktop=render(<ModuleNavigation pathname="/hunter/builds" L={L}/>)

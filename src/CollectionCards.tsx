@@ -6,7 +6,7 @@ const art=(kind:Owned['kind'])=>kind==='character'?'hunter':kind==='weapon'||kin
 const value=(v:number|null)=>v===null?'—':v.toLocaleString()
 export function OwnedCard({item,linked,duplicate=false,L,disabled=false,onEdit}:{item:Owned;linked?:Owned;duplicate?:boolean;L:Lang;disabled?:boolean;onEdit:()=>void}){
  const meta=[item.type,item.element].filter(Boolean)
- return <button className={'owned-card owned-'+item.kind} type="button" disabled={disabled} onClick={onEdit} aria-label={L('Edit ','Edit ')+item.name+' · '+(item.element||ownedKindName(item.kind,L))+' · '+item.id.slice(0,6)}>
+ return <button data-kind={item.kind} className={'owned-card owned-'+item.kind} type="button" disabled={disabled} onClick={onEdit} aria-label={L('Edit ','Edit ')+item.name+' · '+(item.element||ownedKindName(item.kind,L))+' · '+item.id.slice(0,6)}>
   <div className="owned-art"><img src={'/art/'+art(item.kind)+'.webp'} alt="" loading="lazy" decoding="async"/><div className="owned-art-label"><span>{ownedKindName(item.kind,L)}</span><span>{item.status==='archived'?L('Arsip','Archived'):L('Milik','Owned')}</span></div></div>
   <div className="owned-content"><div className="owned-title"><h3>{item.name}</h3><span className="arrow" aria-hidden="true">›</span></div>
    <div className="owned-meta">{item.type&&<small>{item.type}</small>}{item.element&&<span className={'element-tag element-'+elementTone(item.element)}>{item.element}</span>}{!meta.length&&<small>{L('Tipe / elemen belum dicatat','Type / element not recorded')}</small>}</div>

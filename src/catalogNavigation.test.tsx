@@ -18,5 +18,6 @@ test('catalog result has a stable focus-return anchor and preserves declared ver
  const html=renderToStaticMarkup(<CatalogResultCard entity={entry} L={L} selected onOpen={()=>{}}/>)
  expect(html).toContain('id="'+catalogResultId(entry.id)+'"')
  expect(html).toContain('aria-pressed="true"')
+ expect(html).toContain('data-kind="'+entry.kind+'"')
  expect(html).toContain('Belum terverifikasi')
 })

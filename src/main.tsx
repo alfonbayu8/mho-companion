@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'
 import { App, ErrorBoundary } from './App'
 import './styles.css'
+import './visual.css'
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode><ErrorBoundary><HashRouter><App/></HashRouter></ErrorBoundary></React.StrictMode>

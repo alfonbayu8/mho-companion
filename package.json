@@ -11,6 +11,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "test:sw": "node scripts/test-sw.mjs",
     "test:release": "node scripts/test-release.mjs",
+    "test:visual": "node scripts/test-visual.mjs",
     "build:studio": "npm run typecheck && vite build --config vite.studio.config.ts",
     "dev:studio": "vite --config vite.studio.config.ts --host 127.0.0.1 --port 8766",
     "build:portal": "node scripts/build-portal.mjs",

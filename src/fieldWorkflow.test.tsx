@@ -53,7 +53,7 @@ test('resource and farming components connect shortages, uncertainty and sources
  const b=render(<ResourceTile entity={unknown} need={m.rows.find(r=>r.entity_id===unknown.id)} L={L} fmt={fmt} onOpen={()=>{}}/>)
  expect(b).toContain('Belum diketahui');expect(b).toContain('Belum pasti')
  const inventory=render(<ResourceScreen snapshot={s} inventory L={L} fmt={fmt}/>)
- expect(inventory).not.toContain('Synthetic coin');expect(inventory).toContain('Filter bahan upgrade')
+ expect(inventory).not.toContain('Synthetic coin');expect(inventory).toContain('Filter kebutuhan upgrade')
  const farm=render(<FarmingScreen snapshot={s} L={L}/>)
  expect(farm).toContain('Cara mendapatkan');expect(farm).toContain('jumlah tidak dijamin')
  expect(farm).toContain('Buat semua target')

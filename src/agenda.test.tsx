@@ -61,3 +61,12 @@ test('analytics reconstructs balances from all transactions before limiting, no 
  expect(render(<BuildDesk L={L} onNew={()=>{}}/>)).toContain('/database/wiki/visage?view=planner')
  }finally{await db.delete()}
 })
+
+test('nearest deadline ignores elapsed, missing and conflicting schedules and honors recorded time rather than state ordering',async()=>{
+ const {nextCalendarDeadline}=await import('./CatalogEvents')
+ const model=calendarModel(publicEventBulletin(L),at),next=nextCalendarDeadline(model.rows,at)
+ expect(next?.deadline.iso).toBe('2026-12-24T19:59:00Z')
+ expect(nextCalendarDeadline(model.rows,new Date('2027-02-01T00:00:00Z'))).toBeNull()
+ const bad=model.rows.map(row=>({...row,source:{...row.source,verification_status:'conflicting' as const}}))
+ expect(nextCalendarDeadline(bad,at)).toBeNull()
+})

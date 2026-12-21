@@ -2,6 +2,7 @@ import type {Catalog} from './catalog'
 import type {DashboardSnapshot} from './dashboard'
 import type {Art} from './modules'
 import {modules} from './modules'
+import {topics} from './wikiData'
 import {catalogKindLabel,ownedKindName,verificationLabel,type Lang} from './collectionPresentation'
 import {kindArt,kindLabel} from './resourceKinds'
 import {collectionRoute} from './collectionCatalog'
@@ -33,7 +34,7 @@ export function globalSearch(query:string,snapshot:SearchSnapshot|undefined,cata
   add('modules',L('Akses cepat','Quick access'),quick.map((id,i)=>{const m=modules.find(m=>m.id===id)!;return {key:m.id,title:L(m.label,m.en),detail:L(...m.desc),art:m.art,to:m.path,score:i}}))
   return groups
  }
- add('modules',L('Modul','Modules'),modules.flatMap(m=>scores({key:m.id,title:L(m.label,m.en),detail:L(...m.desc),terms:[m.label,m.en,m.group,...m.desc],art:m.art,to:m.path})))
+ add('modules',L('Modul','Modules'),[...modules.flatMap(m=>scores({key:m.id,title:L(m.label,m.en),detail:L(...m.desc),terms:[m.label,m.en,m.group,...m.desc],art:m.art,to:m.path})),...topics.flatMap(t=>scores({key:'wiki:'+t.id,title:t.title+' Wiki',detail:L(...t.desc),terms:[t.title,t.id,'wiki','calculator','kalkulator',...t.desc],art:t.art,to:'/database/wiki/'+t.id}))])
  if(snapshot){
   const balances=new Map(snapshot.balances.filter(b=>b.profile_id===snapshot.profile.id).map(b=>[b.entity_id,b.quantity]))
   add('resources',L('Resource pribadi','Personal resources'),snapshot.entities.filter(e=>e.profile_id===snapshot.profile.id).flatMap(e=>scores({key:e.id,title:e.original_name,detail:kindLabel(e.kind,L)+' · '+(balances.has(e.id)?fmt(balances.get(e.id)!):L('Saldo belum diketahui','Unknown balance')),terms:[kindLabel(e.kind,L),e.kind],art:kindArt[e.kind],to:'/resources?'+new URLSearchParams({item:e.id})})))

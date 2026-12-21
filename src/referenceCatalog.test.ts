@@ -6,6 +6,7 @@ import {acquisitionRows} from './catalogAcquisition'
 import {emptyWiki,wikiDatasetSchema} from './wikiDataset'
 import {aggregate,armorSkills,gearPlan,planComplete} from './wikiEngine'
 import {globalSearch} from './globalSearch'
+import {apexCandidates} from './referenceGearAudit'
 const L=(i:string)=>i
 test('bundled reference is importable and independently sourced, with no personal data or false verified status',()=>{
  expect(referenceCatalog.entities.length).toBeGreaterThan(150)
@@ -52,14 +53,17 @@ test('guest search resolves reference entries with explicit source routing',()=>
 test('all eight weapon types and 49 armor sets are represented; gaps remain explicitly incomplete',()=>{
  const weapons=referenceGear.filter(g=>g.type==='weapon')
  expect(new Set(weapons.map(g=>g.weapon_type)).size).toBe(8)
- expect(referenceGear).toHaveLength(332)
- expect(wikiDatasetSchema.parse(withReferenceGear(emptyWiki())).gear).toHaveLength(332)
+ expect(referenceGear).toHaveLength(488)
+ expect(wikiDatasetSchema.parse(withReferenceGear(emptyWiki())).gear).toHaveLength(488)
+ const entityNames=new Map(referenceCatalog.entities.map(e=>[e.id,e.original_name]))
+ const mismatches:string[]=[]
  for(const g of referenceGear){
   const missing=Array.from({length:g.max_rarity-g.initial_rarity+1},(_,i)=>i+g.initial_rarity).filter(r=>!g.stages.some(s=>s.rarity===r))
   if(missing.length){const p=gearPlan(g,0,g.max_rarity);for(const r of missing)expect(p.steps[r-g.initial_rarity]).toMatchObject({complete:false,costs:[]});expect(planComplete(p)).toBe(false)}
-  expect(g.stages.filter(s=>s.type==='craft')).toHaveLength(1)
-  for(const s of g.stages)for(const c of s.costs)expect(referenceCatalog.entities.find(e=>e.id===referenceId(c.kind,c.name))?.original_name).toBe(c.name)
+  expect(g.stages.filter(s=>s.type==='craft')).toHaveLength(g.stages.some(s=>s.rarity===g.initial_rarity)?1:0)
+  for(const s of g.stages)for(const c of s.costs)if(entityNames.get(referenceId(c.kind,c.name))!==c.name)mismatches.push(g.name+': '+c.name)
  }
+ expect(mismatches).toEqual([])
 })
 test('R1 starter, name-changing R8 and R5 gear, and direct R14 craft count only selected stages',()=>{
  const counts=(name:string,from=0)=>{const g=referenceGear.find(g=>g.name===name)!;return Object.fromEntries(aggregate([gearPlan(g,from,14)]).map(c=>[c.name,c.quantity]))}
@@ -83,14 +87,14 @@ test('five Rath Heart pieces begin at R12, report exact ingredient totals and ca
  expect(acquisitionRows(referenceCatalog,referenceId('material','Radiant Diablos Fang VI')).map(r=>r.entry.original_name)).toEqual(expect.arrayContaining(['Radiant Diablos','Radiant Black Diablos']))
 })
 
-test('batch 3 includes all 49 indexed sets with exactly five slots and preserves candidate provenance',()=>{
+test('gear audit includes all 49 indexed sets with exactly five slots and preserves candidate provenance',()=>{
  const armor=referenceGear.filter(g=>g.type==='armor'),weapons=referenceGear.filter(g=>g.type==='weapon')
- expect(armor).toHaveLength(245);expect(weapons).toHaveLength(87)
+ expect(armor).toHaveLength(245);expect(weapons).toHaveLength(243)
  const sets=new Set(armor.map(g=>g.set));expect(sets.size).toBe(49)
  for(const set of sets)expect(new Set(armor.filter(g=>g.set===set).map(g=>g.slot)).size).toBe(5)
  expect(referenceGear.every(g=>g.verification==='candidate')).toBe(true)
- expect(referenceGear.reduce((s,g)=>s+g.stages.length,0)).toBe(3108)
- expect(armor.reduce((s,g)=>s+g.skills.length,0)).toBe(2205)
+ expect(referenceGear.reduce((s,g)=>s+g.stages.length,0)).toBe(4499)
+ expect(armor.reduce((s,g)=>s+g.skills.length,0)).toBe(2225)
 })
 test('armor unlocks new skills at actual rarity and candidate three-piece effects never activate at two',()=>{
  const head=referenceGear.find(g=>g.name==="Hunter's Headgear VI")!
@@ -112,4 +116,34 @@ test('direct R14 armor material totals and renamed weapon path do not double-cha
  expect(gearPlan(w,7,14).steps[0].label).toBe('R7 → R8')
  const gap=referenceGear.find(g=>g.name==='Radiant Jagras Cannon VI')!
  expect(gearPlan(gap,9,10).steps[0]).toMatchObject({complete:false,costs:[]})
+})
+
+test('cross-index audit registers 243 standard paths and 48 separate named Apex variants',()=>{
+ const weapons=referenceGear.filter(g=>g.type==='weapon')
+ expect(weapons.filter(g=>g.stages.length===g.max_rarity-g.initial_rarity+1)).toHaveLength(216)
+ expect(weapons.filter(g=>g.stages.length===0)).toHaveLength(9)
+ expect(apexCandidates).toHaveLength(48)
+ expect(new Set(apexCandidates.map(a=>a.name)).size).toBe(48)
+ for(const a of apexCandidates){
+  expect(weapons.some(g=>g.name===a.name)).toBe(false)
+  expect(referenceCatalog.entities.some(e=>e.id===referenceId('weapon',a.name))).toBe(true)
+ }
+ expect(apexCandidates.filter(a=>a.weaponType==='Heavy Bowgun')).toHaveLength(6)
+ const blood=weapons.find(g=>g.name==='Blood-drinker Chainblade VI')!
+ expect(blood.initial_rarity).toBe(7)
+ expect(gearPlan(blood,0,14).steps[0].costs).toEqual(expect.arrayContaining([expect.objectContaining({name:'Odogaron Sinew III',quantity:3})]))
+ expect(gearPlan(blood,7,14).steps.every(s=>!s.complete&&!s.costs.length)).toBe(true)
+ const identity=weapons.find(g=>g.name==='Radiant Water Shot VI')!
+ expect(identity.stages.map(s=>s.rarity)).toEqual([6,7])
+ expect(gearPlan(identity,7,14).steps.every(s=>!s.complete&&!s.costs.length)).toBe(true)
+})
+test('independent R11 skill repairs preserve item-level source and do not invent recipes',()=>{
+ const affected=referenceGear.filter(g=>g.skills.some(s=>s.source?.startsWith('https://mhobuilds.com/')))
+ expect(affected).toHaveLength(20)
+ for(const g of affected){
+  expect(g.skills.find(s=>s.rarity===11)?.source).toContain('https://mhobuilds.com/armor/')
+  expect(armorSkills([{g,rarity:11}]).incomplete).toBe(false)
+  expect(gearPlan(g,10,11).steps[0]).toMatchObject({complete:false,costs:[]})
+ }
+ expect(armorSkills([{g:affected.find(g=>g.name==='Kadachi Helm VI')!,rarity:11}]).skills).toEqual(expect.arrayContaining([expect.objectContaining({name:'Thunder Damage Up',level:3})]))
 })

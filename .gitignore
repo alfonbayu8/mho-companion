@@ -163,3 +163,24 @@ vite.config.ts.timestamp-*
 /data/player/
 /data/private/
 *.local-backup.json
+
+# Phase 3 development and private artifacts
+playwright-report/
+test-results/
+*.local
+avenor-backup-*.json
+
+# Studio local data and candidate datasets (do not commit private working files)
+/dist-studio/
+/studio-local/
+/data/collection-inbox/
+/data/private-reference/
+mho-companion-backup-*.json
+mho-companion-workspace-*.json
+mho-companion-catalog-*.json
+mho-local-catalog-*.json
+mho-public-candidate-*.json
+
+/dist-portal/
+/dist-web-app/
+mho-release-*.json

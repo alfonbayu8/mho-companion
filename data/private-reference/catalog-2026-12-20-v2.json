@@ -1,0 +1,639 @@
+{
+  "catalog_schema_version": 2,
+  "dataset_version": "2026-12-20-private-starter-v2",
+  "sources": [
+    {
+      "id": "source:official-roster",
+      "title": "Official MHO website",
+      "url": "https://monsterhunteroutlanders.com/en/index.html",
+      "observed_at": "2026-12-19T18:13:50Z",
+      "patch": null,
+      "region": null,
+      "redistribution_status": "unknown",
+      "verification_status": "verified"
+    },
+    {
+      "id": "source:engraving-guide",
+      "title": "GameWith engraving guide",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/articles/engravings-guide",
+      "observed_at": "2026-12-19T18:13:50Z",
+      "patch": null,
+      "region": null,
+      "redistribution_status": "unknown",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "source:gem-guide",
+      "title": "GameWith engraved gem guide",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/articles/engraved-gems-guide",
+      "observed_at": "2026-12-19T18:13:50Z",
+      "patch": null,
+      "region": null,
+      "redistribution_status": "unknown",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "source:season-shop",
+      "title": "GameWith Season Shop guide",
+      "url": "https://gamewith.ai/monster-hunter-outlanders/en/articles/season-shop",
+      "observed_at": "2026-12-19T18:13:50Z",
+      "patch": null,
+      "region": null,
+      "redistribution_status": "unknown",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "source:core-costs",
+      "title": "MHO Builds core engraving reference",
+      "url": "https://mhobuilds.com/guides/engraving/",
+      "observed_at": "2026-12-19T18:13:50Z",
+      "patch": null,
+      "region": null,
+      "redistribution_status": "unknown",
+      "verification_status": "unverified"
+    }
+  ],
+  "entities": [
+    {
+      "id": "weapon:heavy-bowgun",
+      "kind": "weapon",
+      "original_name": "Heavy Bowgun",
+      "aliases": [
+        "HBG"
+      ],
+      "description": "Weapon category, not an individual gear instance.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "weapon:great-sword",
+      "kind": "weapon",
+      "original_name": "Great Sword",
+      "aliases": [
+        "GS"
+      ],
+      "description": "Weapon category, not an individual gear instance.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "weapon:bow",
+      "kind": "weapon",
+      "original_name": "Bow",
+      "aliases": [],
+      "description": "Weapon category, not an individual gear instance.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "weapon:long-sword",
+      "kind": "weapon",
+      "original_name": "Long Sword",
+      "aliases": [
+        "LS"
+      ],
+      "description": "Weapon category, not an individual gear instance.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "weapon:dual-blades",
+      "kind": "weapon",
+      "original_name": "Dual Blades",
+      "aliases": [
+        "DB"
+      ],
+      "description": "Weapon category, not an individual gear instance.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "weapon:lance",
+      "kind": "weapon",
+      "original_name": "Lance",
+      "aliases": [],
+      "description": "Weapon category, not an individual gear instance.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "weapon:hammer",
+      "kind": "weapon",
+      "original_name": "Hammer",
+      "aliases": [],
+      "description": "Weapon category, not an individual gear instance.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "character:freya",
+      "kind": "character",
+      "original_name": "Freya",
+      "aliases": [],
+      "description": "Role: Disruptor.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "character:stylia",
+      "kind": "character",
+      "original_name": "Stylia",
+      "aliases": [],
+      "description": "Role: Support.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "character:midori",
+      "kind": "character",
+      "original_name": "Midori",
+      "aliases": [],
+      "description": "Role: Assault.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "character:haze",
+      "kind": "character",
+      "original_name": "Haze",
+      "aliases": [],
+      "description": "Role: Support.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "character:pepper",
+      "kind": "character",
+      "original_name": "Pepper",
+      "aliases": [],
+      "description": "Role: Disruptor.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "character:rhodes",
+      "kind": "character",
+      "original_name": "Rhodes",
+      "aliases": [],
+      "description": "Role: Assault.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "character:arkaya",
+      "kind": "character",
+      "original_name": "Arkaya",
+      "aliases": [],
+      "description": "Role: Support.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "buddy:rutaco",
+      "kind": "buddy",
+      "original_name": "Rutaco",
+      "aliases": [],
+      "description": "Role: Disruptor.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "buddy:trillan",
+      "kind": "buddy",
+      "original_name": "Trillan",
+      "aliases": [],
+      "description": "Role: Support.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "buddy:palico",
+      "kind": "buddy",
+      "original_name": "Palico",
+      "aliases": [],
+      "description": "Role: Assault.",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "monster:radiant-rathian",
+      "kind": "monster",
+      "original_name": "Radiant Rathian",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "monster:radiant-anjanath",
+      "kind": "monster",
+      "original_name": "Radiant Anjanath",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "monster:radiant-diablos",
+      "kind": "monster",
+      "original_name": "Radiant Diablos",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "monster:radiant-kulu-ya-ku",
+      "kind": "monster",
+      "original_name": "Radiant Kulu-Ya-Ku",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "monster:pink-rathian",
+      "kind": "monster",
+      "original_name": "Pink Rathian",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "monster:radiant-rathalos",
+      "kind": "monster",
+      "original_name": "Radiant Rathalos",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "monster:rathalos",
+      "kind": "monster",
+      "original_name": "Rathalos",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "location:aesoland",
+      "kind": "location",
+      "original_name": "Aesoland",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "material:primal-engraved-gem",
+      "kind": "material",
+      "original_name": "Primal Engraved Gem",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "material:blazing-engraved-gem",
+      "kind": "material",
+      "original_name": "Blazing Engraved Gem",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "material:torrent-engraved-gem",
+      "kind": "material",
+      "original_name": "Torrent Engraved Gem",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "material:thunderclap-engraved-gem",
+      "kind": "material",
+      "original_name": "Thunderclap Engraved Gem",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "material:frostbound-engraved-gem",
+      "kind": "material",
+      "original_name": "Frostbound Engraved Gem",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "material:dragoncursed-engraved-gem",
+      "kind": "material",
+      "original_name": "Dragoncursed Engraved Gem",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "currency:zenny",
+      "kind": "currency",
+      "original_name": "Zenny",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "currency:radiant-coin",
+      "kind": "currency",
+      "original_name": "Radiant Coin",
+      "aliases": [
+        "Season Coin"
+      ],
+      "description": null,
+      "source_id": "source:season-shop",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "farming:trial-expedition",
+      "kind": "farming",
+      "original_name": "Trial Expedition",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "farming:investigation-notes",
+      "kind": "farming",
+      "original_name": "Investigation Notes Study",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "farming:hunt-request",
+      "kind": "farming",
+      "original_name": "Hunt Requests",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "farming:daily-tasks",
+      "kind": "farming",
+      "original_name": "Daily tasks",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "upgrade:engraving",
+      "kind": "upgrade",
+      "original_name": "Engraving",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "upgrade:core-attribute",
+      "kind": "upgrade",
+      "original_name": "Core Attribute engraving",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:core-costs",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "shop:season-shop",
+      "kind": "shop",
+      "original_name": "Season Shop",
+      "aliases": [],
+      "description": null,
+      "source_id": "source:season-shop",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "character:fated-adventurer",
+      "kind": "character",
+      "original_name": "Fated Adventurer",
+      "aliases": [
+        "Fated Character"
+      ],
+      "description": null,
+      "source_id": "source:core-costs",
+      "verification_status": "unverified"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:1",
+      "from_entity_id": "character:freya",
+      "to_entity_id": "weapon:great-sword",
+      "relation_type": "character weapon category",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "relation:2",
+      "from_entity_id": "character:stylia",
+      "to_entity_id": "weapon:bow",
+      "relation_type": "character weapon category",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "relation:3",
+      "from_entity_id": "character:midori",
+      "to_entity_id": "weapon:long-sword",
+      "relation_type": "character weapon category",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "relation:4",
+      "from_entity_id": "character:haze",
+      "to_entity_id": "weapon:dual-blades",
+      "relation_type": "character weapon category",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "relation:5",
+      "from_entity_id": "character:pepper",
+      "to_entity_id": "weapon:heavy-bowgun",
+      "relation_type": "character weapon category",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "relation:6",
+      "from_entity_id": "character:rhodes",
+      "to_entity_id": "weapon:hammer",
+      "relation_type": "character weapon category",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "relation:7",
+      "from_entity_id": "character:arkaya",
+      "to_entity_id": "weapon:lance",
+      "relation_type": "character weapon category",
+      "source_id": "source:official-roster",
+      "verification_status": "verified"
+    },
+    {
+      "id": "relation:8",
+      "from_entity_id": "farming:trial-expedition",
+      "to_entity_id": "material:primal-engraved-gem",
+      "relation_type": "possible material source",
+      "source_id": "source:gem-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:9",
+      "from_entity_id": "farming:investigation-notes",
+      "to_entity_id": "material:primal-engraved-gem",
+      "relation_type": "possible task reward",
+      "source_id": "source:gem-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:10",
+      "from_entity_id": "farming:hunt-request",
+      "to_entity_id": "currency:zenny",
+      "relation_type": "possible income source",
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:11",
+      "from_entity_id": "farming:daily-tasks",
+      "to_entity_id": "currency:zenny",
+      "relation_type": "possible task reward",
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:12",
+      "from_entity_id": "upgrade:engraving",
+      "to_entity_id": "currency:zenny",
+      "relation_type": "uses currency",
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:13",
+      "from_entity_id": "upgrade:engraving",
+      "to_entity_id": "material:primal-engraved-gem",
+      "relation_type": "may use material",
+      "source_id": "source:engraving-guide",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:14",
+      "from_entity_id": "shop:season-shop",
+      "to_entity_id": "currency:radiant-coin",
+      "relation_type": "shop currency",
+      "source_id": "source:season-shop",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:15",
+      "from_entity_id": "shop:season-shop",
+      "to_entity_id": "material:primal-engraved-gem",
+      "relation_type": "reported season offer; check availability",
+      "source_id": "source:season-shop",
+      "verification_status": "unverified"
+    },
+    {
+      "id": "relation:16",
+      "from_entity_id": "character:fated-adventurer",
+      "to_entity_id": "upgrade:core-attribute",
+      "relation_type": "reported upgrade path",
+      "source_id": "source:core-costs",
+      "verification_status": "unverified"
+    }
+  ],
+  "upgrade_templates": [
+    {
+      "id": "template:fated-core-attribute",
+      "name": "Fated Adventurer — Core Attribute (candidate)",
+      "subject_id": "character:fated-adventurer",
+      "source_id": "source:core-costs",
+      "verification_status": "unverified",
+      "from_stage": 0,
+      "steps": [
+        {
+          "stage": 1,
+          "costs_complete": false,
+          "costs": [
+            {
+              "resource_id": "currency:zenny",
+              "quantity": 300000
+            },
+            {
+              "resource_id": "material:primal-engraved-gem",
+              "quantity": 6400
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "costs_complete": false,
+          "costs": [
+            {
+              "resource_id": "currency:zenny",
+              "quantity": 500000
+            },
+            {
+              "resource_id": "material:primal-engraved-gem",
+              "quantity": 9600
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "costs_complete": false,
+          "costs": [
+            {
+              "resource_id": "currency:zenny",
+              "quantity": 1000000
+            }
+          ]
+        },
+        {
+          "stage": 4,
+          "costs_complete": false,
+          "costs": [
+            {
+              "resource_id": "currency:zenny",
+              "quantity": 1000000
+            }
+          ]
+        },
+        {
+          "stage": 5,
+          "costs_complete": false,
+          "costs": [
+            {
+              "resource_id": "currency:zenny",
+              "quantity": 1000000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

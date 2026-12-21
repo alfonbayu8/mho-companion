@@ -1,0 +1,42 @@
+{
+  "name": "mho-companion",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && vite build && node scripts/generate-sw.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test:sw": "node scripts/test-sw.mjs",
+    "test:release": "node scripts/test-release.mjs",
+    "test:visual": "node scripts/test-visual.mjs",
+    "build:studio": "npm run typecheck && vite build --config vite.studio.config.ts",
+    "dev:studio": "vite --config vite.studio.config.ts --host 127.0.0.1 --port 8766",
+    "build:portal": "node scripts/build-portal.mjs",
+    "test:portal": "node scripts/test-portal.mjs",
+    "build:web": "npm run build && npm run build:portal",
+    "build:web-app": "npm run build && node scripts/build-web-app.mjs"
+  },
+  "dependencies": {
+    "dexie": "4.4.7",
+    "dexie-react-hooks": "4.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "fake-indexeddb": "6.2.9",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

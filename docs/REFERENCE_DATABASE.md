@@ -495,9 +495,11 @@ Audit of the existing Batch 11 calculator (no formula or UI changes).
 - Full leveling plus five initial Sketches, excluding rerolls: Rare
   39,200 Zenny, Epic 116,800 Zenny, Superior 272,000 Zenny; each
   requires 10 matching brushes plus its leveling EXP.
-- Remaining uncertainty: partial EXP rounding, Zenny charge when selected
-  pigment exceeds remaining EXP, and whether excess pigment XP is credited,
-  capped or lost at the target. Existing calculator's ceil-based pigment
-  quantities and proportional partial-EXP charge remain estimates for
-  these overflow cases. Community corroboration is not direct in-game
-  measurement; no candidate has been reclassified as player-observed.
+- Player confirmed: excess Visage upgrade EXP is converted to Rough
+  Pigment (100 EXP each). Do not treat all overflow as lost. Remaining
+  uncertainty: handling of any excess below 100 EXP, Zenny charge when
+  selected pigment exceeds the remaining EXP, and whether the refund occurs
+  at any target or only at the level cap. Existing calculator still budgets
+  gross pigment inputs and does not calculate refunds. Partial-EXP charges
+  remain estimates until verified. Other community values are not direct
+  in-game measurements.

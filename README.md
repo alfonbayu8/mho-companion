@@ -2,51 +2,88 @@
 
 > Built for myself. Designed for everyone.
 
-An all-in-one, personal-first Monster Hunter Outlanders companion, designed to help track progress, plan upgrades, manage resources and builds, and organize farming, events, and daily activities. This is an unofficial companion project, independent of the game publisher.
+An unofficial, personal-first companion for Monster Hunter Outlanders. Track hunter progress, manage resources, plan equipment upgrades and builds, and organize farming, events and daily activities.
 
-- **Current phase:** Phase 1 — Planning & Foundation
-- **Target:** Personal Alpha by 18 January 2027 (not a public-release commitment)
-- **Distribution:** Personal use first; future sharing requires review of security, privacy, permissions, and game-data rights.
-- **Runtime goal:** No paid AI subscription or AI API dependency.
-- **Repository:** Private; `main` is the stable branch.
+## Project status
+
+**Active development — Hunter Expedition Atlas / Batch 9 (22 December 2026).** Personal alpha target: 18 January 2027, not a public-release commitment.
+
+| Environment | Link |
+| --- | --- |
+| Current production | [MHO Companion](https://mho-companion-app.pages.dev/) |
+| Latest development preview | [Batch 9](https://0fc9faac.mho-companion-app.pages.dev/) |
+| Project portal | [MHO Companion Portal](https://mho-companion-portal.pages.dev/) |
+| Latest development source | [Batch 9 branch](https://github.com/alfonbayu8/mho-companion/tree/feat/atlas-visage-sources-batch9) |
+
+The default branch, `main`, preserves the planning baseline; the latest implementation is on feature branches. Preview changes have not been promoted to production. Browser storage is origin-specific: preview and production data are separate.
+
+## Features in development
+
+- Hunter dashboard and profile-scoped progress tracking.
+- Resource inventory, currency tracking, upgrade and farming planners.
+- Reference Wiki and calculators for weapons, armor, Apex gear, characters, buddies, engraving and Visages.
+- Visage collection, set effects, five-slot Set Planner and Album reference.
+- Event Center and Notice directory with manually curated schedules and official source links.
+- Responsive Hunter Expedition Atlas interface for desktop, tablet and mobile.
+
+## Reference database progress
+
+| Area | Latest development coverage |
+| --- | --- |
+| Standard weapons | 231/243 indexed paths with complete recipe stages (95.1%); 12 paths / 52 stages missing |
+| Standard armor | 245/245 grouped pieces across 49 sets with recorded recipe stages |
+| Apex | 48 indexed variants with Season 0 shared cost model |
+| Recipes | 4,606 documented standard gear stages |
+| Armor skills | 2,240 skill-by-rarity rows |
+| Visage | 56 Superior identities, 91 set memberships, 12 sets, 24 set effects |
+| Visage Album | 25-level community reference, quality odds and first-acquisition EXP |
+
+Coverage describes the current reference index, not guaranteed live-game completeness. Standard gear crafting and rarity upgrades cost zero Zenny according to player observations; Apex uses a separate cost model. Unknown ingredients and conflicting data remain explicitly marked.
+
+Batch 8 grouped duplicate Visage cards by name and quality while retaining set memberships. Batch 9 records player-confirmed Field Hunt acquisition: ordinary Cost 3/4 Visages come from their corresponding monster; Cost 1 drops are random after defeating field monsters. Selection Boxes are conditional on their contents and quality. Specific seasonal/exclusive sources remain pending verification.
+
+Latest recorded validation: **189 unit tests passed** and Batch 9 preview deployed successfully. Direct device testing of Batch 9 remains pending.
+
+## Technology and privacy
+
+React, TypeScript, Vite, IndexedDB and PWA architecture; Cloudflare Pages hosting. Local-first, manual player input, Indonesian/English interface and offline-capable core features after caching. No cloud sync, paid AI API dependency, automatic game account access or advertising currently enabled.
+
+## Roadmap
+
+- [x] Product planning and core architecture
+- [x] Initial application and preview deployment
+- [x] Hunter Expedition Atlas interface
+- [x] Standard gear reference expansion and Visage grouping/acquisition rules
+- [ ] Remaining weapon recipes and Visage recommendations / quality details
+- [ ] Expand Monster, Material, Character, Buddy and Shop reference data
+- [ ] Integrate and validate build, upgrade and farming workflows
+- [ ] Final device, offline, privacy and release-readiness QA
 
 ## Documentation
 
-The five v1.0 planning documents are preserved as the original planning snapshot. Their original "repository not yet created" statements describe the state when authored; the repository is now created and Phase 1 work is tracked here.
+Original planning documents remain preserved as historical snapshots.
 
 | Document | Purpose |
 | --- | --- |
-| [MASTER_PLAN.md](docs/MASTER_PLAN.md) | Product vision, scope, constraints, success criteria |
-| [FEATURES.md](docs/FEATURES.md) | All 18 modules and acceptance criteria |
-| [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | Logical schema and separation of shared catalog / player data |
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Proposed local-first architecture, PWA, sync, security |
-| [ROADMAP.md](docs/ROADMAP.md) | Schedule, dependencies, testing and handover |
-| [TECH_STACK.md](docs/adr/TECH_STACK.md) | Selected core stack and ADRs 01–06; provider/privacy gates |
-| [SPIKE_REPORT.md](docs/adr/SPIKE_REPORT.md) | Measured cloud build, unit test and dependency audit; browser test limitations |
+| [MASTER_PLAN.md](docs/MASTER_PLAN.md) | Product vision, scope and constraints |
+| [FEATURES.md](docs/FEATURES.md) | 18 planned modules and acceptance criteria |
+| [DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) | Shared catalog and player data schema |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Local-first architecture and security |
+| [ROADMAP.md](docs/ROADMAP.md) | Development roadmap |
+| [TECH_STACK.md](docs/adr/TECH_STACK.md) | Architecture decisions |
+| [SPIKE_REPORT.md](docs/adr/SPIKE_REPORT.md) | Initial build and storage experiments |
+| [Reference database audit (Batch 9)](https://github.com/alfonbayu8/mho-companion/blob/feat/atlas-visage-sources-batch9/docs/REFERENCE_DATABASE.md) | Detailed coverage, provenance and unresolved gaps |
 
 ## Development principles
 
-- Mobile-first, ID/EN, with offline-capable core features after successful installation/cache.
-- MHO facts must be sourced, versioned, and validated. Unknown data is not an assumed value.
-- Shared game catalog and private player data are separate.
-- Do not commit account data, screenshots, backups, tokens, credentials or unlicensed game assets.
-- Do not use bots, cheats, automatic MHO account access, or unauthorized data extraction.
-- All 18 modules remain in scope. Data coverage and optional cloud sync must be reported honestly.
-- Use short feature branches and review changes before merging into `main` when implementation begins.
+- Keep shared reference data separate from private player records.
+- Source and version game facts; never fabricate missing values.
+- Do not commit private account data, credentials, backups or unlicensed assets.
+- No bots, cheats or unauthorized extraction.
+- Review feature branches before promotion; preserve local user data.
 
-## Status and next actions
+Track work in [GitHub Issues](https://github.com/alfonbayu8/mho-companion/issues).
 
-- [x] Product concept: personal-first, public-ready
-- [x] GitHub private repository established
-- [x] Master Plan v1.0 planning documents added
-- [x] Select core architecture and run a disposable cloud build/storage unit-test spike
-- [ ] Review ADRs with owner and verify actual browser/device offline storage, install and service worker lifecycle
-- [ ] Define data provenance and catalog conventions
-- [ ] Review mobile-first UX before implementation
-- [ ] Start implementation, test, and deploy only after relevant gates are met
+## Disclaimer and licensing
 
-No application code, database instance, cloud sync service or public deployment exists yet. Core technology is selected in TECH_STACK.md and its cloud build/unit test passed; browser/device tests and provider setup remain open. Cloudflare Pages and optional Supabase are conditional on verified privacy, cost, and owner approval. Track planning work in [GitHub Issues](https://github.com/alfonbayu8/avenor-mho-companion/issues).
-
-## License and sharing
-
-No distribution license has been selected. The repository is private. Future public release and redistribution of game-related data/assets are separate owner decisions.
+This is an independent fan project, not affiliated with or endorsed by the game publisher. Monster Hunter Outlanders and related game assets belong to their respective rights holders. No distribution license has been selected. Public repository visibility does not grant permission to redistribute third-party game assets; public-release and asset-rights review remains pending.

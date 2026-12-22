@@ -30,7 +30,7 @@ The default branch, `main`, preserves the planning baseline; the latest implemen
 
 | Area | Latest development coverage |
 | --- | --- |
-| Standard weapons | 231/243 indexed paths with complete recipe stages (95.1%); 12 paths / 52 stages missing |
+| Standard weapons | 231/243 indexed paths with complete recipe stages (95.1%); 12 paths / 52 stages missing; availability of these 12 paths pending in-game verification |
 | Standard armor | 245/245 grouped pieces across 49 sets with recorded recipe stages |
 | Apex | 48 indexed variants with Season 0 shared cost model |
 | Recipes | 4,606 documented standard gear stages |
@@ -57,7 +57,9 @@ React, TypeScript, Vite, IndexedDB and PWA architecture; Cloudflare Pages hostin
 - [ ] Remaining weapon recipes and Visage recommendations / quality details
 - [ ] Expand Monster, Material, Character, Buddy and Shop reference data
 - [ ] Integrate and validate build, upgrade and farming workflows
+- [ ] Automatic Event & Notice Sync (official-source discovery, scheduled updates, deduplication, verified countdowns and manual fallback)
 - [ ] Final device, offline, privacy and release-readiness QA
+- [ ] Personal Alpha, then optional public-release preparation and maintenance
 
 ## Documentation
 

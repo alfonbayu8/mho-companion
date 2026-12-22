@@ -59,9 +59,8 @@ for(const name of guildPieces){
  for(const [rarity,ingredients] of rows)gearRepairs.push({name,source:guildRecipeSource,rarity,ingredients})
 }
 weapon('Wyvern Blade "Blood"','wyvern-blade-blood',[[11,parts('V',4,'Rathalos',['Scale','Shell'],'IV',4)],[12,parts('V',4,'Rathalos',['Scale','Shell'],'V',4,12)]])
-// Guild combat skills are visible at R9–R11, but Guild Might itself is
-// omitted by this source and its cap conflicts with older references.
-// Preserve the known combat skills and mark these rows partial.
+// Guild combat skills visible at R9–R11. Guild Might cap is separately
+// corroborated by patch-history and Gacha.gg in referenceCatalog.ts.
 export const guildSkillRepairs=[
  ['Guild Helm','Recovery Booster','Quick-Bite'],
  ['Guild Mail','Blessing','Quick-Bite'],

@@ -108,7 +108,7 @@ test('armor unlocks new skills at actual rarity and candidate three-piece effect
  expect(armorSkills(parts.slice(0,3).map(g=>({g,rarity:14}))).sets).toEqual([['Radiant Diablos',{count:3,pieces:3,effect:expect.stringContaining('Battle Spirit +1')}]])
  expect(armorSkills([{g:parts[0],rarity:14},{g:{...parts[1],set_effect_pieces:2},rarity:14},{g:parts[2],rarity:14}]).sets).toEqual([])
  const guild=referenceGear.find(g=>g.name==='Guild Helm')!
- expect(armorSkills([{g:guild,rarity:11}]).incomplete).toBe(true)
+ expect(armorSkills([{g:guild,rarity:11}]).incomplete).toBe(false)
 })
 test('direct R14 armor material totals and renamed weapon path do not double-charge craft',()=>{
  const black=referenceGear.filter(g=>g.set==='Radiant Black Diablos')
@@ -142,10 +142,10 @@ test('cross-index audit registers 243 standard paths and 48 separate named Apex 
 })
 test('independent R11 skill and recipe repairs preserve item-level source',()=>{
  const affected=referenceGear.filter(g=>g.skills.some(s=>s.source?.startsWith('https://mhobuilds.com/')))
- expect(affected).toHaveLength(25)
+ expect(affected).toHaveLength(20)
  for(const g of affected){
   expect(g.skills.find(s=>s.rarity===11)?.source).toContain('https://mhobuilds.com/armor/')
-  expect(armorSkills([{g,rarity:11}]).incomplete).toBe(g.name.startsWith('Guild '))
+  expect(armorSkills([{g,rarity:11}]).incomplete).toBe(false)
   expect(gearPlan(g,10,11).steps[0]).toMatchObject({complete:true,source:g.skills.find(s=>s.rarity===11)?.source})
  }
  expect(armorSkills([{g:affected.find(g=>g.name==='Kadachi Helm VI')!,rarity:11}]).skills).toEqual(expect.arrayContaining([expect.objectContaining({name:'Thunder Damage Up',level:3})]))
@@ -169,7 +169,9 @@ test('Batch 6 recipe repairs allow the actual full Guild set without double char
  expect(totals(0)).toEqual({"Hunter's Jade I":20,"Hunter's Jade II":10,"Hunter's Jade III":20,"Hunter's Jade IV":20,"Hunter's Jade V":20,'Iron Ore':120})
  expect(totals(10)).toEqual({"Hunter's Jade V":20,'Iron Ore':20})
  const skills=armorSkills(guild.map(g=>({g,rarity:11})))
- expect(skills.incomplete).toBe(true) // Guild Might cap is disputed, not zero.
+ expect(skills.incomplete).toBe(false)
+ expect(skills.skills.filter(s=>s.name.startsWith("Guild Might - "))).toHaveLength(5)
+ expect(skills.skills.filter(s=>s.name.startsWith("Guild Might - ")).every(s=>s.max===11&&s.level===11)).toBe(true)
  expect(skills.skills.find(s=>s.name==='Recovery Booster')?.level).toBe(3)
  expect(skills.sets[0]?.[1]).toMatchObject({pieces:2,count:5})
 })

@@ -9,9 +9,9 @@ test('Wiki hub and eight chapters render as guest with safe empty/candidate stat
  for(const path of ['/database/wiki',...topics.map(t=>'/database/wiki/'+t.id)]){
   const html=renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Routes><Route path="/database/wiki" element={<WikiScreen L={L} fmt={fmt}/>}/><Route path="/database/wiki/:topic" element={<WikiScreen L={L} fmt={fmt}/>}/></Routes></MemoryRouter>)
   expect(html.match(/<h1[ >]/g),path).toHaveLength(1)
-  expect(html,path).not.toContain('NaN')
+  expect(html.replace(/<[^>]*>/g,''),path).not.toContain('NaN')
   if(path.endsWith('/wiki'))for(const t of topics)expect(html).toContain('/database/wiki/'+t.id)
-  if(path.endsWith('/visage'))expect(html).toContain('Visage Set Planner')
+  if(path.endsWith('/visage')){expect(html).toContain('Visage Set Planner');expect(html).toContain('Visage Album');expect(html).toContain('91 varian set');expect(html).toContain('data:image/webp;base64,')}
   if(path.endsWith('/farming'))expect(html).toContain('Jumlah drop tidak pasti')
   if(path.endsWith('/character'))expect(html).toContain('Biaya belum lengkap')
  }

@@ -335,3 +335,58 @@ Sources:
 - https://thehunterpedia.com/monster-hunter-outlanders/armor
 - https://www.gacha.gg/monster-hunter-outlanders/skills
 - Individual recipe sources in src/referenceGearRepairs.ts.
+
+## Batch 7 — Guild skill reconciliation and Visage Atlas (2026-12-22)
+
+- Remaining 12 weapon identities / 52 missing stages from Batch 6 rechecked
+  against MHO Hub weapon listings, MHO Field Guide, Gacha.gg and indexed
+  GameWith/Hunterpedia pages. No new exact per-rarity recipe evidence found.
+  Lower-grade/alternate names must not be substituted without identity
+  matching. Coverage remains 231/243 complete standard weapon paths and
+  245/245 grouped armor recipe paths. Standard Zenny remains zero.
+- Guild Might cap 11 is corroborated by the Field Guide's 1.0.9.3 patch
+  comparison (10 Nov 2026) and Gacha.gg current skill levels. Updated the
+  five named Guild armor skill tracks R1–11, completed the 15 partial
+  R9–11 skill records, and retained the independently observed combat
+  skills. This supersedes the Batch 6 max-8 conflict. Candidate only;
+  no assertion of live in-game validation. The MHO Hub skill listing
+  still includes an older level 12, not used as the current cap.
+- Player-provided MHO(1).xlsx, sheet Visage: 91 Superior set membership
+  rows, 56 distinct names, 12 sets and 24 set effects. 56 unique reference
+  portraits from embedded Excel cell images; resolved with OOXML rich-value
+  metadata instead of treating #VALUE! as a missing image. Core-effect
+  screenshot cells transcribed from visible game text. Workbook merged
+  cost and potential-effect cells expanded. Row 84 corrected to Radiant
+  Kulu-Ya-Ku (cost 4) per player, using matching screenshot/effect from
+  row 22. No fabricated Rare/Epic effects or character recommendations.
+  Original workbook, EXIF, and any unrelated player records not committed.
+  The portraits are user-supplied in-game reference screenshots; game IP
+  belongs to its owners; no official affiliation.
+- Visage data is a bundled read-only reference, not an automatic import.
+  Local exact name/quality/set identities, effects and photos take
+  precedence. Set memberships count separately for loadouts, but Album
+  EXP uses the name/quality identity, not set. Artifact is Season 0;
+  seasonal effects remain expressly labeled.
+- Album tab includes community-reference cumulative thresholds (25 levels,
+  max 40,200 EXP), incremental thresholds, reported rank gates and weekly
+  guarantee caps. Rarity odds conditional on successful draw and monster
+  star band; 20% base chance is separate. Player-supplied 100/300/600
+  quality EXP and higher-quality catch-up logic retained; duplicates grant
+  zero Album EXP. No assumed fixed hunt drops or simulated farming time.
+- Level and Sketch costs corroborated against MHO Hub: 8k/32k/80k EXP,
+  19,200/76,800/192,000 leveling Zenny; Sketch 2 brushes each and
+  4k/8k/16k Zenny. Reshuffle remains player-observed 10 brushes plus
+  20k/40k/80k Zenny. No change to previous design or production.
+- Remaining: missing exact weapon recipes above; uncertain external armor
+  identities; character-role recommendations, Rare/Epic stat/core values,
+  specific acquisition eligibility, and in-game verification of Album
+  thresholds and rank gates. No assumed global catalog completion.
+
+Sources:
+- https://www.mhfg.quest/updates/
+- https://www.gacha.gg/monster-hunter-outlanders/skills
+- https://www.gacha.gg/monster-hunter-outlanders/weapons
+- https://mhohub.com/weapons/
+- https://www.mhfg.quest/weapons/
+- https://mhohub.com/guides/visages/
+- Player workbook MHO(1).xlsx, sheet Visage (not redistributed).

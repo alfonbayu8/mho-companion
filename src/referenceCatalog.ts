@@ -396,14 +396,22 @@ for(const row of gearRepairs){
  const craft=row.rarity===g.initial_rarity
  g.stages=[...g.stages,{rarity:row.rarity,source:row.source,type:craft?'craft':'upgrade',label:craft?'Craft R'+row.rarity:'R'+(row.rarity-1)+' → R'+row.rarity,costs,complete:true}].sort((a,b)=>a.rarity-b.rarity) as WikiGear['stages']
 }
-// Known guild combat skills from R9–R11. Guild Might remains disputed.
+// Patch 1.0.9.3 cap 11 (MHO Field Guide) corroborated by current Gacha.gg skill levels.
+const guildMightUrl="https://www.gacha.gg/monster-hunter-outlanders/skills"
+const guildMightSource=source("guild-might-patch","Gacha.gg — Guild Might R1–11",guildMightUrl,"1.0.9.3+")
 for(const [name,...names] of guildSkillRepairs){
  const g=gear.find(g=>g.name===name&&g.type==='armor')!
  const src=batchSource(guildRecipeSource)
+ const might=g.skills.find(s=>s.rarity===8)?.skills.find(k=>k.name.startsWith("Guild Might - "))
+ if(!might)throw Error("GUILD_MIGHT_MISSING "+name)
+ const mightEntry=entities.find(e=>e.id===referenceId("skill",might.name))!
+ mightEntry.description="Guild Might scales with rank; reported maximum 11 since patch 1.0.9.3."
+ mightEntry.source_id=guildMightSource
+ g.skills=g.skills.map(s=>({...s,skills:s.skills.map(k=>k.name===might.name?{...k,max:11}:k)}))
  const skills=names.map(n=>{const prior=g.skills.find(s=>s.rarity===8)?.skills.find(k=>k.name===n);if(!prior)throw Error('GUILD_SKILL_CAP '+n);return {...prior,level:1}})
  for(const rarity of [9,10,11]){
   if(g.skills.some(s=>s.rarity===rarity))throw Error('GUILD_SKILL_OVERLAP')
-  g.skills.push({rarity,source:guildRecipeSource,complete:false,skills})
+  g.skills.push({rarity,source:guildMightUrl,complete:true,skills:[{name:might.name,level:rarity,max:11},...skills]})
  }
  for(const k of skills)relate(g.id,entry('skill',k.name,skillIndex),'armor skill',src)
 }
@@ -415,7 +423,7 @@ for(const a of apexCandidates){
  for(const n of ['Radiant Gem','Radiant Crystal'])relate(id,referenceId('material',n),'requires material',apexForgeSource)
  relate(id,referenceId('material','Lucent Crystallite'),'awakening material',apexCostsSource)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-21.6',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-22.7',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 function knownAcquisition(kind:Kind,name:string){

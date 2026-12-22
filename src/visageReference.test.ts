@@ -1,0 +1,41 @@
+import {test,expect} from 'vitest'
+import {referenceVisages,referencePortrait,withReferenceVisages} from './visageReference'
+import {emptyWiki} from './wikiDataset'
+import {wikiPhotoSchema} from './wikiMedia'
+import {albumOdds,albumXp,newAlbumXp} from './visageAlbum'
+import {visageLoadout} from './wikiEngine'
+test('player workbook imports 91 set memberships, 56 distinct names, and all 24 effects',()=>{
+ const rows=referenceVisages.visages
+ expect(rows).toHaveLength(91)
+ expect(new Set(rows.map(v=>v.name)).size).toBe(56)
+ expect(referenceVisages.set_effects).toHaveLength(24)
+ expect(rows.every(v=>v.quality==='Superior'&&v.core_effect&&!v.core_effect.includes('#VALUE!')&&v.sketch_stats.length)).toBe(true)
+ for(const row of rows)expect(wikiPhotoSchema.safeParse(referencePortrait(row)).success).toBe(true)
+ const guidance=rows.find(v=>v.name==='Radiant Kulu-Ya-Ku'&&v.set==='Ink of Guidance')!
+ expect(guidance.cost).toBe(4)
+ expect(guidance.core_effect).toContain('fire damage')
+})
+test('the bundled reference never overwrites local text',()=>{
+ const v=referenceVisages.visages[0],local={...v,id:'local-visage',core_effect:'Player revision'}
+ const e={...referenceVisages.set_effects[0],effect:'Player revision'}
+ const data=withReferenceVisages({...emptyWiki(),visages:[local],set_effects:[e]})
+ expect(data.visages).toHaveLength(91);expect(data.visages[0]).toEqual(local)
+ expect(data.set_effects).toHaveLength(24);expect(data.set_effects[0]).toEqual(e)
+ const slots=data.visages.filter(v=>v.set==='Ink of Might'&&v.cost===1).slice(0,3)
+ const core=data.visages.find(v=>v.set==='Ink of Might'&&v.cost===4)!
+ const loadout=visageLoadout([core,...slots],data)
+ expect(loadout.valid).toBe(true);expect(loadout.sets.map(s=>s.pieces)).toEqual([2,4])
+})
+test('album EXP is cumulative by distinct name and quality; odds are conditional on monster star band',()=>{
+ expect(albumXp).toHaveLength(25);expect(albumXp[24]).toBe(40200)
+ expect(newAlbumXp(null,'Superior')).toBe(1000)
+ expect(newAlbumXp('Rare','Superior')).toBe(900)
+ expect(newAlbumXp('Epic','Superior')).toBe(600)
+ expect(newAlbumXp('Superior','Rare')).toBe(0)
+ expect(newAlbumXp('Superior','Superior')).toBe(0)
+ expect(albumOdds(10,12)).toEqual({Rare:70,Epic:30,Superior:0})
+ expect(albumOdds(18,12)).toEqual({Rare:0,Epic:70,Superior:30})
+ expect(albumOdds(25,7)).toEqual({Rare:100,Epic:0,Superior:0})
+ expect(albumOdds(25,8)).toEqual({Rare:0,Epic:100,Superior:0})
+ expect(albumOdds(25,12)).toEqual({Rare:0,Epic:0,Superior:100})
+})

@@ -2,6 +2,8 @@
  * Bundled read-only; no account, personal balance, or installed data is written.
  * Source review date is recorded at day precision (UTC midnight marker).
  */
+import {characterReference} from './characterReference'
+import {availabilityPending} from './weaponAvailability'
 import {catalogSchema,type Catalog} from './catalog'
 import {acquisitionRows} from './catalogAcquisition'
 import type {WikiDataset,WikiGear} from './wikiDataset'
@@ -139,8 +141,9 @@ for(const [grade,src] of [['V',jade5],['VI',jade6]] as const){
  rewards(farming('Field Hunts',src),[name],src)
  rewards(shop('Research Points Shop',src),[name],src,'sells')
 }
-for(const [name,role,w] of [['Freya','Disruptor','Great Sword'],['Stylia','Support','Bow'],['Midori','Assault','Long Sword'],['Rhodes','Assault','Hammer'],['Haze','Support','Dual Blades']])
- entry('character',name,official,role+' · '+w)
+const charWorkbook='ref:source:character-workbook-season0'
+sources.push({id:charWorkbook,title:'Player workbook — Character, Season 0',url:null,observed_at:'2026-12-22T00:00:00Z',patch:'Season 0',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+for(const c of characterReference)entry('character',c.name,charWorkbook,[c.rarity,c.type,c.roles.map(r=>r.role).join(' / '),c.element,c.weapon].join(' · '))
 for(const [name,role] of [['Kojiro','Assault Palico'],['Daisho','Assault Palico'],['Pipa','Assault Palico'],['Ro','Assault Palico'],['Hoppy','Disruptor Rutaco'],['Devu','Disruptor Rutaco'],['Aryo','Disruptor Rutaco'],['Nailu','Support Trillan'],['Pheasant','Support Trillan'],['Elwin','Support Trillan'],['Icarus','Assault Palico']])
  entry('buddy',name,buddies,role)
 const monster=(name:string,src:string,desc:string,places:string[]=[])=>{
@@ -338,7 +341,7 @@ function batchSource(url:string){
 for(const d of [...batch3Gear,...auditGear]){
  const src=batchSource(d.source),kind=d.slot?'equipment':'weapon'
  const entityAliases=[...new Set([...d.aliases,...(d.set?[d.set]:[d.weaponType!,d.attribute!])])].filter(n=>n!==d.name).slice(0,20)
- const id=entry(kind,d.name,src,'Documented rarity '+d.initial+'–'+d.max+'; candidate costs and skills. Missing material stages are unknown; standard equipment requires no Zenny (player observation).',entityAliases)
+ const id=entry(kind,d.name,src,(availabilityPending({id:referenceId(kind,d.name),type:d.slot?'armor':'weapon',name:d.name})?'Availability unverified: not found in the player’s Season 0 Forge. ':'')+'Documented rarity '+d.initial+'–'+d.max+'; candidate costs and skills. Missing material stages are unknown; standard equipment requires no Zenny (player observation).',entityAliases)
  if(gear.some(g=>g.id===id))throw Error('DUPLICATE_REFERENCE_GEAR '+d.name)
  const stages:WikiGear['stages']=d.stages.map(s=>{
   const stageSrc=batchSource(s.source)
@@ -423,7 +426,7 @@ for(const a of apexCandidates){
  for(const n of ['Radiant Gem','Radiant Crystal'])relate(id,referenceId('material',n),'requires material',apexForgeSource)
  relate(id,referenceId('material','Lucent Crystallite'),'awakening material',apexCostsSource)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-22.7',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-22.10',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 function knownAcquisition(kind:Kind,name:string){

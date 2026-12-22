@@ -423,3 +423,34 @@ Sources:
   or event availability.
 - Shared acquisition entries are stored once per identity and inherited
   by all set memberships. Local user edits retain precedence.
+
+## Batch 10 — Character Atlas and Weapon availability audit (2026-12-22)
+
+- Player workbook Character: 16 identities (11 SSR, 5 SR), one Fated
+  identity with three class choices and 15 non-Fated characters. Each has
+  Squadmate Skill, Ultimate, Exclusive Trait and Survival Trait; 68
+  distinct named entries across those branches, including Fated variants.
+  All 120 inline images located via OOXML rich-value mappings. Effects
+  paraphrased from the detail screenshots; no numerical skill values
+  from leveled/engraved characters are represented as base stats. Source
+  cell references retained. No assumptions about recruitment, stat curves
+  or skill multipliers. No leveling, Ascension or Engraving cost changes.
+- Character Atlas adds search, rarity, element and class filters, modal
+  skill details and calculator prefill. The public reference catalog
+  contains all 16 identities with the same source. 15 cropped character
+  portraits use the submitted in-game reference screenshots (game IP
+  belongs to owners); removed level/rarity overlays, brightened dark
+  portraits, and used neutral collection art for the customizable Fated
+  avatar. No workbook, full screenshots, ownership state or account
+  progress included. Public redistribution review still required.
+- Player checked Forge: all 12 incomplete weapon pathways absent,
+  including the two Radiant Black Diablos candidates; three other
+  Radiant Black Diablos weapon pathways observed. Existing 243 reference
+  paths retained; 12 given availability-pending descriptions and hidden
+  from default calculator selection, optional filter for research. No
+  failure to find proves unpublished status; 52 recipe stages remain
+  missing. No Season 1 cost assumption; revalidate after the update.
+- Investigation Notes tracker backlog: player reports 39 monsters with
+  25 notes each (975 total); model reusable requirement templates where
+  confirmed and per-monster exceptions. Personal completion remains
+  profile-scoped. No note requirements fabricated.

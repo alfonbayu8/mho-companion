@@ -473,3 +473,31 @@ Sources:
   count or inventory tracking added.
 - No new facts inferred for seasonal acquisition, character Main/Sub
   recommendations, or unverified upgrade/Sketch costs.
+
+## Visage upgrade validation — 2026-12-22
+
+Audit of the existing Batch 11 calculator (no formula or UI changes).
+
+- Compared all 27 level/quality pairs with the explicit per-level table at
+  https://mhohub.com/guides/visages/ . All EXP and full-step Zenny values
+  match the current base EXP array, quality multipliers 1/4/10 and
+  Zenny-to-EXP ratio 2.4. Full Lv.1–10 totals: Rare 8,000 XP /
+  19,200 Zenny; Epic 32,000 / 76,800; Superior 80,000 / 192,000.
+  Superior total independently matches
+  https://www.gacha.gg/monster-hunter-outlanders/planner and
+  https://eso-ui.com/news/monster-hunter-outlanders-visages/ .
+- All four pigment EXP values match the MHO Hub table and the player's
+  observations. Sketch costs match MHO Hub (2 matching brushes and
+  4,000/8,000/16,000 Zenny per slot). Player-confirmed full Reshuffle
+  costs are 10 matching brushes and 20,000/40,000/80,000 Zenny.
+  All five slots must be filled before full reroll; also supported by
+  https://gamewith.ai/monster-hunter-outlanders/en/articles/visage-guide .
+- Full leveling plus five initial Sketches, excluding rerolls: Rare
+  39,200 Zenny, Epic 116,800 Zenny, Superior 272,000 Zenny; each
+  requires 10 matching brushes plus its leveling EXP.
+- Remaining uncertainty: partial EXP rounding, Zenny charge when selected
+  pigment exceeds remaining EXP, and whether excess pigment XP is credited,
+  capped or lost at the target. Existing calculator's ceil-based pigment
+  quantities and proportional partial-EXP charge remain estimates for
+  these overflow cases. Community corroboration is not direct in-game
+  measurement; no candidate has been reclassified as player-observed.

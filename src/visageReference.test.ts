@@ -1,4 +1,6 @@
 import {test,expect} from 'vitest'
+import raw from './visageReference.json'
+import {groupVisages,groupSets} from './visageGroups'
 import {referenceVisages,referencePortrait,withReferenceVisages} from './visageReference'
 import {emptyWiki} from './wikiDataset'
 import {wikiPhotoSchema} from './wikiMedia'
@@ -38,4 +40,15 @@ test('album EXP is cumulative by distinct name and quality; odds are conditional
  expect(albumOdds(25,7)).toEqual({Rare:100,Epic:0,Superior:0})
  expect(albumOdds(25,8)).toEqual({Rare:0,Epic:100,Superior:0})
  expect(albumOdds(25,12)).toEqual({Rare:0,Epic:0,Superior:100})
+})
+
+test('normalized reference stores 56 identities and expands all 91 original membership IDs',()=>{
+ expect(raw.visages).toHaveLength(56)
+ expect(raw.visages.reduce((n,r)=>n+r.memberships.length,0)).toBe(91)
+ expect(new Set(referenceVisages.visages.map(v=>v.id)).size).toBe(91)
+ const groups=groupVisages(referenceVisages.visages)
+ expect(groups).toHaveLength(56)
+ const kulu=groups.find(g=>g.entry.name==='Kulu-Ya-Ku')!
+ expect(groupSets(kulu.variants)).toEqual(['Ink of Might','Ink of Flames'])
+ expect(groups.find(g=>g.entry.name==='Radiant Kulu-Ya-Ku')?.variants.map(v=>v.set)).toEqual(['Ink of Flames','Ink of Guidance'])
 })

@@ -4,7 +4,8 @@ import {renderToStaticMarkup} from 'react-dom/server'
 import {AvenorDB} from './storage'
 import {emptyWiki,type WikiVisage} from './wikiDataset'
 import {makeWikiBundle,parseWikiImport,photoURL,type WikiPhoto} from './wikiMedia'
-import {VisageCard,VisageLoadoutBoard,VisageSetDirectory,filterVisages} from './WikiVisage'
+import {VisageCard,VisageGallery,VisageLoadoutBoard,VisageSetDirectory,filterVisages} from './WikiVisage'
+import {groupVisages,groupSets} from './visageGroups'
 const L=(id:string)=>id
 const v:WikiVisage={id:'test-visage',name:'Synthetic Visage',quality:'Superior',set:'Ink of Flames',cost:3,core_effect:'Synthetic effect',sources:['Synthetic hunt'],sketch_stats:[],source:'Synthetic fixture',verification:'observed',patch:null}
 const dataset={...emptyWiki(),dataset_version:'test-1',visages:[v]}
@@ -71,4 +72,23 @@ test('visual loadout renders five slots and 12-unit budget, set directory labels
  expect(board).toContain('aria-valuemax="12"');expect(board).toContain('Sisa cost: 12')
  const sets=renderToStaticMarkup(<VisageSetDirectory data={dataset} L={L}/>)
  expect(sets).toContain('2 / 4');expect(sets).toContain('1 / 2');expect(sets).toContain('Kushala Daora')
+})
+
+test('one gallery card per name and quality, all set memberships retained and variant conflicts visible',()=>{
+ const other:WikiVisage={...v,id:'test-visage-water',set:'Ink of Water',cost:4,core_effect:'Other effect'}
+ const rare:WikiVisage={...v,id:'test-visage-rare',quality:'Rare'}
+ const rows=[v,other,rare]
+ const groups=groupVisages(rows)
+ expect(groups).toHaveLength(2)
+ expect(groupSets(groups.find(g=>g.entry.quality==='Superior')!.variants)).toEqual(['Ink of Flames','Ink of Water'])
+ expect(groupVisages(filterVisages(rows,'','Ink of Water','all','all'))).toHaveLength(1)
+ expect(groupVisages(filterVisages(rows,'','Ink of Water','all','3'))).toHaveLength(0)
+ const gallery=renderToStaticMarkup(<VisageGallery data={{...dataset,visages:rows}} L={L} onCalculate={()=>{}} onImport={()=>{}}/>)
+ expect(gallery.match(/class="visage-card"/g)).toHaveLength(2)
+ expect(gallery).toContain('2 Visage ditemukan')
+ expect(gallery).toContain('Cost 3 / 4')
+ expect(gallery).toContain('Core Effect berbeda menurut set')
+ expect(gallery).toContain('Ink of Water')
+ const board=renderToStaticMarkup(<VisageLoadoutBoard data={{...dataset,visages:rows}} L={L}/>)
+ expect(board.match(/Synthetic Visage · Superior<\/option>/g)).toHaveLength(5)
 })

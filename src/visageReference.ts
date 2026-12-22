@@ -5,7 +5,7 @@ import type {WikiPhoto} from './wikiMedia'
 
 // The player's workbook records Superior set memberships, not each quality.
 // Distinct set variants share a portrait, but never imply duplicate Album EXP.
-export const referenceVisages=wikiDatasetSchema.parse({format:'mho-wiki',schema_version:1,dataset_version:'visage-workbook-season0',visages:raw.visages,set_effects:raw.set_effects,recommendations:[],gear:[],builds:[]})
+export const referenceVisages=wikiDatasetSchema.parse({format:'mho-wiki',schema_version:1,dataset_version:'visage-workbook-season0',visages:raw.visages.flatMap(({memberships,...common})=>memberships.map(m=>({...common,...m}))),set_effects:raw.set_effects,recommendations:[],gear:[],builds:[]})
 const norm=(s:string)=>s.trim().toLowerCase().replace(/^visage:\s*/,'')
 const identity=(v:WikiVisage)=>[norm(v.name),v.quality,v.set].join('|')
 const refIdentities=new Set(referenceVisages.visages.map(identity))

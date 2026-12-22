@@ -390,3 +390,22 @@ Sources:
 - https://www.mhfg.quest/weapons/
 - https://mhohub.com/guides/visages/
 - Player workbook MHO(1).xlsx, sheet Visage (not redistributed).
+
+## Batch 8 — grouped Visage identities (2026-12-22)
+
+- Normalized the bundled workbook data to 56 name/quality identities with 91
+  set membership records. All original membership IDs, source rows and set
+  effects are retained; identical core/quality/cost/sketch data is stored
+  once rather than repeated. Expanding the normalized data preserves the
+  existing local Wiki schema, exports and compatibility.
+- Gallery and upgrade calculator use name + quality (not set) for identity.
+  The gallery filters individual memberships before grouping results and
+  displays all eligible sets on one card; detail view can switch sets
+  without losing source information. If local data differs between sets,
+  the card shows the differing costs/effects instead of hiding conflicts.
+- Set Planner selects Visage identity first and then exact set membership;
+  the five-slot / cost-12 calculation and set thresholds are unchanged.
+  The same membership ID cannot occupy multiple slots. Different set
+  memberships remain independently selectable as in previous batches.
+- Album EXP and portraits retain name/quality identity; no change to game
+  data, formulas, installed local datasets, or the production deployment.

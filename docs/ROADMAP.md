@@ -89,3 +89,44 @@ Tiap issue: ID, tujuan, kriteria penerimaan, dependency, status, test evidence, 
 Apon dapat memakai dan memperbarui katalog game sesuai patch. Jika ingin membagikan kepada guild, review private beta lebih dulu: privasi/ownership, izin data/aset, akses dan kapasitas, profil baru, feedback. Rilis publik, dukungan game lain, dan monetisasi dievaluasi hanya atas keputusan Apon.
 
 **Next action:** minta Apon review rencana; setelah persetujuan, masuk Phase 1 dan verifikasi GitHub sebelum membuat repo atau menulis kode.
+
+
+---
+
+## 9. Roadmap aktif — revisi 22 Desember 2026 (Batch 9)
+
+Bagian ini memperbarui urutan kerja; bagian 1–8 tetap sebagai snapshot historis. Target Personal Alpha 18 Januari tetap tentatif, bukan deadline wajib.
+
+| Tahap kerja | Status | Deliverable / sisa pekerjaan |
+| --- | --- | --- |
+| 1. Planning & Foundation | Selesai | Konsep, 18 modul, ADR, repo |
+| 2. Core Application | Fondasi selesai | App shell, profil, IndexedDB, PWA, deployment; QA akhir tetap terbuka |
+| 3. UI/UX Design | Desain utama selesai | Hunter Expedition Atlas; polish setelah integrasi |
+| 4. Reference Database | Aktif | Verifikasi Season 1, Weapon/Armor/Apex, Visage, Character, Buddy, Monster, Material, Skill, Engraving, Currency/Shop |
+| 5. Feature Integration | Belum final | Kalkulator, build/farming/upgrade planner, map, analytics, backup/restore; audit seluruh 18 modul |
+| 6. Automatic Event & Notice Sync | Direncanakan | Sinkronisasi pengumuman publik otomatis, tanpa AI API berbayar |
+| 7. Testing & Optimization | Menunggu | QA perangkat, offline, akurasi, keamanan, performa, regresi |
+| 8. Personal Alpha | Menunggu | Pemakaian rutin, bug fixes, dokumentasi dan tag stabil |
+| 9. Public Release Preparation | Opsional setelah Alpha | Review hak aset, privasi, lisensi, kapasitas, domain, monetisasi opsional |
+| 10. Public Release & Maintenance | Menunggu persetujuan | Rilis dan pemeliharaan patch |
+
+### Database: status dan prioritas
+
+- Weapon: 231/243 jalur referensi lengkap. Pemain melaporkan 12 jalur tersisa tidak terlihat di Forge; ketersediaan belum terverifikasi. Jangan mengklaim 100% atau menghapus identitas sebelum audit Season 1. 52 tahap resep masih belum diketahui.
+- Armor: 245/245 jalur grouped tercatat; verifikasi skill/set dan perubahan patch tetap terbuka. Apex: 48 varian indeks Season 0, revalidasi biaya Season 1.
+- Visage: 56 identitas Superior, 91 memberships, 12 sets, 24 effects; detail Rare/Epic, rekomendasi dan sumber khusus belum final.
+- Character, Buddy, Monster, Monster Material: input pemain bertahap; tidak perlu menghabiskan resource untuk verifikasi. Skill, Engraving, Gathering Material: riset dan audit; Currency/Shop bersama.
+- Season 1: verifikasi perubahan resep dan kebutuhan Radiant Crystal, jangan menerapkan perubahan berdasarkan dugaan.
+
+### Automatic Event & Notice Sync — scope disetujui
+
+Saat ini Event Center masih berupa snapshot editorial manual. Usulan Cloudflare Worker + Cron Trigger (interval awal 30 menit) + KV, subject to feasibility, source permissions and free-tier limits. Belum diimplementasikan.
+
+Acceptance criteria:
+- Identifikasi feed/endpoint resmi yang stabil dan diizinkan; fallback manual bila tidak tersedia. Jangan bypass pembatasan atau menyalin aset/artikel tanpa izin.
+- Deteksi notice/event baru dan perubahan jadwal, deduplikasi berdasarkan ID/URL sumber, simpan timestamp dan provenance.
+- Countdown/status/archive dan maintenance alert hanya berdasarkan jadwal terverifikasi; zona waktu lokal, status unknown bila tidak lengkap.
+- Last successful sync, stale/error state, retry/backoff, last-known-good cache, manual correction dan offline fallback.
+- Uji fixture, duplikasi, perubahan jadwal, kegagalan sumber dan batas biaya; tidak menyentuh data profil pribadi. Tidak ada layanan berbayar tanpa persetujuan.
+
+Cloud sync profil tetap opsional dan terpisah dari sinkronisasi katalog publik. Monetisasi/domain juga belum merupakan komitmen. Validasi terakhir tercatat: 189 unit tests lulus pada Batch 9; device QA batch tersebut belum dilakukan.

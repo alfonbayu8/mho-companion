@@ -67,3 +67,30 @@ test('player-confirmed acquisition distinguishes random cost 1, matching field h
   for(const v of g.variants)expect(v.sources).toEqual(g.entry.sources)
  }
 })
+
+test('set progress counts core, mixed quality slots and normal/special thresholds independently',()=>{
+ const base=referenceVisages.visages.find(v=>v.set==='Ink of Might'&&v.cost===4)!
+ const manualRare={id:'manual:1',set:base.set,cost:1 as const,core_effect:null}
+ const manualEpic={id:'manual:2',set:base.set,cost:3 as const,core_effect:null}
+ const special={id:'manual:3',set:'Kushala Daora\'s Tempest' as const,cost:4 as const,core_effect:null}
+ const result=visageLoadout([base,manualRare,manualEpic,special],referenceVisages)
+ expect(result.total).toBe(12)
+ expect(result.valid).toBe(true)
+ expect(result.core).toBe(base.core_effect)
+ expect(result.progress).toEqual([{set:base.set,count:3,thresholds:[2,4]},{set:special.set,count:1,thresholds:[1,2]}])
+ expect(result.sets.map(v=>v.pieces)).toEqual([2,1])
+ expect(visageLoadout([manualRare,base,manualEpic],referenceVisages).core).toBeNull()
+ expect(visageLoadout([base,manualRare,manualEpic,special,{...manualRare,id:'manual:4'}],referenceVisages).valid).toBe(false)
+})
+
+test('every eligible Album quality distribution sums to 100; catch-up grants only uncredited quality EXP',()=>{
+ for(let level=1;level<=25;level++)for(let stars=1;stars<=16;stars++){
+  const odds=Object.values(albumOdds(level,stars))
+  expect(odds.every(n=>n>=0&&n<=100)).toBe(true)
+  expect(odds.reduce((a,b)=>a+b,0)).toBe(100)
+ }
+ expect(newAlbumXp(null,'Rare')).toBe(100)
+ expect(newAlbumXp(null,'Epic')).toBe(400)
+ expect(newAlbumXp('Rare','Epic')).toBe(300)
+ expect(newAlbumXp('Epic','Rare')).toBe(0)
+})

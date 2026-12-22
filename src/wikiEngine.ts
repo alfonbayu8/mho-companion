@@ -121,10 +121,11 @@ export function replenish(demand:readonly Cost[],stock:Stock){
  }
  return out
 }
-export function visageLoadout(items:readonly (WikiVisage|null)[],dataset:WikiDataset){
- const actual=items.filter((v):v is WikiVisage=>v!==null),total=actual.reduce((s,v)=>s+v.cost,0)
+export type VisageLoadoutItem=Pick<WikiVisage,"id"|"set"|"cost"|"core_effect">
+export function visageLoadout(items:readonly (VisageLoadoutItem|null)[],dataset:WikiDataset){
+ const actual=items.filter((v):v is VisageLoadoutItem=>v!==null),total=actual.reduce((s,v)=>s+v.cost,0)
  const sets=visageSets.flatMap((set,i)=>{const count=actual.filter(v=>v.set===set).length;return (i===11?[1,2]:[2,4]).filter(n=>count>=n).map(pieces=>({set,pieces,effect:dataset.set_effects.find(e=>e.set===set&&e.pieces===pieces)?.effect??null}))})
- return {total,valid:items.length<=5&&total<=12&&new Set(actual.map(v=>v.id)).size===actual.length,core:items[0]?.core_effect??null,sets}
+ return {total,progress:visageSets.flatMap((set,i)=>{const count=actual.filter(v=>v.set===set).length;return count?[{set,count,thresholds:i===11?[1,2]:[2,4]}]:[]}),valid:items.length<=5&&total<=12&&new Set(actual.map(v=>v.id)).size===actual.length,core:items[0]?.core_effect??null,sets}
 }
 export function armorSkills(selected:readonly {g:WikiGear;rarity:number}[]){
  const values=new Map<string,{name:string;level:number;max:number;conflict:boolean}>(),sets=new Map<string,{count:number;effect:string|null;pieces:number|null}>()

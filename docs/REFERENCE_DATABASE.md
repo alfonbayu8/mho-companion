@@ -454,3 +454,22 @@ Sources:
   25 notes each (975 total); model reusable requirement templates where
   confirmed and per-monster exceptions. Personal completion remains
   profile-scoped. No note requirements fabricated.
+
+## Batch 11 — Visage planner and Album refinement (2026-12-22)
+
+- Reference remains 56 Superior identities, 91 memberships and 24
+  observed set effects. Rare/Epic entries, their individual costs, core
+  effects, photos and Sketch ranges are not fabricated.
+- Mixed-quality planning: use an Atlas entry or a manual slot with
+  player-selected quality, set and game-observed cost (1/3/4).
+  Manual slots do not create Wiki records or infer core effects or Sketch
+  stats. A blank manual cost prevents valid-set output. All five slots
+  contribute to the cost-12 constraint and normal/special thresholds;
+  cumulative set progress is displayed even before a threshold.
+- Album simulator calculates catch-up EXP from the highest previously
+  owned quality and the new quality; duplicates give zero. Shows
+  conditional quality odds and per-eligible-hunt odds after the
+  guarantee is exhausted (20% base drop chance). No expected hunt
+  count or inventory tracking added.
+- No new facts inferred for seasonal acquisition, character Main/Sub
+  recommendations, or unverified upgrade/Sketch costs.

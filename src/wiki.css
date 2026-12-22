@@ -239,3 +239,14 @@
 .character-skill-card{border:1px solid var(--line);border-radius:10px;padding:12px}
 .character-skill-card small{color:var(--muted)}.character-skill-card h3{font-size:1rem;margin:5px 0}.character-skill-card p{margin:0;line-height:1.5;font-size:.89rem}
 @media(max-width:520px){.character-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.character-skills{grid-template-columns:1fr}.character-card-info{padding:9px}}
+
+/* Visage planner manual slots and album estimate */
+.visage-manual-art{aspect-ratio:1;display:grid;align-content:center;justify-items:center;gap:8px;background:var(--raised);border:1px dashed var(--line);border-radius:7px;text-align:center;padding:8px;font-size:.8rem}
+.visage-set-progress,.visage-album-estimate{display:grid;gap:10px;padding:14px;border:1px solid var(--line);background:var(--surface-low);border-radius:7px}
+.visage-set-progress h3,.visage-album-estimate h3,.visage-album-estimate p{margin:0}
+.visage-set-progress>div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.visage-set-progress>div>span{display:flex;gap:6px;flex-wrap:wrap}
+.visage-set-progress>div>span>span{font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+.visage-set-progress .reached{color:var(--tone-database);border-color:var(--tone-database)}
+.visage-album-result{font-size:1.7rem;color:var(--tone-database);font-variant-numeric:tabular-nums}
+@media(max-width:1050px){.visage-core-slot .visage-manual-art{grid-column:1;grid-row:span 4;align-self:start}}

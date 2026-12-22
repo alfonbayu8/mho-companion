@@ -409,3 +409,17 @@ Sources:
   memberships remain independently selectable as in previous batches.
 - Album EXP and portraits retain name/quality identity; no change to game
   data, formulas, installed local datasets, or the production deployment.
+
+## Batch 9 — Visage acquisition (2026-12-22)
+
+- Player-confirmed acquisition rules: ordinary Cost 3/4 Visages come from
+  Field Hunt of their corresponding monster; Cost 1 Visages are random
+  drops after defeating a field monster, not targeted small-monster hunts.
+  Quality and successful-drop eligibility still apply; no fixed yield.
+- Selection Boxes are an alternative, conditional on quality and box
+  contents. Special/seasonal Ruger Aidal, Nergigante and Kushala Daora
+  are conservatively excluded from the generic hunt rule until their
+  specific acquisition channels are verified. No guessed map locations
+  or event availability.
+- Shared acquisition entries are stored once per identity and inherited
+  by all set memberships. Local user edits retain precedence.

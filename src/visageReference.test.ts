@@ -52,3 +52,18 @@ test('normalized reference stores 56 identities and expands all 91 original memb
  expect(groupSets(kulu.variants)).toEqual(['Ink of Might','Ink of Flames'])
  expect(groups.find(g=>g.entry.name==='Radiant Kulu-Ya-Ku')?.variants.map(v=>v.set)).toEqual(['Ink of Flames','Ink of Guidance'])
 })
+
+test('player-confirmed acquisition distinguishes random cost 1, matching field hunt and unverified special Visages',()=>{
+ const special=['Ruger Aidal','Nergigante','Kushala Daora']
+ for(const v of referenceVisages.visages){
+  if(special.includes(v.name)){
+   expect(v.sources).toEqual(['Special Visage — check event or Season Shop availability; exact source not yet verified.'])
+  }else{
+   expect(v.sources[0]).toBe(v.cost===1?'Field Hunt — random Cost 1 Visage after defeating a field monster.':`Field Hunt — defeat ${v.name} (drop subject to eligibility).`)
+   expect(v.sources[1]).toBe('Selection Box — if included in the box for this quality.')
+  }
+ }
+ for(const g of groupVisages(referenceVisages.visages)){
+  for(const v of g.variants)expect(v.sources).toEqual(g.entry.sources)
+ }
+})

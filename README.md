@@ -6,14 +6,14 @@ An unofficial, personal-first companion for Monster Hunter Outlanders. Track hun
 
 ## Project status
 
-**Active development — Hunter Expedition Atlas / Batch 9 (22 December 2026).** Personal alpha target: 18 January 2027, not a public-release commitment.
+**Active development — Hunter Expedition Atlas / Batch 10 (22 December 2026).** Personal alpha target: 18 January 2027, not a public-release commitment.
 
 | Environment | Link |
 | --- | --- |
 | Current production | [MHO Companion](https://mho-companion-app.pages.dev/) |
-| Latest development preview | [Batch 9](https://0fc9faac.mho-companion-app.pages.dev/) |
+| Latest development preview | [Batch 10](https://6102715b.mho-companion-app.pages.dev/) |
 | Project portal | [MHO Companion Portal](https://mho-companion-portal.pages.dev/) |
-| Latest development source | [Batch 9 branch](https://github.com/alfonbayu8/mho-companion/tree/feat/atlas-visage-sources-batch9) |
+| Latest development source | [Batch 10 branch](https://github.com/alfonbayu8/mho-companion/tree/feat/atlas-character-batch10) |
 
 The default branch, `main`, preserves the planning baseline; the latest implementation is on feature branches. Preview changes have not been promoted to production. Browser storage is origin-specific: preview and production data are separate.
 
@@ -30,19 +30,19 @@ The default branch, `main`, preserves the planning baseline; the latest implemen
 
 | Area | Latest development coverage |
 | --- | --- |
-| Standard weapons | 231/243 indexed paths with complete recipe stages (95.1%); 12 paths / 52 stages missing; availability of these 12 paths pending in-game verification |
+| Standard weapons | 231/243 indexed paths with complete recipe stages (95.1%); 12 paths / 52 stages missing; these 12 paths were not found in the player’s Season 0 Forge; optional unverified filter |
 | Standard armor | 245/245 grouped pieces across 49 sets with recorded recipe stages |
 | Apex | 48 indexed variants with Season 0 shared cost model |
 | Recipes | 4,606 documented standard gear stages |
 | Armor skills | 2,240 skill-by-rarity rows |
 | Visage | 56 Superior identities, 91 set memberships, 12 sets, 24 set effects |
-| Visage Album | 25-level community reference, quality odds and first-acquisition EXP |
+| Character | 16 identities (11 SSR, 5 SR), 18 class configurations, 68 named skill/trait summaries |\n| Visage Album | 25-level community reference, quality odds and first-acquisition EXP |
 
 Coverage describes the current reference index, not guaranteed live-game completeness. Standard gear crafting and rarity upgrades cost zero Zenny according to player observations; Apex uses a separate cost model. Unknown ingredients and conflicting data remain explicitly marked.
 
 Batch 8 grouped duplicate Visage cards by name and quality while retaining set memberships. Batch 9 records player-confirmed Field Hunt acquisition: ordinary Cost 3/4 Visages come from their corresponding monster; Cost 1 drops are random after defeating field monsters. Selection Boxes are conditional on their contents and quality. Specific seasonal/exclusive sources remain pending verification.
 
-Latest recorded validation: **189 unit tests passed** and Batch 9 preview deployed successfully. Direct device testing of Batch 9 remains pending.
+Latest recorded validation: **191 unit tests passed** and Batch 10 preview deployed successfully. Direct device testing of Batch 10 remains pending.
 
 ## Technology and privacy
 
@@ -55,7 +55,7 @@ React, TypeScript, Vite, IndexedDB and PWA architecture; Cloudflare Pages hostin
 - [x] Hunter Expedition Atlas interface
 - [x] Standard gear reference expansion and Visage grouping/acquisition rules
 - [ ] Remaining weapon recipes and Visage recommendations / quality details
-- [ ] Expand Monster, Material, Character, Buddy and Shop reference data
+- [x] Character identity and qualitative skill/trait Atlas (Season 0)\n- [ ] Validate numeric Character skills, acquisition and base stats; expand Monster, Material, Buddy and Shop reference data\n- [ ] Investigation Notes completion tracker (39 monsters × 25 notes reported; requirements pending)
 - [ ] Integrate and validate build, upgrade and farming workflows
 - [ ] Automatic Event & Notice Sync (official-source discovery, scheduled updates, deduplication, verified countdowns and manual fallback)
 - [ ] Final device, offline, privacy and release-readiness QA
@@ -74,7 +74,7 @@ Original planning documents remain preserved as historical snapshots.
 | [ROADMAP.md](docs/ROADMAP.md) | Development roadmap |
 | [TECH_STACK.md](docs/adr/TECH_STACK.md) | Architecture decisions |
 | [SPIKE_REPORT.md](docs/adr/SPIKE_REPORT.md) | Initial build and storage experiments |
-| [Reference database audit (Batch 9)](https://github.com/alfonbayu8/mho-companion/blob/feat/atlas-visage-sources-batch9/docs/REFERENCE_DATABASE.md) | Detailed coverage, provenance and unresolved gaps |
+| [Reference database audit (Batch 10)](https://github.com/alfonbayu8/mho-companion/blob/feat/atlas-character-batch10/docs/REFERENCE_DATABASE.md) | Detailed coverage, provenance and unresolved gaps |
 
 ## Development principles
 

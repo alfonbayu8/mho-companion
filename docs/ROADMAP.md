@@ -130,3 +130,11 @@ Acceptance criteria:
 - Uji fixture, duplikasi, perubahan jadwal, kegagalan sumber dan batas biaya; tidak menyentuh data profil pribadi. Tidak ada layanan berbayar tanpa persetujuan.
 
 Cloud sync profil tetap opsional dan terpisah dari sinkronisasi katalog publik. Monetisasi/domain juga belum merupakan komitmen. Validasi terakhir tercatat: 189 unit tests lulus pada Batch 9; device QA batch tersebut belum dilakukan.
+
+
+### Batch 10 — progres aktual (22 Desember 2026)
+
+- Character Atlas: 16 identitas, 18 konfigurasi class, 68 ringkasan skill/trait; angka skill per level/Engraving, stat dasar, dan cara memperoleh masih perlu verifikasi.
+- Weapon: 12 kandidat yang tidak muncul di Forge dipisahkan dari pilihan kalkulator default; data tetap tersimpan dan dapat ditampilkan untuk audit. Season 1 belum diverifikasi.
+- Investigation Notes Completion Tracker masuk Phase 5: 39 monster × 25 notes (975 target menurut pemain); kebutuhan masing-masing belum dicatat. Simpan progres lokal per profil, gunakan template hanya bila pola dikonfirmasi.
+- 191 unit test lulus, build dan preview sukses. Device QA tetap terbuka. Production tidak berubah.

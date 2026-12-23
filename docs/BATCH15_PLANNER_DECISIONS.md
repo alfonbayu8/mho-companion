@@ -38,3 +38,9 @@ Next review: 15.6 Build Planner.
 - Compare current/owned gear with planned build; generate optional confirmed targets for missing upgrades via shared calculators, avoid duplicate overlapping requirements. Recommended builds with trustworthy provenance and Custom Build; no unsupported best-build claims. Integrate Resource and Farming Planner.
 
 Next review: 15.7 Investigation Notes Tracker.
+
+## 15.7 Investigation Notes Tracker — approved 2026-12-24
+- Per-monster objective progress, search, completed/incomplete filters, incremental counts and explicit bulk completion. Integrate relevant unfinished objectives with Farming Planner and daily/weekly tasks; never infer completion from loot alone.
+- Owner specifically requests revalidation of actual total Investigation Notes. Audit unique objective identities, monster/variant coverage, season, duplicate definitions and missing lists before claiming totals or completeness. Batch 13 recorded 821 objective records, not a verified game-wide total. Distinguish known-record progress from verified full completion; bulk completion applies to known objectives only unless full coverage verified. Unknown rewards/difficulty remain explicit. No additional owner screenshot collection required.
+
+Next review: 15.8 End-to-end integration.

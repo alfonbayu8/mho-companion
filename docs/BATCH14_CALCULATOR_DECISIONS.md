@@ -58,3 +58,11 @@ Next review: 14.8 Replenish Calculator.
 - Protect direct material requirements and other target allocations; no double counting shared inputs, no automatic stock mutation. Explicit confirmation of actual in-game conversion required before inventory ledger changes. Unknown rules not offered as actionable conversions.
 
 Next review: 14.9 Calculator–Target integration.
+
+## 14.9 Calculator–Target Integration — approved 2026-12-24
+- All calculators may save optional named targets with Low/Normal/High priority, identity, initial/desired progression, material and Zenny requirements, stage breakdown, recipe version and season. Multiple editable targets; local persistence and profile isolation. No automatic inventory deduction on save.
+- Refresh deficits when inventory changes; actual upgrade progress changes only on user update/confirmation. Flag recipe/season changes and require explicit reconciliation rather than silently changing saved target costs.
+- Detailed priority allocation, completion and farming workflows deferred to Batch 15.
+
+## Approval gate
+All nine Batch 14 concepts approved by owner on 2026-12-24. Implementation and tests pending; do not mark code complete. Read this file before Batch 14 implementation. Earlier Next review lines are historical.

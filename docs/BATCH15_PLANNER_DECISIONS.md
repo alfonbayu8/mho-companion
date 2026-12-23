@@ -7,3 +7,10 @@
 - Categories: Monster Materials, Character, Buddy, Equipment, Apex, Engraving, Visage, Gathering, Others; use verified item identities and avoid duplicate stock records across categories. Currency managed by linked Resource Manager. Use item imagery only where available and appropriate rights permit.
 
 Next review: 15.2 Resource Manager. Implementation pending after Batch 14.
+
+## 15.2 Resource Manager — approved 2026-12-24 (revisions may follow during implementation)
+- Central aggregate of all active Target remaining material and currency needs, linked to shared Inventory and actual currency balances. Show gross remaining requirements, stock, virtual allocation, optional verified Replenish and residual deficits; unknowns explicit. No mandatory budget-tracking workflow.
+- Active targets included; Paused, Done, Cancelled excluded. Done retained in history; restore allowed with explicit reconciliation. Complete & Update Inventory records confirmed actual consumption once; Mark as Done Only leaves stock unchanged. Never assume all planned materials were spent.
+- Priority High > Normal > Low, manual ordering within equal priority. Virtual allocations across materials and Zenny; recompute on priority, stock or status changes. No stock deduction from planning. Priority shared with Target, Replenish, Farming and Dashboard; detailed allocation in 15.4.
+
+Next review: 15.3 Target & Upgrade Planner.

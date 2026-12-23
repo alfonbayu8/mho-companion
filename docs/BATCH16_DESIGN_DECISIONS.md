@@ -30,3 +30,6 @@ Image-rich searchable database hub, monster profiles with overview, weakness, dr
 
 ## 16.8 Event & Notice — approved 2026-12-24
 Separate Event and Notice tabs; ongoing/upcoming events, featured artwork, verified countdowns, detail banner, requirements, rewards, official source and related targets. Notice categories maintenance/update/announcement/known issues. Left list/right detail on wide screens, separate list/detail on phones. Link dashboard, farming, resources and daily/weekly. Automatic official updates if feasible, otherwise curated timestamped data; no stale active events or invented dates. Next review 16.9 Supporting Pages.
+
+## 16.9 Supporting pages — approved 2026-12-24
+Daily/weekly customizable checklist, verified resets and history; Shop visual catalog with verified prices/currencies/limits/reset and target recommendations, manual confirmed purchases; Interactive Map zoom/filter/personal markers and farming links only with accurate game map/coordinates; Analytics based on recorded progress and known coverage; Account/Settings profile switching, dark/light/system, widget customization, English/Indonesian, backup/restore, optional sync subject to feasibility, privacy and credits. Local-first, no mandatory login. All previews illustrative. Next review 16.10 Final Design Review.

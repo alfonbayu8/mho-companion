@@ -51,3 +51,10 @@ Next review: 14.7 Visage Calculator.
 - Album is separate from the three calculators, a reference based on current Album level (1–25) showing quality probabilities. Album EXP only from newly acquired name+quality; duplicates zero. Do not treat Album as a material upgrade calculator or promise farming counts. Preserve existing album reference data.
 
 Next review: 14.8 Replenish Calculator.
+
+## 14.8 Integrated Replenish System — approved 2026-12-24
+- Replace standalone Replenish calculator with shared conversion engine embedded in relevant calculators and Target/Farming. Show gross requirements, stock, optional conversion recommendations and residual deficits. Support manual stock input or Inventory.
+- Character Dew/Amber and Buddy Berry/Ascension chains 3:1; Engraving Primal Engraved Gem to Blazing/Torrent/Thunderclap/Frostbound/Dragoncursed 1:1; Resonance Shard to Resonance Crystal 10:1. Owner approved these rules; retain source provenance and validate direction/eligibility against game data. Season 1 monster conversion ratios pending verification. No assumed reverse conversions.
+- Protect direct material requirements and other target allocations; no double counting shared inputs, no automatic stock mutation. Explicit confirmation of actual in-game conversion required before inventory ledger changes. Unknown rules not offered as actionable conversions.
+
+Next review: 14.9 Calculator–Target integration.

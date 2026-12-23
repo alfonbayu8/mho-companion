@@ -37,3 +37,11 @@ Next review: 14.5 Buddy Calculator.
 - Owner explicitly excludes current/target Tier, duplicate requirements, Tier-only targets and Core Effect comparison from the calculator because duplicates are difficult to obtain, particularly SSR. Preserve existing Tier 0–2 Core Effect reference data in Buddy Wiki/catalog, not as calculator inputs.
 
 Next review: 14.6 Engraving Calculator.
+
+## 14.6 Engraving Calculator — approved 2026-12-24
+- Select character and current character level. Five branches: Skill Boost, Ultimate, Elemental Specialization, Core Passive, Core Attribute.
+- Use exact named in-game engraving ranks for current and target, never manual percentages. Owner example: Fated Core Attribute Crit Rate I–IV (IV max). Support independent subpaths including multiple level-80 Skill Boost paths; do not flatten into a single linear track.
+- Full mode targets max across all paths; Custom mode selects paths and exact targets. Completed nodes excluded; show level locks and allow future planning. Respect actual dependencies. Optional progress percentage derived from completed nodes.
+- Total and per-branch/stage costs (Zenny, appropriate Engraved Gem, Resonance Crystal), unknown costs explicit, Save as Target.
+
+Next review: 14.7 Visage Calculator.

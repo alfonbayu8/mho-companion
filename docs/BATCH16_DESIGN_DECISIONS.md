@@ -24,3 +24,6 @@ Image-rich character gallery default, optional compact list, search/filters, cin
 
 ## 16.6 Planner & Calculators — approved 2026-12-24
 Image-rich workshop hub, visual build/loadout, wiki guide before calculators, item imagery, clear input/result and stage views, save target, inventory/resource tables with icons and deficits, target progress, monster/location/activity imagery in farming and energy planning. Preserve all Batch 14/15 decisions; responsive solid readable functional panels, verified data/assets only. Next review 16.7 Database & Wiki.
+
+## 16.7 Database & Wiki — approved 2026-12-24
+Image-rich searchable database hub, monster profiles with overview, weakness, drops and investigation tabs; interactive body-part diagrams only where verified data and suitable assets exist. Material details link sources, uses, verified Replenish, inventory and targets. Illustrated Wiki with contents and calculator links. Bidirectional catalog links, bookmarks, public reference access without mandatory profile; personal information profile-scoped. All previews illustrative. Next review 16.8 Event & Notice.

@@ -33,3 +33,6 @@ Separate Event and Notice tabs; ongoing/upcoming events, featured artwork, verif
 
 ## 16.9 Supporting pages — approved 2026-12-24
 Daily/weekly customizable checklist, verified resets and history; Shop visual catalog with verified prices/currencies/limits/reset and target recommendations, manual confirmed purchases; Interactive Map zoom/filter/personal markers and farming links only with accurate game map/coordinates; Analytics based on recorded progress and known coverage; Account/Settings profile switching, dark/light/system, widget customization, English/Indonesian, backup/restore, optional sync subject to feasibility, privacy and credits. Local-first, no mandatory login. All previews illustrative. Next review 16.10 Final Design Review.
+
+## 16.10 Final design review — approved 2026-12-24
+All ten concepts approved; implementation pending. Modern Cinematic Hunter, Royal Hunter mood, image-rich non-minimalist, distinct page atmospheres, responsive HP/tablet/PC, dark/light/system, readable typography, restrained motion. Acceptance: retain 18 modules and Batch14/15 functions; accurate rights-cleared optimized imagery, clear hierarchy, accessible contrast, search/navigation, no clipping, responsive and functional testing before deployment. Illustrations are not final designs or data. No unapproved feature changes. Next Batch17 asset/performance/PWA concepts.

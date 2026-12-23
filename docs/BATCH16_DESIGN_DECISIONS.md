@@ -18,3 +18,6 @@ Owner clarifies Royal Hunter is a visual mood/nuance, not rigid hex values or ma
 
 ## 16.4 Home & Dashboard — approved 2026-12-24
 Personalized cinematic welcome, account overview, today's farming/energy plan, priority targets, daily/weekly, quick actions, visual database exploration, events/notices; optional investigation/analytics widgets. Profile-scoped widget visibility/order and restore defaults. Unknown balances/limits remain unknown. Owner explicitly requires non-minimalist, image-rich design across the app: meaningful character, monster, gear and material imagery, cinematic backgrounds and rich visual hierarchy, without compromising readability, mobile performance or asset rights. Functional screens remain practical, not visually barren. Next review 16.5 Hunter & Character Pages.
+
+## 16.5 Hunter & Character pages — approved 2026-12-24
+Image-rich character gallery default, optional compact list, search/filters, cinematic character detail with overview, skills, equipment, Visage, Engraving and builds. Buddy, weapon, armor and Visage management galleries and progression links. Prior prototypes are illustrative only: no sample levels, stats, artwork or equipment identities are authoritative; use verified database and profile values, distinguish unknowns, validate assets/rights. Next review 16.6 Planner & Calculators.

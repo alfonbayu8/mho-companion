@@ -23,3 +23,10 @@ Next review: 14.3 Apex Calculator.
 - Sources: https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update ; https://tooltip.gg/monster-hunter-outlanders/season/ . Secondary evidence, not direct official verification.
 
 Next review: 14.4 Character Calculator.
+
+## 14.4 Character Calculator — approved 2026-12-24
+- Inputs: character, exact current level and exact target level (1–80 under current rules), not stage ranges. At ascension boundaries 20/30/40/50/60/70, expose before/after Ascension independently for current and target. Infer completed earlier ascensions from level. Allow same-level before-to-after Ascension-only calculations; reject backwards progression.
+- Internally derive ordered leveling and ascension stages. Partial-level costs require verified per-level data; do not prorate range totals without evidence. Unknown costs remain explicit.
+- Results: Total Material, Per Tahapan, Replenish (3:1 with inventory), Save as Target. Engraving separate. Target boundary Ascension is included only if target is after Ascension.
+
+Next review: 14.5 Buddy Calculator.

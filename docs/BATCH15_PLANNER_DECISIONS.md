@@ -14,3 +14,9 @@ Next review: 15.2 Resource Manager. Implementation pending after Batch 14.
 - Priority High > Normal > Low, manual ordering within equal priority. Virtual allocations across materials and Zenny; recompute on priority, stock or status changes. No stock deduction from planning. Priority shared with Target, Replenish, Farming and Dashboard; detailed allocation in 15.4.
 
 Next review: 15.3 Target & Upgrade Planner.
+
+## 15.3 Target & Upgrade Planner — approved 2026-12-24
+- Target list with priority filters, expandable details, stages, allocation, farming sources, edit and completion. Separate actual Upgrade Progress (completed stages) from Material Readiness (remaining requirements covered by allocation, including Zenny). Unknown data explicitly flagged; no false 100% readiness. Exact readiness aggregation method to be validated during implementation.
+- Update actual progression incrementally, including exact level/rarity and ascension state; recompute remaining requirements and aggregate resource needs. Optional confirmed actual consumption ledger update or progress-only update; prevent double deduction. Fully completed stages become Ready to Complete until user explicitly marks Done. Preserve prior approved priority/status/history and season reconciliation rules.
+
+Next review: 15.4 Material Allocation & Priority.

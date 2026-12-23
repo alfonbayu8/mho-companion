@@ -34,3 +34,6 @@ All eight concepts approved in docs/BATCH15_PLANNER_DECISIONS.md; implementation
 
 ### Planning update — 2026-12-24
 Batch 16: all 10 design concepts approved in BATCH16_DESIGN_DECISIONS.md; implementation and acceptance testing pending. Royal Hunter mood supersedes older palette. Batch17 concept review next; Batch14–16 implementation remains queued.
+
+### Batch 17 planning update
+All 7 optimization concepts approved in BATCH17_OPTIMIZATION_DECISIONS.md; implementation/testing pending. ZIP backup, original app logo, optional account and cross-device sync approved; infrastructure feasibility pending. Next Batch18 QA concepts.

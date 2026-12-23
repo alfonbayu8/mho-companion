@@ -1,0 +1,27 @@
+# Project status and execution register
+2026-12-24. Baseline feat/database-completion-batch13, implementation commit 861eef82d62736fb88e9e2d4d71507bcdf38525f; documentation commits follow. Source: REFERENCE_DATABASE.md latest sections, prior batch report. Not a fresh code audit.
+
+## Recorded progress
+- Foundation, 18-module scope, local-first PWA, Wiki/calculator flows, Event/Notice redesign and Cloudflare preview established; latest production deployment and real-device QA not verified.
+- Batch 6–13: gear recipes/skills, Visage Atlas/grouping/sources, Character Atlas, Visage planner, Buddy Atlas, Monster/Material/Investigation reference integration.
+- Batch 13 reported 1,704 catalogue entries, 8,029 relations, 839 materials, 557 sources; 69 monster identities, 851 drop rows, 773 distinct monster material names, 128 player material/rank observations; 821 notes (150 exact/671 candidate); 43 Buddy identities/129 tiers; 16 Character identities; 56 Superior Visage identities/91 memberships/12 sets/24 effects.
+- Gear 231/243 standard paths complete in compared index, 245 armor pieces/49 sets with recorded-range recipes, 4,606 gear recipe stages, 2,240 skill rows; 48 Apex S0 variants. Not live-game completeness.
+- Prior report: 211 tests passed (210 app + one temporary audit), typecheck/build/offline service worker passed. No new app tests performed during documentation consolidation.
+
+## Open evidence register
+- 12 absent-from-player-Forge candidate paths/52 stages; 26 additional armor candidates; threshold conflicts; Season 1 gear/ranks/availability and costs.
+- Two Radiant small-monster drop lists unknown; three reported no-drop/no-carve cases not future guarantees. Investigation exact rewards/difficulty/slot coverage incomplete. Quest/shop/event data gaps.
+- Character/Buddy progression and duplicate counts, Engraving per-character costs, Character Dew conflict. Visage Rare/Epic identities/effects/photos, Main/Sub recommendations, seasonal acquisition, Album rank gates, refund rounding/charges. Buddy portraits and public asset rights review.
+- No additional data collection requested from owner; research independently, retain unknowns and do not block unrelated implementation.
+
+## Execution queue (proposed sequence from conversation; verify before coding)
+- [ ] B14: integrate and audit all calculators (Weapon, Armor, Apex, Character, Buddy, Engraving, Visage, Replenish); initial/current/target, unknown vs zero, shared Wiki/catalog sources, material/Zenny tests, target handoff.
+- [ ] B15: Inventory, Target and Farming Planner end-to-end; stock, deficits, sources, explicit transactions, build/loadout, Investigation completion, task/reset/shop links. Detailed concept pending owner discussion.
+- [ ] B16: UI/UX redesign across all routes, review mobile/tablet/desktop and preserve approved flows.
+- [ ] B17: images, provenance, performance, PWA/offline/cache, backup/restore, migration, optional sync security/fallback.
+- [ ] B18: full 18-module acceptance audit against FEATURES.md, QA_CHECKLIST.md and ROADMAP.md; map, analytics, profile isolation, settings, bilingual UI, regression and real-device QA. Fix critical issues.
+- [ ] B19: SEO, ad placement, privacy/asset rights, monetization readiness; no ad activation without approval.
+- [ ] B20: deployment/release gate, stable main integration, rollback, documentation, owner approval for public release. Domain optional later.
+- [ ] Cross-cutting: reconcile stale docs, preserve original 18-module scope, track every requirement with status/evidence, revalidate patch-sensitive facts; no false completion.
+
+After each batch record commit, files, tests, limitations, next action. Check actual repository state first; do not assume main is current. Historical ROADMAP dates are planning baseline, not evidence of completion.

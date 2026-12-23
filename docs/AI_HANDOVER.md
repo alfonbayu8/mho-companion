@@ -12,3 +12,5 @@
 
 ### Approved decision documents
 Read BATCH14_CALCULATOR_DECISIONS.md (9/9), BATCH15_PLANNER_DECISIONS.md (8/8), BATCH16_DESIGN_DECISIONS.md (10/10) before implementation. These approved decisions supersede conflicting older concepts; do not confuse concept approval with implemented code. Next concept review Batch17; execute queued implementation in batch order when owner resumes coding.
+
+Read BATCH17_OPTIMIZATION_DECISIONS.md (7/7 approved) before Batch17 implementation. Next planning topic Batch18 QA; do not confuse approvals with implementation.

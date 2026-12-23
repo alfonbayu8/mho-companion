@@ -30,3 +30,10 @@ Next review: 14.4 Character Calculator.
 - Results: Total Material, Per Tahapan, Replenish (3:1 with inventory), Save as Target. Engraving separate. Target boundary Ascension is included only if target is after Ascension.
 
 Next review: 14.5 Buddy Calculator.
+
+## 14.5 Buddy Calculator — approved 2026-12-24
+- Exact current and target level and before/after Ascension at applicable boundaries, consistent with Character Calculator. Derive stages internally; validate actual Buddy rules and costs independently.
+- Results: Total Material (Zenny, Berry, Corn/Acorn), Per Tahapan, Replenish, Save as Target. Unknown costs explicit.
+- Owner explicitly excludes current/target Tier, duplicate requirements, Tier-only targets and Core Effect comparison from the calculator because duplicates are difficult to obtain, particularly SSR. Preserve existing Tier 0–2 Core Effect reference data in Buddy Wiki/catalog, not as calculator inputs.
+
+Next review: 14.6 Engraving Calculator.

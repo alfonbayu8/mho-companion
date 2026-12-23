@@ -9,3 +9,6 @@ Next review: 16.2 visual design system (palette, typography, surfaces, themes).
 Owner rejects green throughout visual theme. Replace forest green with muted steel blue (#7895B2 proposed), including progress/success UI; use icon/text to distinguish statuses. Obsidian #101419, Charcoal #1A2028, Slate #29323C, Hunter Gold #D4AF67, Ivory #EAE6DD. Avoid green-tinted decorative imagery/overlays and light theme neutrals. Preserve authentic game item/element imagery and semantic data without recoloring unless owner requests otherwise. Dark/light/system, background intensity, reduced motion, Cinzel display and Inter interface proposed, tabular numbers, accessible contrast, solid functional panels. Supersedes earlier moss/forest theme guidance. Exact tokens subject to contrast testing.
 
 Next review: 16.3 Responsive Layout & Navigation.
+
+### 16.2 Palette revision — approved 2026-12-24
+Royal Hunter supersedes earlier palette proposals: dominant navy #101D38 (60%), secondary royal blue #354F78 (30%), accent gold #FFC857 (10%), approximate visual hierarchy rather than strict pixel quotas. Neutral readable text, derived accessible light/system theme, no decorative green, preserve authentic game colors. Contrast-test semantic states and controls; gold progress with explicit labels/icons. Next review remains 16.3 Responsive Layout & Navigation, not yet approved.

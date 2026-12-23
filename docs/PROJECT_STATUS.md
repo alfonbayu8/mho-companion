@@ -28,3 +28,6 @@ After each batch record commit, files, tests, limitations, next action. Check ac
 
 ## Batch 14 concept gate — 2026-12-24
 All nine calculator concepts approved in docs/BATCH14_CALCULATOR_DECISIONS.md. Implementation/testing pending. Includes exact level/ascension endpoints, named engraving ranks, Buddy tier exclusion, separate Visage Album reference, integrated Replenish instead of standalone calculator, season-aware gear, and optional saved targets. Next concept review: Batch 15 Inventory Manager, then Target/Upgrade and Farming Planner; implementation remains ordered Batch 14 before Batch 15.
+
+## Batch 15 concept gate — 2026-12-24
+All eight concepts approved in docs/BATCH15_PLANNER_DECISIONS.md; implementation/testing pending. Read before Batch 15 implementation. Includes aggregated Resource Manager, priority allocation, daily energy planner (owner-confirmed 20 energy/run), build targets, Investigation Notes total coverage audit and end-to-end integration. Next concept review Batch 16 UI/UX; implementation order remains Batch 14 then 15 then 16.

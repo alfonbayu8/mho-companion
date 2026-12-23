@@ -21,3 +21,6 @@ Personalized cinematic welcome, account overview, today's farming/energy plan, p
 
 ## 16.5 Hunter & Character pages — approved 2026-12-24
 Image-rich character gallery default, optional compact list, search/filters, cinematic character detail with overview, skills, equipment, Visage, Engraving and builds. Buddy, weapon, armor and Visage management galleries and progression links. Prior prototypes are illustrative only: no sample levels, stats, artwork or equipment identities are authoritative; use verified database and profile values, distinguish unknowns, validate assets/rights. Next review 16.6 Planner & Calculators.
+
+## 16.6 Planner & Calculators — approved 2026-12-24
+Image-rich workshop hub, visual build/loadout, wiki guide before calculators, item imagery, clear input/result and stage views, save target, inventory/resource tables with icons and deficits, target progress, monster/location/activity imagery in farming and energy planning. Preserve all Batch 14/15 decisions; responsive solid readable functional panels, verified data/assets only. Next review 16.7 Database & Wiki.

@@ -26,3 +26,6 @@ Five branches: Skill Boost, Ultimate, Elemental Specialization, Core Passive, Co
 
 ## Monster, material and notes
 Field Hunt yield random; list methods, ranks, breakable parts and source evidence, never guaranteed quantities or number of runs. Investigation Notes: 150 exact player records, 671 community objectives with missing difficulty/rewards/slot evidence. Do not invent requirements. Personal completion profile-scoped. Event/Notice countdowns only for sourced schedules; label stale or uncertain information.
+
+## Owner correction — Armor (2026-12-24)
+Supersedes earlier general armor 2/4 statement: ordinary Armor has 2-piece effects only; no 4-piece assumption. Visage retains 2/4 and special 1/2 rules. Radiant Diablos 3-piece community candidate remains unresolved.

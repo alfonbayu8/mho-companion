@@ -26,3 +26,9 @@ Next review: 15.4 Material Allocation & Priority.
 - Release allocations for Done, Paused, Cancelled. Recompute on stock/progression/status/priority changes; warn if allocations become insufficient. Protect direct allocations before suggesting verified Replenish from free stock; actual conversion requires confirmation. Unknown stock or requirements remain explicit.
 
 Next review: 15.5 Farming Planner.
+
+## 15.5 Farming Planner — approved 2026-12-24
+- Material, Monster, Target views; use remaining deficits, priorities, verified sources and optional Replenish. Recommend overlapping material sources without promising random yields or run counts. Quick loot entry with explicit inventory commit.
+- Daily Energy Planner: Smart Allocation, Priority Focus, Zenny Focus, Custom. Owner confirms one energy-consuming run costs 20 Energy; use this player-confirmed baseline, verify exceptions and season changes. Plan integer runs, show remaining energy, prevent overbudget. Unknown reward rates, cap, regeneration, resets and bonuses remain unknown/manual until verified. Daily/weekly limited reward checklist linked to tracker; Visage guarantee separate from energy unless evidence supports linkage. No automatic game actions.
+
+Next review: 15.6 Build Planner.

@@ -44,3 +44,9 @@ Next review: 15.7 Investigation Notes Tracker.
 - Owner specifically requests revalidation of actual total Investigation Notes. Audit unique objective identities, monster/variant coverage, season, duplicate definitions and missing lists before claiming totals or completeness. Batch 13 recorded 821 objective records, not a verified game-wide total. Distinguish known-record progress from verified full completion; bulk completion applies to known objectives only unless full coverage verified. Unknown rewards/difficulty remain explicit. No additional owner screenshot collection required.
 
 Next review: 15.8 End-to-end integration.
+
+## 15.8 End-to-end integration — approved 2026-12-24
+- Single profile-scoped local-first source of truth across Build, Calculators, Target, Inventory, Resource, Farming, Investigation and Daily/Weekly Tracker. Committed stock/progress changes refresh dependent plans; no duplicate counting or automatic actual deductions. Preserve unknowns, season snapshots, migration integrity and offline operation.
+- Mandatory end-to-end acceptance tests: build comparison -> confirmed targets -> priority allocation -> verified replenish/farming/energy plan -> confirmed loot -> incremental progress -> completion with or without actual consumption -> release allocations/history. Include overlapping targets, unknown stock, insufficient stock, profile isolation, offline persistence, season changes and double deduction prevention.
+
+All eight Batch 15 concepts approved; implementation/testing pending after Batch 14. Earlier Next review lines historical. Next concept review Batch 16 UI/UX.

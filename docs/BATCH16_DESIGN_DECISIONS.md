@@ -27,3 +27,6 @@ Image-rich workshop hub, visual build/loadout, wiki guide before calculators, it
 
 ## 16.7 Database & Wiki — approved 2026-12-24
 Image-rich searchable database hub, monster profiles with overview, weakness, drops and investigation tabs; interactive body-part diagrams only where verified data and suitable assets exist. Material details link sources, uses, verified Replenish, inventory and targets. Illustrated Wiki with contents and calculator links. Bidirectional catalog links, bookmarks, public reference access without mandatory profile; personal information profile-scoped. All previews illustrative. Next review 16.8 Event & Notice.
+
+## 16.8 Event & Notice — approved 2026-12-24
+Separate Event and Notice tabs; ongoing/upcoming events, featured artwork, verified countdowns, detail banner, requirements, rewards, official source and related targets. Notice categories maintenance/update/announcement/known issues. Left list/right detail on wide screens, separate list/detail on phones. Link dashboard, farming, resources and daily/weekly. Automatic official updates if feasible, otherwise curated timestamped data; no stale active events or invented dates. Next review 16.9 Supporting Pages.

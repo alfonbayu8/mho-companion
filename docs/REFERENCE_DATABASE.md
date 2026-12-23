@@ -503,3 +503,28 @@ Audit of the existing Batch 11 calculator (no formula or UI changes).
   gross pigment inputs and does not calculate refunds. Partial-EXP charges
   remain estimates until verified. Other community values are not direct
   in-game measurements.
+
+## Batch 12 — Buddy Atlas (2026-12-23)
+
+- Player workbook `MHO - Buddy.xlsx`: 42 listed identities, 14 per class
+  (Assault, Disruptor, Support); 10 SSR, 15 SR, 17 R. Rich-value cell
+  mappings located all 42 effect panels and 42 portraits. The Atlas
+  stores independently paraphrased Core Passive and Ultimate summaries,
+  with source sheet and row. No personal level, character icon,
+  recommendation thumb, ownership or equipment state is imported.
+- Tier mechanics independently confirmed by the player: new Buddy
+  starts at Tier 0; duplicates raise it to Tier 1/2 (max 2). The tier
+  upgrade improves Core Passive, not Ultimate. Duplicate requirements
+  and whether multiple duplicates are needed at a step are unknown.
+- Core Passive coverage: 26 Tier 0, 1 Tier 1, 15 Tier 2 observations;
+  one recorded tier per identity (42 of 126 possible Buddy/tier pairs).
+  All other 84 core values remain unknown; do not infer rarity-wide
+  multipliers or extrapolate from other Buddies. Ultimate summaries
+  do not imply exact damage, duration, or level scaling.
+- Searchable Buddy Atlas with rarity/class filters, three separate
+  tier states in the detail dialog, Ultimate summary, and named
+  prefill in the existing Level/Ascension calculator. No changes to
+  the existing cost tables or EXP assumptions. Public catalog adds
+  all 42 workbook identities. Text-only cards for now: the supplied
+  portraits/screenshots are not republished while overlay removal
+  and redistribution review are pending.

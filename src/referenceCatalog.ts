@@ -3,6 +3,7 @@
  * Source review date is recorded at day precision (UTC midnight marker).
  */
 import {characterReference} from './characterReference'
+import {buddyReference} from './buddyReference'
 import {availabilityPending} from './weaponAvailability'
 import {catalogSchema,type Catalog} from './catalog'
 import {acquisitionRows} from './catalogAcquisition'
@@ -144,6 +145,9 @@ for(const [grade,src] of [['V',jade5],['VI',jade6]] as const){
 const charWorkbook='ref:source:character-workbook-season0'
 sources.push({id:charWorkbook,title:'Player workbook — Character, Season 0',url:null,observed_at:'2026-12-22T00:00:00Z',patch:'Season 0',region:null,redistribution_status:'unknown',verification_status:'unverified'})
 for(const c of characterReference)entry('character',c.name,charWorkbook,[c.rarity,c.type,c.roles.map(r=>r.role).join(' / '),c.element,c.weapon].join(' · '))
+const buddyWorkbook='ref:source:buddy-workbook-2026-12-23'
+sources.push({id:buddyWorkbook,title:'Player workbook — Buddy',url:null,observed_at:'2026-12-23T00:00:00Z',patch:null,region:null,redistribution_status:'unknown',verification_status:'unverified'})
+for(const b of buddyReference)entry('buddy',b.name,buddyWorkbook,b.rarity+' · '+b.role)
 for(const [name,role] of [['Kojiro','Assault Palico'],['Daisho','Assault Palico'],['Pipa','Assault Palico'],['Ro','Assault Palico'],['Hoppy','Disruptor Rutaco'],['Devu','Disruptor Rutaco'],['Aryo','Disruptor Rutaco'],['Nailu','Support Trillan'],['Pheasant','Support Trillan'],['Elwin','Support Trillan'],['Icarus','Assault Palico']])
  entry('buddy',name,buddies,role)
 const monster=(name:string,src:string,desc:string,places:string[]=[])=>{

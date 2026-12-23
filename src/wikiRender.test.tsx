@@ -27,3 +27,14 @@ test('direct calculator and farming deep links render actionable requirements an
  const farming=render('/database/wiki/farming?kind=material&q=Verdant%20Dew')
  expect(farming).toContain('1 resource ditemukan');expect(farming).toContain('Verdant Dew');expect(farming).not.toContain('Shimmer Amber')
 })
+
+test('Buddy Atlas is the default view and calculator accepts a Buddy deep link',()=>{
+ const render=(path:string)=>renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Routes><Route path="/database/wiki/:topic" element={<WikiScreen L={L} fmt={fmt}/>}/></Routes></MemoryRouter>)
+ const atlas=render('/database/wiki/buddy')
+ expect(atlas).toContain('aria-pressed="true" type="button">Buddy Atlas')
+ expect(atlas).toContain('42 / 42')
+ const calc=render('/database/wiki/buddy?view=calculator&buddy=Kojiro')
+ expect(calc).toContain('value="Kojiro" selected=""')
+ expect(calc).toContain('Kojiro · Buddy')
+ expect(calc).toContain('Jumlah duplikat per tahap belum terverifikasi')
+})

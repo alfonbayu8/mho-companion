@@ -1,3 +1,20 @@
+# MHO Companion — Current master plan addendum (2026-12-24)
+
+This owner-approved direction supersedes conflicting historical statements below; the original plan is preserved for traceability. Read PROJECT_RULES.md first.
+
+- Product name: MHO Companion, for Monster Hunter Outlanders. Repository alfonbayu8/mho-companion is public; never publish personal data, secrets or unlicensed assets.
+- Web/PWA only, local-first, mobile-first (phone and Xiaomi Pad 6), minimal cost, no heavy work-laptop installs. No runtime AI dependency.
+- Preserve all 18 original module IDs and minimum acceptance criteria in FEATURES.md; Wiki guides and calculators are integrated subroutes, not replacements. Include Buddy, Monster, Material, Investigation Notes, Event and Notice.
+- Public web release and advertising are now planned, subject to QA, asset/privacy review and owner release approval. Reserve ad space without enabling ads prematurely. Custom domain later.
+- Owner will not supply additional game data. Independently research remaining gaps; never fabricate or equate unknown with zero.
+- Batch 13 is the development baseline; consult PROJECT_STATUS.md and REFERENCE_DATABASE.md for current coverage, not historical counts. Cloudflare Pages preview exists; latest branch is not confirmed deployed.
+- Target personal alpha remains the historical 18 January 2027 goal, not a guaranteed delivery date. Batch 14–20 sequence in PROJECT_STATUS.md is the proposed execution order, subject to actual audit and owner decisions.
+- Preserve local profile isolation, backup/restore, optional secure sync, bilingual interface and all original acceptance gates. No production release or paid service without approval.
+
+---
+
+## Historical master plan (19 December 2026; superseded where noted above)
+
 # AVENOR — MHO Companion
 ## Project Master Plan v1.0
 

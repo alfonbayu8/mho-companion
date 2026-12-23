@@ -45,3 +45,9 @@ Next review: 14.6 Engraving Calculator.
 - Total and per-branch/stage costs (Zenny, appropriate Engraved Gem, Resonance Crystal), unknown costs explicit, Save as Target.
 
 Next review: 14.7 Visage Calculator.
+
+## 14.7 Visage Calculator — approved 2026-12-24
+- Three calculator modes only: Leveling (exact current/target levels, EXP, Pigments, duplicate EXP and Zenny), Sketch (individual completed/target sketch nodes), Reshuffle (number of attempts, quality-specific Brush and Zenny; no guaranteed stats). Multi-Visage supported for Leveling and Sketch; aggregate and per-item/stage results; Save as Target. Respect unlocks and verified costs/refund rules; unknowns explicit.
+- Album is separate from the three calculators, a reference based on current Album level (1–25) showing quality probabilities. Album EXP only from newly acquired name+quality; duplicates zero. Do not treat Album as a material upgrade calculator or promise farming counts. Preserve existing album reference data.
+
+Next review: 14.8 Replenish Calculator.

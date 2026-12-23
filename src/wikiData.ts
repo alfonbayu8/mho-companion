@@ -4,7 +4,7 @@
 import type {ResourceKind} from './storage'
 import type {Art} from './modules'
 export type Evidence='observed'|'candidate'|'conflicting'
-export type TopicId='weapon'|'armor'|'character'|'engraving'|'visage'|'buddy'|'build'|'farming'
+export type TopicId='weapon'|'armor'|'character'|'engraving'|'visage'|'buddy'|'build'|'farming'|'monster'
 export const topics:{id:TopicId;title:string;desc:[string,string];art:Art}[]=[
  {id:'weapon',title:'Weapon',desc:['Crafting, rarity, Apex, Awakening & Tempering','Crafting, rarity, Apex, Awakening & Tempering'],art:'armory-cover'},
  {id:'armor',title:'Armor',desc:['Craft dan upgrade beberapa bagian sekaligus','Craft and upgrade multiple pieces'],art:'forge-cover'},
@@ -13,6 +13,7 @@ export const topics:{id:TopicId;title:string;desc:[string,string];art:Art}[]=[
  {id:'visage',title:'Visage',desc:['EXP, Sketch, Reshuffle, Core & Set Effect','EXP, Sketch, Reshuffle, Core & Set Effect'],art:'monster'},
  {id:'buddy',title:'Buddy',desc:['Level Up, Ascension & Replenish','Level Up, Ascension & Replenish'],art:'forest'},
  {id:'build',title:'Build Library',desc:['Rekomendasi senjata, armor dan Visage','Weapon, armor and Visage recommendations'],art:'loadout-cover'},
+ {id:'monster',title:'Monster Atlas',desc:['Monster, kelemahan, drop dan Investigation Notes','Monsters, weaknesses, drops and Investigation Notes'],art:'monster'},
  {id:'farming',title:'Farming',desc:['Sumber material dan kebutuhan aktual','Material sources and actual deficits'],art:'expedition'}
 ]
 export type Resource={name:string;kind:ResourceKind;sources?:string[]}
@@ -42,6 +43,20 @@ export type Quality=typeof qualities[number]
 export const visageQuality={
  Rare:{factor:1,brush:'Pure Brush',sketch:4000,reshuffle:20000},Epic:{factor:4,brush:'Unusual Brush',sketch:8000,reshuffle:40000},Superior:{factor:10,brush:'Radiant Brush',sketch:16000,reshuffle:80000}
 } as const
+// MHO Hub — independently reported EXP from using a Visage as upgrade material.
+export const visageMaterialXpSource='https://mhohub.com/guides/visages/'
+export const visageMaterialXp=[25,185,505,825,1305,1785,2425,3225,4825,6425] as const
+export const coreAttributeSource='https://mhobuilds.com/guides/engraving/'
+export const coreAttributeGroups=[
+ {attribute:'Affinity',gem:'Primal Engraved Gem',characters:['Fated','Keres','Midori']},
+ {attribute:'Ultimate Charge Rate',gem:'Primal Engraved Gem',characters:['Madelyn','Raya','Ryuunosuke']},
+ {attribute:'Water Damage Up',gem:'Torrent Engraved Gem',characters:['Ouyang Varen','Pepper']},
+ {attribute:'Fire Damage Up',gem:'Blazing Engraved Gem',characters:['Freya']},
+ {attribute:'Ice Damage Up',gem:'Frostbound Engraved Gem',characters:['Rhodes','Stylia']},
+ {attribute:'Thunder Damage Up',gem:'Thunderclap Engraved Gem',characters:['Haze','Luka','Luxheart']},
+ {attribute:'Dragon Damage Up',gem:'Dragoncursed Engraved Gem',characters:['Arkaya','Pyro']}
+] as const
+export const coreAttributeFor=(name:string)=>coreAttributeGroups.find(g=>g.characters.some(n=>n.toLowerCase()===name.trim().toLowerCase()))
 export const visageXp=[200,400,400,600,600,800,1000,2000,2000] as const
 export const visageSets=['Ink of Might','Ink of Flames','Ink of Water','Ink of Thunder','Ink of Combat','Ink of Guidance','Ink of Grace','Ink of Protection','Ink of Dragon','Ink of Resonance','Ink of Frost',"Kushala Daora's Tempest"] as const
 export type VisageSet=typeof visageSets[number]

@@ -1,13 +1,13 @@
 // Player-supplied MHO - Buddy.xlsx, 2026-12-23. Effect summaries only.
 // A recorded tier is evidence for a specific Core Passive, not an account's
-// current tier or a default for new acquisitions. Unobserved tiers stay absent.
+// current tier or a default for new acquisitions. Unobserved tiers are sourced separately from public community research.
 export type BuddyTier=0|1|2
 export type BuddyRole='Assault'|'Disruptor'|'Support'
 export type BuddyRarity='SSR'|'SR'|'R'
-export type BuddyReference={id:string;name:string;rarity:BuddyRarity;role:BuddyRole;coreByTier:Partial<Record<BuddyTier,string>>;ultimate:string;source:{sheet:string;row:number}}
-export const buddyTierRules={startingTier:0,maxTier:2,upgradeMethod:'duplicate buddy',upgrades:'Core Passive',duplicatesPerUpgrade:null} as const
-const entry=(name:string,rarity:BuddyRarity,role:BuddyRole,tier:BuddyTier,core:string,ultimate:string,row:number):BuddyReference=>({id:name.toLowerCase().replaceAll(' ','-'),name,rarity,role,coreByTier:{[tier]:core},ultimate,source:{sheet:'Buddy '+role,row}})
-export const buddyReference:BuddyReference[]=[
+export type BuddyReference={id:string;name:string;rarity:BuddyRarity;role:BuddyRole;coreByTier:Partial<Record<BuddyTier,string>>;ultimate:string|null;source:{sheet:string;row:number}|null;observedTier?:BuddyTier;coreSource?:string}
+export const buddyTierRules={startingTier:0,maxTier:2,upgradeMethod:'duplicate buddy',upgrades:'Core Passive',duplicatesPerUpgrade:null,communityTokenPerTier:1} as const
+const entry=(name:string,rarity:BuddyRarity,role:BuddyRole,tier:BuddyTier,core:string,ultimate:string,row:number):BuddyReference=>({id:name.toLowerCase().replaceAll(' ','-'),name,rarity,role,coreByTier:{[tier]:core},ultimate,observedTier:tier,source:{sheet:'Buddy '+role,row}})
+const workbookBuddies:BuddyReference[]=[
  entry("Ro","SSR","Assault",0,"Ice damage +15% for 10s after dealing Charge damage; squad damage +2%.","Spins toward the monster, dealing multiple hits.",3),
  entry("Daisho","SSR","Assault",0,"Dragon damage +21% for 10s after Parry or Ferocity; squad damage +2%.","Deals heavy damage.",4),
  entry("Pipa","SSR","Assault",0,"Thunder damage +25% when the equipped adventurer deals Piercing damage; squad damage +2%.","Deals heavy damage.",5),
@@ -51,11 +51,27 @@ export const buddyReference:BuddyReference[]=[
  entry("Horn","R","Support",0,"Squad damage +0.6%.","Cleanses current ailments and reduces damage taken.",15),
  entry("Lido","R","Support",2,"Squad damage +1%.","Continuously heals nearby adventurers.",16),
 ]
+const coreValues:Record<string,[number,number,number]>={
+ Ro:[15,20,25],Daisho:[21,28,35],Pipa:[25,32,40],Kojiro:[30,40,50],Fortie:[1,1.3,1.8],Banako:[0.6,0.8,1],Icarus:[1.8,3,4],'Sand Velvet':[1.2,1.6,2],'Tidal Claw':[2,4,6],
+ Hoppy:[21,28,35],Devu:[15,20,25],Aryo:[3.6,4.8,6],Nako:[2,2.6,3.6],Barim:[5,10,15],'Falee Hendsom':[4,8,12],'Sand Echo':[1.8,2.5,3],Reefcore:[5,10,15],
+ Pheasant:[15,20,25],Nailu:[30,40,50],Elwin:[15,20,25],'Golden Bell':[1.8,2.5,3],Blademaster:[1,1.3,1.8],'Tidal Sound':[3.5,5,6],Ario:[0.6,0.8,1],Ravinge:[1.8,3,4]
+}
+const coreSource='https://mhobuilds.com/buddies/'
+export const buddyReference:BuddyReference[]=[...workbookBuddies.map(b=>{
+ const original=b.coreByTier[b.observedTier!]!,values=b.rarity==='R'?[0.6,0.8,1]:coreValues[b.name]
+ if(!values)throw Error('MISSING_BUDDY_REFERENCE '+b.name)
+ const coreByTier=Object.fromEntries([0,1,2].map(t=>{
+  const primary=b.name==='Reefcore'?original.replace(/Restores \d+ stamina/,'Restores '+values[t]+' stamina'):original.replace(/\d+(?:\.\d+)?%/,values[t]+'%')
+  return [t,b.rarity==='SSR'?primary.replace(/squad damage \+\d+(?:\.\d+)?%/,'squad damage +'+[2,3.5,5][t]+'%'):primary]
+ })) as Record<BuddyTier,string>
+ if(coreByTier[b.observedTier!]!==original)throw Error('BUDDY_CORE_OBSERVATION_CONFLICT '+b.name)
+ return {...b,coreByTier,coreSource}
+}),{id:'furencio',name:'Furencio',rarity:'SR',role:'Assault',coreByTier:{0:'Squad elemental damage +1.8%.',1:'Squad elemental damage +3%.',2:'Squad elemental damage +4%.'},ultimate:null,source:null,coreSource:'https://mhobuilds.com/buddies/furencio/'}]
 export const buddyTiers:BuddyTier[]=[0,1,2]
 export function buddyCoreAt(entry:BuddyReference,tier:BuddyTier):string|null{
  return entry.coreByTier[tier]??null
 }
 export function filterBuddies(query:string,rarity:string='all',role:string='all'){
  const q=query.trim().toLowerCase()
- return buddyReference.filter(b=>(rarity==='all'||b.rarity===rarity)&&(role==='all'||b.role===role)&&(!q||[b.name,b.rarity,b.role,b.ultimate,...Object.values(b.coreByTier)].some(s=>s.toLowerCase().includes(q))))
+ return buddyReference.filter(b=>(rarity==='all'||b.rarity===rarity)&&(role==='all'||b.role===role)&&(!q||[b.name,b.rarity,b.role,b.ultimate??'',...Object.values(b.coreByTier)].some(s=>s.toLowerCase().includes(q))))
 }

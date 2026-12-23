@@ -1,6 +1,6 @@
 import type {Catalog,UpgradeTemplate} from './catalog'
 import type {Balance,Entity,ResourceKind} from './storage'
-import {apexRarityCosts,buddyRows,characterRows,engravingGroups,pigmentValues,berryValues,progressionLabels,replenishFamilies,resourceDefinitions,temperCosts,visageQuality,visageXp,visageSets,type Evidence,type Quality} from './wikiData'
+import {coreAttributeFor,coreAttributeSource,apexRarityCosts,buddyRows,characterRows,engravingGroups,pigmentValues,berryValues,progressionLabels,replenishFamilies,resourceDefinitions,temperCosts,visageQuality,visageXp,visageSets,type Evidence,type Quality} from './wikiData'
 import type {WikiGear,WikiVisage,WikiDataset} from './wikiDataset'
 export type Cost={name:string;kind:ResourceKind;quantity:number|null;sources?:string[]}
 export type Step={label:string;costs:Cost[];complete:boolean;evidence:Evidence;source?:string}
@@ -65,7 +65,8 @@ export function engravingPlans(name:string,done:number[],gem:string,characterLev
  if(done.length!==5||!bound(characterLevel,1,80))throw Error('RANGE')
  return engravingGroups.map((g,i)=>{
   if(!bound(done[i],0,g.rows.length)||done[i]>g.levels.filter(l=>l<=characterLevel).length)throw Error('RANGE')
-  return {name:name+' · '+g.name,note:'Fated HBG / Luka review candidate; confirm per-character costs and unlock level. '+(g.name==='Core Attribute'?'Fated: Crit Rate.':''),steps:g.rows.slice(done[i]).map(([z,gemQty,crystal],j)=>step(g.name+' '+(done[i]+j+g.base+1)+' · Lv. '+g.levels[done[i]+j],[cost('Zenny',z),cost(gem,gemQty),cost('Resonance Crystal',crystal)]))}
+  const attr=g.name==='Core Attribute'?coreAttributeFor(name):undefined
+  return {name:name+' · '+g.name,note:'Community cost candidate; confirm per-character costs and unlock level. '+(attr?attr.attribute+' · '+attr.gem: g.name==='Core Attribute'?'Unknown character; uses selected gem as a candidate.':''),steps:g.rows.slice(done[i]).map(([z,gemQty,crystal],j)=>step(g.name+' '+(done[i]+j+g.base+1)+' · Lv. '+g.levels[done[i]+j],[cost('Zenny',z),cost(attr?.gem??gem,gemQty),cost('Resonance Crystal',crystal)],'candidate',true,attr?coreAttributeSource:undefined))}
  }).filter(p=>p.steps.length>0)
 }
 export type VisageGoal={name:string;quality:Quality;level:number;target:number;xp:number;sketched:number;sketch:boolean;reshuffle:number}

@@ -5,8 +5,7 @@ import {MemoryRouter,Route,Routes} from 'react-router-dom'
 import {WikiScreen} from './WikiScreen'
 import {topics} from './wikiData'
 const L=(id:string)=>id,fmt=(n:number)=>String(n)
-test('Wiki hub and eight chapters render as guest with safe empty/candidate states',()=>{
- for(const path of ['/database/wiki',...topics.map(t=>'/database/wiki/'+t.id)]){
+test.each(['/database/wiki',...topics.map(t=>'/database/wiki/'+t.id)])('Wiki route %s renders as guest with safe empty/candidate states',(path)=>{
   const html=renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Routes><Route path="/database/wiki" element={<WikiScreen L={L} fmt={fmt}/>}/><Route path="/database/wiki/:topic" element={<WikiScreen L={L} fmt={fmt}/>}/></Routes></MemoryRouter>)
   expect(html.match(/<h1[ >]/g),path).toHaveLength(1)
   expect(html.replace(/<[^>]*>/g,''),path).not.toContain('NaN')
@@ -14,7 +13,6 @@ test('Wiki hub and eight chapters render as guest with safe empty/candidate stat
   if(path.endsWith('/visage')){expect(html).toContain('Visage Set Planner');expect(html).toContain('Visage Album');expect(html).toContain('56 Visage · 56 foto');expect(html).toContain('data:image/webp;base64,')}
   if(path.endsWith('/farming'))expect(html).toContain('Jumlah drop tidak pasti')
   if(path.endsWith('/character'))expect(html).toContain('Biaya belum lengkap')
- }
 })
 
 test('direct calculator and farming deep links render actionable requirements and selected category',()=>{
@@ -32,7 +30,7 @@ test('Buddy Atlas is the default view and calculator accepts a Buddy deep link',
  const render=(path:string)=>renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Routes><Route path="/database/wiki/:topic" element={<WikiScreen L={L} fmt={fmt}/>}/></Routes></MemoryRouter>)
  const atlas=render('/database/wiki/buddy')
  expect(atlas).toContain('aria-pressed="true" type="button">Buddy Atlas')
- expect(atlas).toContain('42 / 42')
+ expect(atlas).toContain('43 / 43')
  const calc=render('/database/wiki/buddy?view=calculator&buddy=Kojiro')
  expect(calc).toContain('value="Kojiro" selected=""')
  expect(calc).toContain('Kojiro · Buddy')

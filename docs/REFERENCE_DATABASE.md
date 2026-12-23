@@ -528,3 +528,43 @@ Audit of the existing Batch 11 calculator (no formula or UI changes).
   all 42 workbook identities. Text-only cards for now: the supplied
   portraits/screenshots are not republished while overlay removal
   and redistribution review are pending.
+
+## Batch 13 — monster/material atlas, Buddy tiers and progression evidence (2026-12-23)
+
+- 43 Buddy identities, 129 Core Passive tier entries. All 42 player
+  observations are preserved verbatim; a validation guard rejects mismatches.
+  Other tiers use https://mhobuilds.com/buddies/ as candidate evidence;
+  Furencio is a community-only candidate, with Ultimate unavailable.
+  Tier upgrade token requirement is a community lead, not a confirmed
+  duplicate count. R tokens are class-specific; SR/SSR tokens Buddy-specific.
+- 69 monster identities from public references, including Season 1 candidates.
+  851 rank/material rows across 64 monsters (773 distinct material names).
+  128 workbook-observed material/rank pairs, retaining sheet/cell provenance.
+  Non-numeric source method categories and breakable parts are stored; rank or
+  method gaps remain null. Five monsters have no documented drop rows. Past-event no-carve for
+  Kushala Daora and Nergigante, and no drops for Warrior Atecoli, are reported
+  by separate community guides; two Radiant small-monster drop lists remain
+  unknown. These past-event facts do not predict future availability.
+  Sources: https://gamewith.ai/monster-hunter-outlanders/en/monsters and
+  https://mhobuilds.com/monsters/ (specific detail URLs retained per monster).
+- 821 investigation records: 150 exact (30 each from five player workbook
+  sheets), 671 community objective definitions. Community definitions do
+  not establish exact difficulty, slot count, reward or full notes coverage.
+  Research roster of 50 candidates retains unavailable records separately;
+  roster presence is not confirmation of live availability. 
+- Rank-specific drops linked into public material catalogue, Wiki Atlas and
+  acquisition panel; recipe sourcing and Farming Wiki use the new relations.
+  No ownership, screenshots, drop quantities, guessed probabilities or raw
+  workbook files are bundled.
+- Visage material EXP levels 1–10 from https://mhohub.com/guides/visages/
+  (candidate; not Album EXP); no auto-consumption of owned Visages. Source
+  corroborates existing leveling and sketch table. Core Attribute gem
+  mapping for 16 characters from https://mhobuilds.com/guides/engraving/;
+  calculator separates that gem from other branches. Other engraving
+  costs still carry candidate evidence. Conflicting Character Lv60–70 Dew
+  value remains unresolved rather than overriding player evidence.
+- Remaining evidence gaps: exact Investigation Notes for other monsters,
+  two unresolved monster drop lists (plus three reported no-drop/no-carve cases), some Season 1 ranks and availability,
+  remaining missing forge and skills stages, per-character/patch-specific
+  cost verification, and quest/shops/events beyond documented sources.
+  Database coverage is not equivalent to live-game completeness.

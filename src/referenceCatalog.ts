@@ -4,9 +4,10 @@
  */
 import {characterReference} from './characterReference'
 import {buddyReference} from './buddyReference'
+import {monsterReference} from './monsterReference'
 import {availabilityPending} from './weaponAvailability'
 import {catalogSchema,type Catalog} from './catalog'
-import {acquisitionRows} from './catalogAcquisition'
+import {createAcquisitionLookup} from './catalogAcquisition'
 import type {WikiDataset,WikiGear} from './wikiDataset'
 import {batch3Gear} from './referenceGearData'
 import {auditGear,auditArmorSkills,apexCandidates,apexIndexSource} from './referenceGearAudit'
@@ -147,7 +148,8 @@ sources.push({id:charWorkbook,title:'Player workbook — Character, Season 0',ur
 for(const c of characterReference)entry('character',c.name,charWorkbook,[c.rarity,c.type,c.roles.map(r=>r.role).join(' / '),c.element,c.weapon].join(' · '))
 const buddyWorkbook='ref:source:buddy-workbook-2026-12-23'
 sources.push({id:buddyWorkbook,title:'Player workbook — Buddy',url:null,observed_at:'2026-12-23T00:00:00Z',patch:null,region:null,redistribution_status:'unknown',verification_status:'unverified'})
-for(const b of buddyReference)entry('buddy',b.name,buddyWorkbook,b.rarity+' · '+b.role)
+const buddyCoreSource=source('buddy-core-tiers','MHO Builds — Buddy core tiers','https://mhobuilds.com/buddies/')
+for(const b of buddyReference)entry('buddy',b.name,b.source?buddyWorkbook:buddyCoreSource,b.rarity+' · '+b.role)
 for(const [name,role] of [['Kojiro','Assault Palico'],['Daisho','Assault Palico'],['Pipa','Assault Palico'],['Ro','Assault Palico'],['Hoppy','Disruptor Rutaco'],['Devu','Disruptor Rutaco'],['Aryo','Disruptor Rutaco'],['Nailu','Support Trillan'],['Pheasant','Support Trillan'],['Elwin','Support Trillan'],['Icarus','Assault Palico']])
  entry('buddy',name,buddies,role)
 const monster=(name:string,src:string,desc:string,places:string[]=[])=>{
@@ -430,12 +432,25 @@ for(const a of apexCandidates){
  for(const n of ['Radiant Gem','Radiant Crystal'])relate(id,referenceId('material',n),'requires material',apexForgeSource)
  relate(id,referenceId('material','Lucent Crystallite'),'awakening material',apexCostsSource)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-22.10',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Batch 13 — community drop leads cross-referenced against the player's five worksheets.
+// Keep unknown ranks and methods out of inferred recipe or yield counts.
+for(const m of monsterReference){
+ const src=source('monster-drop-'+slug(m.name),'Community monster reference — '+m.name,m.url,m.patch??null)
+ const id=entry('monster',m.name,src,[m.species,m.size,m.rank].filter(Boolean).join(' · ')||null)
+ for(const habitat of m.habitats?.split(' / ')??[])if(habitat)relate(id,loc(habitat,src),'reported habitat',src)
+ for(const drop of m.drops){
+  const existing=entities.find(e=>['material','item','currency'].includes(e.kind)&&e.original_name.toLowerCase()===drop.material.toLowerCase())
+  const material=existing?.id??entry('material',drop.material,src)
+  relate(id,material,'drops',src)
+ }
+}
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-23.13',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
+const lookupAcquisition=createAcquisitionLookup(referenceCatalog)
 function knownAcquisition(kind:Kind,name:string){
  const id=referenceId(kind,name);let rows=acquisitionCache.get(id)
- if(!rows){rows=acquisitionRows(referenceCatalog,id).map(a=>a.entry.original_name);acquisitionCache.set(id,rows)}
+ if(!rows){rows=[...new Set(lookupAcquisition(id).map(a=>a.entry.original_name))];acquisitionCache.set(id,rows)}
  return rows
 }
 export const referenceGear:readonly WikiGear[]=gear.map(g=>({...g,zenny_free:true,stages:g.stages.map(s=>({...s,costs:s.costs.map(c=>({...c,sources:knownAcquisition(c.kind,c.name)}))}))}))

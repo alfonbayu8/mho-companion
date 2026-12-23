@@ -16,3 +16,10 @@
 - Owner correction: ordinary Armor set effects use 2 pieces, not 4. Visage retains separate 2/4 rules. Radiant Diablos 3-piece community candidate remains unresolved. A 2+2+1 combination may activate two distinct 2-piece effects.
 
 Next review: 14.3 Apex Calculator.
+
+## 14.3 Apex Calculator — approved 2026-12-24
+- Separate crafting, rarity upgrade, Awakening and optional Tempering; independent current/target selections subject to actual prerequisites. Total Material and Per Tahapan views; save as Target.
+- Season 0 R9–14 historical costs preserved. Owner flagged increased Season 1 cap; community patch summaries corroborate R17 for standard weapon, armor and Apex, with R15–17 temporary and reset to R14 at season end. Exact S1 recipes, eligibility, refunds and costs require validation. Season-aware configuration proposed; do not hardcode R14 or extrapolate costs. Apply season review to 14.1 and 14.2 too.
+- Sources: https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update ; https://tooltip.gg/monster-hunter-outlanders/season/ . Secondary evidence, not direct official verification.
+
+Next review: 14.4 Character Calculator.

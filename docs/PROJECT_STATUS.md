@@ -31,3 +31,6 @@ All nine calculator concepts approved in docs/BATCH14_CALCULATOR_DECISIONS.md. I
 
 ## Batch 15 concept gate — 2026-12-24
 All eight concepts approved in docs/BATCH15_PLANNER_DECISIONS.md; implementation/testing pending. Read before Batch 15 implementation. Includes aggregated Resource Manager, priority allocation, daily energy planner (owner-confirmed 20 energy/run), build targets, Investigation Notes total coverage audit and end-to-end integration. Next concept review Batch 16 UI/UX; implementation order remains Batch 14 then 15 then 16.
+
+### Planning update — 2026-12-24
+Batch 16: all 10 design concepts approved in BATCH16_DESIGN_DECISIONS.md; implementation and acceptance testing pending. Royal Hunter mood supersedes older palette. Batch17 concept review next; Batch14–16 implementation remains queued.

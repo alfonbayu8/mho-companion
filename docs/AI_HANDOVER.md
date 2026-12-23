@@ -9,3 +9,6 @@
 6. Implement in small verifiable batches; run relevant tests, typecheck/build and applicable integration tests; commit and update status/checklist. Report exact gaps, unperformed tests and decisions. Do not claim background work or completion without evidence.
 7. Do not deploy production, activate ads, incur cost or publish unlicensed assets without approval. Maintain rollback and local-first functionality.
 8. On instruction “Lanjutkan MHO Companion”, recover context from repository and proceed with approved unfinished work. If access fails, report the blocker rather than asking owner to repeat concepts. Proposed B14–20 queue is in PROJECT_STATUS.md; pending concepts are not approval to invent behavior.
+
+### Approved decision documents
+Read BATCH14_CALCULATOR_DECISIONS.md (9/9), BATCH15_PLANNER_DECISIONS.md (8/8), BATCH16_DESIGN_DECISIONS.md (10/10) before implementation. These approved decisions supersede conflicting older concepts; do not confuse concept approval with implemented code. Next concept review Batch17; execute queued implementation in batch order when owner resumes coding.

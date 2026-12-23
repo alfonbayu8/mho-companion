@@ -32,3 +32,9 @@ Next review: 15.5 Farming Planner.
 - Daily Energy Planner: Smart Allocation, Priority Focus, Zenny Focus, Custom. Owner confirms one energy-consuming run costs 20 Energy; use this player-confirmed baseline, verify exceptions and season changes. Plan integer runs, show remaining energy, prevent overbudget. Unknown reward rates, cap, regeneration, resets and bonuses remain unknown/manual until verified. Daily/weekly limited reward checklist linked to tracker; Visage guarantee separate from energy unless evidence supports linkage. No automatic game actions.
 
 Next review: 15.6 Build Planner.
+
+## 15.6 Build Planner — approved 2026-12-24
+- Current Build and multiple Planned Builds per character; weapon, five armor slots, five Visage slots (one core, total cost <=12), Buddy. Validate actual equipment compatibility and distinct armor/Visage mechanics. Show verified armor skills/caps, armor and Visage set effects, core effects, weapon stats, Buddy effects and supported attributes; unknowns explicit.
+- Compare current/owned gear with planned build; generate optional confirmed targets for missing upgrades via shared calculators, avoid duplicate overlapping requirements. Recommended builds with trustworthy provenance and Custom Build; no unsupported best-build claims. Integrate Resource and Farming Planner.
+
+Next review: 15.7 Investigation Notes Tracker.

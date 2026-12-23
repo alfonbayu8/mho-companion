@@ -20,3 +20,9 @@ Next review: 15.3 Target & Upgrade Planner.
 - Update actual progression incrementally, including exact level/rarity and ascension state; recompute remaining requirements and aggregate resource needs. Optional confirmed actual consumption ledger update or progress-only update; prevent double deduction. Fully completed stages become Ready to Complete until user explicitly marks Done. Preserve prior approved priority/status/history and season reconciliation rules.
 
 Next review: 15.4 Material Allocation & Priority.
+
+## 15.4 Material Allocation & Priority — approved 2026-12-24
+- Automatic allocation default: High > Normal > Low, manual ordering within same priority. Optional Manual Allocation assigns quantities per target, bounded by known stock and remaining needs. Apply to materials and Zenny; never double count or deduct actual stock through virtual allocation.
+- Release allocations for Done, Paused, Cancelled. Recompute on stock/progression/status/priority changes; warn if allocations become insufficient. Protect direct allocations before suggesting verified Replenish from free stock; actual conversion requires confirmation. Unknown stock or requirements remain explicit.
+
+Next review: 15.5 Farming Planner.

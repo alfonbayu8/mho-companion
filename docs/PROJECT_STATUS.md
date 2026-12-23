@@ -37,3 +37,5 @@ Batch 16: all 10 design concepts approved in BATCH16_DESIGN_DECISIONS.md; implem
 
 ### Batch 17 planning update
 All 7 optimization concepts approved in BATCH17_OPTIMIZATION_DECISIONS.md; implementation/testing pending. ZIP backup, original app logo, optional account and cross-device sync approved; infrastructure feasibility pending. Next Batch18 QA concepts.
+
+Batch 18: owner approved 18.1/18.2 and directed unified autonomous execution of all QA topics after B14–17, with consolidated report instead of further granular concept approvals. See BATCH18_QA_DECISIONS.md. Next planning Batch19.

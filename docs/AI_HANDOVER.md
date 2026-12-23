@@ -1,0 +1,11 @@
+# AI handover — start here for MHO Companion
+2026-12-24. Applies to any new conversation or development session.
+
+1. Read PROJECT_RULES.md, MASTER_PLAN.md current addendum, PROJECT_STATUS.md, GAME_MECHANICS.md, DESIGN_GUIDELINES.md. Then read FEATURES.md, ROADMAP.md, ARCHITECTURE.md, DATABASE_SCHEMA.md, QA_CHECKLIST.md, REFERENCE_DATABASE.md latest batches, WIKI_CALCULATORS.md and docs/design/UI_UX.md as relevant. Inspect actual source and branch head.
+2. Repository alfonbayu8/mho-companion. Latest known implementation branch feat/database-completion-batch13; baseline commit 861eef82d62736fb88e9e2d4d71507bcdf38525f. Documentation commits follow; verify latest head. Never assume main is current.
+3. Owner wants autonomous execution, no repeated concept discussions, no further game-data collection by owner, no fabricated data. Preserve accepted decisions. New concepts requiring owner decision must be clearly marked pending and recorded when approved.
+4. Start with first unfinished approved task; compare implementation and tests to acceptance criteria before changing code. Keep a traceable checklist for every module and cross-cutting requirement; no silent scope reduction.
+5. Unknown facts stay null/unknown, not zero. Distinguish player-confirmed, official, community and conflicting evidence; do not overwrite local player data. Preserve source/patch metadata.
+6. Implement in small verifiable batches; run relevant tests, typecheck/build and applicable integration tests; commit and update status/checklist. Report exact gaps, unperformed tests and decisions. Do not claim background work or completion without evidence.
+7. Do not deploy production, activate ads, incur cost or publish unlicensed assets without approval. Maintain rollback and local-first functionality.
+8. On instruction “Lanjutkan MHO Companion”, recover context from repository and proceed with approved unfinished work. If access fails, report the blocker rather than asking owner to repeat concepts. Proposed B14–20 queue is in PROJECT_STATUS.md; pending concepts are not approval to invent behavior.

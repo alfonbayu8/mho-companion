@@ -12,3 +12,6 @@ Next review: 16.3 Responsive Layout & Navigation.
 
 ### 16.2 Palette revision — approved 2026-12-24
 Royal Hunter supersedes earlier palette proposals: dominant navy #101D38 (60%), secondary royal blue #354F78 (30%), accent gold #FFC857 (10%), approximate visual hierarchy rather than strict pixel quotas. Neutral readable text, derived accessible light/system theme, no decorative green, preserve authentic game colors. Contrast-test semantic states and controls; gold progress with explicit labels/icons. Next review remains 16.3 Responsive Layout & Navigation, not yet approved.
+
+## 16.3 Responsive layout and navigation — approved 2026-12-24
+Owner clarifies Royal Hunter is a visual mood/nuance, not rigid hex values or mandatory flat colors; use harmonious shades, gradients, neutral surfaces and cinematic imagery as appropriate, avoid decorative green. Five destinations Home, Hunter, Planner, Database, Settings, with global search. Phone bottom navigation, tablet/desktop sidebar when space allows, portrait/landscape responsive layouts, list/detail and input/results side-by-side where practical. Preserve all 18 modules and cross-links. Next review 16.4 Home & Dashboard.

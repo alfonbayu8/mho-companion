@@ -29,3 +29,6 @@ Field Hunt yield random; list methods, ranks, breakable parts and source evidenc
 
 ## Owner correction — Armor (2026-12-24)
 Supersedes earlier general armor 2/4 statement: ordinary Armor has 2-piece effects only; no 4-piece assumption. Visage retains 2/4 and special 1/2 rules. Radiant Diablos 3-piece community candidate remains unresolved.
+
+## Season 1 evidence — 2026-12-24
+Community patch summaries report temporary R15–17 for weapons, armor and Apex, reverting to R14 at season end with Zenny refund (amount unknown). Standard weapon R12–14 upgrades reportedly no longer consume Radiant Crystal. Do not apply this to Apex automatically. Revalidate seasonal recipes and Zenny including ordinary R15–17; historical zero-Zenny rule must not be extrapolated. Sources: https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update ; https://tooltip.gg/monster-hunter-outlanders/season/ . Direct official verification pending.

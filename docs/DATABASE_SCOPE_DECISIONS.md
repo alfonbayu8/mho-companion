@@ -44,3 +44,11 @@ Structured data: `docs/data/activity-rewards.json` (13 daily tasks, 5 daily and 
 
 ## Marathon Hunt — owner confirmed
 All 15 chest reward groups across five difficulties recorded in `docs/data/marathon-hunt-rewards.json`. Thresholds 2000, 6000, 12000 points. Shard ranges at 12000: D3 0–1, D4 1–2, D5 1–3. Preserve exact Zenny values. Unlock requirements, cumulative versus highest-only chest awards, daily claim mechanics and shard probabilities require verification. Runtime integration pending. Next topic Weekly Activities.
+
+## Weekly Challenges — initial owner-confirmed mechanics
+- Apex Challenges: 3 reward tickets each Monday; Normal, Veteran, Apex; first clear and ticket rewards separate.
+- Radiant Hunt: Friday through Sunday, one ticket per day (3 total); rotating monster-specific Hunting Coin expires on new period; weekly exchange assortment repeats. Ten difficulties; clearing D10 accumulates first-clear D1–9, total 5500 coins. D10 three advanced challenges add 300 each (900 total); recommended main Keepsake adds 50%, Fated additionally requires specified weapon. Three recommended Keepsakes per period. Owner example upcoming Radiant Great Jagras and Radiant Great Jagras Hunting Coin. Quick Hunt after clearing difficulty; failed hunt consumes neither ticket nor first-clear entitlement. Clarify repeat ticket reward, bonus scope, exchange prices/limits, exact reset and quick hunt conditions. Owner-stated combined example (5500+900)*1.5=9600, not assumed weekly total.
+- Monster Challenge: Normal 9 tiers, lifetime reward once, no reset; Master 4 tiers, resets every two weeks.
+- Bounty Contest: maximum 3 tickets weekly, rotating monster, one character only, no sub character.
+- Arena Tournament: Solo and Squad categories.
+Further details to be discussed sequentially, starting Apex Challenges. No runtime implementation yet.

@@ -24,3 +24,6 @@ Bounty acquisition clarification: Cookie obtained from Bounty, owner confirmed.
 Gesture and Sticker offers have one lifetime exchange each. Weekly-reset offers include Ruger Aidal Style Crate, Verdant Dew, Clear Amber (normalized spelling), Dewberry, Rough Pigment; Zenny also available, exact Zenny limit/reset details not separately specified. Currency name/acquisition, prices, quantities, exact reset day/time and item limits pending. Do not reset lifetime purchases.
 
 Co-op currency clarification: Co-op Points earned by completing activities with other players, owner confirmed. Exact earnings and eligible activities pending.
+
+### Tailor Exchange — owner confirmed
+Currency Style Coin, obtained from duplicate armor/weapon Styles (skins). Offers monster-specific Style Crates, Aesoland Weapon Style Crate, Bone Style Crate, Blacksteel Style Crate, Dragonbone Style Crate, unlimited exchanges; Crimson Crest Banner and Guild Crimson Crest Charged Blade each limit 1 lifetime. No reset. Exact item labels, crate roster, prices, quantities and duplicate coin conversion amounts pending; do not infer weapon stats or whether Charged Blade offer is equipment vs style.

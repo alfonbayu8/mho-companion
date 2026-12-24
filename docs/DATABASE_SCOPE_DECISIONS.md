@@ -33,3 +33,6 @@ Include this exception to initial premium-shop exclusion. Rutacoin (RC) and Crim
 
 ## Energy Farming — Hunt Request
 Owner confirms seven Hunt Request modes: Keepsake Upgrade Materials, Keepsake Ascension Materials, Buddy Upgrade Materials, Buddy Ascension Materials, Zenny, Visage Upgrade Materials, Visage Resketch Materials. Each has five difficulties, unlocked by Ecological Rank; independently research unlock requirements. Rewards pending owner table submission. Keepsake is official in-game terminology for character; align user-facing terminology across database, wiki and calculators while preserving existing internal identifiers and migration compatibility.
+
+### Hunt Request rewards — owner confirmed
+All 35 mode/difficulty reward rows recorded in `docs/data/hunt-request-rewards.json`, 20 Energy and 200 Adventure Rank EXP per run. Ecological Rank unlocks remain unknown. Preserve exact difficulty 5 omissions and submitted Buddy Ascension Food labels; reconcile earlier Acorn labels and Radian/Radiant Brush spelling before catalog integration. Structured reference data saved now; runtime integration and tests remain Batch 14–15 work.

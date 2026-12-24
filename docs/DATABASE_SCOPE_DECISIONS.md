@@ -68,3 +68,6 @@ Correction: total cost of all 11 limited Radiant Hunt exchange listings is 12200
 
 ### Monster Challenge time grades — owner confirmed
 `docs/data/monster-challenge-time-grades.json`: Normal 1–6 share per-monster S/A/B/C thresholds 210/240/300/360 seconds; Normal 7–9 and Master 1–4 share combined thresholds 420/480/600/720 seconds. Reward quantities pending. Runtime integration pending.
+
+### Monster Challenge grade rewards — owner confirmed
+`docs/data/monster-challenge-grade-rewards.json` records all 12 grade/group reward entries. Cumulative all-S Normal lifetime totals 2400 Radiant Coin and 1800 Rutacoin; Master per biweekly period 1600 Radiant Coin and 1200 Rutacoin. Track individual grade claims per reward unit, no double claims. Exact reset timestamp and rotating lineup pending; runtime integration pending. Next Bounty Contest.

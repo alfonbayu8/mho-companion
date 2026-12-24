@@ -6,3 +6,6 @@ Shop: Research Points Shop, Season Shop. Exchange Shop: Insight Exchange, Recrui
 
 ### Research Points Shop — owner confirmed
 Three sections: Treasure, Items, Growth. All reset weekly on Monday; weekly purchase limits apply. Exact reset time/timezone, item-specific limits, prices and quantities pending.
+
+### Season Shop — owner confirmed
+Each item has a purchase limit; reset is seasonal. Season 0 had First Half and Second Half. Whether limits reset at the half transition and Season 1 structure remain unconfirmed. Model configurable season/phase periods; no assumed dates or limits. Categories, currency and item details pending.

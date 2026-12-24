@@ -74,3 +74,6 @@ Correction: total cost of all 11 limited Radiant Hunt exchange listings is 12200
 
 ### Bounty Contest — owner confirmed mechanics
 3 Entry Tickets granted at weekly reset; rotating five-monster lineup, stars 11/12/13/14/15, no separate difficulty. Five-minute timer resets per monster. One main Keepsake, no sub; no leaderboard. Cookie rewards per monster pending. Failed run consumes one Bounty Contest Entry Ticket; example clearing two monsters before failure awards two Fortify Tickets. Exchange 5 Fortify Tickets for 1 Bounty Contest Entry Ticket. Verify compensation for other clear counts, successful full clear, carryover/expiry, exchange limits and exact reset timestamp. Do not treat 3 granted tickets as hard cap on runs including exchanged tickets. Runtime integration pending.
+
+### Bounty Contest Cookie rewards — owner confirmed
+`docs/data/bounty-contest-rewards.json`: stages 1–5 award 40/80/120/400/800 Cookie respectively; 1440 per full clear, 4320 for three full clears. Fortify compensation outside the reported two-clear failure example and ticket carryover remain pending. Runtime integration pending.

@@ -39,3 +39,6 @@ Batch 16: all 10 design concepts approved in BATCH16_DESIGN_DECISIONS.md; implem
 All 7 optimization concepts approved in BATCH17_OPTIMIZATION_DECISIONS.md; implementation/testing pending. ZIP backup, original app logo, optional account and cross-device sync approved; infrastructure feasibility pending. Next Batch18 QA concepts.
 
 Batch 18: owner approved 18.1/18.2 and directed unified autonomous execution of all QA topics after B14–17, with consolidated report instead of further granular concept approvals. See BATCH18_QA_DECISIONS.md. Next planning Batch19.
+
+## Database scope discussion complete
+All 14 scope topics concluded with owner approval; see `docs/DATABASE_SCOPE_DECISIONS.md` and `docs/data/` for structured rewards and reset baselines. Recover Keepsake/Buddy costs and independently verify unresolved data during Batch14–18 as applicable. Discussion completion is not database or implementation completion. Resume Batch14 after usage reset; follow approved B14–18 decisions and autonomous QA. B19–20 discussion deferred until B18 near completion. No coding/deployment in this documentation session.

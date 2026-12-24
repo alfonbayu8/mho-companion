@@ -1,0 +1,94 @@
+{
+  "season": "S0",
+  "source": "Owner in-game submission",
+  "cumulativeGradeRewards": true,
+  "reset": {
+    "Normal": "none",
+    "Master": "biweekly"
+  },
+  "groups": [
+    {
+      "mode": "Normal",
+      "tiers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rewardUnitsPerTier": 2,
+      "rewards": {
+        "S": {
+          "radiantCoin": 50
+        },
+        "A": {
+          "radiantCoin": 30
+        },
+        "B": {
+          "radiantCoin": 20
+        },
+        "C": {
+          "rutacoin": 100
+        }
+      }
+    },
+    {
+      "mode": "Normal",
+      "tiers": [
+        7,
+        8,
+        9
+      ],
+      "rewardUnitsPerTier": 1,
+      "rewards": {
+        "S": {
+          "radiantCoin": 200
+        },
+        "A": {
+          "radiantCoin": 150
+        },
+        "B": {
+          "radiantCoin": 50
+        },
+        "C": {
+          "rutacoin": 200
+        }
+      }
+    },
+    {
+      "mode": "Master",
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rewardUnitsPerTier": 1,
+      "rewards": {
+        "S": {
+          "radiantCoin": 200
+        },
+        "A": {
+          "radiantCoin": 150
+        },
+        "B": {
+          "radiantCoin": 50
+        },
+        "C": {
+          "rutacoin": 300
+        }
+      }
+    }
+  ],
+  "allGradeS": {
+    "Normal": {
+      "radiantCoin": 2400,
+      "rutacoin": 1800
+    },
+    "Master": {
+      "radiantCoin": 1600,
+      "rutacoin": 1200
+    }
+  }
+}

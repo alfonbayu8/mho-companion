@@ -36,3 +36,5 @@ Owner confirms seven Hunt Request modes: Keepsake Upgrade Materials, Keepsake As
 
 ### Hunt Request rewards — owner confirmed
 All 35 mode/difficulty reward rows recorded in `docs/data/hunt-request-rewards.json`, 20 Energy and 200 Adventure Rank EXP per run. Ecological Rank unlocks remain unknown. Preserve exact difficulty 5 omissions and submitted Buddy Ascension Food labels; reconcile earlier Acorn labels and Radian/Radiant Brush spelling before catalog integration. Structured reference data saved now; runtime integration and tests remain Batch 14–15 work.
+
+Stored Energy — owner confirmed: cannot be spent directly on Hunt Request; manually convert Stored Energy to Regular Energy at 1:1 before spending. Planner must distinguish balances and show required conversion, never auto-mutate. Conversion batch limits and whether conversion can exceed regular cap remain unverified. Next discussion: Daily Activities.

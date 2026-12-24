@@ -1,0 +1,57 @@
+{
+  "season": "S0",
+  "source": "Owner in-game submission",
+  "unit": "seconds",
+  "groups": [
+    {
+      "mode": "Normal",
+      "tiers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "timing": "per monster",
+      "thresholds": {
+        "S": 210,
+        "A": 240,
+        "B": 300,
+        "C": 360
+      }
+    },
+    {
+      "mode": "Normal",
+      "tiers": [
+        7,
+        8,
+        9
+      ],
+      "timing": "combined",
+      "thresholds": {
+        "S": 420,
+        "A": 480,
+        "B": 600,
+        "C": 720
+      }
+    },
+    {
+      "mode": "Master",
+      "tiers": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "timing": "combined",
+      "thresholds": {
+        "S": 420,
+        "A": 480,
+        "B": 600,
+        "C": 720
+      }
+    }
+  ],
+  "cumulativeGradeRewards": true
+}

@@ -71,3 +71,6 @@ Correction: total cost of all 11 limited Radiant Hunt exchange listings is 12200
 
 ### Monster Challenge grade rewards — owner confirmed
 `docs/data/monster-challenge-grade-rewards.json` records all 12 grade/group reward entries. Cumulative all-S Normal lifetime totals 2400 Radiant Coin and 1800 Rutacoin; Master per biweekly period 1600 Radiant Coin and 1200 Rutacoin. Track individual grade claims per reward unit, no double claims. Exact reset timestamp and rotating lineup pending; runtime integration pending. Next Bounty Contest.
+
+### Bounty Contest — owner confirmed mechanics
+3 Entry Tickets granted at weekly reset; rotating five-monster lineup, stars 11/12/13/14/15, no separate difficulty. Five-minute timer resets per monster. One main Keepsake, no sub; no leaderboard. Cookie rewards per monster pending. Failed run consumes one Bounty Contest Entry Ticket; example clearing two monsters before failure awards two Fortify Tickets. Exchange 5 Fortify Tickets for 1 Bounty Contest Entry Ticket. Verify compensation for other clear counts, successful full clear, carryover/expiry, exchange limits and exact reset timestamp. Do not treat 3 granted tickets as hard cap on runs including exchanged tickets. Runtime integration pending.

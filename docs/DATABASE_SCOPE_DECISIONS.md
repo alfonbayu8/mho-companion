@@ -112,3 +112,6 @@ Monster materials differ by monster star/rank, with six tiers currently. Common 
 
 ## Investigation Notes — owner clarification
 Objective counts vary by monster; some monsters reach 100% simply by defeating them. Progress is permanent with no seasonal reset; rewards are one-time. Owner expects new S1 monsters to receive their own notes; verify individual availability. Do not assume 25 or 30 objectives per monster or use 821 known records as global denominator. Verify actual completion rules and objective counts per identity; track completion and reward claims separately, preserve across seasons, mark incomplete reference coverage explicitly. Runtime integration pending. Next Interactive Map.
+
+## Interactive Map — owner clarification
+Six maps currently: one Guild Gathering Hub, one Village, four Field maps. Monster spawn locations and gathering points are fixed. No time/condition-exclusive gathering materials reported; quality from certain gathering points is random. Verify map names, images, rights, coordinates and possible quality pools independently; no invented markers or guaranteed quality. Support future map expansion and links to material/target/farming. Runtime integration pending. Next Event & Notice.

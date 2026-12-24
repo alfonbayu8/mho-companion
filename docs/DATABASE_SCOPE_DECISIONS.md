@@ -1,2 +1,5 @@
 # Database scope decisions — 2026-12-24
 Owner accepts current Weapon, Armor and Apex baseline; do not claim missing evidence resolved. Character/Buddy costs: recover prior research before repeating. Visage focus Superior; owner confirms recommended set combinations apply across Rare/Epic/Superior, without inferring identical stats. Focus Season 0 roster of 39 monsters, their materials and Investigation Notes; reconcile broader candidate catalog without destructive deletion. Event/Notice prioritize official sources. Shop next discussion. Regular Energy max 120, +1/12 min; Stored Energy max 1200, +1/36 min only when regular full; run cost 20 previously confirmed. Remaining mechanics to discuss sequentially. Season 1 expansion deferred from immediate database focus, not removed from roadmap.
+
+## Shop roster — owner confirmed
+Shop: Research Points Shop, Season Shop. Exchange Shop: Insight Exchange, Recruitment Exchange, Bounty Exchange, Co-op Exchange, Tailor Exchange, Item Exchange. Other shops requiring real-money premium currency excluded from immediate scope. Currency, stock, price, limits and reset details pending; do not infer.

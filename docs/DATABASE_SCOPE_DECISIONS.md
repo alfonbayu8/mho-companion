@@ -15,3 +15,6 @@ Daily activity 120 points awards 10 Universal Insight Tickets. Exchange 10 ticke
 
 ### Recruitment Exchange — owner confirmed
 Standard Exchange uses Standard Supply Voucher: character and Buddy leveling/ascension materials, Primal Engraved Gem, Zenny, recruitment Contract; monthly reset reported. Advanced Exchange uses Special Supply Voucher: unlimited recruitment Contract exchange, selected Buddy roster with one exchange per listed Buddy per month, Resonance Crystal and Primal Gem (confirm exact label). Not all Buddies eligible. Exact prices, quantities, item limits, reset timestamp, eligible Buddy roster and voucher acquisition amounts pending. Owner offers quantities if needed; research independently first.
+
+### Bounty Exchange — owner confirmed
+Currency: Cookie. Weekly reset. Offers Zenny in both limited and unlimited exchange listings, recruitment Contract, Visage Box, Lucent Crystallite. Keep limited/unlimited Zenny offers distinct. Cookie acquisition, exact reset day/time, prices, quantities, other item limits and box quality pending.

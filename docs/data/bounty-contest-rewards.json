@@ -51,6 +51,19 @@
     "entryTicketsConsumed": 1,
     "fortifyTicketsAwarded": 2
   },
-  "fortifyFullClearReward": null,
-  "ticketCarryover": null
+  "fortifyFullClearReward": 0,
+  "ticketCarryover": {
+    "entry": "storage cap 3; exact refill/carryover behavior not explicitly confirmed",
+    "fortify": true
+  },
+  "entryTicketStorageCap": 3,
+  "fortifyTicketStorageCap": null,
+  "fortifyTicketUnlimitedStorage": true,
+  "fortifyTicketResets": false,
+  "failedRunFortifyPerMonsterCleared": 1,
+  "fullClearTitle": {
+    "season": "S0",
+    "name": "Fated One",
+    "increment": 1
+  }
 }

@@ -1,0 +1,72 @@
+{
+  "season": "S0",
+  "source": "Owner in-game submission",
+  "resetDay": "Monday",
+  "categories": [
+    "Solo",
+    "Squad"
+  ],
+  "independentClaims": true,
+  "cumulativeGradeRewards": true,
+  "unlimitedAttempts": true,
+  "suppliedEquipment": true,
+  "thresholdSeconds": {
+    "S": 210,
+    "A": 240,
+    "B": 300,
+    "C": 360
+  },
+  "rewards": {
+    "S": {
+      "Solo": {
+        "title": "Solo Arena Novice"
+      },
+      "Squad": {
+        "title": "Squad Arena Novice"
+      }
+    },
+    "A": {
+      "zenny": 20000
+    },
+    "B": {
+      "zenny": 30000
+    },
+    "C": {
+      "zenny": 50000
+    }
+  },
+  "rankingBands": [
+    {
+      "min": 1,
+      "max": 1,
+      "SoloTitle": null,
+      "SquadTitle": null
+    },
+    {
+      "min": 2,
+      "max": 2,
+      "SoloTitle": null,
+      "SquadTitle": null
+    },
+    {
+      "min": 3,
+      "max": 3,
+      "SoloTitle": null,
+      "SquadTitle": null
+    },
+    {
+      "min": 4,
+      "max": 50,
+      "SoloTitle": null,
+      "SquadTitle": null
+    },
+    {
+      "min": 51,
+      "max": 500,
+      "SoloTitle": null,
+      "SquadTitle": null
+    }
+  ],
+  "weeklyZennyBothCategories": 200000,
+  "titleRepeatClaimBehavior": null
+}

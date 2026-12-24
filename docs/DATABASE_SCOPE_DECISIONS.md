@@ -61,3 +61,7 @@ Quick Hunt retains the 50% bonus if the first clear earned it. Advanced challeng
 
 ### Radiant Hunt Exchange — owner confirmed
 All 17 listings in `docs/data/radiant-hunt-exchange.json`: 11 limited, 6 unlimited. All limited listings cost 11500 coins total. Preserve separate price tiers and period-specific expiring currency. Normalize Gelam Amber and Priml Engraved Gem typos; assumed quantity 1 for Luminous Pigment and Radiant Brush pending confirmation. Runtime integration pending. Next Monster Challenge.
+
+### Monster Challenge S0 — owner mechanics
+Normal tiers 1–6 two separately timed/rewarded fights each; Normal 7–9 and Master 1–4 two consecutive fights with combined time/reward. Grades S/A/B/C cumulative, claim each grade once per applicable period. No tickets or attempt limit; sequential tier unlock. Normal no reset, Master biweekly. Owner reports common timing for Normal 7–9 and Master 1–4, differing rewards; exact thresholds pending. Community sources confirm two distinct squads from Normal 7, Master unlock after all Normal, Chapter 3 mode unlock, Master leaderboard titles and rotating lineup (https://gamewith.ai/monster-hunter-outlanders/en/articles/monster-challenge ; https://mhobuilds.com/glossary/ ; https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update). Keep S1 expansion separate. 
+Correction: total cost of all 11 limited Radiant Hunt exchange listings is 12200 coins (not 11500); JSON listing values unchanged.

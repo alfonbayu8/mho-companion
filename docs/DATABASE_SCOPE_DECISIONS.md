@@ -89,3 +89,6 @@ Time grades S/A/B/C cumulative, same timing as Monster Challenge per owner; clar
 
 ### Arena Tournament time rewards — owner confirmed
 `docs/data/arena-tournament-rewards.json`: S/A/B/C 210/240/300/360 seconds. S category-specific Solo Arena Novice or Squad Arena Novice title (capitalization normalized); A 20000, B 30000, C 50000 Zenny. Independent cumulative claims, 100000 Zenny per category and 200000 combined weekly. Repeat title acquisition behavior and ranking title names unverified. Weekly Challenges basic mechanics and reward baseline recorded for all five; remaining evidence gaps retained. Next Reset Schedule. Runtime integration pending.
+
+## Reset Schedule — researched baseline
+See `docs/data/reset-schedule.json`. Garena FAQ confirms daily 05:00 and Monday weekly 05:00 server time; Asia Pacific UTC+8 from secondary source, equivalent 04:00 WIB. Official Dec 11 Radiant Hunt announcement confirms Friday 05:00 to Monday 04:59 hunt and exchange until following Friday 04:59, separate deadlines; period overrides required. Apex older Friday schedule changed in November per ESO-UI, Monday owner baseline supported by newer GameWith tracker. Monthly date and Master biweekly anchor unknown. Use server-aware timestamps and never reset persistent or lifetime progress. Next Keepsake cost recovery. Runtime integration pending.

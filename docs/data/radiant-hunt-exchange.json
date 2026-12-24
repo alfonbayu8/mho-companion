@@ -1,0 +1,147 @@
+{
+  "source": "Owner in-game submission",
+  "currency": "Period-specific monster Hunting Coin",
+  "reset": "Each Radiant Hunt period",
+  "currencyExpires": true,
+  "listings": [
+    {
+      "id": "radiant-exchange-1",
+      "item": "Resonance Crystal",
+      "quantity": 1,
+      "price": 500,
+      "weeklyLimit": 1,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-2",
+      "item": "Resonance Crystal",
+      "quantity": 1,
+      "price": 1500,
+      "weeklyLimit": 1,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-3",
+      "item": "Resonance Crystal",
+      "quantity": 1,
+      "price": 3000,
+      "weeklyLimit": 1,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-4",
+      "item": "Luminous Pigment",
+      "quantity": 1,
+      "price": 300,
+      "weeklyLimit": 5,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-5",
+      "item": "Radiant Brush",
+      "quantity": 1,
+      "price": 100,
+      "weeklyLimit": 25,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-6",
+      "item": "Zenny",
+      "quantity": 10000,
+      "price": 50,
+      "weeklyLimit": 6,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-7",
+      "item": "Primal Engraved Gem",
+      "quantity": 20,
+      "price": 30,
+      "weeklyLimit": 30,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-8",
+      "item": "Gleam Amber",
+      "quantity": 1,
+      "price": 100,
+      "weeklyLimit": 8,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-9",
+      "item": "Gourmet Felyne Food",
+      "quantity": 1,
+      "price": 100,
+      "weeklyLimit": 8,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-10",
+      "item": "Primeberry",
+      "quantity": 1,
+      "price": 30,
+      "weeklyLimit": 8,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-11",
+      "item": "Aqua Dew",
+      "quantity": 1,
+      "price": 20,
+      "weeklyLimit": 8,
+      "unlimited": false
+    },
+    {
+      "id": "radiant-exchange-12",
+      "item": "Zenny",
+      "quantity": 10000,
+      "price": 200,
+      "weeklyLimit": null,
+      "unlimited": true
+    },
+    {
+      "id": "radiant-exchange-13",
+      "item": "Primal Engraved Gem",
+      "quantity": 20,
+      "price": 150,
+      "weeklyLimit": null,
+      "unlimited": true
+    },
+    {
+      "id": "radiant-exchange-14",
+      "item": "Gleam Amber",
+      "quantity": 1,
+      "price": 500,
+      "weeklyLimit": null,
+      "unlimited": true
+    },
+    {
+      "id": "radiant-exchange-15",
+      "item": "Gourmet Felyne Food",
+      "quantity": 1,
+      "price": 500,
+      "weeklyLimit": null,
+      "unlimited": true
+    },
+    {
+      "id": "radiant-exchange-16",
+      "item": "Primeberry",
+      "quantity": 1,
+      "price": 150,
+      "weeklyLimit": null,
+      "unlimited": true
+    },
+    {
+      "id": "radiant-exchange-17",
+      "item": "Aqua Dew",
+      "quantity": 1,
+      "price": 100,
+      "weeklyLimit": null,
+      "unlimited": true
+    }
+  ],
+  "notes": [
+    "Normalized Gelam Amber and Priml Engraved Gem spelling; quantity 1 assumed for Luminous Pigment and Radiant Brush where omitted. Separate listings for same item."
+  ]
+}

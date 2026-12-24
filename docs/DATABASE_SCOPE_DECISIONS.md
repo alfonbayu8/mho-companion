@@ -83,3 +83,6 @@ Failed run awards one Fortify Ticket per monster defeated; full clear awards zer
 
 ### Arena Tournament — owner confirmed mechanics
 Solo and Squad categories; weekly Monday reset; unlimited attempts without tickets; supplied Keepsakes and equipment. Time rewards and end-of-period ranking rewards (title only). Owner reports no reward difference between Solo and Squad; whether claims are independent or shared remains unknown. Monster and supplied Keepsake lineup rotate weekly. Exact time thresholds, reward amounts, cumulative claim rules, ranking title bands and reset timestamp pending. Tracker personal best, claims, ranking and period countdown; no equipment upgrade requirement. Runtime integration pending.
+
+### Arena Tournament follow-up
+Time grades S/A/B/C cumulative, same timing as Monster Challenge per owner; clarify which timing group (single or combined). Solo and Squad have independent reward claims, same reward assortment per prior owner statement. Ranking title bands 1, 2, 3, 4–50, 51–500, distinct title names for Solo and Squad. Exact title names and grade reward quantities pending. Runtime integration pending.

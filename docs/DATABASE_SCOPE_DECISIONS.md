@@ -22,3 +22,5 @@ Currency: Cookie. Weekly reset. Offers Zenny in both limited and unlimited excha
 Bounty acquisition clarification: Cookie obtained from Bounty, owner confirmed.
 ### Co-op Exchange — owner confirmed
 Gesture and Sticker offers have one lifetime exchange each. Weekly-reset offers include Ruger Aidal Style Crate, Verdant Dew, Clear Amber (normalized spelling), Dewberry, Rough Pigment; Zenny also available, exact Zenny limit/reset details not separately specified. Currency name/acquisition, prices, quantities, exact reset day/time and item limits pending. Do not reset lifetime purchases.
+
+Co-op currency clarification: Co-op Points earned by completing activities with other players, owner confirmed. Exact earnings and eligible activities pending.

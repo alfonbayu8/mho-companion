@@ -109,3 +109,6 @@ Owner reports 10 additional monsters at S1 launch, alongside S0 baseline 39 (exp
 
 ## Material Database — owner clarification
 Monster materials differ by monster star/rank, with six tiers currently. Common gathering materials are generally shared across regions, higher quality materials may differ by region. All current monster materials support Replenish per owner; independently verify exact eligible recipes, ratios, direction and season restrictions, never assume 3:1. Model rank and regional acquisition separately, no fabricated random drop quantities. Link Inventory, Target, Map and Farming Planner. Runtime integration pending. Next Investigation Notes.
+
+## Investigation Notes — owner clarification
+Objective counts vary by monster; some monsters reach 100% simply by defeating them. Progress is permanent with no seasonal reset; rewards are one-time. Owner expects new S1 monsters to receive their own notes; verify individual availability. Do not assume 25 or 30 objectives per monster or use 821 known records as global denominator. Verify actual completion rules and objective counts per identity; track completion and reward claims separately, preserve across seasons, mark incomplete reference coverage explicitly. Runtime integration pending. Next Interactive Map.

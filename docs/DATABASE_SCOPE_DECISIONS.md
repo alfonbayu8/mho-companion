@@ -27,3 +27,6 @@ Co-op currency clarification: Co-op Points earned by completing activities with 
 
 ### Tailor Exchange — owner confirmed
 Currency Style Coin, obtained from duplicate armor/weapon Styles (skins). Offers monster-specific Style Crates, Aesoland Weapon Style Crate, Bone Style Crate, Blacksteel Style Crate, Dragonbone Style Crate, unlimited exchanges; Crimson Crest Banner and Guild Crimson Crest Charged Blade each limit 1 lifetime. No reset. Exact item labels, crate roster, prices, quantities and duplicate coin conversion amounts pending; do not infer weapon stats or whether Charged Blade offer is equipment vs style.
+
+### Item Exchange — owner confirmed
+Include this exception to initial premium-shop exclusion. Rutacoin (RC) and Crimson Crest Coin (CCC) can be purchased with real money; RC also obtainable through gameplay. No purchase limit or reset. Per one item: Featured Contract 150 RC; Standard Contract 150 RC; Featured Wish Bell 10 CCC; Standard Wish Bell 10 CCC; Rename Card 150 RC; Character Edit Voucher 150 RC. One-way conversion 1 CCC to 1 RC; reverse unavailable. Track currencies separately; never auto-convert or recommend real-money purchases as required progression. Eight shop baseline discussions complete; remaining prices/limits/acquisition evidence as noted. Next topic Energy Farming.

@@ -9,3 +9,6 @@ Three sections: Treasure, Items, Growth. All reset weekly on Monday; weekly purc
 
 ### Season Shop — owner confirmed
 Each item has a purchase limit; reset is seasonal. Season 0 had First Half and Second Half. Whether limits reset at the half transition and Season 1 structure remain unconfirmed. Model configurable season/phase periods; no assumed dates or limits. Categories, currency and item details pending.
+
+### Insight Exchange — owner confirmed
+Daily activity 120 points awards 10 Universal Insight Tickets. Exchange 10 tickets for 1 character-specific Insight Score, only for already obtained characters. No periodic reset; purchase limit 185 per character. Tickets have 30-day storage/validity limit; exact expiration accounting pending. Character duplicate grants 30 character-specific Insight Score; duplicates of maxed characters convert to Recruitment Exchange currency, exact amount/name pending. Do not infer maximum character insight requirement from shop cap or assume overflow handling. Integrate daily activity, currency inventory, expiry tracking and character progression.

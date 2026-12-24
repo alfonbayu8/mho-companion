@@ -86,3 +86,6 @@ Solo and Squad categories; weekly Monday reset; unlimited attempts without ticke
 
 ### Arena Tournament follow-up
 Time grades S/A/B/C cumulative, same timing as Monster Challenge per owner; clarify which timing group (single or combined). Solo and Squad have independent reward claims, same reward assortment per prior owner statement. Ranking title bands 1, 2, 3, 4–50, 51–500, distinct title names for Solo and Squad. Exact title names and grade reward quantities pending. Runtime integration pending.
+
+### Arena Tournament time rewards — owner confirmed
+`docs/data/arena-tournament-rewards.json`: S/A/B/C 210/240/300/360 seconds. S category-specific Solo Arena Novice or Squad Arena Novice title (capitalization normalized); A 20000, B 30000, C 50000 Zenny. Independent cumulative claims, 100000 Zenny per category and 200000 combined weekly. Repeat title acquisition behavior and ranking title names unverified. Weekly Challenges basic mechanics and reward baseline recorded for all five; remaining evidence gaps retained. Next Reset Schedule. Runtime integration pending.

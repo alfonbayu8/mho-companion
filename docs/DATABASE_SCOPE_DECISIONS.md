@@ -18,3 +18,7 @@ Standard Exchange uses Standard Supply Voucher: character and Buddy leveling/asc
 
 ### Bounty Exchange — owner confirmed
 Currency: Cookie. Weekly reset. Offers Zenny in both limited and unlimited exchange listings, recruitment Contract, Visage Box, Lucent Crystallite. Keep limited/unlimited Zenny offers distinct. Cookie acquisition, exact reset day/time, prices, quantities, other item limits and box quality pending.
+
+Bounty acquisition clarification: Cookie obtained from Bounty, owner confirmed.
+### Co-op Exchange — owner confirmed
+Gesture and Sticker offers have one lifetime exchange each. Weekly-reset offers include Ruger Aidal Style Crate, Verdant Dew, Clear Amber (normalized spelling), Dewberry, Rough Pigment; Zenny also available, exact Zenny limit/reset details not separately specified. Currency name/acquisition, prices, quantities, exact reset day/time and item limits pending. Do not reset lifetime purchases.

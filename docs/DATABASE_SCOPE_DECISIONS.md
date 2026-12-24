@@ -30,3 +30,6 @@ Currency Style Coin, obtained from duplicate armor/weapon Styles (skins). Offers
 
 ### Item Exchange — owner confirmed
 Include this exception to initial premium-shop exclusion. Rutacoin (RC) and Crimson Crest Coin (CCC) can be purchased with real money; RC also obtainable through gameplay. No purchase limit or reset. Per one item: Featured Contract 150 RC; Standard Contract 150 RC; Featured Wish Bell 10 CCC; Standard Wish Bell 10 CCC; Rename Card 150 RC; Character Edit Voucher 150 RC. One-way conversion 1 CCC to 1 RC; reverse unavailable. Track currencies separately; never auto-convert or recommend real-money purchases as required progression. Eight shop baseline discussions complete; remaining prices/limits/acquisition evidence as noted. Next topic Energy Farming.
+
+## Energy Farming — Hunt Request
+Owner confirms seven Hunt Request modes: Keepsake Upgrade Materials, Keepsake Ascension Materials, Buddy Upgrade Materials, Buddy Ascension Materials, Zenny, Visage Upgrade Materials, Visage Resketch Materials. Each has five difficulties, unlocked by Ecological Rank; independently research unlock requirements. Rewards pending owner table submission. Keepsake is official in-game terminology for character; align user-facing terminology across database, wiki and calculators while preserving existing internal identifiers and migration compatibility.

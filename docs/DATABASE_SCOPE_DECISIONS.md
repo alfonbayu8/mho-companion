@@ -77,3 +77,6 @@ Correction: total cost of all 11 limited Radiant Hunt exchange listings is 12200
 
 ### Bounty Contest Cookie rewards — owner confirmed
 `docs/data/bounty-contest-rewards.json`: stages 1–5 award 40/80/120/400/800 Cookie respectively; 1440 per full clear, 4320 for three full clears. Fortify compensation outside the reported two-clear failure example and ticket carryover remain pending. Runtime integration pending.
+
+### Bounty Contest final owner clarification
+Failed run awards one Fortify Ticket per monster defeated; full clear awards zero Fortify Tickets and increments S0 Fated One title count by one. Entry Ticket storage cap 3; Fortify Ticket persists across weekly reset with unlimited storage. Exact entry refill/carryover semantics and exchange behavior at cap not explicitly confirmed. Basic Bounty Contest mechanics complete; next Arena Tournament. Runtime integration pending.

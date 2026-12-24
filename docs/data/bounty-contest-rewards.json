@@ -1,0 +1,56 @@
+{
+  "season": "S0",
+  "source": "Owner in-game submission",
+  "weeklyGrantedEntryTickets": 3,
+  "secondsPerMonster": 300,
+  "monsters": [
+    {
+      "stage": 1,
+      "stars": 11,
+      "reward": {
+        "cookie": 40
+      }
+    },
+    {
+      "stage": 2,
+      "stars": 12,
+      "reward": {
+        "cookie": 80
+      }
+    },
+    {
+      "stage": 3,
+      "stars": 13,
+      "reward": {
+        "cookie": 120
+      }
+    },
+    {
+      "stage": 4,
+      "stars": 14,
+      "reward": {
+        "cookie": 400
+      }
+    },
+    {
+      "stage": 5,
+      "stars": 15,
+      "reward": {
+        "cookie": 800
+      }
+    }
+  ],
+  "fullClearCookie": 1440,
+  "threeFullClearsCookie": 4320,
+  "fortifyExchange": {
+    "fortifyTicket": 5,
+    "entryTicket": 1
+  },
+  "failedRunExample": {
+    "monstersCleared": 2,
+    "entryTicketsConsumed": 1,
+    "fortifyTicketsAwarded": 2
+  },
+  "fortifyFullClearReward": null,
+  "ticketCarryover": null
+}

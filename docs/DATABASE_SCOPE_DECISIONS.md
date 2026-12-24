@@ -41,3 +41,6 @@ Stored Energy — owner confirmed: cannot be spent directly on Hunt Request; man
 
 ## Daily and Weekly Activity — owner confirmed
 Structured data: `docs/data/activity-rewards.json` (13 daily tasks, 5 daily and 5 weekly milestones). Official label Activity, owner shorthand AP. Daily cap 120; no further AP claims after cap. Weekly cap 500, attainable on fifth day with sufficient activity (not login alone). Tracker must cap progress, track reward claims separately, avoid duplicate reward ledger entries, and distinguish weekly AP milestones from other weekly activities. Exact reset timestamps and cap-crossing claim behavior pending. Runtime integration and tests pending.
+
+## Marathon Hunt — owner confirmed
+All 15 chest reward groups across five difficulties recorded in `docs/data/marathon-hunt-rewards.json`. Thresholds 2000, 6000, 12000 points. Shard ranges at 12000: D3 0–1, D4 1–2, D5 1–3. Preserve exact Zenny values. Unlock requirements, cumulative versus highest-only chest awards, daily claim mechanics and shard probabilities require verification. Runtime integration pending. Next topic Weekly Activities.

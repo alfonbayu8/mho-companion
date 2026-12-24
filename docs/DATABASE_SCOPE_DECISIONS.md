@@ -80,3 +80,6 @@ Correction: total cost of all 11 limited Radiant Hunt exchange listings is 12200
 
 ### Bounty Contest final owner clarification
 Failed run awards one Fortify Ticket per monster defeated; full clear awards zero Fortify Tickets and increments S0 Fated One title count by one. Entry Ticket storage cap 3; Fortify Ticket persists across weekly reset with unlimited storage. Exact entry refill/carryover semantics and exchange behavior at cap not explicitly confirmed. Basic Bounty Contest mechanics complete; next Arena Tournament. Runtime integration pending.
+
+### Arena Tournament — owner confirmed mechanics
+Solo and Squad categories; weekly Monday reset; unlimited attempts without tickets; supplied Keepsakes and equipment. Time rewards and end-of-period ranking rewards (title only). Owner reports no reward difference between Solo and Squad; whether claims are independent or shared remains unknown. Monster and supplied Keepsake lineup rotate weekly. Exact time thresholds, reward amounts, cumulative claim rules, ranking title bands and reset timestamp pending. Tracker personal best, claims, ranking and period countdown; no equipment upgrade requirement. Runtime integration pending.

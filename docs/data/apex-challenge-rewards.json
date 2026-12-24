@@ -1,0 +1,59 @@
+{
+  "season": "S0",
+  "monster": "Ruger Aidal",
+  "tickets": {
+    "weekly": 3,
+    "resetDay": "Monday",
+    "source": "owner",
+    "conflict": "monsterhunteroutlanderscodex.com/ruger-aidal reports Friday 05:00 server; verify"
+  },
+  "quickHunt": false,
+  "failedHuntConsumesTicket": false,
+  "firstClearReset": "season suspected by owner; unverified",
+  "difficulties": [
+    {
+      "name": "Normal",
+      "unlock": "Available once mode unlocked",
+      "recommendedPower": 10500,
+      "ticket": {
+        "radiantCrystal": 4,
+        "lucentCrystallite": 12
+      },
+      "firstClear": {
+        "radiantGem": 1,
+        "radiantCrystal": 4
+      }
+    },
+    {
+      "name": "Veteran",
+      "unlock": "Own Ruger Aidal Apex Weapon rarity 9",
+      "recommendedPower": 11163,
+      "ticket": {
+        "radiantCrystal": 6,
+        "lucentCrystallite": 18
+      },
+      "firstClear": {
+        "radiantCrystal": 6
+      }
+    },
+    {
+      "name": "Apex",
+      "unlock": "Own Ruger Aidal Apex Weapon rarity 13",
+      "recommendedPower": 16276,
+      "ticket": {
+        "radiantCrystal": 8,
+        "lucentCrystallite": 24
+      },
+      "firstClear": {
+        "radiantGem": 1,
+        "radiantCrystal": 8
+      }
+    }
+  ],
+  "sources": [
+    "Owner in-game report",
+    "https://gamewith.ai/monster-hunter-outlanders/en/articles/apex-challenge",
+    "https://wiki.eso-ui.com/index.php/Monster_Hunter_Outlanders%3AApex_Challenge"
+  ],
+  "modeUnlock": "Community sources disagree: 45 story quests after seasons unlock vs AR40 and Chapter 6 completion; verify."
+}

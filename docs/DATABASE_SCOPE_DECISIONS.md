@@ -65,3 +65,6 @@ All 17 listings in `docs/data/radiant-hunt-exchange.json`: 11 limited, 6 unlimit
 ### Monster Challenge S0 — owner mechanics
 Normal tiers 1–6 two separately timed/rewarded fights each; Normal 7–9 and Master 1–4 two consecutive fights with combined time/reward. Grades S/A/B/C cumulative, claim each grade once per applicable period. No tickets or attempt limit; sequential tier unlock. Normal no reset, Master biweekly. Owner reports common timing for Normal 7–9 and Master 1–4, differing rewards; exact thresholds pending. Community sources confirm two distinct squads from Normal 7, Master unlock after all Normal, Chapter 3 mode unlock, Master leaderboard titles and rotating lineup (https://gamewith.ai/monster-hunter-outlanders/en/articles/monster-challenge ; https://mhobuilds.com/glossary/ ; https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update). Keep S1 expansion separate. 
 Correction: total cost of all 11 limited Radiant Hunt exchange listings is 12200 coins (not 11500); JSON listing values unchanged.
+
+### Monster Challenge time grades — owner confirmed
+`docs/data/monster-challenge-time-grades.json`: Normal 1–6 share per-monster S/A/B/C thresholds 210/240/300/360 seconds; Normal 7–9 and Master 1–4 share combined thresholds 420/480/600/720 seconds. Reward quantities pending. Runtime integration pending.

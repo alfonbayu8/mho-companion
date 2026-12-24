@@ -106,3 +106,6 @@ Owner confirms Main combat/damage and Sub support recommendation roles, two conf
 
 ## Monster roster — season expansion
 Owner reports 10 additional monsters at S1 launch, alongside S0 baseline 39 (expected cumulative 49 if all distinct and retained; verify identities, variants and availability). Preserve S0 priority and separate S1 expansion; do not equate existing broader candidate catalog with confirmed roster. Independently verify official roster and associated drops, notes, gear and Visage links during implementation. Runtime integration pending.
+
+## Material Database — owner clarification
+Monster materials differ by monster star/rank, with six tiers currently. Common gathering materials are generally shared across regions, higher quality materials may differ by region. All current monster materials support Replenish per owner; independently verify exact eligible recipes, ratios, direction and season restrictions, never assume 3:1. Model rank and regional acquisition separately, no fabricated random drop quantities. Link Inventory, Target, Map and Farming Planner. Runtime integration pending. Next Investigation Notes.

@@ -1,0 +1,113 @@
+{
+  "source": "Owner in-game confirmation 2026-12-24",
+  "currencyLabel": "Activity",
+  "displayAbbreviation": "AP",
+  "dailyCap": 120,
+  "weeklyCap": 500,
+  "tasks": [
+    {
+      "task": "Login to the game",
+      "ap": 10
+    },
+    {
+      "task": "Complete Marathon Hunt 1 time",
+      "ap": 60
+    },
+    {
+      "task": "Complete Free Hunt/Hunt Request 1 time",
+      "ap": 30
+    },
+    {
+      "task": "Complete Visage Resketch/Shuffle 1 time",
+      "ap": 30
+    },
+    {
+      "task": "Claim Guild Daily Supply 1 time",
+      "ap": 10
+    },
+    {
+      "task": "Obtain 4000 Zenny from Field gatherers",
+      "ap": 10
+    },
+    {
+      "task": "Hunt a large Monster in the field 1 time",
+      "ap": 30
+    },
+    {
+      "task": "Complete Trial Expedition 1 time",
+      "ap": 30
+    },
+    {
+      "task": "Forge or upgrade equipment 1 time",
+      "ap": 20
+    },
+    {
+      "task": "Complete Investigation Notes Study 1 time",
+      "ap": 20
+    },
+    {
+      "task": "Upgrade Keepsake or train Buddies 1 time",
+      "ap": 20
+    },
+    {
+      "task": "Claim Intel from Friends 1 time",
+      "ap": 10
+    },
+    {
+      "task": "Like 1 time via the Leaderboard",
+      "ap": 10
+    }
+  ],
+  "dailyRewards": [
+    {
+      "ap": 40,
+      "Zenny": 100000,
+      "adventureRankExp": 600
+    },
+    {
+      "ap": 60,
+      "Aqua Dew": 1,
+      "adventureRankExp": 600
+    },
+    {
+      "ap": 80,
+      "Primeberry": 1,
+      "adventureRankExp": 600
+    },
+    {
+      "ap": 100,
+      "Rutacoin": 50,
+      "adventureRankExp": 600
+    },
+    {
+      "ap": 120,
+      "Universal Insight Ticket": 10,
+      "adventureRankExp": 1200
+    }
+  ],
+  "weeklyRewards": [
+    {
+      "ap": 100,
+      "Research Points": 500
+    },
+    {
+      "ap": 200,
+      "Zenny": 120000
+    },
+    {
+      "ap": 300,
+      "Resonance Shard": 1
+    },
+    {
+      "ap": 400,
+      "Rutacoin": 100
+    },
+    {
+      "ap": 500,
+      "Standard Contract": 1
+    }
+  ],
+  "notes": [
+    "Cannot claim further daily AP after reaching 120. Weekly maximum 500; achievable on day five with four full days plus 20 AP. Exact reset time and behavior of claims crossing daily cap not confirmed."
+  ]
+}

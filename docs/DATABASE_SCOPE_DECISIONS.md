@@ -3,3 +3,6 @@ Owner accepts current Weapon, Armor and Apex baseline; do not claim missing evid
 
 ## Shop roster — owner confirmed
 Shop: Research Points Shop, Season Shop. Exchange Shop: Insight Exchange, Recruitment Exchange, Bounty Exchange, Co-op Exchange, Tailor Exchange, Item Exchange. Other shops requiring real-money premium currency excluded from immediate scope. Currency, stock, price, limits and reset details pending; do not infer.
+
+### Research Points Shop — owner confirmed
+Three sections: Treasure, Items, Growth. All reset weekly on Monday; weekly purchase limits apply. Exact reset time/timezone, item-specific limits, prices and quantities pending.

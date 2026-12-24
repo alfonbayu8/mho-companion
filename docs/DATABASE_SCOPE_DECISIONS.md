@@ -55,3 +55,6 @@ Further details to be discussed sequentially, starting Apex Challenges. No runti
 
 ### Apex Challenges detailed S0
 See `docs/data/apex-challenge-rewards.json`. Owner reward quantities match GameWith. Veteran R9 and Apex R13 Ruger Aidal Apex Weapon unlocks corroborated by community sources. Normal available once mode opens. Mode unlock requirements conflict; Monday ticket refill owner report conflicts with secondary Friday report, verify rather than overwrite. First-clear seasonal reset tentative. No quick hunt; failure preserves ticket. S1 changes separate from S0 baseline. Next Radiant Hunt.
+
+### Radiant Hunt follow-up — owner confirmed
+Quick Hunt retains the 50% bonus if the first clear earned it. Advanced challenges award additional coins on every D10 hunt when enabled; whether quick hunt preserves advanced challenge rewards remains unconfirmed. Friday tickets accumulate through Sunday. Repeat base coin reward unknown. Exchange assortment has 17 item listings; prices and weekly limits pending owner entry. Do not infer repeat reward from first-clear totals.

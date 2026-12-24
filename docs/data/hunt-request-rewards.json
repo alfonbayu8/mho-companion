@@ -1,0 +1,316 @@
+{
+  "source": "Owner in-game reward submission 2026-12-24",
+  "energyPerRun": 20,
+  "adventureRankExpPerRun": 200,
+  "modes": [
+    {
+      "name": "Keepsake Upgrade Materials",
+      "difficulties": [
+        {
+          "difficulty": 1,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Verdant Dew": 70
+          }
+        },
+        {
+          "difficulty": 2,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Verdant Dew": 80
+          }
+        },
+        {
+          "difficulty": 3,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Verdant Dew": 72,
+            "Aqua Dew": 5
+          }
+        },
+        {
+          "difficulty": 4,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Verdant Dew": 72,
+            "Aqua Dew": 8
+          }
+        },
+        {
+          "difficulty": 5,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Verdant Dew": 72,
+            "Aqua Dew": 8,
+            "Mystic Dew": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Keepsake Ascension Materials",
+      "difficulties": [
+        {
+          "difficulty": 1,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Clear Amber": 6
+          }
+        },
+        {
+          "difficulty": 2,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Clear Amber": 9
+          }
+        },
+        {
+          "difficulty": 3,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Clear Amber": 9,
+            "Gleam Amber": 1
+          }
+        },
+        {
+          "difficulty": 4,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Clear Amber": 9,
+            "Gleam Amber": 2
+          }
+        },
+        {
+          "difficulty": 5,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Clear Amber": 9,
+            "Shimmer Amber": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buddy Upgrade Materials",
+      "difficulties": [
+        {
+          "difficulty": 1,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Dewberry": 70
+          }
+        },
+        {
+          "difficulty": 2,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Dewberry": 80
+          }
+        },
+        {
+          "difficulty": 3,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Dewberry": 17,
+            "Primeberry": 15
+          }
+        },
+        {
+          "difficulty": 4,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Dewberry": 14,
+            "Primeberry": 18
+          }
+        },
+        {
+          "difficulty": 5,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Dewberry": 10,
+            "Primeberry": 18,
+            "Deluxeberry": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buddy Ascension Materials",
+      "difficulties": [
+        {
+          "difficulty": 1,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Tasty Felyne Food": 6
+          }
+        },
+        {
+          "difficulty": 2,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Tasty Felyne Food": 9
+          }
+        },
+        {
+          "difficulty": 3,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Tasty Felyne Food": 9,
+            "Gourmet Felyne Food": 1
+          }
+        },
+        {
+          "difficulty": 4,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Tasty Felyne Food": 9,
+            "Gourmet Felyne Food": 2
+          }
+        },
+        {
+          "difficulty": 5,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Tasty Felyne Food": 9,
+            "Supreme Felyne Food": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zenny",
+      "difficulties": [
+        {
+          "difficulty": 1,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Zenny": 48000
+          }
+        },
+        {
+          "difficulty": 2,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Zenny": 56000
+          }
+        },
+        {
+          "difficulty": 3,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Zenny": 64000
+          }
+        },
+        {
+          "difficulty": 4,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Zenny": 72000
+          }
+        },
+        {
+          "difficulty": 5,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Zenny": 80000
+          }
+        }
+      ]
+    },
+    {
+      "name": "Visage Upgrade Materials",
+      "difficulties": [
+        {
+          "difficulty": 1,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Rough Pigment": 10,
+            "Mineral Pigment": 10
+          }
+        },
+        {
+          "difficulty": 2,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Rough Pigment": 10,
+            "Mineral Pigment": 12
+          }
+        },
+        {
+          "difficulty": 3,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Mineral Pigment": 12,
+            "Scale Pigment": 1
+          }
+        },
+        {
+          "difficulty": 4,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Mineral Pigment": 10,
+            "Scale Pigment": 2
+          }
+        },
+        {
+          "difficulty": 5,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Mineral Pigment": 2,
+            "Scale Pigment": 2,
+            "Luminous Pigment": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Visage Resketch Materials",
+      "difficulties": [
+        {
+          "difficulty": 1,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Pure Brush": 8
+          }
+        },
+        {
+          "difficulty": 2,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Pure Brush": 8,
+            "Unusual Brush": 2
+          }
+        },
+        {
+          "difficulty": 3,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Pure Brush": 8,
+            "Unusual Brush": 4
+          }
+        },
+        {
+          "difficulty": 4,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Unusual Brush": 4,
+            "Radian Brush": 3
+          }
+        },
+        {
+          "difficulty": 5,
+          "ecologicalRankRequired": null,
+          "rewards": {
+            "Unusual Brush": 4,
+            "Radian Brush": 4
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Radian Brush spelling preserved as submitted; reconcile with prior Radiant Brush label.",
+    "Buddy Ascension Food names supersede prior unverified Acorn names for Hunt Request rewards; reconcile identities before migration.",
+    "Do not infer omitted Gleam Amber or Gourmet Felyne Food at difficulty 5."
+  ]
+}

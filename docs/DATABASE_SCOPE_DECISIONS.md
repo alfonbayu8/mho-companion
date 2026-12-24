@@ -115,3 +115,6 @@ Objective counts vary by monster; some monsters reach 100% simply by defeating t
 
 ## Interactive Map — owner clarification
 Six maps currently: one Guild Gathering Hub, one Village, four Field maps. Monster spawn locations and gathering points are fixed. No time/condition-exclusive gathering materials reported; quality from certain gathering points is random. Verify map names, images, rights, coordinates and possible quality pools independently; no invented markers or guaranteed quality. Support future map expansion and links to material/target/farming. Runtime integration pending. Next Event & Notice.
+
+## Event & Notice — approved baseline
+Owner accepts official MHO source, automated ingestion if feasible and permitted, curated timestamped fallback, ongoing/upcoming/archive, separate event and notice views, official timestamps and local countdowns, maintenance/patch/issues, source links, offline last-known snapshot and freshness indication. All 14 database scope discussion topics concluded; Keepsake/Buddy historical cost recovery and other evidence gaps deferred to implementation, not marked verified. S0 39 plus expected S1 10 subject to roster verification. No further owner data collection required. Runtime implementation pending.

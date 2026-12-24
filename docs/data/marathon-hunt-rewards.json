@@ -1,0 +1,140 @@
+{
+  "source": "Owner in-game submission 2026-12-24",
+  "difficulties": [
+    {
+      "difficulty": 1,
+      "unlockRequirement": null,
+      "chests": [
+        {
+          "points": 2000,
+          "rewards": {
+            "Zenny": 37500
+          }
+        },
+        {
+          "points": 6000,
+          "rewards": {
+            "Zenny": 75000
+          }
+        },
+        {
+          "points": 12000,
+          "rewards": {
+            "Zenny": 187500
+          }
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "unlockRequirement": null,
+      "chests": [
+        {
+          "points": 2000,
+          "rewards": {
+            "Zenny": 43700
+          }
+        },
+        {
+          "points": 6000,
+          "rewards": {
+            "Zenny": 87500
+          }
+        },
+        {
+          "points": 12000,
+          "rewards": {
+            "Zenny": 218700
+          }
+        }
+      ]
+    },
+    {
+      "difficulty": 3,
+      "unlockRequirement": null,
+      "chests": [
+        {
+          "points": 2000,
+          "rewards": {
+            "Zenny": 50000
+          }
+        },
+        {
+          "points": 6000,
+          "rewards": {
+            "Zenny": 100000
+          }
+        },
+        {
+          "points": 12000,
+          "rewards": {
+            "Zenny": 250000,
+            "Resonance Shard": {
+              "min": 0,
+              "max": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "difficulty": 4,
+      "unlockRequirement": null,
+      "chests": [
+        {
+          "points": 2000,
+          "rewards": {
+            "Zenny": 56200
+          }
+        },
+        {
+          "points": 6000,
+          "rewards": {
+            "Zenny": 112500
+          }
+        },
+        {
+          "points": 12000,
+          "rewards": {
+            "Zenny": 281200,
+            "Resonance Shard": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "difficulty": 5,
+      "unlockRequirement": null,
+      "chests": [
+        {
+          "points": 2000,
+          "rewards": {
+            "Zenny": 62500
+          }
+        },
+        {
+          "points": 6000,
+          "rewards": {
+            "Zenny": 125000
+          }
+        },
+        {
+          "points": 12000,
+          "rewards": {
+            "Zenny": 312500,
+            "Resonance Shard": {
+              "min": 1,
+              "max": 3
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Chest rewards as submitted; whether cumulative or highest-only and daily claim mechanics require verification. No assumed shard probabilities."
+  ]
+}

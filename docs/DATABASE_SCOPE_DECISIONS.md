@@ -58,3 +58,6 @@ See `docs/data/apex-challenge-rewards.json`. Owner reward quantities match GameW
 
 ### Radiant Hunt follow-up — owner confirmed
 Quick Hunt retains the 50% bonus if the first clear earned it. Advanced challenges award additional coins on every D10 hunt when enabled; whether quick hunt preserves advanced challenge rewards remains unconfirmed. Friday tickets accumulate through Sunday. Repeat base coin reward unknown. Exchange assortment has 17 item listings; prices and weekly limits pending owner entry. Do not infer repeat reward from first-clear totals.
+
+### Radiant Hunt Exchange — owner confirmed
+All 17 listings in `docs/data/radiant-hunt-exchange.json`: 11 limited, 6 unlimited. All limited listings cost 11500 coins total. Preserve separate price tiers and period-specific expiring currency. Normalize Gelam Amber and Priml Engraved Gem typos; assumed quantity 1 for Luminous Pigment and Radiant Brush pending confirmation. Runtime integration pending. Next Monster Challenge.

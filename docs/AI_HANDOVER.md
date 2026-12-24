@@ -16,3 +16,6 @@ Read BATCH14_CALCULATOR_DECISIONS.md (9/9), BATCH15_PLANNER_DECISIONS.md (8/8), 
 Read BATCH17_OPTIMIZATION_DECISIONS.md (7/7 approved) before Batch17 implementation. Next planning topic Batch18 QA; do not confuse approvals with implementation.
 
 Batch18 owner directive: execute all QA topics as one autonomous work package after B14–17, fix/retest and provide consolidated report; no granular QA concept approval rounds. Read BATCH18_QA_DECISIONS.md. Next planning Batch19.
+
+## Latest resume checkpoint
+Database scope discussion complete (14 topics); read `docs/DATABASE_SCOPE_DECISIONS.md` and `docs/data/` alongside approved Batch14–18 decision documents before implementation. Recover deferred historical Keepsake/Buddy costs, reconcile naming and season-specific evidence, and verify unknowns independently. Resume first unfinished Batch14 implementation after owner requests continuation; do not repeat approved discussions or request more screenshots. Batch19–20 planning deferred until Batch18 near completion.

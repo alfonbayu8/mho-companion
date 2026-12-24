@@ -1,0 +1,54 @@
+{
+  "server": "Asia Pacific",
+  "offset": "+08:00",
+  "daily": {
+    "time": "05:00"
+  },
+  "weekly": {
+    "day": "Monday",
+    "time": "05:00"
+  },
+  "biweekly": {
+    "anchor": null,
+    "time": null
+  },
+  "monthly": {
+    "day": null,
+    "time": null
+  },
+  "radiantHunt": {
+    "open": {
+      "day": "Friday",
+      "time": "05:00"
+    },
+    "closeExclusive": {
+      "day": "Monday",
+      "time": "05:00"
+    },
+    "exchangeCloseExclusive": {
+      "day": "Friday",
+      "time": "05:00",
+      "weekOffset": 1
+    },
+    "scheduleExample": "Official Dec 11–18 2026 announcement; period-specific overrides required"
+  },
+  "apex": {
+    "day": "Monday",
+    "time": "05:00",
+    "status": "owner and newer community baseline; older Friday schedule changed, exact current timer verify"
+  },
+  "season": "official period timestamps",
+  "sources": [
+    "https://support-mho-kr.garena.com/articles/daily-weekly-reset",
+    "https://monsterhunteroutlanderscodex.com/daily-hunt",
+    "https://www.youtube.com/watch?v=2bwlxAPsTjg",
+    "https://gamewith.ai/monster-hunter-outlanders/en/articles/radiant-hunt-guide",
+    "https://eso-ui.com/news/monster-hunter-outlanders-dailies/",
+    "https://gamewith.ai/monster-hunter-outlanders/en/daily-tracker"
+  ],
+  "notes": [
+    "Convert server timestamps to device timezone; WIB daily 04:00.",
+    "Do not reset permanent first-clear claims or persistent Fortify Tickets.",
+    "Monthly and biweekly anchor unknown; use explicit period data or manual confirmation."
+  ]
+}

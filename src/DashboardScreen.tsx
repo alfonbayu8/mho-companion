@@ -1,5 +1,8 @@
 import {useEffect,useMemo,useState} from 'react'
 import { Link } from 'react-router-dom'
+import {useLiveQuery} from 'dexie-react-hooks'
+import {db,defaults} from './storage'
+import {backupReminderDue} from './backupReminder'
 import { dashboardModel, findModules, targetCoverage, type DashboardSnapshot, type Lang } from './dashboard'
 import { stateLabel } from './planner'
 import type { Art, Module } from './modules'
@@ -20,8 +23,10 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
   const [at,setAt]=useState(()=>new Date())
   useEffect(()=>{const t=setInterval(()=>setAt(new Date()),15000);return()=>clearInterval(t)},[])
   const model=useMemo(()=>snapshot?dashboardModel(snapshot,at):undefined,[snapshot,at])
+  const prefs=useLiveQuery(()=>db.preferences.get('device').then(p=>p??defaults),[],undefined)
   const modules=showAll&&!query.trim()?allModules:findModules(query)
   return <>
+    {snapshot&&prefs&&backupReminderDue(prefs,at)&&<div className="banner"><span className="grow">{L('Saatnya backup data lokal. Simpan ZIP di luar penyimpanan browser.','Time to back up your local data. Save a ZIP outside browser storage.')}</span><Link className="button" to="/settings">{L('Backup','Backup')}</Link></div>}
     <div className={'dashboard-top '+(snapshot&&model?'dashboard-top-profile':'dashboard-top-guest')}>
     <section className={'hero field-hero '+(snapshot?'profile-hero':'guest-hero')}>
       <img className="art" src="/art/expedition.webp" alt="" fetchPriority="high" decoding="async"/>

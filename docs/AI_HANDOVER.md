@@ -28,3 +28,6 @@ Continue from feat/planner-integration-batch15 after the Batch 14 branch. See BA
 
 ## Batch 16 theme checkpoint
 Continue on feat/royal-hunter-batch16. Existing images and layout remain; theme and contrast foundations implemented. Do not claim full visual redesign or browser QA. See BATCH16_IMPLEMENTATION.md.
+
+## Batch 17 checkpoint
+Continue on feat/local-backup-pwa-batch17. ZIP archive is store-only (legacy JSON supported); backup includes game profiles with catalog opt-in; restore is as new, not replace/merge. Icon draft pending review. See BATCH17_IMPLEMENTATION.md. Native browser unavailable, no deployment. Batch 18 evidence audit follows; release remains blocked.

@@ -51,3 +51,6 @@ Implemented reward references, profile/AP checklist, energy simulation, staged t
 
 ## Batch 16 partial checkpoint
 Royal Hunter dark/light tokens, System theme, decorative overlay corrections and new planner panel styling implemented. 120 contrast pairs passed (minimums 5.37:1 dark, 5.75:1 light). Browser executable unavailable; actual responsive visual QA and complete page redesign remain pending. See [Batch 16 implementation](BATCH16_IMPLEMENTATION.md).
+
+## Batch 17 partial checkpoint
+Versioned ZIP backup/restore as new profiles, optional catalog, configurable in-app reminder, original draft app icon/manifest variants, portrait chunk separation and browser-reported offline notice. Standard ZIP interoperability and release/SW/palette checks passed. See [Batch 17 implementation](BATCH17_IMPLEMENTATION.md). Performance metrics, full asset audit, browser installation and optional account/sync not implemented or validated.

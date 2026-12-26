@@ -22,7 +22,7 @@ const profileSchema=z.object({id,nickname:name,created_at:time,updated_at:time,n
 const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided'),catalog_ref:catalogReferenceSchema.optional(),pinned:z.boolean().optional()}).strict()
 const balanceSchema=z.object({profile_id:id,entity_id:id,quantity:qty,updated_at:time}).strict()
 const txSchema=z.object({id,profile_id:id,entity_id:id,sequence:qty.min(1),delta,mode:z.enum(['set','add','subtract']),occurred_at:time,reason:z.string().max(300)}).strict()
-const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light','system'])}).strict()
+const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light','system']),backup_reminder:z.enum(['daily','weekly','monthly','off']).optional(),last_workspace_export:time.optional()}).strict()
 const backupV1=z.object({app:z.literal('avenor-mho-companion'),backup_schema_version:z.literal(1),created_at:time,catalog_version:z.null(),profile:profileSchema,entities:z.array(entitySchema).max(10000),balances:z.array(balanceSchema).max(10000),transactions:z.array(txSchema).max(100000)}).strict()
 
 export type Profile=z.infer<typeof profileSchema>
@@ -153,7 +153,7 @@ export class AvenorDB extends Dexie {
       await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})
     })
   }
-  async setPreferences(patch:Partial<Pick<Preferences,'theme'|'locale'>>){
+  async setPreferences(patch:Partial<Pick<Preferences,'theme'|'locale'|'backup_reminder'|'last_workspace_export'>>){
     await this.transaction('rw',this.preferences,async()=>{
       const p=preferencesSchema.parse({...await this.preferences.get('device')??defaults,...patch})
       await this.preferences.put(p)
@@ -564,12 +564,12 @@ export class AvenorDB extends Dexie {
     const snapshot=await this.getSnapshot(pid)
     return JSON.stringify(backupV5.parse({app:'avenor-mho-companion',backup_schema_version:5,created_at:now(),catalog_version:null,...snapshot}),null,2)
   }
-  async exportWorkspace(){
+  async exportWorkspace(includeCatalog=true){
     return this.transaction('r',[this.profiles,this.entities,this.balances,this.ledger,this.targets,this.hunter,this.activity,this.catalog],async()=>{
       const profiles=await this.profiles.toArray(),backups:Backup[]=[]
       if(profiles.length>50)throw Error('PROFILE_BACKUP_LIMIT')
       for(const p of profiles)backups.push(parseBackup(await this.exportProfile(p.id)))
-      const raw=JSON.stringify({app:'avenor-mho-companion',workspace_backup_version:1,created_at:now(),profiles:backups,catalog:(await this.catalog.get('active'))?.data??null},null,2)
+      const raw=JSON.stringify({app:'avenor-mho-companion',workspace_backup_version:1,created_at:now(),profiles:backups,catalog:includeCatalog?((await this.catalog.get('active'))?.data??null):null},null,2)
       parseWorkspaceBackup(raw)
       return raw
     })

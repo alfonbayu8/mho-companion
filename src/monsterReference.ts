@@ -19,3 +19,9 @@ const lookup=new Map<string,{monster:MonsterReference;drop:DropReference}[]>()
 for(const monster of monsterReference)for(const drop of monster.drops){const key=normalize(drop.material);const rows=lookup.get(key)??[];rows.push({monster,drop});lookup.set(key,rows)}
 export const monsterDropRows=(name:string)=>lookup.get(normalize(name))??[]
 export const monsterDataCoverage={monsters:monsterReference.length,dropRows:monsterReference.reduce((s,m)=>s+m.drops.length,0),materials:lookup.size,exactStudyRows:monsterStudies.flatMap(m=>m.objectives).filter(o=>o.workbook).length,communityStudyRows:monsterStudies.flatMap(m=>m.objectives).filter(o=>!o.workbook).length}
+
+// Scope audit: source lists are not proof of existence or completeness.
+export function auditStudyCoverage(){
+ const objectives=monsterStudies.flatMap(m=>m.objectives),unique=new Set(objectives.map(o=>o.id))
+ return {sourceLists:monsterStudies.length,nonEmptyLists:monsterStudies.filter(m=>m.objectives.length>0).length,recorded:objectives.length,unique:unique.size,duplicateIds:objectives.length-unique.size,exact:objectives.filter(o=>o.workbook).length,community:objectives.filter(o=>!o.workbook).length}
+}

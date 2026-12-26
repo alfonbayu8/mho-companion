@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
-import { targetSchema, targetInputSchema, targetUrgency, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
+import { targetSchema, targetInputSchema, targetUrgency, targetProgress, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
 import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
 import {catalogDiff,sameCatalog} from './catalogUpdate'
 import {collectionCatalogRows} from './collectionCatalog'
@@ -9,6 +9,7 @@ import {wikiDatasetSchema,type WikiDataset} from './wikiDataset'
 import {makeWikiBundle,sameVisage,type WikiPhoto} from './wikiMedia'
 import type {Plan} from './wikiEngine'
 import {identityKey} from './resourceIdentity'
+import {queueReplenish,conversionIdentity} from './queueReplenish'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
 
 const id=z.string().uuid()
@@ -267,9 +268,64 @@ export class AvenorDB extends Dexie {
       if(targetId&&old?.profile_id!==pid)throw Error('PROFILE_MISMATCH')
       for(const c of data.costs){if((await this.entities.get(c.entity_id))?.profile_id!==pid)throw Error('PROFILE_MISMATCH')}
       if(!old&&await this.targets.where('profile_id').equals(pid).count()>=1000)throw Error('TARGET_LIMIT')
-      const target=targetSchema.parse({...data,id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now()})
+      if(old&&data.progress_stage!==old.progress_stage)throw Error('USE_PROGRESS_WORKFLOW')
+      if(old?.progress_history?.length&&(data.from_stage!==old.from_stage||data.to_stage!==old.to_stage||data.multiplier!==old.multiplier))throw Error('PROGRESS_HISTORY_LOCKED')
+      if(old?.status==='done'&&data.status==='active'&&targetProgress(old)===old.to_stage)throw Error('CREATE_NEW_TARGET')
+      const completing=data.status==='done'&&old?.status!=='done'
+      const history=completing&&old?[...(old.progress_history??[]),{at:now(),from:targetProgress(old),to:data.to_stage,done:true,consumption:[]}]:old?.progress_history
+      const target=targetSchema.parse({...data,...(completing?{progress_stage:data.to_stage}:{}),id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now(),progress_history:history})
       await this.targets.put(target)
       return target
+    })
+  }
+  // A single transaction records actual, explicitly entered costs and progress.
+  // The expected stage and target snapshot prevent stale/double submissions.
+  async advanceTarget(pid:string,targetId:string,expectedStage:number,nextStage:number,markDone:boolean,actual:{entity_id:string;quantity:number;expected:number}[]=[],expectedTarget?:Target){
+    id.parse(pid);id.parse(targetId);z.number().int().min(0).max(100).parse(expectedStage);z.number().int().min(0).max(100).parse(nextStage)
+    const consumed=z.array(z.object({entity_id:id,quantity:qty.min(1).max(100000000),expected:qty}).strict()).max(100).parse(actual)
+    if(new Set(consumed.map(r=>r.entity_id)).size!==consumed.length)throw Error('DUPLICATE_RESOURCE')
+    return this.transaction('rw',[this.profiles,this.preferences,this.targets,this.entities,this.balances,this.ledger],async()=>{
+      const profile=await this.profiles.get(pid),target=await this.targets.get(targetId)
+      if(!profile||target?.profile_id!==pid||(await this.preferences.get('device'))?.active_profile_id!==pid)throw Error('PROFILE_MISMATCH')
+      if(target.status!=='active'||targetProgress(target)!==expectedStage||expectedTarget&&JSON.stringify(expectedTarget)!==JSON.stringify(target))throw Error('STALE_TARGET')
+      if(nextStage<expectedStage||nextStage>target.to_stage||nextStage===expectedStage&&(!markDone||consumed.length)||markDone&&nextStage!==target.to_stage)throw Error('INVALID_PROGRESS')
+      const date=now(),history:{name:string;quantity:number}[]=[],entries:LedgerEntry[]=[],balances:Balance[]=[]
+      let sequence=profile.next_sequence
+      for(const r of consumed){
+        const e=await this.entities.get(r.entity_id),old=await this.balances.get([pid,r.entity_id])
+        if(e?.profile_id!==pid)throw Error('PROFILE_MISMATCH')
+        if(old?.quantity!==r.expected)throw Error('STALE_BALANCE')
+        const next=calculateBalance(old?.quantity,'subtract',r.quantity)
+        entries.push(txSchema.parse({id:uuid(),profile_id:pid,entity_id:e.id,sequence:sequence++,delta:next.delta,mode:'subtract',occurred_at:date,reason:('Target '+target.name+' · '+expectedStage+' → '+nextStage).slice(0,300)}))
+        balances.push(balanceSchema.parse({profile_id:pid,entity_id:e.id,quantity:next.quantity,updated_at:date}))
+        history.push({name:e.original_name,quantity:r.quantity})
+      }
+      if(sequence-1>100000)throw Error('LEDGER_LIMIT')
+      const updated=targetSchema.parse({...target,progress_stage:nextStage,status:markDone?'done':'active',progress_history:[...(target.progress_history??[]),{at:date,from:expectedStage,to:nextStage,done:markDone,consumption:history}]})
+      if(entries.length){await this.ledger.bulkAdd(entries);await this.balances.bulkPut(balances);await this.profiles.update(pid,{next_sequence:sequence,updated_at:date})}
+      await this.targets.put(updated)
+      return updated
+    })
+  }
+  async confirmQueueConversions(pid:string,expected:ReturnType<typeof queueReplenish>['suggestions'],expectedStock:Record<string,number|undefined>){
+    const requested=z.array(z.object({from:name,to:name,consume:qty.min(1),receive:qty.min(1)}).strict()).min(1).max(30).parse(expected)
+    return this.transaction('rw',[this.profiles,this.preferences,this.targets,this.entities,this.balances,this.ledger],async()=>{
+      const profile=await this.profiles.get(pid);if(!profile||(await this.preferences.get('device'))?.active_profile_id!==pid)throw Error('PROFILE_MISMATCH')
+      const entities=await this.entities.where('profile_id').equals(pid).toArray(),targets=await this.targets.where('profile_id').equals(pid).toArray(),oldBalances=await this.balances.where('profile_id').equals(pid).toArray()
+      const plan=queueReplenish(targets,entities,oldBalances)
+      if(JSON.stringify(plan.suggestions)!==JSON.stringify(requested))throw Error('STALE_CONVERSION')
+      const map=new Map(oldBalances.map(b=>[b.entity_id,b.quantity])),updated=new Map<string,Balance>(),entries:LedgerEntry[]=[],date=now()
+      let sequence=profile.next_sequence
+      for(const op of requested)for(const [label,amount,mode] of [[op.from,op.consume,'subtract'],[op.to,op.receive,'add']] as const){
+        const e=conversionIdentity(entities,label),key=identityKey(e.original_name,e.kind)
+        if(expectedStock[key]!==plan.stock[key])throw Error('STALE_BALANCE')
+        const next=calculateBalance(map.get(e.id),mode,amount)
+        map.set(e.id,next.quantity);updated.set(e.id,{profile_id:pid,entity_id:e.id,quantity:next.quantity,updated_at:date})
+        entries.push(txSchema.parse({id:uuid(),profile_id:pid,entity_id:e.id,sequence:sequence++,delta:next.delta,mode,occurred_at:date,reason:'Confirmed in-game Replenish · '+op.from+' → '+op.to}))
+      }
+      if(sequence-1>100000)throw Error('LEDGER_LIMIT')
+      await this.ledger.bulkAdd(entries);await this.balances.bulkPut([...updated.values()]);await this.profiles.update(pid,{next_sequence:sequence,updated_at:date})
+      return entries.length
     })
   }
   async exportWiki(){

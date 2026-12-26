@@ -3,7 +3,7 @@ import {eventStatus,isComplete,shopQueue} from './activities'
 import type {Balance,Entity,LedgerEntry,ResourceKind} from './storage'
 import type {allocateTargets} from './planner'
 import type {Lang} from './collectionPresentation'
-export type StockFilter='all'|'known'|'unknown'
+export type StockFilter='all'|'known'|'unknown'|'owned'
 export type ResourceFilters={kind:ResourceKind|'all';query:string;favorites:boolean;stock:StockFilter}
 export function resourceScope(entities:readonly Entity[],balances:readonly Balance[],inventory:boolean){
  const visible=entities.filter(e=>!inventory||e.kind!=='currency')
@@ -14,7 +14,7 @@ export function resourceScope(entities:readonly Entity[],balances:readonly Balan
 }
 export function resourceMatches(scope:ReturnType<typeof resourceScope>,f:ResourceFilters){
  const q=f.query.trim().toLocaleLowerCase()
- return scope.entities.filter(e=>(f.kind==='all'||e.kind===f.kind)&&(!f.favorites||e.pinned)&&(f.stock==='all'||scope.quantities.has(e.id)===(f.stock==='known'))&&e.original_name.toLocaleLowerCase().includes(q))
+ return scope.entities.filter(e=>(f.kind==='all'||e.kind===f.kind)&&(!f.favorites||e.pinned)&&(f.stock==='all'||(f.stock==='owned'?(scope.quantities.get(e.id)?.quantity??0)>0:scope.quantities.has(e.id)===(f.stock==='known')))&&e.original_name.toLocaleLowerCase().includes(q))
    .sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)||a.original_name.localeCompare(b.original_name)||a.id.localeCompare(b.id))
 }
 export function resourceHistory(entries:readonly LedgerEntry[],scope:ReturnType<typeof resourceScope>,entityId:string){

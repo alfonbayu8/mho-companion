@@ -2,6 +2,8 @@
  * Bundled read-only; no account, personal balance, or installed data is written.
  * Source review date is recorded at day precision (UTC midnight marker).
  */
+import huntRewards from '../docs/data/hunt-request-rewards.json'
+import {canonicalMaterialName} from './resourceIdentity'
 import {characterReference} from './characterReference'
 import {buddyReference} from './buddyReference'
 import {monsterReference} from './monsterReference'
@@ -18,7 +20,8 @@ const entities:Catalog['entities']=[]
 const relations:Catalog['relations']=[]
 type Kind=Catalog['entities'][number]['kind']
 const slug=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
-export const referenceId=(kind:Kind,name:string)=>'ref:'+kind+':'+slug(name)
+const legacyMaterialIds:Record<string,string>={'Tasty Felyne Food':'Tastycorn','Gourmet Felyne Food':'Premium Acorn','Supreme Felyne Food':'Prized Acorn'}
+export const referenceId=(kind:Kind,name:string)=>'ref:'+kind+':'+slug(kind==='material'?(legacyMaterialIds[canonicalMaterialName(name)]??canonicalMaterialName(name)):name)
 const base='https://gamewith.ai/monster-hunter-outlanders/en/'
 function source(id:string,title:string,path:string,patch:string|null=null){
  const key='ref:source:'+id
@@ -116,9 +119,11 @@ rewards(dew,['Verdant Dew','Aqua Dew','Mystic Dew'],level)
 rewards(amber,['Clear Amber','Gleam Amber','Shimmer Amber'],level)
 const berries=farming('Hunt Request: Buddy Upgrade',buddyLevel),nuts=farming('Hunt Request: Buddy Ascension',acorns)
 rewards(berries,['Dewberry','Primeberry','Deluxeberry'],buddyLevel)
-mat('Tastycorn',acorns,'English guide calls this Tasty Acorn. Confirm the in-game label for your region.',['Tasty Acorn'])
-rewards(nuts,['Tastycorn','Premium Acorn','Prized Acorn'],acorns)
-rewards(coop,['Verdant Dew','Clear Amber','Dewberry','Tastycorn'],level,'sells')
+mat('Tasty Felyne Food',acorns,'Player Hunt Request label; older community labels retained as aliases.',['Tasty Acorn','Tastycorn'])
+mat('Gourmet Felyne Food',acorns,'Player Hunt Request label.',['Premium Acorn'])
+mat('Supreme Felyne Food',acorns,'Player Hunt Request label.',['Prized Acorn'])
+rewards(nuts,['Tasty Felyne Food','Gourmet Felyne Food','Supreme Felyne Food'],acorns)
+rewards(coop,['Verdant Dew','Clear Amber','Dewberry','Tasty Felyne Food'],level,'sells')
 const expedition=farming('Trial Expedition',gems),investigation=farming('Investigation Notes Study',gems),seasonShop=shop('Season Shop',gems)
 const primal=mat('Primal Engraved Gem',gems,'Universal gem; can substitute an elemental gem through material merge.')
 for(const activity of [expedition,investigation])relate(activity,primal,'possible task reward',gems)
@@ -444,7 +449,15 @@ for(const m of monsterReference){
   relate(id,material,'drops',src)
  }
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-23.13',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Player-confirmed Hunt Request rows are exposed as individually scoped
+// acquisition leads. Preserve provenance; amounts are not universal season rules.
+const playerHuntSource='ref:source:player-hunt-request-season0'
+sources.push({id:playerHuntSource,title:'Player Hunt Request rewards — Season 0',url:null,observed_at:'2026-12-24T00:00:00Z',patch:'Season 0',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+for(const m of huntRewards.modes)for(const d of m.difficulties){
+ const from=farming('Hunt Request: '+m.name+' D'+d.difficulty,playerHuntSource,'Player-reported reward, 20 Energy; unlock requirements pending.')
+ for(const [label,q] of Object.entries(d.rewards)){if(typeof q!=='number')continue;const name=canonicalMaterialName(label),k=name==='Zenny'?'currency':'material';const to=entry(k,name,playerHuntSource);relate(from,to,'reported reward ×'+q,playerHuntSource)}
+}
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-26.15',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

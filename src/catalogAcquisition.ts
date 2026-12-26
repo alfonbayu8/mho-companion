@@ -6,7 +6,7 @@ const acquisitionTypes=new Set(['drops','drop','provides','reward','rewards','se
 export function createAcquisitionLookup(catalog:Catalog|null|undefined){
  const entities=new Map(catalog?.entities.map(e=>[e.id,e])),sources=new Map(catalog?.sources.map(s=>[s.id,s]))
  const inbound=new Map<string,Catalog['relations']>()
- for(const r of catalog?.relations??[])if(acquisitionTypes.has(r.relation_type.trim().toLowerCase())){
+ for(const r of catalog?.relations??[])if(acquisitionTypes.has(r.relation_type.trim().toLowerCase())||/^reported reward ×\d+$/.test(r.relation_type)){
   const list=inbound.get(r.to_entity_id)??[];list.push(r);inbound.set(r.to_entity_id,list)
  }
  return (id:string)=>{

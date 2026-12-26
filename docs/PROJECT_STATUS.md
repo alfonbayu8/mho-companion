@@ -45,3 +45,6 @@ All 14 scope topics concluded with owner approval; see `docs/DATABASE_SCOPE_DECI
 
 ## Batch 14 implementation checkpoint — 2026-12-26
 Development branch feat/calculator-integration-batch14, see BATCH14_IMPLEMENTATION.md. Working exact progression, season-aware calculators, named engraving tracks, separated Visage modes, safe Replenish simulation and target metadata/priority. 218 tests, typecheck/build/SW smoke passed. Unverified values and specific dependency conflicts remain explicit; B14 is implemented to the recorded scope, not fully game-verified. Next: Batch 15, integrate player-confirmed activity/hunt reward JSON into runtime and complete remaining planner flows. No production release.
+
+## Batch 15 checkpoint
+Implemented reward references, profile/AP checklist, energy simulation, staged transactional targets, confirmed queue Replenish, known-objective progress, and acquisition-source linkage. See [Batch 15 implementation](BATCH15_IMPLEMENTATION.md) for exact scope and outstanding work. Typecheck, 225 tests, production build and SW VM passed; no browser/device QA or production deployment.

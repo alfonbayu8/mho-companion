@@ -2,6 +2,7 @@ import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import {Link,useParams,useSearchParams} from 'react-router-dom'
 import {useLiveQuery} from 'dexie-react-hooks'
 import {db} from './storage'
+import {remainingCosts,targetProgress} from './planner'
 import {ModuleMasthead} from './ModuleMasthead'
 import {downloadJson} from './DeviceArchive'
 import {visageMaterialXp,visageMaterialXpSource,coreAttributeGroups,coreAttributeFor,coreAttributeSource,topics,resourceDefinitions,replenishFamilies,progressionBoundaries,progressionLabels,characterRows,buddyRows,engravingGroups,pigmentValues,berryValues,visageQuality,visageXp,qualities,visageSets,attributes,weaponTypes,armorSlots,apexRarityCosts,temperCosts,type TopicId,type Quality} from './wikiData'
@@ -68,13 +69,13 @@ function Guide({topic,c,onCalculate}:{topic:TopicId;c:Context;onCalculate:()=>vo
 function availableStock(snapshot?:Snapshot):Stock{
  const stock=stockFromEntities(snapshot?.entities??[],snapshot?.balances??[])
  if(!snapshot)return stock
- for(const t of snapshot.targets.filter(t=>t.status==='active'))for(const r of t.costs){const e=snapshot.entities.find(e=>e.id===r.entity_id);if(!e)continue;const k=resourceKey({name:e.original_name,kind:e.kind});stock[k]=r.quantity===null||stock[k]===undefined?undefined:Math.max(0,stock[k]!-r.quantity*t.multiplier)}
+ for(const t of snapshot.targets.filter(t=>t.status==='active'))for(const r of remainingCosts(t)){const e=snapshot.entities.find(e=>e.id===r.entity_id);if(!e)continue;const k=resourceKey({name:e.original_name,kind:e.kind});stock[k]=r.quantity===null||stock[k]===undefined?undefined:Math.max(0,stock[k]!-r.quantity*t.multiplier)}
  return stock
 }
 function Results({plans,c}:{plans:Plan[];c:Context}){
  const {L,snapshot,fmt}=c,[savedKeys,setSavedKeys]=useState<Set<string>>(()=>new Set()),[feedback,setFeedback]=useState<{key:string;text:string}|null>(null),[busy,setBusy]=useState(false),[view,setView]=useState<'total'|'steps'|'conversion'>('total'),[useConversions,setUseConversions]=useState(false),[targetName,setTargetName]=useState(''),[urgency,setUrgency]=useState<'high'|'normal'|'low'>('normal'),[manual,setManual]=useState<Record<string,number|undefined>>({}),guard=useRef(false)
  const key=draftSignature(snapshot?.profile.id,plans)+JSON.stringify([targetName,urgency]),saved=savedKeys.has(key),status=feedback?.key===key?feedback.text:''
- const zennyFree=plans.length>0&&plans.every(p=>p.zennyFree),totals=aggregate(plans),inventory=availableStock(snapshot),stock={...inventory,...manual},observed=plans.every(planObserved),complete=plans.every(planComplete),queueUncertain=!!snapshot?.targets.some(t=>t.status==='active'&&!t.costs_complete)
+ const zennyFree=plans.length>0&&plans.every(p=>p.zennyFree),totals=aggregate(plans),inventory=availableStock(snapshot),stock={...inventory,...manual},observed=plans.every(planObserved),complete=plans.every(planComplete),queueUncertain=!!snapshot?.targets.some(t=>t.status==='active'&&targetProgress(t)<t.to_stage&&!t.costs_complete)
  const suggestions=complete&&!queueUncertain?replenish(totals,stock):[],converted=useConversions?afterReplenish(stock,suggestions):stock
  async function save(){if(!snapshot||guard.current||saved)return;guard.current=true;setBusy(true);setFeedback(null);try{const r=await db.saveWikiPlans(snapshot.profile.id,plans,{...(targetName.trim()?{name:targetName.trim()}:{}),urgency});setSavedKeys(old=>new Set([...old,key]));setFeedback({key,text:L(r.length+' target draft disimpan.',r.length+' draft targets saved.')})}catch(e){setFeedback({key,text:e instanceof Error&&e.message==='AMBIGUOUS_RESOURCE'?L('Ada resource bernama sama. Rapikan duplikasi di Resource dahulu.','Duplicate resource names. Resolve duplicates in Resources first.'):L('Gagal menyimpan draft. Periksa batas data atau profil aktif.','Could not save draft. Check data limits or active profile.')})}finally{guard.current=false;setBusy(false)}}
  if(!plans.length)return <div className="wiki-note">{L('Pilih target atau tahap yang belum selesai untuk menghitung.','Choose an unfinished target or stage to calculate.')}</div>
@@ -184,7 +185,7 @@ function TopicPage({topic,c}:{topic:TopicId;c:Context}){
  const switchView=(id:string)=>{const p=new URLSearchParams(params);p.set('view',id);setParams(p,{replace:true})}
  const calculate=(entry?:WikiVisage)=>{if(entry)setPrefill(old=>({entry,revision:(old?.revision??0)+1}));switchView('calculator')}
  return <><ModuleMasthead title={t.title} description={L(...t.desc)} art={t.art} stats={isVisage?[{label:'Visage',value:groupVisages(c.data.visages).length},{label:'Sets',value:visageSets.length},{label:L('Cost maksimum','Maximum cost'),value:12}]:[]} action={<Link className="button" to="/database/wiki">← Wiki</Link>}/><nav className="wiki-topic-nav" aria-label={L('Topik Wiki','Wiki topics')}>{topics.map(t=><Link key={t.id} className={t.id===topic?'active':''} aria-current={t.id===topic?'page':undefined} to={'/database/wiki/'+t.id}>{t.title}</Link>)}</nav>
- {topic==='build'?<BuildLibrary c={c}/>:topic==='farming'?<FarmingWiki c={c}/>:topic==='monster'?<MonsterAtlas L={L}/>:isTool&&<><nav ref={viewNav} className="wiki-view-nav" aria-label={L('Bagian halaman','Page sections')}>{views.map(v=><button key={v.id} className={v.id===active?'active':''} aria-pressed={v.id===active} type="button" onClick={()=>switchView(v.id)}>{v.label}</button>)}</nav>
+ {topic==='build'?<BuildLibrary c={c}/>:topic==='farming'?<FarmingWiki c={c}/>:topic==='monster'?<MonsterAtlas L={L} activity={c.snapshot?.activity}/>:isTool&&<><nav ref={viewNav} className="wiki-view-nav" aria-label={L('Bagian halaman','Page sections')}>{views.map(v=><button key={v.id} className={v.id===active?'active':''} aria-pressed={v.id===active} type="button" onClick={()=>switchView(v.id)}>{v.label}</button>)}</nav>
  {isCharacter&&<div hidden={active!=='atlas'}><CharacterGallery L={L}/></div>}
  {isBuddy&&<div hidden={active!=='atlas'}><BuddyGallery L={L}/></div>}
  {isVisage&&<div hidden={active!=='collection'}><VisageGallery data={c.data} L={L} onCalculate={calculate} onImport={openWikiManager}/></div>}

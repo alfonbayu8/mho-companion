@@ -22,3 +22,6 @@ Database scope discussion complete (14 topics); read `docs/DATABASE_SCOPE_DECISI
 
 ## 2026-12-26 resume checkpoint
 Branch feat/calculator-integration-batch14 carries the next implementation checkpoint. Read BATCH14_IMPLEMENTATION.md for actual changes, evidence and remaining gaps. 218 automated tests passed, build and service worker VM smoke passed; no physical device QA. Next Batch 15 planner and runtime reward integration. Verify branch head and any later checkpoint before continuing. No deployment or ad activation.
+
+## Batch 15 checkpoint
+Continue from feat/planner-integration-batch15 after the Batch 14 branch. See BATCH15_IMPLEMENTATION.md. Planner/reward/notes foundations are implemented; do not treat incomplete data or unimplemented weekly claim histories, allocation, Quick Equip, or farm views as complete. 225 tests pass; native browser QA pending.

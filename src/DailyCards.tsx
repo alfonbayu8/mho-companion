@@ -1,6 +1,6 @@
 import {Link} from 'react-router-dom'
 import type {Entity} from './storage'
-import {stateLabel} from './planner'
+import {stateLabel,targetProgress} from './planner'
 import {kindArt} from './resourceKinds'
 import {activityStatusLabel,deadlineInfo,deadlineText,type ActivityStatus,type QueueEntry} from './dailyPresentation'
 import type {Lang} from './collectionPresentation'
@@ -16,10 +16,11 @@ export function Deadline({iso,at,L,label}:{iso:string|null;at:Date;L:Lang;label:
 export function StatStrip({values}:{values:{label:string;value:string|number;attention?:boolean}[]}){
  return <div className="daily-stat-strip">{values.map(v=><div key={v.label}><small>{v.label}</small><strong className={v.attention?'warning':''}>{v.value}</strong></div>)}</div>
 }
-export function UpgradeCard({entry,entities,L,fmt,onEdit,disabled=false}:{entry:QueueEntry;entities:ReadonlyMap<string,Entity>;L:Lang;fmt:NumberFormatter;onEdit:()=>void;disabled?:boolean}){
+export function UpgradeCard({entry,entities,L,fmt,onEdit,onProgress,disabled=false}:{entry:QueueEntry;entities:ReadonlyMap<string,Entity>;L:Lang;fmt:NumberFormatter;onEdit:()=>void;onProgress?:()=>void;disabled?:boolean}){
  const {target:t,rows,state,uncertain}=entry
  return <article className={'upgrade-plan-card plan-'+state}>
-  <div className="upgrade-plan-head"><div><small>{L('Prioritas','Priority')} {t.priority} · ×{t.multiplier}</small><h3>{t.name}</h3><div className="upgrade-stage"><span>{L('Tahap','Stage')} <strong>{t.from_stage}</strong></span><span aria-hidden="true">→</span><span>{L('Target','Target')} <strong>{t.to_stage}</strong></span></div></div><button type="button" disabled={disabled} onClick={onEdit}>Edit</button></div>
+  <div className="upgrade-plan-head"><div><small>{L('Prioritas','Priority')} {t.urgency??'normal'} · {t.priority} · ×{t.multiplier}</small><h3>{t.name}</h3><div className="upgrade-stage"><span>{L('Tahap','Stage')} <strong>{targetProgress(t)}</strong></span><span aria-hidden="true">→</span><span>{L('Target','Target')} <strong>{t.to_stage}</strong></span></div></div><button type="button" disabled={disabled} onClick={onEdit}>Edit</button></div>
+  <div className="spread"><small>{L('Progres aktual','Actual progress')}: {targetProgress(t)-t.from_stage}/{t.to_stage-t.from_stage}</small>{onProgress&&<button type="button" disabled={disabled} onClick={onProgress}>{targetProgress(t)===t.to_stage?L('Siap diselesaikan','Ready to complete'):L('Catat progres','Record progress')}</button>}</div><meter value={targetProgress(t)-t.from_stage} min={0} max={t.to_stage-t.from_stage} aria-label={L('Progres aktual','Actual progress')}/><small>{L('Kesiapan material','Material readiness')}: {uncertain?'—':rows.length?rows.filter(r=>r.deficit===0).length+'/'+rows.length+' '+L('jenis tercukupi','types covered'):L('Tidak ada kebutuhan tersisa','No remaining needs')}</small>
   <div className="spread"><span className={'daily-status '+(state==='ready'?'daily-good':state==='missing'?'daily-attention':'daily-neutral')}>{stateLabel(state,L)}</span><small>{rows.length} {L('jenis resource','resource types')}</small></div>
   {uncertain&&<p className="warning">{L('Biaya atau alokasi sebelumnya belum pasti. Angka adalah kebutuhan minimum; bukan hasil final.','Costs or earlier allocation are uncertain. Numbers are minimums, not final results.')}</p>}
   {rows.length>0?<div className="requirement-list">{rows.map(r=><div className="requirement-row" key={r.entity_id}><div className="requirement-name"><img className="art" src={'/art/'+kindArt[entities.get(r.entity_id)?.kind??'material']+'.webp'} alt="" loading="lazy"/><Link to={'/resources?item='+encodeURIComponent(r.entity_id)}>{entities.get(r.entity_id)?.original_name??'—'} ↗</Link></div>

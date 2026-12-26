@@ -10,30 +10,34 @@ export const targetInputSchema=z.object({
   from_stage:stage,to_stage:stage,
   multiplier:z.number().int().min(1).max(100),
   priority:z.number().int().min(1).max(10000),urgency:targetUrgency.optional(),wiki_ref:wikiRefSchema.optional(),
-  status:z.enum(['active','done']),
+  status:z.enum(['active','paused','cancelled','done']),
+  progress_stage:stage.optional(),
   costs_complete:z.boolean(),
   costs:z.array(z.object({stage,entity_id:z.string().uuid(),quantity:quantity.nullable()}).strict()).max(100),
   notes:z.string().max(300),
   template_ref:z.object({id:z.string().max(120),dataset_version:z.string().max(160),source_id:z.string().max(120)}).strict().optional()
 }).strict().superRefine((t,ctx)=>{
-  if(t.from_stage>=t.to_stage||t.costs.some(c=>c.stage<=t.from_stage||c.stage>t.to_stage))ctx.addIssue({code:'custom',message:'INVALID_STAGE'})
+  if(t.progress_stage!==undefined&&(t.progress_stage<t.from_stage||t.progress_stage>t.to_stage)||t.from_stage>=t.to_stage||t.costs.some(c=>c.stage<=t.from_stage||c.stage>t.to_stage))ctx.addIssue({code:'custom',message:'INVALID_STAGE'})
   if(t.costs_complete&&t.costs.some(c=>c.quantity===null))ctx.addIssue({code:'custom',message:'UNKNOWN_COST'})
 })
 export type TargetInput=z.infer<typeof targetInputSchema>
+const progressEvent=z.object({at:z.string().datetime(),from:stage,to:stage,done:z.boolean(),consumption:z.array(z.object({name:z.string().max(100),quantity:quantity.positive()})).max(100)}).strict()
 export const targetSchema=z.object({
   id:z.string().uuid(),profile_id:z.string().uuid(),created_at:z.string().datetime(),
-  ...targetInputSchema.shape
+  ...targetInputSchema.shape,progress_history:z.array(progressEvent).max(101).optional()
 }).strict().superRefine((t,ctx)=>{
   if(!targetInputSchema.safeParse(Object.fromEntries(Object.keys(targetInputSchema.shape).map(k=>[k,t[k as keyof typeof t]]))).success)
     ctx.addIssue({code:'custom',message:'INVALID_TARGET'})
 })
 export type Target=z.infer<typeof targetSchema>
+export const targetProgress=(t:Target)=>t.progress_stage??(t.status==='done'?t.to_stage:t.from_stage)
+export function remainingCosts(t:Target){return t.costs.filter(c=>c.stage>targetProgress(t))}
 export function allocateTargets(targets:Target[],balances:{entity_id:string;quantity:number}[]){
   const remaining=new Map(balances.map(b=>[b.entity_id,b.quantity]))
   let priorIncomplete=false
   return targets.filter(t=>t.status==='active').sort((a,b)=>urgencyOrder[a.urgency??'normal']-urgencyOrder[b.urgency??'normal']||a.priority-b.priority||a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id)).map(t=>{
     const totals=new Map<string,{needed:number;unknown:boolean}>()
-    for(const c of t.costs){
+    for(const c of remainingCosts(t)){
       const row=totals.get(c.entity_id)??{needed:0,unknown:false}
       row.needed+=(c.quantity??0)*t.multiplier
       row.unknown ||= c.quantity===null
@@ -45,8 +49,9 @@ export function allocateTargets(targets:Target[],balances:{entity_id:string;quan
       if(available!==undefined)remaining.set(entity_id,available-(allocated??0))
       return {entity_id,...r,available:available??null,allocated,deficit:available===undefined?null:r.needed-(allocated??0)}
     })
-    const uncertain=priorIncomplete||!t.costs_complete||rows.some(r=>r.unknown||r.available===null)
-    priorIncomplete ||= !t.costs_complete
+    const finished=targetProgress(t)===t.to_stage
+    const uncertain=!finished&&(priorIncomplete||!t.costs_complete||rows.some(r=>r.unknown||r.available===null))
+    priorIncomplete ||= !finished&&!t.costs_complete
     const state=rows.some(r=>r.deficit!==null&&r.deficit>0)?'missing':uncertain?'unknown':'ready'
     return {target:t,rows,uncertain,state} as const
   })

@@ -14,7 +14,7 @@ test('bundled reference is importable and independently sourced, with no persona
  expect(parseCatalog(JSON.stringify(referenceCatalog))).toEqual(referenceCatalog)
  expect(replaceCatalog(JSON.stringify(referenceCatalog)).entities.length).toBe(referenceCatalog.entities.length)
  expect(referenceCatalog.entities.every(e=>e.verification_status==='unverified')).toBe(true)
- expect(referenceCatalog.sources.filter(e=>e.url===null).map(e=>e.id)).toEqual(['ref:source:character-workbook-season0','ref:source:buddy-workbook-2026-12-23'])
+ expect(referenceCatalog.sources.filter(e=>e.url===null).map(e=>e.id)).toEqual(['ref:source:character-workbook-season0','ref:source:buddy-workbook-2026-12-23','ref:source:player-hunt-request-season0'])
  expect(referenceCatalog.sources.filter(e=>e.url!==null).every(e=>e.url?.startsWith('https://'))).toBe(true)
  expect(referenceCatalog.entities.find(e=>e.id===referenceId('material','Tastycorn'))?.aliases).toContain('Tasty Acorn')
  expect(referenceCatalog.entities.find(e=>e.original_name==='Zenny')?.kind).toBe('currency')

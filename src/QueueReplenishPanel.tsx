@@ -1,0 +1,12 @@
+import {useMemo,useRef,useState} from 'react'
+import {db,type Balance,type Entity} from './storage'
+import {queueReplenish} from './queueReplenish'
+import type {Target} from './planner'
+import type {Lang} from './collectionPresentation'
+import {resourceKey,cost} from './wikiEngine'
+export function QueueReplenishPanel({profileId,targets,entities,balances,L}:{profileId:string;targets:Target[];entities:Entity[];balances:Balance[];L:Lang}){
+ const model=useMemo(()=>queueReplenish(targets,entities,balances),[targets,entities,balances]),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[confirmed,setConfirmed]=useState(''),guard=useRef(false)
+ const signature=JSON.stringify([model.suggestions,model.stock])
+ if(!model.demand.length)return null
+ return <section className="panel"><h2>Replenish</h2><p>{L('Saran konversi dari surplus setelah kebutuhan langsung semua target aktif.','Conversion suggestions from surplus after direct requirements across all active targets.')}</p>{model.uncertain?<p className="warning">{L('Biaya target belum lengkap; konversi otomatis tidak disarankan.','Target costs incomplete; no automatic conversion suggested.')}</p>:!model.suggestions.length?<p>{L('Tidak ada konversi aman pada stok tercatat.','No safe conversion in recorded stock.')}</p>:<><div className="requirement-summary">{model.suggestions.map((s,i)=><div key={i} className="spread"><strong>{s.from} ×{s.consume}</strong><span>→ {s.to} ×{s.receive}</span><small>{L('Stok akhir simulasi','Simulated final stock')}: {model.after[resourceKey(cost(s.to,0))]}</small></div>)}</div><label className="check-label"><input type="checkbox" checked={confirmed===signature} disabled={busy} onChange={e=>setConfirmed(e.target.checked?signature:'')}/>{L('Saya telah melakukan seluruh konversi ini di game.','I performed all these conversions in game.')}</label><button type="button" className="primary" disabled={busy||confirmed!==signature} onClick={async()=>{if(guard.current)return;guard.current=true;setBusy(true);setNotice('');try{await db.confirmQueueConversions(profileId,model.suggestions,model.stock);setNotice(L('Konversi tercatat, saldo diperbarui.','Conversion recorded; balances updated.'));setConfirmed('')}catch{setNotice(L('Tidak tersimpan. Stok atau target berubah, atau saldo tidak cukup.','Not saved. Stock/target changed or insufficient balance.'))}finally{setBusy(false);guard.current=false}}}>{L('Catat konversi aktual','Record actual conversion')}</button></>}{notice&&<p role="status">{notice}</p>}</section>
+}

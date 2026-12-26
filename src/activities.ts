@@ -3,7 +3,7 @@ const id=z.string().uuid(), name=z.string().trim().min(1).max(100), note=z.strin
 const timezone=z.string().max(100).refine(v=>{try{new Intl.DateTimeFormat('en',{timeZone:v});return true}catch{return false}})
 export const resetSchema=z.object({timezone,clock:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),week_start:z.number().int().min(0).max(6)}).strict()
 export type Reset=z.infer<typeof resetSchema>
-export const taskSchema=z.object({id,name,frequency:z.enum(['once','daily','weekly']),reset:resetSchema.nullable(),enabled:z.boolean(),notes:note}).strict().refine(t=>t.frequency==='once'||t.reset!==null,'RESET_REQUIRED')
+export const taskSchema=z.object({id,name,frequency:z.enum(['once','daily','weekly']),game_task_id:z.string().regex(/^activity-(?:[1-9]|1[0-3])$/).optional(),reset:resetSchema.nullable(),enabled:z.boolean(),notes:note}).strict().refine(t=>t.frequency==='once'||t.reset!==null,'RESET_REQUIRED').refine(t=>!t.game_task_id||(t.frequency==='daily'&&t.reset?.timezone==='Asia/Singapore'&&t.reset.clock==='05:00'&&t.reset.week_start===1),'GAME_RESET_REQUIRED')
 export type Task=z.infer<typeof taskSchema>
 const completion=z.object({task_id:id,period:z.string().regex(/^(once|\d{4}-\d\d-\d\d)$/),completed_at:time,undone_at:optTime}).strict().refine(c=>c.undone_at===null||c.undone_at>=c.completed_at)
 export type Completion=z.infer<typeof completion>
@@ -18,12 +18,14 @@ export type Location=z.infer<typeof locationSchema>
 export const activitySchema=z.object({
   profile_id:id,revision:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   tasks:z.array(taskSchema).max(200),completions:z.array(completion).max(10000),farming:z.array(farmingSchema).max(200),
+  study_progress:z.array(z.object({objective_id:z.string().min(1).max(160),count:qty.nullable(),done:z.boolean()}).strict()).max(3000).optional(),
   events:z.array(eventSchema).max(200),offers:z.array(shopSchema).max(200),locations:z.array(locationSchema).max(500)
 }).strict().superRefine((a,ctx)=>{
   const unique=(xs:{id:string}[])=>new Set(xs.map(x=>x.id)).size===xs.length
   const taskIds=new Set(a.tasks.map(t=>t.id))
+  const gameTasks=a.tasks.flatMap(t=>t.game_task_id?[t.game_task_id]:[])
   const active=new Set<string>()
-  let invalid=false
+  let invalid=new Set(gameTasks).size!==gameTasks.length||new Set((a.study_progress??[]).map(r=>r.objective_id)).size!==(a.study_progress??[]).length
   for(const c of a.completions){const key=c.task_id+':'+c.period;if(!taskIds.has(c.task_id)||(c.undone_at===null&&active.has(key)))invalid=true;if(c.undone_at===null)active.add(key)}
   const queueGoals=a.farming.filter(f=>f.status==='active'&&f.goal_mode==='upgrade_queue')
   if(new Set(queueGoals.map(f=>f.resource_id)).size!==queueGoals.length)invalid=true

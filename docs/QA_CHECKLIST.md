@@ -135,3 +135,6 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 ### Global companion search
 - [x] Automated: normalized exact/prefix/alias and multiword matches, bounded result groups, correct resource (known zero vs unknown), personal collection, catalog and template deep links, active profile isolation, guest fallback, archived focused collection and invalid cross-category links.
 - [ ] Browser/device smoke: open search from each module and with Ctrl/Cmd+K; verify keyboard focus, touch layout, link navigation and no unwanted interaction with other open dialogs. Current hosted browser access restricted; automated rendering is not native browser QA.
+
+## Batch 18 audit checkpoint
+See MODULE_AUDIT.md, REQUIREMENTS_MATRIX.md, TEST_REPORT.md, BUG_TRACKER.md, KNOWN_LIMITATIONS.md and RELEASE_CHECKLIST.md. Current export is ZIP with legacy JSON import; test both. Test System theme and offline notice as well. Previous native browser and real-device gates remain unchecked; Chromium executable unavailable. No public release.

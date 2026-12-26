@@ -54,3 +54,6 @@ Royal Hunter dark/light tokens, System theme, decorative overlay corrections and
 
 ## Batch 17 partial checkpoint
 Versioned ZIP backup/restore as new profiles, optional catalog, configurable in-app reminder, original draft app icon/manifest variants, portrait chunk separation and browser-reported offline notice. Standard ZIP interoperability and release/SW/palette checks passed. See [Batch 17 implementation](BATCH17_IMPLEMENTATION.md). Performance metrics, full asset audit, browser installation and optional account/sync not implemented or validated.
+
+## Batch 18 QA checkpoint — 2026-12-26
+Fresh runtime audit: public-reference-2026-12-26.15 has 1,739 entries, 8,088 relations and 558 sources; all public catalog entries unverified. 233/233 tests across 44 files, TS, production artifact, SW VM, ZIP interop, and opaque contrast passed. Audit documentation: REQUIREMENTS_MATRIX.md, MODULE_AUDIT.md, TEST_REPORT.md, BUG_TRACKER.md, KNOWN_LIMITATIONS.md, RELEASE_CHECKLIST.md. All 18 modules have partial acceptance (working foundations, uncompleted requirements and native QA). Actual browser/device/performance tests blocked by missing executable. No deployment; do not proceed to monetization/release until blockers are addressed or explicitly deferred by owner.

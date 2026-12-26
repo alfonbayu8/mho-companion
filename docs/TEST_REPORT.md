@@ -1,0 +1,21 @@
+# Batch 18 — consolidated test evidence (2026-12-26)
+
+Baseline: Batch 17 checkpoint 2702be1168925211359f58cf62bdad6542984778. Scope: automated runtime data audit and regression, not release/device qualification.
+
+| Gate | Result | Evidence |
+|---|---|---|
+| TypeScript | Passed | npm run typecheck after B18 audit test |
+| Full Vitest regression | Passed | 233/233 tests across 44 files |
+| Data audit | Passed (internal invariants only) | 1,739 entries, unique IDs/source IDs, valid relation endpoints, 18 route identities, 5 primary destinations, recorded complete stages contain no null quantity, 821 notes and no duplicate objective IDs. See KNOWN_LIMITATIONS for count scopes. |
+| Production build | Passed | B17 final build 59 precache assets; 141.06 kB Wiki JS plus 469.89 kB portrait chunk; no >500 kB chunk warning. B18 adds only test/docs. |
+| Service worker VM | Passed | precache coverage, offline navigation/asset, excluded requests, activation, failed install; not a native offline test |
+| Built artifact + loopback HTTP | Passed | 60 files, manifest icons/dimensions, byte-for-byte assets, private dataset excluded by existing test |
+| Palette contrast | Passed (limited) | 60 opaque color pairs dark, 60 light; min 5.37:1 and 5.75:1 |
+| ZIP interop | Passed | TS-created ZIP validated by Python zipfile; exact manifest/payload and SHA-256; automated corruption, path, size, kind, legacy, profile-isolation and staged-target roundtrip checks |
+| Browser viewport/interaction | Blocked | Playwright launch attempted with /usr/bin/chromium; wrapper error: /usr/lib/chromium/chromium not found. /opt/codex/browsers empty. No screenshots/measurements generated. |
+| Real HP / Xiaomi Pad 6 / laptop | Not Tested | no native environment/device access; do not infer from CSS or tests |
+| LCP, INP, CLS, Lighthouse | Not Tested | no portable browser measurements |
+| Live game and source completeness | Not Tested / Partial | candidate/user-reported sources; not game-wide verification |
+| Optional account/sync security | Not Tested / Missing | not implemented; no network/auth changes made |
+
+Automated tests include fake IndexedDB, SSR/logic tests, schema and transactional checks. They do not simulate a complete real browser workflow. See BUG_TRACKER and RELEASE_CHECKLIST; release blocked.

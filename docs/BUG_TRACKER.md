@@ -1,0 +1,17 @@
+# QA tracker — unresolved items
+Severity refers to release impact, not a claim of a reproduced in-app defect.
+
+| ID | Severity | State | Issue / required action |
+|---|---|---|---|
+| QA-001 | Blocker | Blocked | Native Chromium binary absent; browser E2E, screenshots, touch, responsive, accessibility, installation and offline testing unverified. |
+| QA-002 | Blocker | Open | Review source licensing/redistribution and existing screenshots/portraits; exclude anything not cleared from public artifact. |
+| QA-003 | High | Open | Incomplete historical weapon paths; Season 1 cap/availability/costs; do not calculate unknown totals as zero. |
+| QA-004 | High | Open | Investigation missing source lists and exact reward/criteria rows; no verified game-wide total. |
+| QA-005 | High | Open | Keepsake Dew conflict, Buddy core tiers, partial level costs, Visage charges and engraving rank evidence unresolved. |
+| QA-006 | High | Partial | Quick Equip/build→target, manual stock allocation, grouped farm views, weekly ticket/exchange tracking not finished. |
+| QA-007 | Medium | Open | Optional accounts/sync/cloud backup, safe conflict handling and data deletion not implemented. |
+| QA-008 | Medium | Open | Local recovery snapshots and verified replace/merge not implemented; current import as new is intentionally safe. |
+| QA-009 | Medium | Partial | Runtime performance metrics, quality settings, optional packs, cache cleanup not measured or implemented. Portrait code splitting reduces the single large Wiki chunk, not total transfer. |
+| QA-010 | Medium | Open | New generated app icon draft not yet accepted, installed appearance untested. |
+| QA-011 | Low | Resolved | Backup copy updated to retain explicit screenshot-wallpaper exclusion after test flagged missing wording. |
+| QA-012 | Low | Resolved | Old no-progress assertions repaired by distinct stage meter and AP unrecorded state. Regression tests pass. |

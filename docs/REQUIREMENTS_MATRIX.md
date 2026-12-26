@@ -1,0 +1,24 @@
+# Requirements traceability — B14–18
+See detailed approved decision files and MODULE_AUDIT.md. Statuses: Passed (specified check only), Partial, Missing, Blocked, Not Tested.
+
+| Requirement group | State | Evidence / missing |
+|---|---|---|
+| B14 Weapon / Armor | Partial | season-aware calculator, stock and skill results, standard zero Zenny. Candidate S1 cap, actual S1 recipe and missing paths unknown. |
+| B14 Apex | Partial | S0 awakening/tempering; actual S1 availability/prerequisites unknown. |
+| B14 Keepsake / Buddy | Partial | exact level/ascension endpoints, unknown partial levels, owner food labels; per-level costs, Dew conflict, upper tiers not confirmed. |
+| B14 Engraving | Partial | independent named paths/level locks, candidate community costs and owner IV cap; full effect data/dependencies missing. |
+| B14 Visage | Partial | separate leveling/Sketch/Reshuffle/Album and manual EXP; exact duplicate EXP/refund charges and variant effects incomplete. |
+| B14 Replenish + saved target | Partial | 3:1/1:1/10:1 where recorded, surplus protected, explicit transactional commit; recipe gaps and revision-diff automation missing. |
+| B15 Resource/Inventory/Upgrade | Partial | shared ledger, unknown balance, remaining stage, pause/cancel, urgency, actual consumption atomically committed; manual allocation missing. |
+| B15 Daily Energy/Farming | Partial | stored→regular 1:1, 20 energy/run, exact reported rewards, simulation/queue links; persistent energy, complete farm views and unlocks missing. |
+| B15 Build/Quick Equip | Partial | loadout and build reference, full target expansion missing. |
+| B15 investigation/weekly/shop | Partial | known-only notes, AP, reward tables; actual claim/weekly tracking, game totals not confirmed. |
+| B16 Royal Hunter palette | Passed (opaque contrast only) | 120 tested color pairs, 5.37:1 dark and 5.75:1 light minimum; all-photo/interactive accessibility not tested. |
+| B16 theme/navigation/UI | Partial | dark/light/system, existing 5 destinations + 18 modules, updated decorative panels; full redesign, dashboard widgets, responsive physical QA pending. |
+| B17 asset/PWA | Partial | original draft icon with variants, SW VM/offline notice and precache; rights coverage, native installation, removable packs, visual modes pending. |
+| B17 optimization metrics | Not Tested | separate portrait chunk, no >500kB warning; not LCP/INP/CLS/Lighthouse measured. |
+| B17 local data/archive | Partial | ZIP integrity, legacy JSON, restore-as-new, reminder, persistent-storage request; recovery snapshots, replace/merge and cache-specific manager missing. |
+| B17 optional sync/account | Missing | no server auth, RLS, conflict resolution, cloud backup or deletion; no paid infrastructure. |
+| B18 unit + artifact checks | Passed (specified checks only) | final run in TEST_REPORT.md. |
+| B18 native responsive/browser E2E | Blocked | Chromium executable missing, no physical HP/Pad 6/laptop tests. |
+| B18 release | Blocked | see release checklist; no production merge, deploy, ads or domain. |

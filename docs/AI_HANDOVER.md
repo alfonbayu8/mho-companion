@@ -31,3 +31,6 @@ Continue on feat/royal-hunter-batch16. Existing images and layout remain; theme 
 
 ## Batch 17 checkpoint
 Continue on feat/local-backup-pwa-batch17. ZIP archive is store-only (legacy JSON supported); backup includes game profiles with catalog opt-in; restore is as new, not replace/merge. Icon draft pending review. See BATCH17_IMPLEMENTATION.md. Native browser unavailable, no deployment. Batch 18 evidence audit follows; release remains blocked.
+
+## Batch 18 checkpoint
+Branch feat/qa-audit-batch18. Read MODULE_AUDIT.md, REQUIREMENTS_MATRIX.md, TEST_REPORT.md, BUG_TRACKER.md, KNOWN_LIMITATIONS.md and RELEASE_CHECKLIST.md. Runtime counts updated; 233 tests pass. This is an incomplete acceptance audit with browser/device blocker, not permission to release. Continue real outstanding B14–17 requirements, keep unknowns, and retest. Never repeat already saved work or request additional player data.

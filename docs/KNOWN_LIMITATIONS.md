@@ -1,0 +1,17 @@
+# Known limitations / evidence boundaries
+
+## Fresh runtime audit — public-reference-2026-12-26.15
+- 1,739 catalog entries; 8,088 relationships; 558 source records. All 1,739 entries currently labelled unverified in the public catalog schema. Player-observed values and community-source leads are distinguishable in domain records, not equivalent to independent current-game verification.
+- 839 material entries; 291 weapon catalog entries (includes Apex candidates); 243 standard calculator paths and 231 complete paths across the recorded historical rarity range; 245 armor pieces; 4,606 recorded stages with non-null costs. These metrics count the assembled dataset, not the complete live game. The 12 unfilled weapon paths and 26 armor candidates remain unresolved. Apex candidates: 48 (S0).
+- 69 monster identities (including historical/candidate or variant scope), 851 drop rows, 773 distinct drop material names. Scope differs from active Season 0 encounter roster; not a game-wide active monster count.
+- Investigation Notes: 50 source lists, 38 nonempty, 821 unique objective IDs, 150 workbook-exact, 671 community, zero duplicated IDs. No verified total across all monsters; no percentage of game-wide completion. Missing notes are not “zero”.
+- 16 Keepsakes; 43 Buddies, Tier 0–2 rules, some unobserved core effects; 56 distinct Superior Visage names, 91 set memberships, 24 effect rows across 12 sets.
+- 35 Hunt Request reward rows, 15 Marathon chests, 13 AP tasks and 17 Radiant exchange rows directly retained from owner data. Unknown difficulty gates, repeat Radiant coins, full weekly shop/ticket history and dynamic seasonal roster remain unresolved.
+- S1 five names drawn from Investigative Journey per owner report; five paired variants are hypotheses. S1 rarity R17 is a candidate, not a verified cap. No invented stage costs or material drops.
+- Progression exact partial-level prices, character Dew discrepancy, ultimate/element/core effects, Visage duplicate EXP, Album rare/epic and resource recovery values remain open.
+
+## Implementation and testing
+- See MODULE_AUDIT, REQUIREMENTS_MATRIX, BUG_TRACKER and TEST_REPORT.
+- UI/UX theme updated; no browser rendered-device test because executable not present. Physical HP, Xiaomi Pad 6, laptop and install/update/offline behavior not verified.
+- ZIP is not encrypted; restore only creates a new profile. Legacy JSON accepted; ZIP imports intentionally limited to this application's fixed store-only schema. Download initiation is not proof of a saved file. Browser deletion can remove local data.
+- No optional cloud sync/auth, no paid services, no external user data transfer, no public deployment. Asset rights and provenance (including existing screenshots/portraits and third-party candidate data) must be reviewed before distribution.

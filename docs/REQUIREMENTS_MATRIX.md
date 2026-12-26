@@ -22,3 +22,6 @@ See detailed approved decision files and MODULE_AUDIT.md. Statuses: Passed (spec
 | B18 unit + artifact checks | Passed (specified checks only) | final run in TEST_REPORT.md. |
 | B18 native responsive/browser E2E | Blocked | Chromium executable missing, no physical HP/Pad 6/laptop tests. |
 | B18 release | Blocked | see release checklist; no production merge, deploy, ads or domain. |
+
+### Follow-up
+B15 manual reservations and target/monster farming group implementation now present, with dedicated automated tests. Their statuses remain Partial because complete device/E2E and data acceptance is not demonstrated.

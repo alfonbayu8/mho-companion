@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
-import { targetSchema, targetInputSchema, targetUrgency, targetProgress, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
+import { targetSchema, targetInputSchema, targetUrgency, targetProgress, remainingTotals, trimReservations, reservationSchema, type Reservation, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
 import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
 import {catalogDiff,sameCatalog} from './catalogUpdate'
 import {collectionCatalogRows} from './collectionCatalog'
@@ -273,7 +273,8 @@ export class AvenorDB extends Dexie {
       if(old?.status==='done'&&data.status==='active'&&targetProgress(old)===old.to_stage)throw Error('CREATE_NEW_TARGET')
       const completing=data.status==='done'&&old?.status!=='done'
       const history=completing&&old?[...(old.progress_history??[]),{at:now(),from:targetProgress(old),to:data.to_stage,done:true,consumption:[]}]:old?.progress_history
-      const target=targetSchema.parse({...data,...(completing?{progress_stage:data.to_stage}:{}),id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now(),progress_history:history})
+      const draft={...data,...(completing?{progress_stage:data.to_stage}:{}),id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now(),progress_history:history,manual_reservations:old?.manual_reservations}
+      const target=targetSchema.parse({...draft,manual_reservations:trimReservations(draft)})
       await this.targets.put(target)
       return target
     })
@@ -301,10 +302,29 @@ export class AvenorDB extends Dexie {
         history.push({name:e.original_name,quantity:r.quantity})
       }
       if(sequence-1>100000)throw Error('LEDGER_LIMIT')
-      const updated=targetSchema.parse({...target,progress_stage:nextStage,status:markDone?'done':'active',progress_history:[...(target.progress_history??[]),{at:date,from:expectedStage,to:nextStage,done:markDone,consumption:history}]})
+      const draft:Target={...target,progress_stage:nextStage,status:markDone?'done':'active',progress_history:[...(target.progress_history??[]),{at:date,from:expectedStage,to:nextStage,done:markDone,consumption:history}]}
+      const updated=targetSchema.parse({...draft,manual_reservations:trimReservations(draft)})
       if(entries.length){await this.ledger.bulkAdd(entries);await this.balances.bulkPut(balances);await this.profiles.update(pid,{next_sequence:sequence,updated_at:date})}
       await this.targets.put(updated)
       return updated
+    })
+  }
+  async setTargetReservations(pid:string,expected:Target,requests:Reservation[]){
+    const rows=z.array(reservationSchema).max(100).parse(requests)
+    if(new Set(rows.map(r=>r.entity_id)).size!==rows.length)throw Error('DUPLICATE_RESOURCE')
+    return this.transaction('rw',[this.profiles,this.preferences,this.targets,this.balances,this.entities],async()=>{
+      const t=await this.targets.get(expected.id)
+      if(!await this.profiles.get(pid)||t?.profile_id!==pid||(await this.preferences.get('device'))?.active_profile_id!==pid)throw Error('PROFILE_MISMATCH')
+      if(t.status!=='active'||JSON.stringify(t)!==JSON.stringify(expected))throw Error('STALE_TARGET')
+      const totals=remainingTotals(t),others=(await this.targets.where('profile_id').equals(pid).toArray()).filter(x=>x.status==='active'&&x.id!==t.id)
+      for(const row of rows){
+        const need=totals.get(row.entity_id),stock=await this.balances.get([pid,row.entity_id]),entity=await this.entities.get(row.entity_id)
+        if(entity?.profile_id!==pid||!need||need.unknown||row.quantity>need.needed||!stock)throw Error('INVALID_RESERVATION')
+        const held=others.reduce((n,x)=>n+((trimReservations(x)??[]).find(r=>r.entity_id===row.entity_id)?.quantity??0),0)
+        if(row.quantity>Math.max(0,stock.quantity-held))throw Error('INSUFFICIENT_FREE_STOCK')
+      }
+      const updated=targetSchema.parse({...t,manual_reservations:rows})
+      await this.targets.put(updated);return updated
     })
   }
   async confirmQueueConversions(pid:string,expected:ReturnType<typeof queueReplenish>['suggestions'],expectedStock:Record<string,number|undefined>){
@@ -601,7 +621,7 @@ export class AvenorDB extends Dexie {
       await this.entities.bulkAdd(b.entities.map(e=>({...e,id:mapping.get(e.id)!,profile_id:pid})))
       await this.balances.bulkAdd(b.balances.map(x=>({...x,profile_id:pid,entity_id:mapping.get(x.entity_id)!})))
       await this.ledger.bulkAdd(b.transactions.map(t=>({...t,id:uuid(),profile_id:pid,entity_id:mapping.get(t.entity_id)!})))
-      await this.targets.bulkAdd(b.targets.map(t=>({...t,id:uuid(),profile_id:pid,costs:t.costs.map(c=>({...c,entity_id:mapping.get(c.entity_id)!}))})))
+      await this.targets.bulkAdd(b.targets.map(t=>({...t,id:uuid(),profile_id:pid,costs:t.costs.map(c=>({...c,entity_id:mapping.get(c.entity_id)!})),manual_reservations:t.manual_reservations?.map(r=>({...r,entity_id:mapping.get(r.entity_id)!}))})))
       await this.hunter.add(remapHunter(b.hunter,pid))
       await this.activity.add(remapActivity(b.activity,pid,mapping))
       await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})

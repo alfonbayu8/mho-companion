@@ -34,3 +34,6 @@ Continue on feat/local-backup-pwa-batch17. ZIP archive is store-only (legacy JSO
 
 ## Batch 18 checkpoint
 Branch feat/qa-audit-batch18. Read MODULE_AUDIT.md, REQUIREMENTS_MATRIX.md, TEST_REPORT.md, BUG_TRACKER.md, KNOWN_LIMITATIONS.md and RELEASE_CHECKLIST.md. Runtime counts updated; 233 tests pass. This is an incomplete acceptance audit with browser/device blocker, not permission to release. Continue real outstanding B14–17 requirements, keep unknowns, and retest. Never repeat already saved work or request additional player data.
+
+## Batch 18 follow-up checkpoint
+Branch feat/qa-allocation-farming-followup. Manual reservation and grouped farming gaps closed at logic level; read BATCH18_FOLLOWUP.md; native UI/QA pending. Preserve reservation semantics: manual minimum first, residual automatic, no deduction; backup remaps IDs. Continue actual remaining requirements, not prior batches from scratch.

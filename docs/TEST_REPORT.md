@@ -19,3 +19,6 @@ Baseline: Batch 17 checkpoint 2702be1168925211359f58cf62bdad6542984778. Scope: a
 | Optional account/sync security | Not Tested / Missing | not implemented; no network/auth changes made |
 
 Automated tests include fake IndexedDB, SSR/logic tests, schema and transactional checks. They do not simulate a complete real browser workflow. See BUG_TRACKER and RELEASE_CHECKLIST; release blocked.
+
+## Follow-up regression
+236/236 tests across 45 files pass after manual reservations and farming grouping. Typecheck and final build pass. Explicit cacheable reference/equipment/monster/portrait groups: 57.13 / 306.76 / 325.40 / 469.89 kB minified, no >500 kB warning; total network/runtime not measured. Final release artifact smoke 61 files; 60 precache assets in build, SW VM and contrast passed. Native/browser/physical QA remains blocked.

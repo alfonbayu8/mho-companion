@@ -15,3 +15,5 @@ Severity refers to release impact, not a claim of a reproduced in-app defect.
 | QA-010 | Medium | Open | New generated app icon draft not yet accepted, installed appearance untested. |
 | QA-011 | Low | Resolved | Backup copy updated to retain explicit screenshot-wallpaper exclusion after test flagged missing wording. |
 | QA-012 | Low | Resolved | Old no-progress assertions repaired by distinct stage meter and AP unrecorded state. Regression tests pass. |
+
+QA-006 follow-up: virtual manual reservations and grouped target/monster farming views implemented; planned-build target expansion, Quick Equip and weekly ticket/exchange histories still open. See BATCH18_FOLLOWUP.md.

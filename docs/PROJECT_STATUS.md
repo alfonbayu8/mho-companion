@@ -57,3 +57,6 @@ Versioned ZIP backup/restore as new profiles, optional catalog, configurable in-
 
 ## Batch 18 QA checkpoint — 2026-12-26
 Fresh runtime audit: public-reference-2026-12-26.15 has 1,739 entries, 8,088 relations and 558 sources; all public catalog entries unverified. 233/233 tests across 44 files, TS, production artifact, SW VM, ZIP interop, and opaque contrast passed. Audit documentation: REQUIREMENTS_MATRIX.md, MODULE_AUDIT.md, TEST_REPORT.md, BUG_TRACKER.md, KNOWN_LIMITATIONS.md, RELEASE_CHECKLIST.md. All 18 modules have partial acceptance (working foundations, uncompleted requirements and native QA). Actual browser/device/performance tests blocked by missing executable. No deployment; do not proceed to monetization/release until blockers are addressed or explicitly deferred by owner.
+
+## Batch 18 follow-up
+Manual virtual resource reservations integrated across shared queue; farming target/monster grouping and public source fallback implemented. See [Batch 18 follow-up](BATCH18_FOLLOWUP.md). Remaining data, Quick Equip/build-to-target, weekly ticket/claims and native QA still open. No deployment.

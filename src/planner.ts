@@ -21,33 +21,59 @@ export const targetInputSchema=z.object({
   if(t.costs_complete&&t.costs.some(c=>c.quantity===null))ctx.addIssue({code:'custom',message:'UNKNOWN_COST'})
 })
 export type TargetInput=z.infer<typeof targetInputSchema>
+export const reservationSchema=z.object({entity_id:z.string().uuid(),quantity:z.number().int().min(1).max(1_000_000_000_000)}).strict()
+export type Reservation=z.infer<typeof reservationSchema>
 const progressEvent=z.object({at:z.string().datetime(),from:stage,to:stage,done:z.boolean(),consumption:z.array(z.object({name:z.string().max(100),quantity:quantity.positive()})).max(100)}).strict()
 export const targetSchema=z.object({
   id:z.string().uuid(),profile_id:z.string().uuid(),created_at:z.string().datetime(),
-  ...targetInputSchema.shape,progress_history:z.array(progressEvent).max(101).optional()
+  ...targetInputSchema.shape,manual_reservations:z.array(reservationSchema).max(100).optional(),progress_history:z.array(progressEvent).max(101).optional()
 }).strict().superRefine((t,ctx)=>{
   if(!targetInputSchema.safeParse(Object.fromEntries(Object.keys(targetInputSchema.shape).map(k=>[k,t[k as keyof typeof t]]))).success)
     ctx.addIssue({code:'custom',message:'INVALID_TARGET'})
+  const reservations=t.manual_reservations??[]
+  if(new Set(reservations.map(r=>r.entity_id)).size!==reservations.length||reservations.some(r=>!t.costs.some(c=>c.entity_id===r.entity_id))||t.status!=='active'&&reservations.length||JSON.stringify(trimReservations(t)??[])!==JSON.stringify(reservations))ctx.addIssue({code:'custom',message:'INVALID_RESERVATION'})
 })
 export type Target=z.infer<typeof targetSchema>
 export const targetProgress=(t:Target)=>t.progress_stage??(t.status==='done'?t.to_stage:t.from_stage)
 export function remainingCosts(t:Target){return t.costs.filter(c=>c.stage>targetProgress(t))}
+export function remainingTotals(t:Target){
+ const totals=new Map<string,{needed:number;unknown:boolean}>()
+ for(const c of remainingCosts(t)){
+  const row=totals.get(c.entity_id)??{needed:0,unknown:false}
+  row.needed+=(c.quantity??0)*t.multiplier;row.unknown ||= c.quantity===null
+  totals.set(c.entity_id,row)
+ }
+ return totals
+}
+export function trimReservations(t:Target):Reservation[]|undefined{
+ if(!t.manual_reservations)return undefined
+ if(t.status!=='active')return []
+ const totals=remainingTotals(t)
+ return t.manual_reservations.flatMap(r=>{const need=totals.get(r.entity_id);return need&&!need.unknown&&need.needed>0?[{...r,quantity:Math.min(r.quantity,need.needed)}]:[]})
+}
 export function allocateTargets(targets:Target[],balances:{entity_id:string;quantity:number}[]){
   const remaining=new Map(balances.map(b=>[b.entity_id,b.quantity]))
-  let priorIncomplete=false
-  return targets.filter(t=>t.status==='active').sort((a,b)=>urgencyOrder[a.urgency??'normal']-urgencyOrder[b.urgency??'normal']||a.priority-b.priority||a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id)).map(t=>{
-    const totals=new Map<string,{needed:number;unknown:boolean}>()
-    for(const c of remainingCosts(t)){
-      const row=totals.get(c.entity_id)??{needed:0,unknown:false}
-      row.needed+=(c.quantity??0)*t.multiplier
-      row.unknown ||= c.quantity===null
-      totals.set(c.entity_id,row)
+  const active=targets.filter(t=>t.status==='active').sort((a,b)=>urgencyOrder[a.urgency??'normal']-urgencyOrder[b.urgency??'normal']||a.priority-b.priority||a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id))
+  const reserved=new Map<string,Map<string,{requested:number;quantity:number|null}>>()
+  // Explicit reservations have first claim, then unreserved stock follows normal priority.
+  // If stock has decreased, priority determines which reservations can still be honored.
+  for(const t of active){
+    const rows=new Map<string,{requested:number;quantity:number|null}>()
+    for(const r of trimReservations(t)??[]){
+      const stock=remaining.get(r.entity_id),quantity=stock===undefined?null:Math.min(stock,r.quantity)
+      if(stock!==undefined)remaining.set(r.entity_id,stock-(quantity??0))
+      rows.set(r.entity_id,{requested:r.quantity,quantity})
     }
-    const rows=[...totals].map(([entity_id,r])=>{
-      const available=remaining.get(entity_id)
-      const allocated=available===undefined?null:Math.min(available,r.needed)
-      if(available!==undefined)remaining.set(entity_id,available-(allocated??0))
-      return {entity_id,...r,available:available??null,allocated,deficit:available===undefined?null:r.needed-(allocated??0)}
+    reserved.set(t.id,rows)
+  }
+  let priorIncomplete=false
+  return active.map(t=>{
+    const rows=[...remainingTotals(t)].map(([entity_id,r])=>{
+      const free=remaining.get(entity_id),manual=reserved.get(t.id)?.get(entity_id),held=manual?.quantity??0
+      const available=free===undefined?undefined:free+held
+      const extra=free===undefined?null:Math.min(free,Math.max(0,r.needed-held)),allocated=extra===null?null:held+extra
+      if(free!==undefined)remaining.set(entity_id,free-(extra??0))
+      return {entity_id,...r,available:available??null,allocated,deficit:allocated===null?null:r.needed-allocated,...(manual?{manual_requested:manual.requested,manual_reserved:manual.quantity,manual_shortfall:manual.quantity===null||manual.quantity<manual.requested}:{})}
     })
     const finished=targetProgress(t)===t.to_stage
     const uncertain=!finished&&(priorIncomplete||!t.costs_complete||rows.some(r=>r.unknown||r.available===null))

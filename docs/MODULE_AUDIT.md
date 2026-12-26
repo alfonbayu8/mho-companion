@@ -24,3 +24,6 @@ Scope: development checkpoint after Batch 17; module identifier follows Master P
 | M18 Settings | Partial | ID/EN, dark/light/system, wallpaper, local storage, ZIP restore as new, reminder; wallpaper, storage, backupArchive | physical install, visual quality modes, snapshots/replace/merge, optional sync/account deletion |
 
 Automated tests cover specific logic, not all interactions, responsive rendering, accessibility or source accuracy. User's no-new-screenshot direction remains in force. Publication is blocked pending data/source and device QA.
+
+## Follow-up after initial audit
+M03/M04/M10 now share explicit virtual reservations, bounded by known stock and remaining costs, released on progress/status changes (see BATCH18_FOLLOWUP.md). M11 now adds target/monster grouping and public source fallback. Remaining data gaps, full integration, physical/native-browser QA and release blockers keep these module statuses Partial. Manual reservation is a minimum, with residual stock auto-allocated.

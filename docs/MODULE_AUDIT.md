@@ -27,3 +27,6 @@ Automated tests cover specific logic, not all interactions, responsive rendering
 
 ## Follow-up after initial audit
 M03/M04/M10 now share explicit virtual reservations, bounded by known stock and remaining costs, released on progress/status changes (see BATCH18_FOLLOWUP.md). M11 now adds target/monster grouping and public source fallback. Remaining data gaps, full integration, physical/native-browser QA and release blockers keep these module statuses Partial. Manual reservation is a minimum, with residual stock auto-allocated.
+
+## Batch 18 continuation (2026-12-26)
+See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.

@@ -25,3 +25,6 @@ See detailed approved decision files and MODULE_AUDIT.md. Statuses: Passed (spec
 
 ### Follow-up
 B15 manual reservations and target/monster farming group implementation now present, with dedicated automated tests. Their statuses remain Partial because complete device/E2E and data acceptance is not demonstrated.
+
+## Batch 18 continuation (2026-12-26)
+See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.

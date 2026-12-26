@@ -22,3 +22,6 @@ Automated tests include fake IndexedDB, SSR/logic tests, schema and transactiona
 
 ## Follow-up regression
 236/236 tests across 45 files pass after manual reservations and farming grouping. Typecheck and final build pass. Explicit cacheable reference/equipment/monster/portrait groups: 57.13 / 306.76 / 325.40 / 469.89 kB minified, no >500 kB warning; total network/runtime not measured. Final release artifact smoke 61 files; 60 precache assets in build, SW VM and contrast passed. Native/browser/physical QA remains blocked.
+
+## Medium continuation regression — 2026-12-26
+Final TypeScript and Vitest: 243/243 across 47 files, including seven new tests and the runtime catalogue audit (1,758 entities, 8,094 relations, 561 sources). Final production build completed with 61 precache assets (version 86c3a691a0cb1fccb07b); largest chunk 469.89 kB minified. SW VM, 62-file release artifact/loopback HTTP, 120 palette pair checks (5.37:1 dark, 5.75:1 light) passed. Native browser/device visual, performance and live game verification remain pending. Tests are not production qualification.

@@ -8,10 +8,11 @@ import monsterGrades from '../docs/data/monster-challenge-grade-rewards.json'
 import monsterTimes from '../docs/data/monster-challenge-time-grades.json'
 import bounty from '../docs/data/bounty-contest-rewards.json'
 import arena from '../docs/data/arena-tournament-rewards.json'
+import season1 from '../docs/data/season1-baseline.json'
 import reset from '../docs/data/reset-schedule.json'
 import {taskPeriod,type Task,type Activity} from './activities'
 import {identityKey} from './resourceIdentity'
-export const gameModes={hunt,activity,marathon,apex,radiantShop,monsterGrades,monsterTimes,bounty,arena,reset}
+export const gameModes={season1,hunt,activity,marathon,apex,radiantShop,monsterGrades,monsterTimes,bounty,arena,reset}
 export const serverReset={timezone:'Asia/Singapore',clock:reset.daily.time,week_start:1}
 export const dailyTaskKey=(i:number)=>'activity-'+(i+1)
 const dailyTask=(key:string):Task=>({id:'',name:key,frequency:'daily',reset:serverReset,enabled:true,notes:''})
@@ -74,5 +75,5 @@ export function suggestHunts(budget:number,difficulty:number,demands:readonly De
  }
  return rows
 }
-export const season1RosterLeads={ownerJourney:['Zinogre','Deviljho','Radiant Dodogama','Radiant Lavasioth','Radiant Azure Rathalos'],inferredVariants:['Radiant Zinogre','Radiant Deviljho','Dodogama','Lavasioth','Azure Rathalos'],candidateCap:17}
+export const season1RosterLeads={ownerJourney:['Zinogre','Deviljho','Radiant Dodogama','Radiant Lavasioth','Radiant Azure Rathalos'],inferredVariants:['Radiant Zinogre','Radiant Deviljho'],candidateCap:season1.rarityCap,reported:season1}
 export function radiantFirstClear(advanced:number,recommended:boolean){if(!integer(advanced,0,3))throw Error('RANGE');return (5500+300*advanced)*(recommended?1.5:1)}

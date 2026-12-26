@@ -273,7 +273,7 @@ export class AvenorDB extends Dexie {
       if(old?.status==='done'&&data.status==='active'&&targetProgress(old)===old.to_stage)throw Error('CREATE_NEW_TARGET')
       const completing=data.status==='done'&&old?.status!=='done'
       const history=completing&&old?[...(old.progress_history??[]),{at:now(),from:targetProgress(old),to:data.to_stage,done:true,consumption:[]}]:old?.progress_history
-      const draft={...data,...(completing?{progress_stage:data.to_stage}:{}),id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now(),progress_history:history,manual_reservations:old?.manual_reservations}
+      const draft={...data,...(completing?{progress_stage:data.to_stage}:{}),id:old?.id??uuid(),profile_id:pid,created_at:old?.created_at??now(),progress_history:history,build_origin:old?.build_origin,manual_reservations:old?.manual_reservations}
       const target=targetSchema.parse({...draft,manual_reservations:trimReservations(draft)})
       await this.targets.put(target)
       return target
@@ -370,18 +370,29 @@ export class AvenorDB extends Dexie {
       await this.wikiCatalog.put({id:'active',data:next,revision:uuid()})
     })
   }
-  async saveWikiPlans(pid:string,plans:readonly Plan[],options:{name?:string;urgency?:'high'|'normal'|'low'}={}){
-    const settings=z.object({name:name.optional(),urgency:targetUrgency.optional()}).strict().parse(options)
+  async saveWikiPlans(pid:string,plans:readonly Plan[],options:{name?:string;urgency?:'high'|'normal'|'low';build?:{id:string;revision:number;rows:{slot_id:string;gear_id:string}[]}}={}){
+    const settings=z.object({name:name.optional(),urgency:targetUrgency.optional(),build:z.object({id,revision:qty,rows:z.array(z.object({slot_id:id,gear_id:z.string().min(1).max(120)}).strict()).min(1).max(20)}).strict().optional()}).strict().parse(options)
     const parsed=z.array(z.object({name,steps:z.array(z.object({label:z.string().min(1).max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional(),costs:z.array(z.object({name,kind,quantity:z.number().int().min(0).max(100000000).nullable(),sources:z.array(z.string()).optional()})).max(100)})).min(1).max(100),note:z.string().optional(),season:z.enum(['S0','S1']).optional(),recipeVersion:z.string().max(160).optional()})).min(1).max(20).parse(plans)
     // A recorded stage with no recipe can still be saved as an incomplete target.
-    return this.transaction('rw',[this.profiles,this.preferences,this.entities,this.targets],async()=>{
+    return this.transaction('rw',[this.profiles,this.preferences,this.entities,this.targets,this.hunter],async()=>{
       if(!await this.profiles.get(pid)||(await this.preferences.get('device'))?.active_profile_id!==pid)throw Error('PROFILE_MISMATCH')
       const entries=await this.entities.where('profile_id').equals(pid).toArray(),existing=await this.targets.where('profile_id').equals(pid).toArray(),created:Entity[]=[],targets:Target[]=[]
       if(existing.length+parsed.length>1000)throw Error('TARGET_LIMIT')
+      const origin=settings.build
+      const hunter=origin?await this.hunter.get(pid):undefined,build=origin?hunter?.builds.find(b=>b.id===origin.id):undefined
+      if(origin&&(!build||build.status!=='active'||hunter?.revision!==origin.revision||origin.rows.length!==parsed.length||new Set(origin.rows.map(r=>r.slot_id)).size!==origin.rows.length||new Set(origin.rows.map(r=>r.gear_id)).size!==origin.rows.length))throw Error('STALE_BUILD')
+      const origins=origin?origin.rows.map(r=>{
+        const slot=build!.slots.find(s=>s.id===r.slot_id)
+        if(!slot||!['weapon','equipment'].includes(slot.kind)||slot.reference.mode==='empty')throw Error('INVALID_BUILD_SLOT')
+        const owned_id=slot.reference.mode==='owned'?slot.reference.owned_id:null
+        if(existing.some(t=>['active','paused'].includes(t.status)&&t.build_origin&&(t.build_origin.build_id===origin.id&&t.build_origin.slot_id===slot.id||owned_id!==null&&t.build_origin.owned_id===owned_id||owned_id===null&&t.build_origin.owned_id===null&&t.build_origin.gear_id===r.gear_id)))throw Error('DUPLICATE_BUILD_TARGET')
+        return {build_id:origin.id,slot_id:slot.id,owned_id,gear_id:r.gear_id,build_name:build!.name,slot_label:slot.label}
+      }):[]
+
       const date=now(),index=new Map<string,Entity[]>()
       for(const e of entries){const k=resourceNameKey(e.original_name,e.kind);index.set(k,[...(index.get(k)??[]),e])}
       let priority=Math.max(0,...existing.map(t=>t.priority))
-      for(const p of parsed){
+      for(const [planIndex,p] of parsed.entries()){
         const costs:TargetInput['costs']=[]
         for(const [i,s] of p.steps.entries())for(const row of s.costs){
           const k=resourceNameKey(row.name,row.kind),matches=index.get(k)??[]
@@ -390,7 +401,7 @@ export class AvenorDB extends Dexie {
           if(!e){e=entitySchema.parse({id:uuid(),profile_id:pid,original_name:row.name,kind:row.kind,created_at:date,status:'user_provided'});created.push(e);index.set(k,[e])}
           costs.push({stage:i+1,entity_id:e.id,quantity:row.quantity})
         }
-        targets.push(targetSchema.parse({id:uuid(),profile_id:pid,name:(settings.name?(parsed.length===1?settings.name:settings.name+' · '+p.name):p.name).slice(0,100),created_at:date,urgency:settings.urgency??'normal',wiki_ref:{recipe_version:p.recipeVersion??'wiki-reference-2026-12-24',season:p.season??null,stages:p.steps.map(({label,complete,evidence,source})=>({label,complete,evidence,source}))},from_stage:0,to_stage:p.steps.length,priority:Math.min(++priority,10000),multiplier:1,status:'active',costs_complete:false,costs,notes:('Wiki draft · Review costs. '+p.steps.map((s,i)=>(i+1)+': '+s.label).join('; ')+' · '+(p.note??'')).slice(0,300)}))
+        targets.push(targetSchema.parse({id:uuid(),profile_id:pid,name:(origin?p.name:settings.name?(parsed.length===1?settings.name:settings.name+' · '+p.name):p.name).slice(0,100),created_at:date,urgency:settings.urgency??'normal',build_origin:origins[planIndex],wiki_ref:{recipe_version:p.recipeVersion??'wiki-reference-2026-12-24',season:p.season??null,stages:p.steps.map(({label,complete,evidence,source})=>({label,complete,evidence,source}))},from_stage:0,to_stage:p.steps.length,priority:Math.min(++priority,10000),multiplier:1,status:'active',costs_complete:false,costs,notes:('Wiki draft · Review costs. '+p.steps.map((s,i)=>(i+1)+': '+s.label).join('; ')+' · '+(p.note??'')).slice(0,300)}))
       }
       if(entries.length+created.length>10000)throw Error('RESOURCE_LIMIT')
       if(created.length)await this.entities.bulkAdd(created)
@@ -616,13 +627,16 @@ export class AvenorDB extends Dexie {
   async importProfile(input:string,nickname?:string){
     const b=parseBackup(input), pid=uuid(), date=now(), mapping=new Map(b.entities.map(e=>[e.id,uuid()]))
     const profile=profileSchema.parse({...b.profile,id:pid,nickname:nickname??b.profile.nickname,created_at:date,updated_at:date})
+    const remapped=remapHunter(b.hunter,pid),builds=new Map(b.hunter.builds.map((v,i)=>[v.id,remapped.builds[i]])),owned=new Map(b.hunter.owned.map((v,i)=>[v.id,remapped.owned[i].id]))
+    const remapOrigin=(origin:Target['build_origin'])=>{if(!origin)return undefined;const oldBuild=b.hunter.builds.find(x=>x.id===origin.build_id),newBuild=origin.build_id?builds.get(origin.build_id):undefined,slotIndex=oldBuild?.slots.findIndex(x=>x.id===origin.slot_id)??-1;return {...origin,build_id:newBuild?.id??null,slot_id:newBuild?.slots[slotIndex]?.id??null,owned_id:origin.owned_id?owned.get(origin.owned_id)??null:null}}
+
     await this.transaction('rw',[this.profiles,this.entities,this.balances,this.ledger,this.preferences,this.targets,this.hunter,this.activity],async()=>{
       await this.profiles.add(profile)
       await this.entities.bulkAdd(b.entities.map(e=>({...e,id:mapping.get(e.id)!,profile_id:pid})))
       await this.balances.bulkAdd(b.balances.map(x=>({...x,profile_id:pid,entity_id:mapping.get(x.entity_id)!})))
       await this.ledger.bulkAdd(b.transactions.map(t=>({...t,id:uuid(),profile_id:pid,entity_id:mapping.get(t.entity_id)!})))
-      await this.targets.bulkAdd(b.targets.map(t=>({...t,id:uuid(),profile_id:pid,costs:t.costs.map(c=>({...c,entity_id:mapping.get(c.entity_id)!})),manual_reservations:t.manual_reservations?.map(r=>({...r,entity_id:mapping.get(r.entity_id)!}))})))
-      await this.hunter.add(remapHunter(b.hunter,pid))
+      await this.targets.bulkAdd(b.targets.map(t=>({...t,id:uuid(),profile_id:pid,build_origin:remapOrigin(t.build_origin),costs:t.costs.map(c=>({...c,entity_id:mapping.get(c.entity_id)!})),manual_reservations:t.manual_reservations?.map(r=>({...r,entity_id:mapping.get(r.entity_id)!}))})))
+      await this.hunter.add(remapped)
       await this.activity.add(remapActivity(b.activity,pid,mapping))
       await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})
     })

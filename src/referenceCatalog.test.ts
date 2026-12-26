@@ -189,3 +189,16 @@ test('Batch 6 full weapon path totals reproduce the independently inspected cumu
  expect(gaps.every(g=>g.type==='weapon')).toBe(true)
  expect(gaps.reduce((count,g)=>count+g.max_rarity-g.initial_rarity+1-g.stages.length,0)).toBe(52)
 })
+
+test('Season 1 roster and reported materials stay separate from historical complete recipes',()=>{
+ const w=referenceGear.find(g=>g.name==='Shattercryst+ VI')!
+ expect(aggregate([gearPlan(w,0,14,'S0')]).find(c=>c.name==='Radiant Crystal')?.known).toBe(47)
+ const p=gearPlan(w,0,17,'S1')
+ expect(planComplete(p)).toBe(false)
+ expect(p.zennyFree).toBe(false)
+ expect(p.steps.slice(-3).every(s=>!s.complete)).toBe(true)
+ expect(aggregate([p]).some(c=>c.name==='Radiant Crystal')).toBe(false)
+ for(const name of ['Zinogre','Deviljho','Radiant Dodogama','Radiant Lavasioth','Radiant Azure Rathalos'])expect(referenceCatalog.entities.some(e=>e.id===referenceId('monster',name))).toBe(true)
+ for(const name of ['Wild Edge','Wild Radiance','Radiant Blaze Crystal'])expect(referenceCatalog.entities.some(e=>e.id===referenceId('material',name))).toBe(true)
+ expect(acquisitionRows(referenceCatalog,referenceId('material','Wild Radiance')).map(r=>r.entry.original_name)).toContain('Marathon Hunt: Difficulty VI')
+})

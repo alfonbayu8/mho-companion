@@ -15,3 +15,6 @@
 - UI/UX theme updated; no browser rendered-device test because executable not present. Physical HP, Xiaomi Pad 6, laptop and install/update/offline behavior not verified.
 - ZIP is not encrypted; restore only creates a new profile. Legacy JSON accepted; ZIP imports intentionally limited to this application's fixed store-only schema. Download initiation is not proof of a saved file. Browser deletion can remove local data.
 - No optional cloud sync/auth, no paid services, no external user data transfer, no public deployment. Asset rights and provenance (including existing screenshots/portraits and third-party candidate data) must be reviewed before distribution.
+
+## Batch 18 continuation (2026-12-26)
+See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.

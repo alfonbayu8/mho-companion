@@ -37,3 +37,6 @@ Branch feat/qa-audit-batch18. Read MODULE_AUDIT.md, REQUIREMENTS_MATRIX.md, TEST
 
 ## Batch 18 follow-up checkpoint
 Branch feat/qa-allocation-farming-followup. Manual reservation and grouped farming gaps closed at logic level; read BATCH18_FOLLOWUP.md; native UI/QA pending. Preserve reservation semantics: manual minimum first, residual automatic, no deduction; backup remaps IDs. Continue actual remaining requirements, not prior batches from scratch.
+
+## Batch 18 continuation (2026-12-26)
+See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.

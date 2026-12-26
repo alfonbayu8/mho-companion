@@ -17,3 +17,6 @@ Severity refers to release impact, not a claim of a reproduced in-app defect.
 | QA-012 | Low | Resolved | Old no-progress assertions repaired by distinct stage meter and AP unrecorded state. Regression tests pass. |
 
 QA-006 follow-up: virtual manual reservations and grouped target/monster farming views implemented; planned-build target expansion, Quick Equip and weekly ticket/exchange histories still open. See BATCH18_FOLLOWUP.md.
+
+## Batch 18 continuation (2026-12-26)
+See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.

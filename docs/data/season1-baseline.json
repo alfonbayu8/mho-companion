@@ -1,0 +1,39 @@
+{
+  "season": "S1",
+  "title": "Molten Sun & Spark of Blue",
+  "observedAt": "2026-12-26",
+  "startUtc": "2026-12-24T20:00:00Z",
+  "endDateUtcReported": "2027-02-18",
+  "rarityCap": 17,
+  "seasonEndRarity": 14,
+  "largeMonstersReported": ["Dodogama","Lavasioth","Uragaan","Azure Rathalos","Zinogre","Deviljho","Umbral Ruger Aidal"],
+  "smallMonstersReported": ["Radiant Barnos","Radiant Gastodon"],
+  "upcomingReported": [
+    {"name":"Radiant Dodogama","dateUtc":"2027-01-03"},
+    {"name":"Radiant Lavasioth","dateUtc":"2027-01-10"},
+    {"name":"Radiant Azure Rathalos","dateUtc":"2027-01-14"},
+    {"name":"Teostra","dateUtc":"2027-01-21"}
+  ],
+  "region": "Magma Lake",
+  "areas": ["Steaming Hot Springs","Crystal Cave","Lava Canyon"],
+  "materials": ["Wild Edge","Wild Radiance","Radiant Blaze Crystal"],
+  "seasonCurrency":"Cerulean Light Coin",
+  "marathonDifficultyMax":6,
+  "marathonNewRewardQuantities":null,
+  "reportedChanges":[
+    "Rarity 15–17 is seasonal; gear returns to R14 at season end and Zenny refunds depend on rarity and quantity. Exact refund schedule not captured.",
+    "R12–14 regular weapon upgrades no longer require Radiant Crystal. Historical S0 costs remain historical; replacement recipes not fully verified.",
+    "Marathon VI and changed IV/V rewards; do not treat S0 tables as S1 rewards.",
+    "Normal Monster Challenge uses Cerulean Light Coin; Apex Challenge Orders added as rewards.",
+    "New Umbral Ruger Aidal Apex challenge; past Apex monsters may be fought without current orders for carve materials only. Exact availability timing not confirmed.",
+    "Season 0 Fated One title counter stops; new season title name/count rules not fully recorded.",
+    "Season Tempering introduced, and Urgent Requests replace Anonymous Requests."
+  ],
+  "sources": [
+    "https://monsterhunteroutlanders.com/detail.html?content_id=7dce1eeca9910a4b10a8487a05fa7b71b488&father_content_id=7dce1eeca9910a4b10a8487a05fa7b71b488",
+    "https://www.mhfg.quest/updates/",
+    "https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update",
+    "https://gamewith.ai/monster-hunter-outlanders/en/articles/season-tempering"
+  ],
+  "verification":"Community patch summaries corroborate systems; official notice index exists, but full official details and live game not independently verified. Schedule dates are reported, not guaranteed."
+}

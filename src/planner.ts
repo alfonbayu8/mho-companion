@@ -24,9 +24,10 @@ export type TargetInput=z.infer<typeof targetInputSchema>
 export const reservationSchema=z.object({entity_id:z.string().uuid(),quantity:z.number().int().min(1).max(1_000_000_000_000)}).strict()
 export type Reservation=z.infer<typeof reservationSchema>
 const progressEvent=z.object({at:z.string().datetime(),from:stage,to:stage,done:z.boolean(),consumption:z.array(z.object({name:z.string().max(100),quantity:quantity.positive()})).max(100)}).strict()
+export const buildOriginSchema=z.object({build_id:z.string().uuid().nullable(),slot_id:z.string().uuid().nullable(),owned_id:z.string().uuid().nullable(),gear_id:z.string().max(120),build_name:z.string().max(100),slot_label:z.string().max(100)}).strict()
 export const targetSchema=z.object({
   id:z.string().uuid(),profile_id:z.string().uuid(),created_at:z.string().datetime(),
-  ...targetInputSchema.shape,manual_reservations:z.array(reservationSchema).max(100).optional(),progress_history:z.array(progressEvent).max(101).optional()
+  ...targetInputSchema.shape,build_origin:buildOriginSchema.optional(),manual_reservations:z.array(reservationSchema).max(100).optional(),progress_history:z.array(progressEvent).max(101).optional()
 }).strict().superRefine((t,ctx)=>{
   if(!targetInputSchema.safeParse(Object.fromEntries(Object.keys(targetInputSchema.shape).map(k=>[k,t[k as keyof typeof t]]))).success)
     ctx.addIssue({code:'custom',message:'INVALID_TARGET'})

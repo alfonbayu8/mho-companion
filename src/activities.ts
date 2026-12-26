@@ -1,4 +1,5 @@
 import {z} from 'zod'
+import {challengeJournalSchema} from './challengeJournal'
 const id=z.string().uuid(), name=z.string().trim().min(1).max(100), note=z.string().max(500), time=z.string().datetime(), qty=z.number().int().min(0).max(100_000_000), optTime=time.nullable()
 const timezone=z.string().max(100).refine(v=>{try{new Intl.DateTimeFormat('en',{timeZone:v});return true}catch{return false}})
 export const resetSchema=z.object({timezone,clock:z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),week_start:z.number().int().min(0).max(6)}).strict()
@@ -19,6 +20,7 @@ export const activitySchema=z.object({
   profile_id:id,revision:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   tasks:z.array(taskSchema).max(200),completions:z.array(completion).max(10000),farming:z.array(farmingSchema).max(200),
   study_progress:z.array(z.object({objective_id:z.string().min(1).max(160),count:qty.nullable(),done:z.boolean()}).strict()).max(3000).optional(),
+  challenge_journal:challengeJournalSchema.optional(),
   events:z.array(eventSchema).max(200),offers:z.array(shopSchema).max(200),locations:z.array(locationSchema).max(500)
 }).strict().superRefine((a,ctx)=>{
   const unique=(xs:{id:string}[])=>new Set(xs.map(x=>x.id)).size===xs.length

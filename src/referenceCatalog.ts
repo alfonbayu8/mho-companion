@@ -2,6 +2,7 @@
  * Bundled read-only; no account, personal balance, or installed data is written.
  * Source review date is recorded at day precision (UTC midnight marker).
  */
+import season1 from '../docs/data/season1-baseline.json'
 import huntRewards from '../docs/data/hunt-request-rewards.json'
 import {canonicalMaterialName} from './resourceIdentity'
 import {characterReference} from './characterReference'
@@ -457,7 +458,20 @@ for(const m of huntRewards.modes)for(const d of m.difficulties){
  const from=farming('Hunt Request: '+m.name+' D'+d.difficulty,playerHuntSource,'Player-reported reward, 20 Energy; unlock requirements pending.')
  for(const [label,q] of Object.entries(d.rewards)){if(typeof q!=='number')continue;const name=canonicalMaterialName(label),k=name==='Zenny'?'currency':'material';const to=entry(k,name,playerHuntSource);relate(from,to,'reported reward ×'+q,playerHuntSource)}
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-26.15',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Season 1 reported identities and source leads, separate from S0 recipe/drop rows.
+const s1Field='ref:source:s1-field-guide',s1Patch='ref:source:s1-update',s1Temper='ref:source:s1-tempering'
+for(const [id,title,url] of [[s1Field,'MHO Field Guide — Season 1 update',season1.sources[1]],[s1Patch,'GameWith — Season 1 patch summary',season1.sources[2]],[s1Temper,'GameWith — Season Tempering',season1.sources[3]]])sources.push({id,title,url,observed_at:'2026-12-26T00:00:00Z',patch:'Season 1',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+for(const n of [...season1.largeMonstersReported,...season1.smallMonstersReported])entry('monster',n,s1Field,'Season 1 roster report; drop tables and live availability not independently verified.')
+for(const r of season1.upcomingReported)entry('monster',r.name,s1Field,'Reported upcoming '+r.dateUtc+' UTC; schedule subject to change.')
+entry('location',season1.region,s1Field,'Season 1 region; map coordinates not verified.')
+for(const n of season1.areas)entry('location',n,s1Field,'Reported Magma Lake area; map coordinates not verified.')
+entry('currency',season1.seasonCurrency,s1Patch,'Season 1 seasonal currency; expires at season end.')
+for(const n of season1.materials)entry('material',n,s1Field,'Season 1 upgrade material; stage quantities incomplete.')
+const temper=entry('farming','Season Tempering',s1Temper,'Season 1 activity; stage-specific rewards need verification.')
+for(const n of [season1.seasonCurrency,'Wild Edge','Wild Radiance'])relate(temper,referenceId(n===season1.seasonCurrency?'currency':'material',n),'possible task reward',s1Temper)
+const marathon6=entry('farming','Marathon Hunt: Difficulty VI',s1Patch,'Reported Season 1 difficulty; chest quantities and unlock not recorded.')
+for(const n of ['Wild Radiance','Resonance Shard','Zenny'])relate(marathon6,entry(n==='Zenny'?'currency':'material',n,s1Patch),'possible task reward',s1Patch)
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-26.16',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

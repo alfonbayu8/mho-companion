@@ -60,3 +60,6 @@ Fresh runtime audit: public-reference-2026-12-26.15 has 1,739 entries, 8,088 rel
 
 ## Batch 18 follow-up
 Manual virtual resource reservations integrated across shared queue; farming target/monster grouping and public source fallback implemented. See [Batch 18 follow-up](BATCH18_FOLLOWUP.md). Remaining data, Quick Equip/build-to-target, weekly ticket/claims and native QA still open. No deployment.
+
+## Batch 18 continuation (2026-12-26)
+See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.

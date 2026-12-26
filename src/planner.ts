@@ -2,11 +2,14 @@ import { z } from 'zod'
 import type { UpgradeTemplate } from './catalog'
 const quantity=z.number().int().min(0).max(100_000_000)
 const stage=z.number().int().min(0).max(100)
+export const targetUrgency=z.enum(['high','normal','low'])
+const wikiRefSchema=z.object({recipe_version:z.string().max(160),season:z.enum(['S0','S1']).nullable(),stages:z.array(z.object({label:z.string().max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional()})).min(1).max(100)}).strict()
+const urgencyOrder={high:0,normal:1,low:2}
 export const targetInputSchema=z.object({
   name:z.string().trim().min(1).max(100),
   from_stage:stage,to_stage:stage,
   multiplier:z.number().int().min(1).max(100),
-  priority:z.number().int().min(1).max(10000),
+  priority:z.number().int().min(1).max(10000),urgency:targetUrgency.optional(),wiki_ref:wikiRefSchema.optional(),
   status:z.enum(['active','done']),
   costs_complete:z.boolean(),
   costs:z.array(z.object({stage,entity_id:z.string().uuid(),quantity:quantity.nullable()}).strict()).max(100),
@@ -28,7 +31,7 @@ export type Target=z.infer<typeof targetSchema>
 export function allocateTargets(targets:Target[],balances:{entity_id:string;quantity:number}[]){
   const remaining=new Map(balances.map(b=>[b.entity_id,b.quantity]))
   let priorIncomplete=false
-  return targets.filter(t=>t.status==='active').sort((a,b)=>a.priority-b.priority||a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id)).map(t=>{
+  return targets.filter(t=>t.status==='active').sort((a,b)=>urgencyOrder[a.urgency??'normal']-urgencyOrder[b.urgency??'normal']||a.priority-b.priority||a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id)).map(t=>{
     const totals=new Map<string,{needed:number;unknown:boolean}>()
     for(const c of t.costs){
       const row=totals.get(c.entity_id)??{needed:0,unknown:false}

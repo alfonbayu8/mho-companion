@@ -19,3 +19,6 @@ Batch18 owner directive: execute all QA topics as one autonomous work package af
 
 ## Latest resume checkpoint
 Database scope discussion complete (14 topics); read `docs/DATABASE_SCOPE_DECISIONS.md` and `docs/data/` alongside approved Batch14–18 decision documents before implementation. Recover deferred historical Keepsake/Buddy costs, reconcile naming and season-specific evidence, and verify unknowns independently. Resume first unfinished Batch14 implementation after owner requests continuation; do not repeat approved discussions or request more screenshots. Batch19–20 planning deferred until Batch18 near completion.
+
+## 2026-12-26 resume checkpoint
+Branch feat/calculator-integration-batch14 carries the next implementation checkpoint. Read BATCH14_IMPLEMENTATION.md for actual changes, evidence and remaining gaps. 218 automated tests passed, build and service worker VM smoke passed; no physical device QA. Next Batch 15 planner and runtime reward integration. Verify branch head and any later checkpoint before continuing. No deployment or ad activation.

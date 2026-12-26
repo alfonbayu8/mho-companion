@@ -42,3 +42,6 @@ Batch 18: owner approved 18.1/18.2 and directed unified autonomous execution of 
 
 ## Database scope discussion complete
 All 14 scope topics concluded with owner approval; see `docs/DATABASE_SCOPE_DECISIONS.md` and `docs/data/` for structured rewards and reset baselines. Recover Keepsake/Buddy costs and independently verify unresolved data during Batch14–18 as applicable. Discussion completion is not database or implementation completion. Resume Batch14 after usage reset; follow approved B14–18 decisions and autonomous QA. B19–20 discussion deferred until B18 near completion. No coding/deployment in this documentation session.
+
+## Batch 14 implementation checkpoint — 2026-12-26
+Development branch feat/calculator-integration-batch14, see BATCH14_IMPLEMENTATION.md. Working exact progression, season-aware calculators, named engraving tracks, separated Visage modes, safe Replenish simulation and target metadata/priority. 218 tests, typecheck/build/SW smoke passed. Unverified values and specific dependency conflicts remain explicit; B14 is implemented to the recorded scope, not fully game-verified. Next: Batch 15, integrate player-confirmed activity/hunt reward JSON into runtime and complete remaining planner flows. No production release.

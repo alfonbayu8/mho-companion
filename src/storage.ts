@@ -1,6 +1,6 @@
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
-import { targetSchema, targetInputSchema, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
+import { targetSchema, targetInputSchema, targetUrgency, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
 import { parseCatalog, catalogReferenceSchema, type Catalog } from './catalog'
 import {catalogDiff,sameCatalog} from './catalogUpdate'
 import {collectionCatalogRows} from './collectionCatalog'
@@ -8,6 +8,7 @@ import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, owned
 import {wikiDatasetSchema,type WikiDataset} from './wikiDataset'
 import {makeWikiBundle,sameVisage,type WikiPhoto} from './wikiMedia'
 import type {Plan} from './wikiEngine'
+import {identityKey} from './resourceIdentity'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
 
 const id=z.string().uuid()
@@ -39,7 +40,7 @@ const batchExistingSchema=z.object({entity_id:id,quantity:qty,expected:z.object(
 const batchNewSchema=z.object({name,kind,quantity:qty.nullable(),pinned:z.boolean()}).strict()
 const batchSchema=z.object({existing:z.array(batchExistingSchema).max(100),created:z.array(batchNewSchema).max(100)}).strict()
 export type BatchRecord=z.infer<typeof batchSchema>
-export const resourceNameKey=(label:string,type:ResourceKind)=>type+':'+label.trim().normalize('NFKC').toLowerCase()
+export const resourceNameKey=(label:string,type:ResourceKind)=>identityKey(label,type)
 export const defaults:Preferences={id:'device',active_profile_id:null,locale:'id',theme:'dark'}
 const now=()=>new Date().toISOString()
 const uuid=()=>crypto.randomUUID()
@@ -293,9 +294,10 @@ export class AvenorDB extends Dexie {
       await this.wikiCatalog.put({id:'active',data:next,revision:uuid()})
     })
   }
-  async saveWikiPlans(pid:string,plans:readonly Plan[]){
-    const parsed=z.array(z.object({name,steps:z.array(z.object({label:z.string().min(1).max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),costs:z.array(z.object({name,kind,quantity:z.number().int().min(0).max(100000000).nullable(),sources:z.array(z.string()).optional()})).max(100)})).min(1).max(100),note:z.string().optional()})).min(1).max(20).parse(plans)
-    if(!parsed.some(p=>p.steps.some(s=>s.costs.length)))throw Error('NO_COST_DATA')
+  async saveWikiPlans(pid:string,plans:readonly Plan[],options:{name?:string;urgency?:'high'|'normal'|'low'}={}){
+    const settings=z.object({name:name.optional(),urgency:targetUrgency.optional()}).strict().parse(options)
+    const parsed=z.array(z.object({name,steps:z.array(z.object({label:z.string().min(1).max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional(),costs:z.array(z.object({name,kind,quantity:z.number().int().min(0).max(100000000).nullable(),sources:z.array(z.string()).optional()})).max(100)})).min(1).max(100),note:z.string().optional(),season:z.enum(['S0','S1']).optional(),recipeVersion:z.string().max(160).optional()})).min(1).max(20).parse(plans)
+    // A recorded stage with no recipe can still be saved as an incomplete target.
     return this.transaction('rw',[this.profiles,this.preferences,this.entities,this.targets],async()=>{
       if(!await this.profiles.get(pid)||(await this.preferences.get('device'))?.active_profile_id!==pid)throw Error('PROFILE_MISMATCH')
       const entries=await this.entities.where('profile_id').equals(pid).toArray(),existing=await this.targets.where('profile_id').equals(pid).toArray(),created:Entity[]=[],targets:Target[]=[]
@@ -312,7 +314,7 @@ export class AvenorDB extends Dexie {
           if(!e){e=entitySchema.parse({id:uuid(),profile_id:pid,original_name:row.name,kind:row.kind,created_at:date,status:'user_provided'});created.push(e);index.set(k,[e])}
           costs.push({stage:i+1,entity_id:e.id,quantity:row.quantity})
         }
-        targets.push(targetSchema.parse({id:uuid(),profile_id:pid,name:p.name,created_at:date,from_stage:0,to_stage:p.steps.length,priority:Math.min(++priority,10000),multiplier:1,status:'active',costs_complete:false,costs,notes:('Wiki draft · Review costs. '+p.steps.map((s,i)=>(i+1)+': '+s.label).join('; ')+' · '+(p.note??'')).slice(0,300)}))
+        targets.push(targetSchema.parse({id:uuid(),profile_id:pid,name:(settings.name?(parsed.length===1?settings.name:settings.name+' · '+p.name):p.name).slice(0,100),created_at:date,urgency:settings.urgency??'normal',wiki_ref:{recipe_version:p.recipeVersion??'wiki-reference-2026-12-24',season:p.season??null,stages:p.steps.map(({label,complete,evidence,source})=>({label,complete,evidence,source}))},from_stage:0,to_stage:p.steps.length,priority:Math.min(++priority,10000),multiplier:1,status:'active',costs_complete:false,costs,notes:('Wiki draft · Review costs. '+p.steps.map((s,i)=>(i+1)+': '+s.label).join('; ')+' · '+(p.note??'')).slice(0,300)}))
       }
       if(entries.length+created.length>10000)throw Error('RESOURCE_LIMIT')
       if(created.length)await this.entities.bulkAdd(created)

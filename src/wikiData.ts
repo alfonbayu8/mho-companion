@@ -22,10 +22,11 @@ const resources:Resource[]=[
  ...['Verdant Dew','Aqua Dew','Mystic Dew'].map(name=>({name,kind:'material' as const,sources:['Hunt Request — Keepsake Upgrade Materials']})),
  ...['Clear Amber','Gleam Amber','Shimmer Amber'].map(name=>({name,kind:'material' as const,sources:['Hunt Request — Keepsake Ascension Materials']})),
  ...['Dewberry','Primeberry','Deluxeberry'].map(name=>({name,kind:'material' as const,sources:['Hunt Request — Buddy Upgrade Materials']})),
- ...['Tastycorn','Premium Acorn','Prized Acorn'].map(name=>({name,kind:'material' as const,sources:['Hunt Request — Buddy Ascension Materials']})),
+ ...['Tasty Felyne Food','Gourmet Felyne Food','Supreme Felyne Food'].map(name=>({name,kind:'material' as const,sources:['Hunt Request — Buddy Ascension Materials']})),
  ...['Rough Pigment','Mineral Pigment','Scale Pigment','Luminous Pigment','Pure Brush','Unusual Brush','Radiant Brush'].map(name=>({name,kind:'material' as const})),
  {name:'Primal Engraved Gem',kind:'material',sources:['Trial Expedition','Investigation Notes Study','Season Shop (when available)']},
  ...['Blazing','Torrent','Thunderclap','Frostbound','Dragoncursed'].map((name,i)=>({name:name+' Engraved Gem',kind:'material' as const,sources:['Path of Trials — '+['Fire','Water','Thunder','Ice','Dragon'][i]]})),
+ {name:'Resonance Shard',kind:'material',sources:['Marathon Hunt','Weekly Activity']},
  {name:'Resonance Crystal',kind:'material',sources:['Bond Level 10','Resonance Shard synthesis (verify availability)']},
  {name:'Radiant Gem',kind:'material',sources:['Apex Challenge — First Clear (season-dependent)']},
  {name:'Radiant Crystal',kind:'material',sources:['Apex Challenge','Anonymous Request (season-dependent)']},
@@ -34,7 +35,7 @@ const resources:Resource[]=[
 export const resourceDefinitions=Object.fromEntries(resources.map(r=>[r.name,r])) as Readonly<Record<string,Resource>>
 export const replenishFamilies=[
  ['Verdant Dew','Aqua Dew','Mystic Dew'],['Clear Amber','Gleam Amber','Shimmer Amber'],
- ['Dewberry','Primeberry','Deluxeberry'],['Tastycorn','Premium Acorn','Prized Acorn']
+ ['Dewberry','Primeberry','Deluxeberry'],['Tasty Felyne Food','Gourmet Felyne Food','Supreme Felyne Food']
 ] as const
 export const pigmentValues=[['Rough Pigment',100],['Mineral Pigment',500],['Scale Pigment',2000],['Luminous Pigment',5000]] as const
 export const berryValues=[['Dewberry',100],['Primeberry',500],['Deluxeberry',2000]] as const
@@ -75,7 +76,7 @@ export const characterRows=[
 // Step 11 is explicitly unresolved: the player reported Mystic Dew, the
 // earlier community reference said Aqua Dew. Do not substitute one silently.
 export const buddyRows=[
- [30000,3200,'',0],[9000,0,'Tastycorn',3],[40000,4200,'',0],[18000,0,'Tastycorn',6],[80000,8200,'',0],[54000,0,'Premium Acorn',6],[160000,16100,'',0],[81000,0,'Premium Acorn',9],[320000,32100,'',0],[162000,0,'Prized Acorn',6],[640000,64000,'',0],[324000,0,'Prized Acorn',12],[1600000,160000,'',0]
+ [30000,3200,'',0],[9000,0,'Tasty Felyne Food',3],[40000,4200,'',0],[18000,0,'Tasty Felyne Food',6],[80000,8200,'',0],[54000,0,'Gourmet Felyne Food',6],[160000,16100,'',0],[81000,0,'Gourmet Felyne Food',9],[320000,32100,'',0],[162000,0,'Supreme Felyne Food',6],[640000,64000,'',0],[324000,0,'Supreme Felyne Food',12],[1600000,160000,'',0]
 ] as const
 export const engravingGroups=[
  {name:'Skill Boost',levels:[40,60,70,80,80,80,80],base:0,rows:[[150000,0,0],[250000,0,1],[300000,0,2],[400000,0,3],[800000,0,0],[800000,0,0],[800000,0,0]]},

@@ -48,3 +48,6 @@ Development branch feat/calculator-integration-batch14, see BATCH14_IMPLEMENTATI
 
 ## Batch 15 checkpoint
 Implemented reward references, profile/AP checklist, energy simulation, staged transactional targets, confirmed queue Replenish, known-objective progress, and acquisition-source linkage. See [Batch 15 implementation](BATCH15_IMPLEMENTATION.md) for exact scope and outstanding work. Typecheck, 225 tests, production build and SW VM passed; no browser/device QA or production deployment.
+
+## Batch 16 partial checkpoint
+Royal Hunter dark/light tokens, System theme, decorative overlay corrections and new planner panel styling implemented. 120 contrast pairs passed (minimums 5.37:1 dark, 5.75:1 light). Browser executable unavailable; actual responsive visual QA and complete page redesign remain pending. See [Batch 16 implementation](BATCH16_IMPLEMENTATION.md).

@@ -22,7 +22,7 @@ const profileSchema=z.object({id,nickname:name,created_at:time,updated_at:time,n
 const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided'),catalog_ref:catalogReferenceSchema.optional(),pinned:z.boolean().optional()}).strict()
 const balanceSchema=z.object({profile_id:id,entity_id:id,quantity:qty,updated_at:time}).strict()
 const txSchema=z.object({id,profile_id:id,entity_id:id,sequence:qty.min(1),delta,mode:z.enum(['set','add','subtract']),occurred_at:time,reason:z.string().max(300)}).strict()
-const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light'])}).strict()
+const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light','system'])}).strict()
 const backupV1=z.object({app:z.literal('avenor-mho-companion'),backup_schema_version:z.literal(1),created_at:time,catalog_version:z.null(),profile:profileSchema,entities:z.array(entitySchema).max(10000),balances:z.array(balanceSchema).max(10000),transactions:z.array(txSchema).max(100000)}).strict()
 
 export type Profile=z.infer<typeof profileSchema>

@@ -25,3 +25,6 @@ Branch feat/calculator-integration-batch14 carries the next implementation check
 
 ## Batch 15 checkpoint
 Continue from feat/planner-integration-batch15 after the Batch 14 branch. See BATCH15_IMPLEMENTATION.md. Planner/reward/notes foundations are implemented; do not treat incomplete data or unimplemented weekly claim histories, allocation, Quick Equip, or farm views as complete. 225 tests pass; native browser QA pending.
+
+## Batch 16 theme checkpoint
+Continue on feat/royal-hunter-batch16. Existing images and layout remain; theme and contrast foundations implemented. Do not claim full visual redesign or browser QA. See BATCH16_IMPLEMENTATION.md.

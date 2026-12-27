@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react'
+import {Fragment,useEffect,useMemo,useState} from 'react'
 import { Link } from 'react-router-dom'
 import {useLiveQuery} from 'dexie-react-hooks'
 import {db,defaults} from './storage'
@@ -9,9 +9,11 @@ import type { Art, Module } from './modules'
 import { kindLabel,kindArt } from './resourceKinds'
 import { modules as allModules,tabs } from './modules'
 import { HuntChecklist,HuntFarming } from './HuntBrief'
+import {visibleWidgets} from './dashboardPreferences'
+import {useVisualQuality} from './VisualQuality'
 import {CatalogEventBrief} from './CatalogEvents'
 
-const ArtImage=({art,className=''}:{art:Art;className?:string})=><img className={'art '+className} src={'/art/'+art+'.webp'} alt="" loading="lazy" decoding="async"/>
+const ArtImage=({art,className=''}:{art:Art;className?:string})=>useVisualQuality()==='data-saver'?null:<img className={'art '+className} src={'/art/'+art+'.webp'} alt="" loading="lazy" decoding="async"/>
 const href=(id:string)=>'/resources?item='+encodeURIComponent(id)
 export function FieldTile({m,L,featured=false}:{m:Module;L:Lang;featured?:boolean}){
   return <Link className={'field-tile '+(featured?'field-featured':'')} data-group={m.group} data-module={m.id} to={m.path}>
@@ -24,12 +26,13 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
   useEffect(()=>{const t=setInterval(()=>setAt(new Date()),15000);return()=>clearInterval(t)},[])
   const model=useMemo(()=>snapshot?dashboardModel(snapshot,at):undefined,[snapshot,at])
   const prefs=useLiveQuery(()=>db.preferences.get('device').then(p=>p??defaults),[],undefined)
+  const quality=useVisualQuality(),widgets=visibleWidgets(snapshot?.profile.dashboard_widgets)
   const modules=showAll&&!query.trim()?allModules:findModules(query)
   return <>
     {snapshot&&prefs&&backupReminderDue(prefs,at)&&<div className="banner"><span className="grow">{L('Saatnya backup data lokal. Simpan ZIP di luar penyimpanan browser.','Time to back up your local data. Save a ZIP outside browser storage.')}</span><Link className="button" to="/settings">{L('Backup','Backup')}</Link></div>}
     <div className={'dashboard-top '+(snapshot&&model?'dashboard-top-profile':'dashboard-top-guest')}>
     <section className={'hero field-hero '+(snapshot?'profile-hero':'guest-hero')}>
-      <img className="art" src="/art/expedition.webp" alt="" fetchPriority="high" decoding="async"/>
+      {quality!=='data-saver'&&<img className="art" src="/art/expedition.webp" alt="" fetchPriority="high" decoding="async"/>}
       <div className="hero-copy">
         <h1>{L('Siap berburu?','Ready to hunt?')}</h1>
         <p>{snapshot?L('Selamat datang, ','Welcome, ')+snapshot.profile.nickname+'. '+L('Siapkan agenda, pantau persediaan, dan rencanakan upgrade berikutnya.','Review your agenda, supplies and next upgrade.'):L('Catat progres, koleksi, dan kebutuhan upgrade dalam satu tempat.','Track progress, collections, and upgrades in one place.')}</p>
@@ -51,9 +54,9 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
       </section>}
     </div>
     {snapshot&&model ? <>
-      <section className="atlas-workspace" aria-label={L('Fokus perburuan','Hunt focus')}>
-        <HuntChecklist key={snapshot.profile.id} snapshot={snapshot} model={model} L={L}/>
-        <section className="atlas-column atlas-stock" aria-label={L('Persediaan','Supplies')}>
+      <div className="spread dashboard-customize"><Link className="field-link" to="/settings">{L('Atur widget','Customize widgets')} →</Link></div>
+      {(()=>{const cards={checklist:<HuntChecklist key={snapshot.profile.id} snapshot={snapshot} model={model} L={L}/>,
+stock:<section className="atlas-column atlas-stock" aria-label={L('Persediaan','Supplies')}>
           <div className="atlas-section-heading"><h2>Resource</h2><Link className="field-link" to="/resources?quick=1">{L('Catat resource','Record resource')} →</Link></div>
         <div className="dashboard-supplies">{model.resourceGroups.map(g=><section className="supply-group" key={g.kind} data-kind={g.kind} aria-label={kindLabel(g.kind,L)}>
           <div className="spread category-heading"><div className="category-title"><h3>{kindLabel(g.kind,L)}</h3></div><Link className="field-link" to={'/resources?kind='+g.kind}>{g.total?L('Lihat semua','View all'):L('Tambah','Add')} →</Link></div>
@@ -62,8 +65,8 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
           </Link>)}</div>:<p className="category-empty muted">{L('Belum ada catatan di kategori ini.','Nothing recorded in this category.')}</p>}
             </section>)}</div>
           <Link className="field-link" to="/resources">{L('Semua resource','All resources')} →</Link>
-        </section>
-          <article className="focus-upgrade atlas-column">
+        </section>,
+target:<article className="focus-upgrade atlas-column">
             <div className="atlas-section-heading"><h2>{L('Target upgrade','Upgrade target')}</h2><Link className="field-link" to="/planner/upgrades">{L('Planner','Planner')} →</Link></div>
             <div className="focus-art"><ArtImage art="weapon"/><div><h3>{model.focus?.target.name??L('Siapkan upgrade','Plan an upgrade')}</h3></div></div>
             <div className="focus-body">
@@ -73,17 +76,14 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
               </>:<p className="muted">{L('Tentukan kebutuhan bahan dan prioritas agar stok dialokasikan dengan tepat.','Set costs and priority to allocate your stock accurately.')}</p>}
               <Link className="button primary" to="/planner/upgrades">{L('Upgrade Planner','Upgrade Planner')} →</Link>
             </div>
-          </article>
-      </section>
-      <section className="field-section atlas-followup" aria-labelledby="atlas-planning-title">
-        <div className="field-section-heading"><h2 id="atlas-planning-title">{L('Agenda & ekspedisi','Agenda & expedition')}</h2><Link className="field-link" to="/planner">{L('Semua planner','All planners')} →</Link></div>
-        <div className="atlas-planning-grid">
-          <HuntFarming model={model} L={L} fmt={fmt}/>
-          <div className="atlas-events"><CatalogEventBrief L={L} at={at}/>
+          </article>,
+farming:<HuntFarming model={model} L={L} fmt={fmt}/>,
+events:<div className="atlas-events"><CatalogEventBrief L={L} at={at}/>
             <Link className="focus-event" to="/planner/events"><ArtImage art="forest"/><div><small>{L('EVENT PRIBADI · BELUM DIKLAIM','PERSONAL · UNCLAIMED EVENTS')}</small><h3>{model.events[0]?.name??L('Tidak ada event aktif tercatat','No active events recorded')}</h3>{model.events[0]&&<small>{L('Berakhir','Ends')}: {new Date(model.events[0].ends_at!).toLocaleString()} {model.events.length>1?' · +'+(model.events.length-1):''}</small>}</div><span className="arrow" aria-hidden="true">›</span></Link>
-          </div>
-        </div>
-      </section>
+          </div>}
+      return <>{widgets.length>0&&<section className="atlas-workspace dashboard-widget-grid" data-count={Math.min(widgets.length,3)} aria-label={L('Fokus perburuan','Hunt focus')}>{widgets.slice(0,3).map(id=><Fragment key={id}>{cards[id]}</Fragment>)}</section>}
+      {widgets.length>3&&<section className="field-section atlas-followup" aria-labelledby="atlas-planning-title"><div className="field-section-heading"><h2 id="atlas-planning-title">{L('Agenda & ekspedisi','Agenda & expedition')}</h2><Link className="field-link" to="/planner">{L('Semua planner','All planners')} →</Link></div><div className="atlas-planning-grid dashboard-widget-grid" data-count={widgets.length-3}>{widgets.slice(3).map(id=><Fragment key={id}>{cards[id]}</Fragment>)}</div></section>}
+      </>})()}
     </>:<section className="field-empty guest-note"><ArtImage art="journal"/><div><h2>{L('Jurnalmu masih kosong','Your journal is empty')}</h2><p>{L('Tidak ada rank atau saldo yang diasumsikan. Buat profil lokal untuk mulai mencatat.','No rank or balance is assumed. Create a local profile to start recording.')}</p></div></section>}
     <section className="field-section" aria-labelledby="field-explore-title">
       <div className="field-section-heading"><h2 id="field-explore-title">{L('Jelajahi modul','Explore modules')}</h2><button type="button" className="button" aria-pressed={showAll&&!query.trim()} onClick={()=>{setQuery('');setShowAll(v=>query.trim()?true:!v)}}>{showAll&&!query.trim()?L('Akses cepat','Quick access'):L('Semua 18 modul','All 18 modules')}</button></div>

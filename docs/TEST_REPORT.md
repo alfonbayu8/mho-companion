@@ -34,3 +34,6 @@ TypeScript passed; Vitest 247/247 across 48 files. Per-stage recipe delta, 7 ind
 
 ## Batch 21 regression — 2026-12-28
 TypeScript passed; Vitest 252/252 across 49 files. S1 0/2/4/5 Awakening slot mapping, 90 full Awakening materials, partial progress, unknown Tempering costs, season isolation, 8/16/17 effect reference counts and new star rewards pass. Runtime catalogue: 1,940 unverified reference entities, 8,918 relations, 613 source records (876 materials). Build passed (61 precache assets, e85edf14498abd50fa97; largest chunk 469.89 kB). Service worker VM, 62-file release + loopback HTTP smoke, 120 contrast token checks passed. No native device or in-game QA, no deployment.
+
+## Batch 22 regression — 2026-12-28
+TypeScript passed; Vitest 256/256 across 50 files, focused final re-run 21/21 across 3 files. Four new tests cover per-profile dashboard reorder/visibility backup roundtrip and rejection, persisted quality validation, bounded recovery clone/isolation, and cumulative S1 reward groups. Catalog version public-reference-2026-12-28.20: 1,950 unverified entities, 8,939 relations, 615 sources, 876 materials. App and Studio production builds, 62-asset SW VM checks, 63-file release/loopback smoke and 120 opaque contrast token checks pass. No native browser/device or physical QA. No deployment.

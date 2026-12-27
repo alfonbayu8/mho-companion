@@ -28,3 +28,6 @@ B15 manual reservations and target/monster farming group implementation now pres
 
 ## Batch 18 continuation (2026-12-26)
 See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.
+
+## Batch 22 — Pre-SEO gate delta
+B16 Dashboard visibility/order/default restore now implemented for five existing widgets per profile. B17 visual modes and three local profile recovery checkpoints implemented (clone-only, manual, no replacement). B15 S1 Monster Challenge grades and five Journey prerequisites integrated with source provenance; other gameplay data gaps remain. B18 automated checks passed, native/device QA blocked. See [BATCH22_PRE_SEO.md](BATCH22_PRE_SEO.md) for the complete current gate and remaining work. No previous Partial status is promoted to full acceptance.

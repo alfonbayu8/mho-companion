@@ -1,3 +1,4 @@
+import {widgetLayoutSchema,visualQualitySchema,type WidgetLayout} from './dashboardPreferences'
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
 import { targetSchema, targetInputSchema, targetUrgency, targetProgress, remainingTotals, trimReservations, reservationSchema, type Reservation, type Target, type TargetInput, allocateTargets, summarizeQueue } from './planner'
@@ -18,11 +19,11 @@ const time=z.string().datetime()
 const qty=z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
 const delta=z.number().int().min(-Number.MAX_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER)
 const kind=z.enum(['currency','material','item'])
-const profileSchema=z.object({id,nickname:name,created_at:time,updated_at:time,next_sequence:qty}).strict()
+const profileSchema=z.object({id,nickname:name,created_at:time,updated_at:time,next_sequence:qty,dashboard_widgets:widgetLayoutSchema.optional()}).strict()
 const entitySchema=z.object({id,profile_id:id,original_name:name,kind,created_at:time,status:z.literal('user_provided'),catalog_ref:catalogReferenceSchema.optional(),pinned:z.boolean().optional()}).strict()
 const balanceSchema=z.object({profile_id:id,entity_id:id,quantity:qty,updated_at:time}).strict()
 const txSchema=z.object({id,profile_id:id,entity_id:id,sequence:qty.min(1),delta,mode:z.enum(['set','add','subtract']),occurred_at:time,reason:z.string().max(300)}).strict()
-const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light','system']),backup_reminder:z.enum(['daily','weekly','monthly','off']).optional(),last_workspace_export:time.optional()}).strict()
+const preferencesSchema=z.object({id:z.literal('device'),active_profile_id:id.nullable(),locale:z.enum(['id','en']),theme:z.enum(['dark','light','system']),backup_reminder:z.enum(['daily','weekly','monthly','off']).optional(),last_workspace_export:time.optional(),visual_quality:visualQualitySchema.optional()}).strict()
 const backupV1=z.object({app:z.literal('avenor-mho-companion'),backup_schema_version:z.literal(1),created_at:time,catalog_version:z.null(),profile:profileSchema,entities:z.array(entitySchema).max(10000),balances:z.array(balanceSchema).max(10000),transactions:z.array(txSchema).max(100000)}).strict()
 
 export type Profile=z.infer<typeof profileSchema>
@@ -109,6 +110,7 @@ export function parseWorkspaceBackup(input:string):WorkspaceBackup{
 
 export type CatalogHistoryRow={id:string;data:Catalog;installed_at?:string}
 const historyIds=['history:1','history:2','history:3'] as const
+export type RecoveryRow={id:string;profile_id:string;nickname:string;created_at:string;bytes:number;payload:string}
 export class AvenorDB extends Dexie {
   profiles!:Table<Profile,string>
   entities!:Table<Entity,string>
@@ -121,6 +123,7 @@ export class AvenorDB extends Dexie {
   activity!:Table<Activity,string>
   wikiCatalog!:Table<{id:'active';data:WikiDataset;revision?:string},string>
   wikiMedia!:Table<WikiPhoto,string>
+  recovery!:Table<RecoveryRow,string>
 
   constructor(dbName='avenor-personal'){
     super(dbName)
@@ -136,6 +139,7 @@ export class AvenorDB extends Dexie {
     this.version(4).stores({activity:'profile_id'})
     this.version(5).stores({wikiCatalog:'id'})
     this.version(6).stores({wikiMedia:'visage_id'})
+    this.version(7).stores({recovery:'id,created_at'})
   }
   async createProfile(nickname:string){
     const date=now(), p=profileSchema.parse({id:uuid(),nickname,created_at:date,updated_at:date,next_sequence:1})
@@ -153,10 +157,17 @@ export class AvenorDB extends Dexie {
       await this.preferences.put({...await this.preferences.get('device')??defaults,active_profile_id:pid})
     })
   }
-  async setPreferences(patch:Partial<Pick<Preferences,'theme'|'locale'|'backup_reminder'|'last_workspace_export'>>){
+  async setPreferences(patch:Partial<Pick<Preferences,'theme'|'locale'|'backup_reminder'|'last_workspace_export'|'visual_quality'>>){
     await this.transaction('rw',this.preferences,async()=>{
       const p=preferencesSchema.parse({...await this.preferences.get('device')??defaults,...patch})
       await this.preferences.put(p)
+    })
+  }
+  async setDashboardWidgets(pid:string,layout:WidgetLayout){
+    id.parse(pid);const parsed=widgetLayoutSchema.parse(layout)
+    await this.transaction('rw',this.profiles,async()=>{
+      if(!await this.profiles.get(pid))throw Error('PROFILE_NOT_FOUND')
+      await this.profiles.update(pid,{dashboard_widgets:parsed,updated_at:now()})
     })
   }
   async renameProfile(pid:string,nickname:string){
@@ -594,6 +605,25 @@ export class AvenorDB extends Dexie {
   async exportProfile(pid:string){
     const snapshot=await this.getSnapshot(pid)
     return JSON.stringify(backupV5.parse({app:'avenor-mho-companion',backup_schema_version:5,created_at:now(),catalog_version:null,...snapshot}),null,2)
+  }
+  async createRecovery(pid:string){
+    // Snapshot is consistent as read by exportProfile; validate before persisting.
+    const payload=await this.exportProfile(pid),backup=parseBackup(payload)
+    const row:RecoveryRow={id:uuid(),profile_id:pid,nickname:backup.profile.nickname,created_at:now(),bytes:new Blob([payload]).size,payload}
+    await this.transaction('rw',this.recovery,async()=>{
+      if(await this.recovery.count()>=3)throw Error('RECOVERY_LIMIT')
+      await this.recovery.add(row)
+    })
+    return row.id
+  }
+  async restoreRecovery(rid:string){
+    id.parse(rid);const row=await this.recovery.get(rid)
+    if(!row)throw Error('RECOVERY_NOT_FOUND')
+    // Always use validated clone restore; never overwrite existing profiles.
+    return this.importProfile(row.payload)
+  }
+  async deleteRecovery(rid:string){
+    id.parse(rid);await this.recovery.delete(rid)
   }
   async exportWorkspace(includeCatalog=true){
     return this.transaction('r',[this.profiles,this.entities,this.balances,this.ledger,this.targets,this.hunter,this.activity,this.catalog],async()=>{

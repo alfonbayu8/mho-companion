@@ -11,3 +11,5 @@
 - [ ] Batch 19 monetization/privacy/SEO review, no ad activation yet.
 - [ ] Batch 20 approval, main integration, preview, deployment, rollback and documentation.
 Recommendation: continue development only. No public deployment, main merge, domain purchase, advertisement or paid service authorized by this checkpoint.
+
+Batch 22: widget configuration, quality modes and manual local snapshot recovery have implementation evidence. Remaining gate unchanged: full B14–18 closure/defer review, native/device QA, source permissions and performance. Do not start Batch19 SEO or deploy based on automated checks alone. See BATCH22_PRE_SEO.md.

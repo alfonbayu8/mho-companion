@@ -18,3 +18,6 @@
 
 ## Batch 18 continuation (2026-12-26)
 See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.
+
+## Batch 22 delta
+Five Dashboard widgets are customizable; modes reduce decorative rendering (not initial precache download). Three manual recovery snapshots per device, restore only as new profile; not a replacement for external ZIP, not exported in workspace ZIP, no encryption. New widget fields in v5 backup may be rejected by earlier strict clients. Data source and native device limitations continue; no release-ready claim. See BATCH22_PRE_SEO.md.

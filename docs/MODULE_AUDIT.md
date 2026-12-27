@@ -30,3 +30,6 @@ M03/M04/M10 now share explicit virtual reservations, bounded by known stock and 
 
 ## Batch 18 continuation (2026-12-26)
 See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.
+
+## Batch 22 delta
+Dashboard widget controls and device visual-quality modes available; Settings provides validated local recovery checkpoints (restore as independent profile). Weekly reward panel distinguishes S1 Monster Challenge grades and S0; Monster Atlas includes separate Journey prerequisites. Existing 18 routes retained. Full user/device usability and game data completeness remain unverified. See BATCH22_PRE_SEO.md.

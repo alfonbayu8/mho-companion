@@ -49,3 +49,6 @@ Read [BATCH20_SEASON1_RECIPES.md](BATCH20_SEASON1_RECIPES.md). Continue feat/sea
 
 ## Batch 21 — 2026-12-28
 Read [BATCH21_APEX_AWAKENING.md](BATCH21_APEX_AWAKENING.md). Continue feat/season1-apex-awakening-batch21 from Batch 20. S1 slots 0/2/4/5, distinct rank/Season Tempering gates, Scorching Crystallite costs and effects now in src/season1ApexReference.ts and calculator. Do not reapply S0 costs or infer exact S1 Tempering quantities. Preserve historical S0 and candidate indicators. No deployment.
+
+## Batch 22 — 2026-12-28
+Read [BATCH22_PRE_SEO.md](BATCH22_PRE_SEO.md) first. Continue feat/pre-seo-functional-audit-batch22 from 8846959ab64da24eba34f0d6d54577df7ec8984b. Dashboard widget layout stored on profile, visual quality on device preferences, explicit recovery rows in Dexie v7. Season 1 grades/unlocks in src/season1Challenges.ts, not historical tables. Do not redo these tasks, add screenshots, start SEO/monetization or deploy. Gate remaining listed in checkpoint.

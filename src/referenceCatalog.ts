@@ -1,3 +1,4 @@
+import {s1ChallengeSource,s1ChallengeGroups,s1JourneySource,s1Journey} from './season1Challenges'
 import {s1ApexAwakeningMaterial,s1ApexUnlockSource} from './season1ApexReference'
 import {s1Gear,s1WeaponFamilies,s1FutureWeaponSeries,s1ArmorSkillRows,s1ArmorName,s1FullArmorForge,s1Gems,s1Rewards,s1Sources,s1ApexCandidates,s1ApexForgeSource,s1ApexChallenge,s1TemperingStars} from './season1Reference'
 /** Independently curated factual leads, not a copy of a third-party catalogue.
@@ -473,6 +474,16 @@ const temper=entry('farming','Season Tempering',s1Temper,'Season 1 activity; sta
 for(const n of [season1.seasonCurrency,'Wild Edge','Wild Radiance'])relate(temper,referenceId(n===season1.seasonCurrency?'currency':'material',n),'possible task reward',s1Temper)
 const marathon6=entry('farming','Marathon Hunt: Difficulty VI',s1Patch,'Reported Season 1 difficulty; chest quantities and unlock not recorded.')
 for(const n of ['Wild Radiance','Resonance Shard','Zenny'])relate(marathon6,entry(n==='Zenny'?'currency':'material',n,s1Patch),'possible task reward',s1Patch)
+const challengeS1='ref:source:s1-monster-challenge',journeyS1='ref:source:s1-investigative-journey'
+for(const [id,title,url] of [[challengeS1,'Season 1 Monster Challenge grade rewards',s1ChallengeSource],[journeyS1,'Season 1 Investigative Journey prerequisites',s1JourneySource]])sources.push({id,title,url,observed_at:'2026-12-28T00:00:00Z',patch:'Season 1',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+for(const group of s1ChallengeGroups){
+ const from=farming('Monster Challenge: '+group.mode+' T'+group.tiers[0]+'–'+group.tiers.at(-1)+' (S1)',challengeS1,'Community-reported cumulative grades; '+(group.perTier===2?'per monster':'per tier')+'.')
+ for(const [grade,rewards] of Object.entries(group.rewards))for(const [name,q] of Object.entries(rewards))relate(from,entry(name==='Apex Challenge Order'?'item':'currency',name,challengeS1),'grade '+grade+' reward ×'+q,challengeS1)
+}
+for(const row of s1Journey){
+ const from=farming('Investigative Journey: '+row.monster+' (S1)',journeyS1,row.completed+' completed objectives'+(row.prior?'; '+row.study+' '+row.prior+' studies':'')+(row.extra?'; '+row.extra:''))
+ relate(from,entry('monster',row.monster,journeyS1),'reported unlock',journeyS1)
+}
 // S1 data is kept separate from historical recipe counts and user data.
 const s1NewSources=Object.fromEntries(Object.entries(s1Sources).map(([k,url])=>{
  const id='ref:source:s1-research-'+k;sources.push({id,title:'Season 1 research — '+k,url,observed_at:'2026-12-27T00:00:00Z',patch:'Season 1',region:null,redistribution_status:'unknown',verification_status:'unverified'});return [k,id]
@@ -528,7 +539,7 @@ for(const row of s1Rewards.shop)if(row.price!==null){
  const kind=['Zenny','Cerulean Light Coin'].includes(row.item)?'currency':row.item==='Primal Engraved Gem'?'material':'item'
  relate(s1Shop,entry(kind,row.item,s1NewSources.shop),'sells',s1NewSources.shop)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.19',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.20',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

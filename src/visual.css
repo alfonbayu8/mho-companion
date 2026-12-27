@@ -453,3 +453,23 @@ body { background:var(--bg); }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}
 }
+
+/* Profile widgets follow DOM order; optional widgets do not leave empty columns. */
+.dashboard-customize { justify-content:flex-end;padding:4px 0; }
+.dashboard-settings ol { list-style:none;padding:0;margin:0;display:grid;gap:6px; }
+.dashboard-settings li { display:flex;align-items:center;justify-content:space-between;gap:8px; }
+.dashboard-settings li .actions { flex-wrap:nowrap; }
+.dashboard-widget-grid>* { min-width:0; }
+.dashboard-widget-grid[data-count="1"] { grid-template-columns:minmax(0,1fr); }
+.dashboard-widget-grid[data-count="2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.dashboard-widget-grid .focus-upgrade { grid-column:auto; }
+@media(max-width:700px){.dashboard-widget-grid[data-count] {grid-template-columns:minmax(0,1fr);}}
+.shell:is([data-visual-quality="balanced"],[data-visual-quality="data-saver"]) * { animation-duration:0.01ms!important;transition-duration:0.01ms!important; }
+.shell:is([data-visual-quality="balanced"],[data-visual-quality="data-saver"]) :is(.module-masthead,.field-hero,.field-tile,.panel) {box-shadow:none;backdrop-filter:none;}
+.shell[data-visual-quality="data-saver"] :is(.field-hero,.module-masthead,.field-tile) {background:var(--surface-low);color:var(--text);}
+.shell[data-visual-quality="data-saver"] :is(.field-hero,.module-masthead,.field-tile)::after {display:none;}
+/* Art-free covers retain their original dark backdrop in both themes. */
+.shell[data-visual-quality="data-saver"] :is(.field-hero,.module-masthead,.field-featured) {background:#101d38;color:#fff8e9;}
+.shell[data-visual-quality="data-saver"] .field-tile:not(.field-featured) {grid-template:1fr / minmax(0,1fr);min-height:0;}
+.shell[data-visual-quality="data-saver"] .field-tile-copy {border-left:0;}
+.shell[data-visual-quality="data-saver"] .field-featured .field-tile-copy {color:#fff8e9;}

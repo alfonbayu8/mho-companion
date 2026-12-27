@@ -66,3 +66,6 @@ See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekl
 
 ## Batch 19 — 2026-12-27
 See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New community-reported, season-scoped gear/material/monster, activity/Shop and Keepsake/Buddy records; unknown quantities remain unknown. Historical S0 remains unchanged. Database completeness and native device QA not claimed, no deployment.
+
+## Batch 20 — 2026-12-27
+[Season 1 material recipe audit](BATCH20_SEASON1_RECIPES.md): 29 weapons and 35 pieces have four documented material stages; eight Apex series have R14–17 crystal amounts. Community-reported data, Zenny unknown, no claim of full or live-game verified database. Separate S1 Apex Normal reward/unlock reference added. No deployment.

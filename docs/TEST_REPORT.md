@@ -28,3 +28,6 @@ Final TypeScript and Vitest: 243/243 across 47 files, including seven new tests 
 
 ## Batch 19 regression — 2026-12-27
 TypeScript passed; Vitest 246/246 across 48 files. Production build passed (61 precache assets, 6d073d2adda3e5f025f6; largest chunk 469.89 kB). Service worker VM checks, 62-file release/loopback HTTP smoke, and 120 contrast token checks passed (dark 5.37:1, light 5.75:1 minimum). No native browser/device, actual in-game or deployment QA performed.
+
+## Batch 20 regression — 2026-12-27
+TypeScript passed; Vitest 247/247 across 48 files. Per-stage recipe delta, 7 independent forge-total reconciliation checks, forge-only Radiant Gem, slot gem mapping, S1 Apex crystal total and unknown upper-tier rewards assertions pass. Runtime catalogue: 1,934 unverified reference entities, 8,856 relations, 612 source records. Production build passed (61 precache assets, 7386d92d40e971da8c44; largest chunk 469.89 kB). Service worker VM, 62-file release + loopback HTTP smoke, 120 contrast token checks passed. Native browser/device app QA and in-game verification remain pending. No deployment.

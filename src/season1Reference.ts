@@ -1,6 +1,7 @@
 /** Community-reported S1 factual leads, reviewed 2026-12-27.
  * No numeric cost is inferred from reward amounts or adjacent stages. */
 import type {WikiGear} from './wikiDataset'
+import {s1WeaponEdgeByRarity,s1ArmorRadianceByRarity,s1ArmorGemBySlot,s1ArmorPieceIngredients} from './season1RecipeData'
 export const s1Sources={
  field:'https://mhfg.quest/updates/', materials:'https://mhobuilds.com/materials/',
  temper:'https://gamewith.ai/monster-hunter-outlanders/en/articles/season-tempering',
@@ -81,16 +82,31 @@ export const s1FullArmorForge:Record<string,Record<string,number>>={
  'Umbral Ruger Aidal':{"Hunter's Jade VI":20,'Ruger Aidal Bursting Shell':12,'Ruger Aidal Hardtail Blade':3,'Ruger Aidal Radiant Gem':1,'Ruger Aidal Unyielding Claw':6,'Ruger Aidal Warped Scale':12,'Ruger Aidal Wildmane':3}
 }
 const slug=(x:string)=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
-const base={initial_rarity:14,max_rarity:14,patch:'Season 1',verification:'candidate' as const,stages:[],skills:[]}
-export const s1Gear:WikiGear[]=[
- ...s1WeaponFamilies.flatMap(f=>f.weapons.map(([series,weapon_type]):WikiGear=>{const name=series+' VI',url='https://mhobuilds.com/weapons/'+slug(name)+'/';return {...base,stages:[{label:'Craft R14',rarity:14,type:'craft',complete:false,source:url,costs:[...["Hunter's Jade VI",...s1ForgeMaterials[f.monster]].map(name=>({name,kind:'material' as const,quantity:4,sources:name==="Hunter's Jade VI"?['Free Hunt: Difficulty VI']:[f.monster]})),{name:'Zenny',kind:'currency',quantity:null,sources:[]}]}],id:'ref:weapon:'+slug(name),name,type:'weapon',weapon_type,attribute:f.element,slot:null,set:null,set_effect:null,source:url}})),
- ...s1ArmorSkillRows.map(([set,piece,slot]):WikiGear=>{const name=s1ArmorName(set,piece);return {...base,id:'ref:equipment:'+slug(name),name,type:'armor',weapon_type:null,attribute:null,slot,set,set_effect:s1ArmorSets.find(s=>s[0]===set)?.[1]??null,set_effect_pieces:set==='Zinogre'?null:2,source:'https://mhobuilds.com/armor/'+slug(set)+'/'}})
-]
 export const s1Gems={
  15:['Dodogama','Lavasioth','Zinogre'],16:['Uragaan','Azure Rathalos','Deviljho'],17:['Radiant Dodogama','Radiant Lavasioth','Radiant Azure Rathalos']
 } as const
 export const s1WeaponGem=(r:number)=>r===15?'Dodogama Wyvern Gem':r===16?'Uragaan Wyvern Gem':r===17?'Radiant Dodogama Wyvern Gem':null
 export const s1ArmorGemOptions=(r:number)=>r===15||r===16||r===17?s1Gems[r].map(n=>n+' Wyvern Gem'):[]
+const base={initial_rarity:14,max_rarity:17,patch:'Season 1',verification:'candidate' as const,skills:[]}
+function gearStages(name:string,monster:string,url:string,slot?:string):WikiGear['stages']{
+ const ingredients:readonly [string,number][]=slot?s1ArmorPieceIngredients[name]:s1ForgeMaterials[monster].map(n=>[n,4])
+ if(!ingredients)throw Error('S1_RECIPE_MISSING '+name)
+ const material=(name:string,quantity:number,sources:string[]=[])=>({name,kind:'material' as const,quantity,sources})
+ const zenny={name:'Zenny',kind:'currency' as const,quantity:null,sources:[]}
+ return ([14,15,16,17] as const).map(r=>{
+  const costs=ingredients.filter(([n])=>r===14||n!=='Ruger Aidal Radiant Gem').map(([n,q])=>material(n,q,[monster]))
+  if(r===14)costs.push(material("Hunter's Jade VI",4,['Free Hunt: Difficulty VI']))
+  else{
+   const gem=slot?s1ArmorGemBySlot(slot,r):s1WeaponGem(r)!
+   costs.push(material(gem,4,[gem.replace(' Wyvern Gem','')]),slot?material('Wild Radiance',s1ArmorRadianceByRarity[r],['Marathon Hunt: Difficulty V','Marathon Hunt: Difficulty VI','Season Tempering']):material('Wild Edge',s1WeaponEdgeByRarity[r],['Urgent Request','Season Tempering']))
+  }
+  return {label:r===14?'Craft R14':'R'+(r-1)+' → R'+r,rarity:r,type:r===14?'craft':'upgrade',complete:false,source:url,costs:[...costs,zenny]}
+ })
+}
+export const s1Gear:WikiGear[]=[
+ ...s1WeaponFamilies.flatMap(f=>f.weapons.map(([series,weapon_type]):WikiGear=>{const name=series+' VI',url='https://mhobuilds.com/weapons/'+slug(name)+'/';return {...base,stages:gearStages(name,f.monster,url),id:'ref:weapon:'+slug(name),name,type:'weapon',weapon_type,attribute:f.element,slot:null,set:null,set_effect:null,source:url}})),
+ ...s1ArmorSkillRows.map(([set,piece,slot]):WikiGear=>{const name=s1ArmorName(set,piece),url='https://mhobuilds.com/armor/'+slug(set)+'/';return {...base,stages:gearStages(name,set,url,slot),id:'ref:equipment:'+slug(name),name,type:'armor',weapon_type:null,attribute:null,slot,set,set_effect:s1ArmorSets.find(s=>s[0]===set)?.[1]??null,set_effect_pieces:set==='Zinogre'?null:2,source:url}})
+]
 export const s1Rewards={
  temper:[
   {task:'Trigger crystal suppression 3 times',rewards:{'Wild Edge':8,'Radiant Brush':6}},
@@ -129,3 +145,15 @@ export const s1ApexFamilies=[
 ] as const
 export const s1ApexCandidates=s1ApexFamilies.flatMap(([family,weaponType])=>['Physical','Fire','Water','Thunder','Ice','Dragon'].map(attribute=>({name:family+' - Accursed ('+attribute+')',weaponType,attribute,source:'https://mhobuilds.com/weapons/'+slug(family+' - Accursed')+'/'})))
 export const s1ApexForgeSource='https://mhobuilds.com/unlocks/'
+
+// Published guide dated Dec 26; higher-tier reward amounts are not shown.
+// The opening date disagrees between community pages, so no live schedule is inferred.
+export const s1ApexChallenge={
+ source:'https://gamewith.ai/monster-hunter-outlanders/en/articles/apex-challenge',
+ unlockSource:s1ApexForgeSource,monster:'Umbral Ruger Aidal',weakness:['Ice','Dragon'],
+ tiers:[
+  {name:'Normal',unlock:'Complete Forged of Light (quest name reported by unlock index)',power:13363,firstClear:{'Incandescent Gem':1,'Radiant Blaze Crystal':4},ticket:{'Radiant Blaze Crystal':4},unnamedAwakeningMaterial:12},
+  {name:'Veteran',unlock:'Own any R14 Umbral Ruger Aidal Apex weapon',power:null,firstClear:null,ticket:null,unnamedAwakeningMaterial:null},
+  {name:'Apex',unlock:'Own any R16 Umbral Ruger Aidal Apex weapon',power:null,firstClear:null,ticket:null,unnamedAwakeningMaterial:null}
+ ]
+}

@@ -43,3 +43,6 @@ See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekl
 
 ## Batch 19 — 2026-12-27
 Read [BATCH19_SEASON1_PRIORITY.md](BATCH19_SEASON1_PRIORITY.md) first. Branch feat/season1-priority-data-batch19 continues ac8e6584b3cb6f635219a7095ebe7edd2c6f871c. S1 reference additions are in src/season1Reference.ts and integrated into calculators/catalogue; use source URLs and keep unknown numeric fields null. Do not repeat completed collection or replace player observations with community totals. No deployment.
+
+## Batch 20 — 2026-12-27
+Read [BATCH20_SEASON1_RECIPES.md](BATCH20_SEASON1_RECIPES.md). Continue feat/season1-recipe-audit-batch20; base 55a8d63942ccbfc57af330e9f8dd41bdfc2ca148. Source-backed numeric material recipes in src/season1RecipeData.ts and src/season1Reference.ts. Do not repeat already reviewed 29 weapon, 35 armor or 8 Apex series tabs unless patch changes; pursue Zenny, Awakening/Tempering and unresolved rewards/drops next. Unknown ≠ zero. No deployment.

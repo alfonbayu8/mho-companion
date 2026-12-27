@@ -63,3 +63,6 @@ Manual virtual resource reservations integrated across shared queue; farming tar
 
 ## Batch 18 continuation (2026-12-26)
 See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.
+
+## Batch 19 — 2026-12-27
+See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New community-reported, season-scoped gear/material/monster, activity/Shop and Keepsake/Buddy records; unknown quantities remain unknown. Historical S0 remains unchanged. Database completeness and native device QA not claimed, no deployment.

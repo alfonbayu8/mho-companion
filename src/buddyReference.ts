@@ -66,7 +66,7 @@ export const buddyReference:BuddyReference[]=[...workbookBuddies.map(b=>{
  })) as Record<BuddyTier,string>
  if(coreByTier[b.observedTier!]!==original)throw Error('BUDDY_CORE_OBSERVATION_CONFLICT '+b.name)
  return {...b,coreByTier,coreSource}
-}),{id:'furencio',name:'Furencio',rarity:'SR',role:'Assault',coreByTier:{0:'Squad elemental damage +1.8%.',1:'Squad elemental damage +3%.',2:'Squad elemental damage +4%.'},ultimate:null,source:null,coreSource:'https://mhobuilds.com/buddies/furencio/'}]
+}),{id:'furencio',name:'Furencio',rarity:'SR',role:'Assault',coreByTier:{0:'Squad elemental damage +1.8%.',1:'Squad elemental damage +3%.',2:'Squad elemental damage +4%.'},ultimate:null,source:null,coreSource:'https://mhobuilds.com/buddies/furencio/'},{id:'thornwind',name:'Thornwind',rarity:'SSR',role:'Assault',coreByTier:{0:'After consuming Charge Blade phials, dragon damage +25% for 10s; squad damage +2%.',1:'After consuming Charge Blade phials, dragon damage +32% for 10s; squad damage +3.5%.',2:'After consuming Charge Blade phials, dragon damage +40% for 10s; squad damage +5%.'},ultimate:'Thornfall Rain: repeated projectile damage, reported 207% of Attack per hit.',source:null,coreSource:'https://mhobuilds.com/buddies/thornwind/'}]
 export const buddyTiers:BuddyTier[]=[0,1,2]
 export function buddyCoreAt(entry:BuddyReference,tier:BuddyTier):string|null{
  return entry.coreByTier[tier]??null

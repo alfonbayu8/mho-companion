@@ -1,3 +1,4 @@
+import {s1Gear,s1WeaponFamilies,s1FutureWeaponSeries,s1ArmorSkillRows,s1ArmorName,s1FullArmorForge,s1Gems,s1Rewards,s1Sources,s1ApexCandidates,s1ApexForgeSource} from './season1Reference'
 /** Independently curated factual leads, not a copy of a third-party catalogue.
  * Bundled read-only; no account, personal balance, or installed data is written.
  * Source review date is recorded at day precision (UTC midnight marker).
@@ -151,11 +152,11 @@ for(const [grade,src] of [['V',jade5],['VI',jade6]] as const){
 }
 const charWorkbook='ref:source:character-workbook-season0'
 sources.push({id:charWorkbook,title:'Player workbook — Character, Season 0',url:null,observed_at:'2026-12-22T00:00:00Z',patch:'Season 0',region:null,redistribution_status:'unknown',verification_status:'unverified'})
-for(const c of characterReference)entry('character',c.name,charWorkbook,[c.rarity,c.type,c.roles.map(r=>r.role).join(' / '),c.element,c.weapon].join(' · '))
+for(const c of characterReference)entry('character',c.name,c.source?source('character-'+slug(c.name),'S1 community reference — '+c.name,c.source,'Season 1'):charWorkbook,[c.rarity,c.type,c.roles.map(r=>r.role).join(' / '),c.element,c.weapon].join(' · '))
 const buddyWorkbook='ref:source:buddy-workbook-2026-12-23'
 sources.push({id:buddyWorkbook,title:'Player workbook — Buddy',url:null,observed_at:'2026-12-23T00:00:00Z',patch:null,region:null,redistribution_status:'unknown',verification_status:'unverified'})
 const buddyCoreSource=source('buddy-core-tiers','MHO Builds — Buddy core tiers','https://mhobuilds.com/buddies/')
-for(const b of buddyReference)entry('buddy',b.name,b.source?buddyWorkbook:buddyCoreSource,b.rarity+' · '+b.role)
+for(const b of buddyReference)entry('buddy',b.name,b.source?buddyWorkbook:b.name==='Thornwind'?source('buddy-thornwind','S1 community reference — Thornwind',b.coreSource!,'Season 1'):buddyCoreSource,b.rarity+' · '+b.role)
 for(const [name,role] of [['Kojiro','Assault Palico'],['Daisho','Assault Palico'],['Pipa','Assault Palico'],['Ro','Assault Palico'],['Hoppy','Disruptor Rutaco'],['Devu','Disruptor Rutaco'],['Aryo','Disruptor Rutaco'],['Nailu','Support Trillan'],['Pheasant','Support Trillan'],['Elwin','Support Trillan'],['Icarus','Assault Palico']])
  entry('buddy',name,buddies,role)
 const monster=(name:string,src:string,desc:string,places:string[]=[])=>{
@@ -471,7 +472,50 @@ const temper=entry('farming','Season Tempering',s1Temper,'Season 1 activity; sta
 for(const n of [season1.seasonCurrency,'Wild Edge','Wild Radiance'])relate(temper,referenceId(n===season1.seasonCurrency?'currency':'material',n),'possible task reward',s1Temper)
 const marathon6=entry('farming','Marathon Hunt: Difficulty VI',s1Patch,'Reported Season 1 difficulty; chest quantities and unlock not recorded.')
 for(const n of ['Wild Radiance','Resonance Shard','Zenny'])relate(marathon6,entry(n==='Zenny'?'currency':'material',n,s1Patch),'possible task reward',s1Patch)
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-26.16',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// S1 data is kept separate from historical recipe counts and user data.
+const s1NewSources=Object.fromEntries(Object.entries(s1Sources).map(([k,url])=>{
+ const id='ref:source:s1-research-'+k;sources.push({id,title:'Season 1 research — '+k,url,observed_at:'2026-12-27T00:00:00Z',patch:'Season 1',region:null,redistribution_status:'unknown',verification_status:'unverified'});return [k,id]
+}))
+const s1ApexSource='ref:source:s1-apex-forge';sources.push({id:s1ApexSource,title:'Season 1 Apex forge reference',url:s1ApexForgeSource,observed_at:'2026-12-27T00:00:00Z',patch:'Season 1',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+for(const a of s1ApexCandidates){
+ const id=entry('weapon',a.name,s1ApexSource,'Season 1 Accursed Apex candidate, starts R14; use Apex calculator.',[a.weaponType,a.attribute,'Apex weapon'])
+ for(const n of ['Incandescent Gem','Radiant Blaze Crystal'])relate(id,entry('material',n,s1ApexSource),'requires material',s1ApexSource)
+}
+for(const n of ['Incandescent Gem','Radiant Blaze Crystal'])relate(entry('monster','Umbral Ruger Aidal',s1NewSources.field),entry('material',n,s1ApexSource),'possible material source',s1ApexSource)
+for(const [r,monsters] of Object.entries(s1Gems))for(const name of monsters){
+ const m=entry('monster',name,s1NewSources.field),gem=entry('material',name+' Wyvern Gem',s1NewSources.materials,'Reported ★16 hunt reward; method and quantity unknown. R'+r+' upgrade material; verify availability.')
+ relate(m,gem,'possible material source',s1NewSources.materials)
+}
+for(const g of s1Gear){
+ const kind=g.type==='weapon'?'weapon':'equipment',src='ref:source:s1-gear-'+slug(g.type==='weapon'?g.name:g.set??g.name)
+ if(!sources.some(s=>s.id===src))sources.push({id:src,title:'S1 gear reference — '+(g.set??g.name),url:g.source,observed_at:'2026-12-27T00:00:00Z',patch:'Season 1',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+ const id=entry(kind,g.name,src,g.type==='weapon'?'S1 R14 forge materials reported; Zenny and R15–17 quantities unknown.':'S1 R14 armor piece; full set cost available, exact piece quantities unknown.',[...(g.weapon_type?[g.weapon_type]:[]),...(g.attribute?[g.attribute]:[]),...(g.set?[g.set]:[])])
+ const monster=g.set??s1WeaponFamilies.find(f=>f.weapons.some(([name])=>name+' VI'===g.name))?.monster
+ if(monster)relate(entry('monster',monster,s1NewSources.field),id,'reported gear family',s1NewSources.field)
+ if(g.type==='weapon')for(const c of g.stages.flatMap(s=>s.costs))if(c.quantity!==null)relate(id,entry(c.kind,c.name,src),'requires material',src)
+ if(g.type==='armor')for(const [set,piece,,skills] of s1ArmorSkillRows)if(g.name===s1ArmorName(set,piece))for(const [name,level] of skills)relate(id,entry('skill',name,s1NewSources.field),'reported R14 skill ×'+level,src)
+}
+for(const [set,materials] of Object.entries(s1FullArmorForge)){
+ const src='ref:source:s1-gear-'+slug(set)
+ for(const [name,q] of Object.entries(materials))entry('material',name,src,'Reported in S1 '+set+' five-piece forge total; individual piece allocation unknown.')
+}
+for(const r of s1FutureWeaponSeries)entry('weapon',r.name,s1NewSources.field,'Upcoming weapon series (not a confirmed live recipe).',[r.type,r.monster])
+const currencyKind=(n:string)=>['Zenny','Cerulean Light Coin'].includes(n)?'currency' as const:'material' as const
+for(const [i,row] of s1Rewards.temper.entries()){
+ const id=farming('Season Tempering S1: task '+(i+1),s1NewSources.temper,row.task)
+ for(const [n,q] of Object.entries(row.rewards))relate(id,entry(currencyKind(n),n,s1NewSources.temper),'reported reward ×'+q,s1NewSources.temper)
+}
+for(const row of s1Rewards.urgent){
+ const id=farming('Urgent Request: '+row.tier,s1NewSources.urgent,'Random reward tier; not deterministic per run.')
+ for(const [n,q] of Object.entries(row.rewards))relate(id,entry(currencyKind(n),n,s1NewSources.urgent),'possible task reward',s1NewSources.urgent)
+}
+relate(farming('Marathon Hunt: Difficulty V (S1)',s1NewSources.materials),entry('material','Wild Radiance',s1NewSources.materials),'possible task reward',s1NewSources.materials)
+const s1Shop=shop('Season 1 Shop',s1NewSources.shop)
+for(const row of s1Rewards.shop)if(row.price!==null){
+ const kind=['Zenny','Cerulean Light Coin'].includes(row.item)?'currency':row.item==='Primal Engraved Gem'?'material':'item'
+ relate(s1Shop,entry(kind,row.item,s1NewSources.shop),'sells',s1NewSources.shop)
+}
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-27.17',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

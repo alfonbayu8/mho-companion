@@ -8,8 +8,8 @@ import {acquisitionRows} from './catalogAcquisition'
 import {engravingPlans,aggregate} from './wikiEngine'
 import {coreAttributeFor,visageMaterialXp} from './wikiData'
 test('monster and material references remain rank scoped, with no invented quantity',()=>{
- expect(monsterDataCoverage).toEqual({monsters:69,dropRows:851,materials:773,exactStudyRows:150,communityStudyRows:671})
- expect(new Set(monsterReference.map(m=>m.name)).size).toBe(69)
+ expect(monsterDataCoverage).toEqual({monsters:73,dropRows:851,materials:773,exactStudyRows:150,communityStudyRows:671})
+ expect(new Set(monsterReference.map(m=>m.name)).size).toBe(73)
  expect(monsterReference.flatMap(m=>m.drops).filter(d=>d.workbookCell)).toHaveLength(128)
  expect(monsterReference.flatMap(m=>m.drops).every(d=>!('quantity' in d))).toBe(true)
  expect(findMonster('Great Jagras')?.drops.length).toBe(24)
@@ -26,7 +26,7 @@ test('five workbook studies are exact; community definitions have unknown reward
 })
 test('atlas search and source-aware detail render on a deep link',()=>{
  const html=renderToStaticMarkup(<MemoryRouter initialEntries={['/database/wiki/monster?monster=Great%20Jagras']}><MonsterAtlas L={(_,en)=>en}/></MemoryRouter>)
- expect(html).toContain('69 / 69');expect(html).toContain('Great Jagras');expect(html).toContain('Investigation Notes');expect(html).toContain('Material Drops')
+ expect(html).toContain('73 / 73');expect(html).toContain('Great Jagras');expect(html).toContain('Investigation Notes');expect(html).toContain('Material Drops')
 })
 test('core attribute gem is separated from other engraving branches, and duplicate EXP is scoped',()=>{
  expect(coreAttributeFor('Keres')?.gem).toBe('Primal Engraved Gem')

@@ -1,3 +1,4 @@
+import {s1WeaponGem,s1ArmorGemOptions,s1Sources,s1ApexCandidates,s1ApexForgeSource} from './season1Reference'
 import {identityKey} from './resourceIdentity'
 import type {Catalog,UpgradeTemplate} from './catalog'
 import type {Balance,Entity,ResourceKind} from './storage'
@@ -123,20 +124,31 @@ export function visagePlans(goals:readonly VisageGoal[],mode:string,stock:Stock)
 export type GearSeason='S0'|'S1'
 export function apexPlan(name:string,current:number,target:number,awakened:number,desiredAwakening:number,locks:number,rolls:number,season:GearSeason='S0'):Plan{
  const cap=season==='S1'?17:14
- if(!(current===0||bound(current,9,cap))||!bound(target,Math.max(9,current),cap)||!bound(awakened,0,Math.min(5,Math.max(0,current-9)))||!bound(desiredAwakening,awakened,Math.min(5,target-9))||!bound(rolls,0,99)||!bound(locks,0,4)||rolls>0&&desiredAwakening!==5)throw Error('RANGE')
+ const newApex=season==='S1'&&s1ApexCandidates.find(a=>a.name===name)
+ const base=newApex?14:9,slots=newApex?8:5
+ if(!(current===0||bound(current,base,cap))||!bound(target,Math.max(base,current),cap)||!bound(awakened,0,Math.min(slots,Math.max(0,current-9)))||!bound(desiredAwakening,awakened,Math.min(slots,target-9))||!bound(rolls,0,99)||!bound(locks,0,4)||rolls>0&&desiredAwakening!==slots)throw Error('RANGE')
+ if(season==='S1'){
+  const steps:Step[]=[]
+  if(current===0)steps.push(step('Craft R'+base,newApex?[cost('Incandescent Gem',1,'material',['Umbral Ruger Aidal']),cost('Radiant Blaze Crystal',12,'material',['Umbral Ruger Aidal']),cost('Zenny',null)]:[cost('Zenny',null)],'candidate',false,newApex?s1ApexForgeSource:undefined))
+  for(let r=Math.max(current,base)+1;r<=target;r++)steps.push(step('R'+(r-1)+' → R'+r,[...(newApex?[cost('Radiant Blaze Crystal',null,'material',['Umbral Ruger Aidal'])]:[]),cost('Zenny',null)],'candidate',false,s1Sources.field))
+  for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost('Zenny',null)],'candidate',false))
+  if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost('Zenny',null)],'candidate',false))
+  return {name:name+' · Apex',season,recipeVersion:'apex-S1-reference-2026-12-27',steps,note:'Season 1: Accursed series forge R14, R15–17 upgrade materials reported but amounts unknown. Awakening and Tempering costs and exact prerequisites unknown; no historical S0 costs assumed.'}
+ }
  const steps:Step[]=[]
  if(current===0)steps.push(step('Craft R9',[cost('Radiant Gem',1),cost('Radiant Crystal',12),cost('Zenny',0)],'candidate',true,'https://mhoutlandersbuild.com/news/monster-hunter-outlanders-apex-challenge-guide'))
  for(let r=Math.max(current,9)+1;r<=target;r++){const n=apexRarityCosts[r-10];if(n===undefined){steps.push(step('R'+(r-1)+' → R'+r,[cost('Zenny',null)],'candidate',false));continue}steps.push(step('R'+(r-1)+' → R'+r,[cost('Radiant Crystal',n),cost('Zenny',n*10000)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))}
  for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost('Lucent Crystallite',18),cost('Zenny',90000)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))
  if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost('Lucent Crystallite',temperCosts[locks]*rolls),cost('Zenny',temperCosts[locks]*10000*rolls)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))
- return {name:name+' · Apex',season,recipeVersion:'apex-S0-reference-2026-12-23',steps:season==='S1'?steps.map(s=>({...s,complete:false})):steps,note:season==='S1'?'Season 1 reported cap R17 (seasonal; reverts to R14). R9–14 historical S0 costs, not verified S1; R15–17 unknown. Awakening/Tempering historical prerequisites.':'Season 0 (Ruger Aidal) community reference; forge R9 has no Zenny cost, rarity upgrades and Awakening do. Verify against current season. No dismantle refund assumed.'}
+ return {name:name+' · Apex',season,recipeVersion:'apex-S0-reference-2026-12-23',steps,note:'Season 0 (Ruger Aidal) community reference; forge R9 has no Zenny cost, rarity upgrades and Awakening do. Verify against current season. No dismantle refund assumed.'}
 }
 export function gearPlan(g:WikiGear,from:number,to:number,season:GearSeason='S0'):Plan{
+ if(g.patch==='Season 1'&&season==='S0')throw Error('SEASON_MISMATCH')
  const cap=season==='S1'?17:g.max_rarity
  if(!(from===0||bound(from,g.initial_rarity,cap))||!bound(to,Math.max(g.initial_rarity,from),cap))throw Error('RANGE')
  const start=from===0?g.initial_rarity:from+1,steps:Step[]=[]
- for(let r=start;r<=to;r++){const found=g.stages.find(s=>s.rarity===r&&s.type===(from===0&&r===g.initial_rarity?'craft':'upgrade'));steps.push(found?step(found.label,season==='S1'&&g.type==='weapon'&&found.type==='upgrade'&&r>=12&&r<=14?found.costs.filter(c=>c.name!=='Radiant Crystal'):found.costs,g.verification,found.complete,found.source??g.source):step((r===g.initial_rarity?'Craft ':'Upgrade to ')+'R'+r,[],'candidate',false))}
- return {name:(g.name+' · '+(from===0?'Craft':'R'+from)+' → R'+to).slice(0,100),season,recipeVersion:g.patch??'gear-reference-2026-12-23',steps:season==='S1'?steps.map(s=>({...s,complete:false})):steps,zennyFree:season==='S0'&&g.zenny_free===true,note:(season==='S1'?'Season 1 reported seasonal cap R17, reverts to R14 at season end. Historical S0 costs are incomplete for S1; Radiant Crystal removed from regular R12–14 weapon upgrade estimates per patch report. ':'')+g.source+' · '+(g.patch??'Patch unknown')+(g.zenny_free&&season==='S0'?' · Standard gear: no Zenny for craft or upgrade (player observation).':'')}
+ for(let r=start;r<=to;r++){const found=g.stages.find(s=>s.rarity===r&&s.type===(from===0&&r===g.initial_rarity?'craft':'upgrade'));steps.push(found?step(found.label,season==='S1'&&g.type==='weapon'&&found.type==='upgrade'&&r>=12&&r<=14?found.costs.filter(c=>c.name!=='Radiant Crystal'):found.costs,g.verification,found.complete,found.source??g.source):step((r===g.initial_rarity?'Craft ':'Upgrade to ')+'R'+r,season==='S1'&&r>=15?(g.type==='weapon'?[cost('Wild Edge',null,'material',['Urgent Request','Season Tempering']),cost(s1WeaponGem(r)!,null,'material',[s1WeaponGem(r)!.replace(' Wyvern Gem','')])]:[cost('Wild Radiance',null,'material',['Marathon Hunt: Difficulty V','Marathon Hunt: Difficulty VI','Season Tempering'])]):[],'candidate',false,season==='S1'&&r>=15?s1Sources.field:undefined))}
+ return {name:(g.name+' · '+(from===0?'Craft':'R'+from)+' → R'+to).slice(0,100),season,recipeVersion:g.patch??'gear-reference-2026-12-23',steps:season==='S1'?steps.map(s=>({...s,complete:false})):steps,zennyFree:season==='S0'&&g.zenny_free===true,note:(season==='S1'?'Season 1 reported seasonal cap R17, reverts to R14 at season end. Historical S0 costs are incomplete for S1; Radiant Crystal removed from regular R12–14 weapon upgrade estimates per patch report. R15–17 material identities are reported; quantities unknown. '+(g.type==='armor'?'Gem groups by rarity: '+[15,16,17].filter(r=>r<=to&&r>from).map(r=>'R'+r+': '+s1ArmorGemOptions(r).join(' / ')).join('; ')+' (exact piece mapping unknown). ':'')+'':'')+g.source+' · '+(g.patch??'Patch unknown')+(g.zenny_free&&season==='S0'?' · Standard gear: no Zenny for craft or upgrade (player observation).':'')}
 }
 export function catalogPlan(t:UpgradeTemplate,c:Catalog,from:number,to:number):Plan{
  if(!bound(from,t.from_stage,t.steps.at(-1)!.stage)||!bound(to,from,t.steps.at(-1)!.stage))throw Error('RANGE')

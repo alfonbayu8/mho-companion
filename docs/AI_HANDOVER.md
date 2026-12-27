@@ -40,3 +40,6 @@ Branch feat/qa-allocation-farming-followup. Manual reservation and grouped farmi
 
 ## Batch 18 continuation (2026-12-26)
 See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.
+
+## Batch 19 — 2026-12-27
+Read [BATCH19_SEASON1_PRIORITY.md](BATCH19_SEASON1_PRIORITY.md) first. Branch feat/season1-priority-data-batch19 continues ac8e6584b3cb6f635219a7095ebe7edd2c6f871c. S1 reference additions are in src/season1Reference.ts and integrated into calculators/catalogue; use source URLs and keep unknown numeric fields null. Do not repeat completed collection or replace player observations with community totals. No deployment.

@@ -10,7 +10,10 @@ export type DropReference={material:string;rank:string|null;carve:string|null;ca
 export type MonsterReference={name:string;url:string;species:string|null;size:string|null;habitats:string|null;rank:string|null;weakest:string|null;breakable:string|null;weak:{type:string;ratings:{state:string|null;value:number}[]}[];weakPoints:{part:string;sever:number;blunt:number;ammo:number}[];drops:DropReference[];patch?:string;workbookSheet?:string;dropStatus?:'event_no_carve'|'reported_no_drops';dropStatusSource?:string}
 export type StudyObjective={id:string;source_order:number;kind:string;scope:string;criteria:Record<string,unknown>;difficulty:number|null;reward:{quantity:number;name:string}|null;workbook?:{sheet:string;row:number}}
 export type MonsterStudies={monster:string;slug:string;source_url:string;coverage:string;source_list_count:number;objectives:StudyObjective[]}
-export const monsterReference:MonsterReference[]=[...d1,...d2,...d3,...d4] as MonsterReference[]
+const s1FieldMonsters:MonsterReference[]=[
+ ...[['Uragaan','Brute Wyvern','Water'],['Azure Rathalos','Flying Wyvern','Dragon'],['Deviljho','Brute Wyvern','Thunder / Dragon'],['Umbral Ruger Aidal','Elder Dragon','Ice / Dragon']].map(([name,species,weakest])=>({name,species,weakest,url:'https://mhfg.quest/monsters/'+name.toLowerCase().replaceAll(' ','-')+'/',size:'Large Monster',habitats:null,rank:name==='Umbral Ruger Aidal'?null:'★16 (reported Hunt)',breakable:null,weak:[],weakPoints:[],drops:[],patch:'Season 1'}))
+]
+export const monsterReference:MonsterReference[]=[...d1,...d2,...d3,...d4,...s1FieldMonsters] as MonsterReference[]
 export const monsterStudies:MonsterStudies[]=[...s1,...s2,...s3,...s4] as MonsterStudies[]
 const normalize=(s:string)=>s.trim().toLowerCase()
 export const findMonster=(name:string)=>monsterReference.find(m=>normalize(m.name)===normalize(name))

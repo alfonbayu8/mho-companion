@@ -1,3 +1,4 @@
+import {s1Gear} from './season1Reference'
 import {useMemo,useState} from 'react'
 import {useLiveQuery} from 'dexie-react-hooks'
 import {Link} from 'react-router-dom'
@@ -14,7 +15,7 @@ export function BuildUpgradeBridge({build,state,L}:{build:Build;state:Hunter;L:L
  const wiki=useLiveQuery(()=>db.wikiCatalog.get('active').then(x=>x?.data??null),[],undefined)
  const targets=useLiveQuery(()=>db.targets.where('profile_id').equals(state.profile_id).toArray(),[state.profile_id],undefined)
  const [season,setSeason]=useState<GearSeason>('S0'),[choices,setChoices]=useState<Record<string,{from:string;to:string;selected:boolean}>>({}),[notice,setNotice]=useState(''),op=useBusy()
- const gear=useMemo(()=>withReferenceGear(wiki??emptyWiki()).gear,[wiki]),rows=gearSlots(build,state,gear,targets??[]),equip=quickEquipPreview(build,state)
+ const gear=useMemo(()=>[...withReferenceGear(wiki??emptyWiki()).gear,...(season==='S1'?s1Gear.filter(g=>!(wiki?.gear??[]).some(x=>x.id===g.id||x.name===g.name)):[])].filter(g=>g.patch!=='Season 1'||season==='S1'),[wiki,season]),rows=gearSlots(build,state,gear,targets??[]),equip=quickEquipPreview(build,state)
  const choicesFor=(r:typeof rows[number])=>choices[r.slot.id]??{from:r.owned?.rarity!=null?String(r.owned.rarity):'',to:String(season==='S1'?17:r.gear?.max_rarity??''),selected:false}
  const selected=rows.filter(r=>choicesFor(r).selected&&r.gear&&!r.blocked)
  const candidates=selected.flatMap(r=>{const c=choicesFor(r);if(c.from===''||c.to==='')return [];try{const plan=gearPlan(r.gear!,Number(c.from),Number(c.to),season);return plan.steps.length?[{r,plan}]:[]}catch{return []}})

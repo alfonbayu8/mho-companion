@@ -30,7 +30,7 @@ test('Buddy Atlas is the default view and calculator accepts a Buddy deep link',
  const render=(path:string)=>renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><Routes><Route path="/database/wiki/:topic" element={<WikiScreen L={L} fmt={fmt}/>}/></Routes></MemoryRouter>)
  const atlas=render('/database/wiki/buddy')
  expect(atlas).toContain('aria-pressed="true" type="button">Buddy Atlas')
- expect(atlas).toContain('43 / 43')
+ expect(atlas).toContain('44 / 44')
  const calc=render('/database/wiki/buddy?view=calculator&buddy=Kojiro')
  expect(calc).toContain('value="Kojiro" selected=""')
  expect(calc).toContain('Kojiro · Buddy')

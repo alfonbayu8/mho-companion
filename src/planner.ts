@@ -1,10 +1,10 @@
 import { z } from 'zod'
-import {gearRecipeRefSchema} from './recipeRef'
+import {gearRecipeRefSchema,progressionRecipeRefSchema} from './recipeRef'
 import type { UpgradeTemplate } from './catalog'
 const quantity=z.number().int().min(0).max(100_000_000)
 const stage=z.number().int().min(0).max(100)
 export const targetUrgency=z.enum(['high','normal','low'])
-const wikiRefSchema=z.object({recipe_version:z.string().max(160),season:z.enum(['S0','S1']).nullable(),gear_ref:gearRecipeRefSchema.optional(),stages:z.array(z.object({label:z.string().max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional()})).min(1).max(100)}).strict()
+const wikiRefSchema=z.object({recipe_version:z.string().max(160),season:z.enum(['S0','S1']).nullable(),gear_ref:gearRecipeRefSchema.optional(),progression_ref:progressionRecipeRefSchema.optional(),stages:z.array(z.object({label:z.string().max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional()})).min(1).max(100)}).strict()
 const urgencyOrder={high:0,normal:1,low:2}
 export const targetInputSchema=z.object({
   name:z.string().trim().min(1).max(100),

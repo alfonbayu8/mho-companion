@@ -11,6 +11,7 @@ import arena from '../docs/data/arena-tournament-rewards.json'
 import season1 from '../docs/data/season1-baseline.json'
 import reset from '../docs/data/reset-schedule.json'
 import {taskPeriod,apClaimSchema,energySnapshotSchema,type Task,type Activity} from './activities'
+import {huntRankPermits} from './progressionGates'
 import {identityKey} from './resourceIdentity'
 export const gameModes={season1,hunt,activity,marathon,apex,radiantShop,monsterGrades,monsterTimes,bounty,arena,reset}
 export const serverReset={timezone:'Asia/Singapore',clock:reset.daily.time,week_start:1}
@@ -62,8 +63,9 @@ export function huntRewards(mode:string,difficulty:number):Record<string,number>
  return Object.fromEntries(Object.entries(row.rewards).filter(([,n])=>typeof n==='number')) as Record<string,number>
 }
 const keyFor=(name:string)=>identityKey(name,name==='Zenny'?'currency':'material')
-export function evaluateHunts(budget:number,rows:readonly HuntRun[]){
+export function evaluateHunts(budget:number,rows:readonly HuntRun[],rank:number|null=null){
  if(!integer(budget,0,120)||rows.some(r=>!integer(r.runs,0,6)))throw Error('ENERGY_RANGE')
+ if(rows.some(r=>r.runs>0&&!huntRankPermits(r.mode,r.difficulty,rank)))throw Error('HUNT_RANK')
  const runs=rows.reduce((s,r)=>s+r.runs,0),used=runs*hunt.energyPerRun
  if(used>budget)throw Error('ENERGY_BUDGET')
  const rewards:Record<string,number>={}
@@ -72,15 +74,15 @@ export function evaluateHunts(budget:number,rows:readonly HuntRun[]){
 }
 // Greedy deterministic overlap coverage. Do not convert uncertain goals into
 // estimates. The user chooses an accessible difficulty, not an inferred rank.
-export function suggestHunts(budget:number,difficulty:number,demands:readonly Demand[],mode:'smart'|'priority'|'zenny'):HuntRun[]{
+export function suggestHunts(budget:number,difficulty:number,demands:readonly Demand[],mode:'smart'|'priority'|'zenny',rank:number|null=null):HuntRun[]{
  if(!integer(budget,0,120)||!integer(difficulty,1,5))throw Error('ENERGY_RANGE')
- if(mode==='zenny')return [{mode:'Zenny',difficulty,runs:Math.floor(budget/hunt.energyPerRun)}]
+ if(mode==='zenny')return huntRankPermits('Zenny',difficulty,rank)?[{mode:'Zenny',difficulty,runs:Math.floor(budget/hunt.energyPerRun)}]:[]
  const missing=new Map<string,{left:number;initial:number;priority:number}>()
  for(const d of demands){if(d.deficit===null||d.unknown||d.deficit<=0)continue;const k=identityKey(d.name,d.kind),prior=missing.get(k);missing.set(k,{left:(prior?.left??0)+d.deficit,initial:(prior?.initial??0)+d.deficit,priority:Math.min(prior?.priority??Infinity,d.priority??999)})}
  const rows:HuntRun[]=[]
  for(let remaining=budget;remaining>=hunt.energyPerRun;remaining-=hunt.energyPerRun){
   const active=[...missing.values()].filter(r=>r.left>0),priority=active.length?Math.min(...active.map(r=>r.priority)):Infinity
-  const options=hunt.modes.map(m=>({mode:m.name,rewards:huntRewards(m.name,difficulty)})).map(m=>({...m,score:Object.entries(m.rewards).reduce((score,[n,q])=>{const d=missing.get(keyFor(n));return score+(d&&d.left>0&&(mode==='smart'||d.priority===priority)?Math.min(q,d.left)/d.initial:0)},0)})).sort((a,b)=>b.score-a.score||a.mode.localeCompare(b.mode))
+  const options=hunt.modes.filter(m=>huntRankPermits(m.name,difficulty,rank)).map(m=>({mode:m.name,rewards:huntRewards(m.name,difficulty)})).map(m=>({...m,score:Object.entries(m.rewards).reduce((score,[n,q])=>{const d=missing.get(keyFor(n));return score+(d&&d.left>0&&(mode==='smart'||d.priority===priority)?Math.min(q,d.left)/d.initial:0)},0)})).sort((a,b)=>b.score-a.score||a.mode.localeCompare(b.mode))
   const best=options[0];if(!best||best.score<=0)break
   const r=rows.find(r=>r.mode===best.mode);if(r)r.runs++;else rows.push({mode:best.mode,difficulty,runs:1})
   for(const [name,q] of Object.entries(best.rewards)){const d=missing.get(keyFor(name));if(d)d.left=Math.max(0,d.left-q)}

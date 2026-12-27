@@ -87,3 +87,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## Batch 26 — 2026-12-28
 [Weekly challenge run observations](BATCH26_WEEKLY_RUN_LOG.md): per-profile granular manual outcomes/ticket/reward observations, history, corrections and backup compatibility for the five weekly challenge families. No automatic inventory, summary or game changes. Native browser binary still absent. Original pre-SEO B14–18 remain partial, no SEO/monetization/deployment.
+
+## Batch 27 — 2026-12-28
+[Data reconciliation](BATCH27_DATA_RECONCILIATION.md): candidate ecological rank/difficulty gates and Expedition/Free Hunt unlocks; opt-in farming rank filter; deterministic Apex/Keepsake/fixed Berry Buddy saved recipe review; historical/current weekly challenge policy separation. All 272 tests pass. Original B14–18 acceptance remains partial or blocked, native pending. No SEO, ads or deployment.

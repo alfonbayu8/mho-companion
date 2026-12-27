@@ -6,8 +6,8 @@ const count=z.number().int().min(0).max(1000000)
 const grade=z.enum(['S','A','B','C']).nullable()
 const time=z.string().datetime()
 const label=z.string().trim().min(1).max(100)
-export const weekEntry=z.object({period:day,apexUsed:count.max(3).nullable(),bountyUsed:count.nullable(),fortifyExchanges:count.nullable(),arenaSolo:grade,arenaSquad:grade,updated:time}).strict().superRefine((r,ctx)=>{
- if(new Date(r.period+'T00:00:00Z').getUTCDay()!==1||r.bountyUsed!==null&&r.fortifyExchanges!==null&&r.bountyUsed>3+r.fortifyExchanges)ctx.addIssue({code:'custom',message:'WEEK_RANGE'})
+export const weekEntry=z.object({period:day,rule_profile:z.enum(['legacy','current-reference']).optional(),apexUsed:count.nullable(),bountyUsed:count.nullable(),fortifyExchanges:count.nullable(),arenaSolo:grade,arenaSquad:grade,updated:time}).strict().superRefine((r,ctx)=>{
+ if(new Date(r.period+'T00:00:00Z').getUTCDay()!==1||r.rule_profile!=='current-reference'&&(r.apexUsed!==null&&r.apexUsed>3||r.bountyUsed!==null&&r.fortifyExchanges!==null&&r.bountyUsed>3+r.fortifyExchanges))ctx.addIssue({code:'custom',message:'WEEK_RANGE'})
 })
 export const radiantEntry=z.object({period:day,monster:label,ticketsUsed:count.max(3).nullable(),firstClearThrough:count.max(10).nullable(),coinBalance:count.nullable(),purchases:z.array(z.object({id:z.string(),count:count}).strict()).max(17),updated:time}).strict().superRefine((r,ctx)=>{
  if(new Date(r.period+'T00:00:00Z').getUTCDay()!==5||new Set(r.purchases.map(p=>p.id)).size!==r.purchases.length||r.purchases.some(p=>{const row=radiant.listings.find(x=>x.id===p.id);return !row||(row.weeklyLimit!==null&&p.count>row.weeklyLimit)}))ctx.addIssue({code:'custom',message:'RADIANT_RANGE'})

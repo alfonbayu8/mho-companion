@@ -1,3 +1,4 @@
+import {huntGate,rankSources,freeHunt6,s1StoryHunts} from './progressionGates'
 import {s1ChallengeSource,s1ChallengeGroups,s1JourneySource,s1Journey} from './season1Challenges'
 import {s1ApexAwakeningMaterial,s1ApexUnlockSource} from './season1ApexReference'
 import {s1Gear,s1WeaponFamilies,s1FutureWeaponSeries,s1ArmorSkillRows,s1ArmorName,s1FullArmorForge,s1Gems,s1Rewards,s1Sources,s1ApexCandidates,s1ApexForgeSource,s1ApexChallenge,s1TemperingStars} from './season1Reference'
@@ -539,7 +540,29 @@ for(const row of s1Rewards.shop)if(row.price!==null){
  const kind=['Zenny','Cerulean Light Coin'].includes(row.item)?'currency':row.item==='Primal Engraved Gem'?'material':'item'
  relate(s1Shop,entry(kind,row.item,s1NewSources.shop),'sells',s1NewSources.shop)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.20',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Separate provenance for candidate unlocks; preserve player reward quantities.
+const rankSourceIds=Object.fromEntries(Object.entries(rankSources).map(([k,url])=>{
+ const id='ref:source:b27-'+k
+ sources.push({id,title:'Batch 27 community reference: '+k,url,observed_at:'2026-12-28T00:00:00Z',patch:k==='unlocks'?'Season 1':'Historical baseline',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+ return [k,id]
+}))
+for(const m of huntRewards.modes)for(const d of m.difficulties){
+ const gate=huntGate(m.name,d.difficulty),row=entities.find(e=>e.id===referenceId('farming','Hunt Request: '+m.name+' D'+d.difficulty))
+ if(row)row.description='Player-reported S0 reward, 20 Energy. Candidate ecological rank: '+(gate.rank??'unknown')+(gate.alternative?' / '+gate.alternative+' (conflicting sources)':'')+'. Gate reference: '+gate.source+(gate.alternative?' and '+rankSources.crosscheck:'')
+}
+const free6=farming('Free Hunt: Difficulty VI',rankSourceIds.unlocks)
+const free6Row=entities.find(e=>e.id===free6)
+if(free6Row)free6Row.description='Community candidate AR'+freeHunt6.ar+' / ER'+freeHunt6.er+'; individual hunt story prerequisites still apply. '+freeHunt6.source
+for(const row of s1StoryHunts){
+ const hunt=farming('Free Hunt VI: '+row.monster,rankSourceIds.unlocks,'Community candidate AR54 / ER9, finish '+row.quest+'; live availability unverified.')
+ relate(hunt,entry('monster',row.monster,rankSourceIds.unlocks),'reported hunt target',rankSourceIds.unlocks)
+}
+const path=farming('Path of Expedition',rankSourceIds.expedition,'Community reference: 150 stages; permits for stages 21–125; first-clear amounts unknown.')
+for(const item of ['Expedition Permit','Reset Permit','Esoteric Tome'])entry('item',item,rankSourceIds.expedition,'Community reference; exact current-season availability not verified.')
+relate(path,referenceId('item','Expedition Permit'),'reported entry requirement',rankSourceIds.expedition)
+relate(path,referenceId('item','Esoteric Tome'),'reported reward at stages 60 and 120',rankSourceIds.expedition)
+relate(expedition,referenceId('item','Reset Permit'),'reported weekly reset requirement',rankSourceIds.expedition)
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.21',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

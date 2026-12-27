@@ -1,4 +1,4 @@
-import type {GearRecipeRef} from './recipeRef'
+import type {GearRecipeRef,ProgressionRecipeRef} from './recipeRef'
 import {apexAwakeningSlots,s1ApexAwakeningCost,s1ApexAwakeningMaterial,s1ApexUnlockSource} from './season1ApexReference'
 import {s1ApexCrystalByRarity} from './season1RecipeData'
 import {s1WeaponGem,s1ArmorGemOptions,s1Sources,s1ApexCandidates,s1ApexForgeSource} from './season1Reference'
@@ -9,7 +9,7 @@ import {coreAttributeFor,coreAttributeSource,apexRarityCosts,buddyRows,character
 import type {WikiGear,WikiVisage,WikiDataset} from './wikiDataset'
 export type Cost={name:string;kind:ResourceKind;quantity:number|null;sources?:string[]}
 export type Step={label:string;costs:Cost[];complete:boolean;evidence:Evidence;source?:string}
-export type Plan={name:string;steps:Step[];note?:string;zennyFree?:boolean;season?:GearSeason;recipeVersion?:string;gearRef?:GearRecipeRef}
+export type Plan={name:string;steps:Step[];note?:string;zennyFree?:boolean;season?:GearSeason;recipeVersion?:string;gearRef?:GearRecipeRef;progressionRef?:ProgressionRecipeRef}
 export const cost=(name:string,quantity:number|null,kind?:ResourceKind,sources?:string[]):Cost=>({name,quantity,kind:kind??resourceDefinitions[name]?.kind??'material',sources:sources??resourceDefinitions[name]?.sources})
 const step=(label:string,costs:Cost[],evidence:Evidence='candidate',complete=true,source?:string):Step=>({label,costs:costs.filter(c=>c.quantity!==0),complete,evidence,...(source?{source}:{})})
 export const resourceKey=(r:Pick<Cost,'name'|'kind'>)=>identityKey(r.name,r.kind)
@@ -96,7 +96,8 @@ export function exactProgressionPlan(name:string,topic:'character'|'buddy',from:
    steps.push(step(label,[cost('Zenny',null),...(material?[cost(material,null)]:[])],i===10&&topic==='character'?'conflicting':'candidate',false))
   }
  }
- return {name:name+' · '+(topic==='character'?'Keepsake':'Buddy'),steps,note:'Exact Lv. '+from.level+(from.ascended?' (after Ascension)':'')+' → '+to.level+(to.ascended?' (after Ascension)':'')+'. Full-range candidate costs; partial ranges have no verified per-level table. Lv. 60–70 Keepsake Dew tier disputed.'}
+ const progressionRef:ProgressionRecipeRef|undefined=topic==='character'?{kind:'character',name,from,to}:mode==='Dewberry'||mode==='Primeberry'||mode==='Deluxeberry'?{kind:'buddy',name,from,to,mode}:undefined
+ return {name:name+' · '+(topic==='character'?'Keepsake':'Buddy'),steps,progressionRef,note:'Exact Lv. '+from.level+(from.ascended?' (after Ascension)':'')+' → '+to.level+(to.ascended?' (after Ascension)':'')+'. Full-range candidate costs; partial ranges have no verified per-level table. Lv. 60–70 Keepsake Dew tier disputed.'}
 }
 export function engravingPlans(name:string,done:number[],gem:string,characterLevel:number):Plan[]{
  if(done.length!==5||!bound(characterLevel,1,80))throw Error('RANGE')
@@ -126,6 +127,7 @@ export function visagePlans(goals:readonly VisageGoal[],mode:string,stock:Stock)
 }
 export type GearSeason='S0'|'S1'
 export function apexPlan(name:string,current:number,target:number,awakened:number,desiredAwakening:number,locks:number,rolls:number,season:GearSeason='S0'):Plan{
+ const progressionRef:ProgressionRecipeRef={kind:'apex',name,current,target,awakened,desiredAwakening,locks,rolls}
  const cap=season==='S1'?17:14
  const newApex=season==='S1'&&s1ApexCandidates.find(a=>a.name===name)
  const base=season==='S1'?14:9,slots=5
@@ -136,14 +138,14 @@ export function apexPlan(name:string,current:number,target:number,awakened:numbe
   for(let r=Math.max(current,base)+1;r<=target;r++)steps.push(step('R'+(r-1)+' → R'+r,[...(newApex?[cost('Radiant Blaze Crystal',s1ApexCrystalByRarity[r as 15|16|17],'material',['Umbral Ruger Aidal'])]:[]),cost('Zenny',null)],'candidate',false,newApex?newApex.source:s1Sources.field))
   for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost(s1ApexAwakeningMaterial,newApex?s1ApexAwakeningCost:null,'material',['Apex Challenge: Umbral Ruger Aidal (Normal, S1)']),cost('Zenny',null)],'candidate',false,s1ApexUnlockSource))
   if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost(s1ApexAwakeningMaterial,null,'material',['Apex Challenge: Umbral Ruger Aidal (Normal, S1)']),cost('Zenny',null)],'candidate',false,'https://gamewith.ai/monster-hunter-outlanders/en/articles/apex-challenge'))
-  return {name:name+' · Apex',season,recipeVersion:'apex-S1-reference-2026-12-28',steps,note:'Season 1: Accursed series forge R14, R15–17 crystal quantities are reported for the eight series; forge has no Zenny per community guide; upgrade and Awakening Zenny unknown. R15/16/17 unlock 2/4/5 Awakening slots; named series 18 Scorching Crystallite per slot. Custom names remain partial. Tempering resource identified, quantities/lock rules unverified; 5 slots and 0–4 locks are conservative planning constraints, not a confirmed S1 rule. No historical S0 costs assumed.'}
+  return {name:name+' · Apex',season,progressionRef,recipeVersion:'apex-S1-reference-2026-12-28',steps,note:'Season 1: Accursed series forge R14, R15–17 crystal quantities are reported for the eight series; forge has no Zenny per community guide; upgrade and Awakening Zenny unknown. R15/16/17 unlock 2/4/5 Awakening slots; named series 18 Scorching Crystallite per slot. Custom names remain partial. Tempering resource identified, quantities/lock rules unverified; 5 slots and 0–4 locks are conservative planning constraints, not a confirmed S1 rule. No historical S0 costs assumed.'}
  }
  const steps:Step[]=[]
  if(current===0)steps.push(step('Craft R9',[cost('Radiant Gem',1),cost('Radiant Crystal',12),cost('Zenny',0)],'candidate',true,'https://mhoutlandersbuild.com/news/monster-hunter-outlanders-apex-challenge-guide'))
  for(let r=Math.max(current,9)+1;r<=target;r++){const n=apexRarityCosts[r-10];if(n===undefined){steps.push(step('R'+(r-1)+' → R'+r,[cost('Zenny',null)],'candidate',false));continue}steps.push(step('R'+(r-1)+' → R'+r,[cost('Radiant Crystal',n),cost('Zenny',n*10000)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))}
  for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost('Lucent Crystallite',18),cost('Zenny',90000)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))
  if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost('Lucent Crystallite',temperCosts[locks]*rolls),cost('Zenny',temperCosts[locks]*10000*rolls)],'candidate',true,'https://mhobuilds.com/apex-weapons/'))
- return {name:name+' · Apex',season,recipeVersion:'apex-S0-reference-2026-12-23',steps,note:'Season 0 (Ruger Aidal) community reference; forge R9 has no Zenny cost, rarity upgrades and Awakening do. Verify against current season. No dismantle refund assumed.'}
+ return {name:name+' · Apex',season,progressionRef,recipeVersion:'apex-S0-reference-2026-12-23',steps,note:'Season 0 (Ruger Aidal) community reference; forge R9 has no Zenny cost, rarity upgrades and Awakening do. Verify against current season. No dismantle refund assumed.'}
 }
 export function gearPlan(g:WikiGear,from:number,to:number,season:GearSeason='S0'):Plan{
  if(g.patch==='Season 1'&&season==='S0')throw Error('SEASON_MISMATCH')

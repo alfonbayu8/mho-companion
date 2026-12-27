@@ -1,4 +1,4 @@
-import {gearRecipeRefSchema} from './recipeRef'
+import {gearRecipeRefSchema,progressionRecipeRefSchema} from './recipeRef'
 import {widgetLayoutSchema,visualQualitySchema,type WidgetLayout} from './dashboardPreferences'
 import Dexie, { type Table } from 'dexie'
 import { z } from 'zod'
@@ -385,7 +385,7 @@ export class AvenorDB extends Dexie {
   }
   async saveWikiPlans(pid:string,plans:readonly Plan[],options:{name?:string;urgency?:'high'|'normal'|'low';build?:{id:string;revision:number;rows:{slot_id:string;gear_id:string}[]}}={}){
     const settings=z.object({name:name.optional(),urgency:targetUrgency.optional(),build:z.object({id,revision:qty,rows:z.array(z.object({slot_id:id,gear_id:z.string().min(1).max(160)}).strict()).min(1).max(20)}).strict().optional()}).strict().parse(options)
-    const parsed=z.array(z.object({name,steps:z.array(z.object({label:z.string().min(1).max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional(),costs:z.array(z.object({name,kind,quantity:z.number().int().min(0).max(100000000).nullable(),sources:z.array(z.string()).optional()})).max(100)})).min(1).max(100),note:z.string().optional(),season:z.enum(['S0','S1']).optional(),recipeVersion:z.string().max(160).optional(),gearRef:gearRecipeRefSchema.optional()})).min(1).max(20).parse(plans)
+    const parsed=z.array(z.object({name,steps:z.array(z.object({label:z.string().min(1).max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional(),costs:z.array(z.object({name,kind,quantity:z.number().int().min(0).max(100000000).nullable(),sources:z.array(z.string()).optional()})).max(100)})).min(1).max(100),note:z.string().optional(),season:z.enum(['S0','S1']).optional(),recipeVersion:z.string().max(160).optional(),gearRef:gearRecipeRefSchema.optional(),progressionRef:progressionRecipeRefSchema.optional()})).min(1).max(20).parse(plans)
     // A recorded stage with no recipe can still be saved as an incomplete target.
     return this.transaction('rw',[this.profiles,this.preferences,this.entities,this.targets,this.hunter],async()=>{
       if(!await this.profiles.get(pid)||(await this.preferences.get('device'))?.active_profile_id!==pid)throw Error('PROFILE_MISMATCH')
@@ -423,7 +423,7 @@ export class AvenorDB extends Dexie {
           if(!e){e=entitySchema.parse({id:uuid(),profile_id:pid,original_name:row.name,kind:row.kind,created_at:date,status:'user_provided'});created.push(e);index.set(k,[e])}
           costs.push({stage:i+1,entity_id:e.id,quantity:row.quantity})
         }
-        targets.push(targetSchema.parse({id:uuid(),profile_id:pid,name:(origin?p.name:settings.name?(parsed.length===1?settings.name:settings.name+' · '+p.name):p.name).slice(0,100),created_at:date,urgency:settings.urgency??'normal',build_origin:origins[planIndex],wiki_ref:{recipe_version:p.recipeVersion??'wiki-reference-2026-12-24',season:p.season??null,gear_ref:p.gearRef,stages:p.steps.map(({label,complete,evidence,source})=>({label,complete,evidence,source}))},from_stage:0,to_stage:p.steps.length,priority:Math.min(++priority,10000),multiplier:1,status:'active',costs_complete:false,costs,notes:('Wiki draft · Review costs. '+p.steps.map((s,i)=>(i+1)+': '+s.label).join('; ')+' · '+(p.note??'')).slice(0,300)}))
+        targets.push(targetSchema.parse({id:uuid(),profile_id:pid,name:(origin?p.name:settings.name?(parsed.length===1?settings.name:settings.name+' · '+p.name):p.name).slice(0,100),created_at:date,urgency:settings.urgency??'normal',build_origin:origins[planIndex],wiki_ref:{recipe_version:p.recipeVersion??'wiki-reference-2026-12-24',season:p.season??null,gear_ref:p.gearRef,progression_ref:p.progressionRef,stages:p.steps.map(({label,complete,evidence,source})=>({label,complete,evidence,source}))},from_stage:0,to_stage:p.steps.length,priority:Math.min(++priority,10000),multiplier:1,status:'active',costs_complete:false,costs,notes:('Wiki draft · Review costs. '+p.steps.map((s,i)=>(i+1)+': '+s.label).join('; ')+' · '+(p.note??'')).slice(0,300)}))
       }
       if(entries.length+created.length>10000)throw Error('RESOURCE_LIMIT')
       if(created.length)await this.entities.bulkAdd(created)

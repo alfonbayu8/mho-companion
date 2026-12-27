@@ -1,4 +1,4 @@
-import {gearPlan,resourceKey,type Plan,type GearSeason} from './wikiEngine'
+import {gearPlan,apexPlan,exactProgressionPlan,resourceKey,type Plan,type GearSeason} from './wikiEngine'
 import type {Target} from './planner'
 import type {Entity} from './storage'
 import type {WikiGear} from './wikiDataset'
@@ -8,11 +8,20 @@ export function compareGearRecipe(target:Target,entities:readonly Entity[],gear:
  const ref=target.wiki_ref
  if(!ref)return {state:'untracked',changes:[]}
  if(ref.season&&ref.season!==currentGearSeason)return {state:'historical',changes:[]}
- if(!ref.gear_ref||!ref.season)return {state:'untracked',changes:[]}
- const row=gear.find(g=>g.id===ref.gear_ref?.id&&g.type===ref.gear_ref?.type)
- if(!row)return {state:'missing',changes:[]}
  let plan:Plan
- try{plan=gearPlan(row,ref.gear_ref.from,ref.gear_ref.to,ref.season)}catch{return {state:'missing',changes:[]}}
+ try{
+  if(ref.gear_ref&&ref.season){
+   const row=gear.find(g=>g.id===ref.gear_ref?.id&&g.type===ref.gear_ref?.type)
+   if(!row)return {state:'missing',changes:[]}
+   plan=gearPlan(row,ref.gear_ref.from,ref.gear_ref.to,ref.season)
+  }else if(ref.progression_ref){
+   const p=ref.progression_ref
+   if(p.kind==='apex'){
+    if(!ref.season)return {state:'missing',changes:[]}
+    plan=apexPlan(p.name,p.current,p.target,p.awakened,p.desiredAwakening,p.locks,p.rolls,ref.season)
+   }else plan=exactProgressionPlan(p.name,p.kind,p.from,p.to,p.kind==='buddy'?p.mode:'auto')
+  }else return {state:'untracked',changes:[]}
+ }catch{return {state:'missing',changes:[]}}
  const byId=new Map(entities.map(e=>[e.id,e]))
  type Entry={stage:number;name:string;quantity:number|null}
  const before=new Map<string,Entry>(),after=new Map<string,Entry>()

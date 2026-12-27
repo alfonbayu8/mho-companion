@@ -49,3 +49,6 @@ Focused calculator regression 17/17 across 3 files; complete regression 262/262 
 
 ## Batch 26 — 2026-12-28
 Full Vitest 268/268 across 55 files; final focused journal regression 6/6 across two files; TypeScript and production build passed (63 core assets, optional wallpaper 174,238 bytes, c613b4825e930e6d9df3). Service worker VM, 65-file release/loopback HTTP and 120 opaque palette pairs pass. No native browser/real-device testing (Chromium wrapper exists, executable missing); no deployment.
+
+## Batch 27 — 2026-12-28
+272/272 Vitest across 56 files; four added tests cover gate conflicts, optional filtering, immutable deterministic recipe review and weekly policy compatibility. TypeScript/build passed; 63 core precache assets, optional wallpaper 174,238 bytes, hash 94aafece06e73e43d3bd. SW VM, 65-file artifact/loopback HTTP, 120 opaque palette pairs (5.37:1 dark/5.75:1 light) pass. No native browser/device test or deployed QA.

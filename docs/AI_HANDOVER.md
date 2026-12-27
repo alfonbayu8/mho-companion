@@ -64,3 +64,6 @@ Continue feat/pre-seo-build-offline-batch25 from 4856fc4e2da2ac62bc494521368442b
 
 ## Batch 26 — 2026-12-28
 Continue feat/pre-seo-weekly-runs-batch26 from ef9d624c1296a1b98f65f74932e322fa45b28e1f. Read [BATCH26_WEEKLY_RUN_LOG.md](BATCH26_WEEKLY_RUN_LOG.md). Run observations are separate from ticket/AP/claim summaries, not an auto ledger. Do not repeat these changes; next unresolved high-priority data evidence and non-gear recipe reconciliation, then full build compatibility/real-device QA and safe optional sync feasibility. Do not start SEO, monetization or deploy.
+
+## Batch 27 resume
+Branch feat/pre-seo-data-reconciliation-batch27; see BATCH27_DATA_RECONCILIATION.md. 272 tests across 56 files; production build, SW VM, local release/contrast checks pass. Candidate rank/progression gates and Bounty/Apex policy reconciliation, deterministic non-gear recipe review integrated. Next: missing S1 monster drops/recipes (do not repeat Dodogama, Lavasioth, Zinogre existing rows), exact Apex Zenny/Tempering, remaining non-deterministic review, native QA if executable available. Preserve unknowns, historical S0 and user-confirmed data. No SEO/monetization/deploy.

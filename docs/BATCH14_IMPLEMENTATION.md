@@ -21,3 +21,6 @@ Evidence:
 Validation: 218/218 tests, 41 files; TypeScript, Vite build, precache (53 assets), service worker VM smoke passed. This was not a physical-device/native-browser QA. Vite warns about Wiki chunk >500 kB; optimization queued B17. No deploy/ads/sync changes.
 
 Remaining: confirmed per-level data, exact seasoning recipes and unlocks, additional engraving rank costs/tree, duplicate feeding charges/overflow, and source rights. Target reconciliation warning is manual, not yet automatic season-diff. Replenish actual ledger commit and full planner integration belong to B15. Further acceptance B18. Do not mark data 100%.
+
+## Closure audit (2026-12-28)
+See [BATCH24_B14_FINALIZATION.md](BATCH24_B14_FINALIZATION.md) for the current nine-area acceptance matrix. The original Batch 14 implementation has advanced through the subsequent checkpoints: standard gear source-backed candidates, S1 Apex Awakening and material recipes, automatic standard gear target recipe/season review, S1 rarity gates, Visage feed XP budgeting and Yumia attribute mapping. Data verification and native acceptance remain incomplete. The prior notes are historical.

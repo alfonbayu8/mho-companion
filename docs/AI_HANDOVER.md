@@ -55,3 +55,6 @@ Read [BATCH22_PRE_SEO.md](BATCH22_PRE_SEO.md) first. Continue feat/pre-seo-funct
 
 ## Batch 23 — 2026-12-28
 Read [BATCH23_ENERGY_AP_CLAIMS.md](BATCH23_ENERGY_AP_CLAIMS.md). Continue feat/pre-seo-energy-claims-batch23 from Batch 22 ac7d17e029efccac5eab2b34a3f9137a665c3a89. Energy snapshot and AP claims now in Activity; do not duplicate, infer regeneration or create currency entries from simulations. Native QA, data, rights and advanced offline/sync gates still pending. No SEO or deployment.
+
+## Batch 24 — 2026-12-28
+Continue feat/batch14-finalization-batch24 from 26be19aeacf21f0b7c4db6eb629862587d1cc938. Read [BATCH24_B14_FINALIZATION.md](BATCH24_B14_FINALIZATION.md). Original B14 closure matrix and residual evidence gaps there. Saved gear refs support read-only version/cost review; do not auto replace targets or infer missing S1 Zenny/Tempering. Existing B15–23 work retained; no deployment.

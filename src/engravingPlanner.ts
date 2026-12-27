@@ -37,7 +37,7 @@ export function namedEngravingPlans(name:string,paths:EngravingPath[],done:numbe
  return paths.flatMap((path,i)=>{
   const d=done[i],t=target[i],unlocked=path.nodes.filter(n=>n.level<=level).length
   if(!Number.isInteger(d)||!Number.isInteger(t)||d<0||d>unlocked||t<d||t>path.nodes.length)throw Error('RANGE')
-  const steps:Step[]=path.nodes.slice(d,t).map(n=>({label:n.label+' · Lv. '+n.level,costs:n.costs,complete:n.complete,evidence:'candidate',source}))
+  const steps:Step[]=path.nodes.slice(d,t).map(n=>({label:n.label+' · Lv. '+n.level,costs:n.costs,complete:n.complete,evidence:'candidate',source:name==='Yumia'?'https://mhobuilds.com/hunters/yumia/kit/':source}))
   return steps.length?[{name:(name+' · '+path.title).slice(0,100),steps,note:'Community cost reference; owner Core Attribute cap IV conflicts with community V. Level-80 Skill Boost grouping follows owner description; additional ranks/dependencies unverified. Future level locks require leveling first.'}]:[]
  })
 }

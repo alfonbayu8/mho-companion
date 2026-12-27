@@ -78,3 +78,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## Batch 23 — 2026-12-28
 [Persistent energy and AP claim tracking](BATCH23_ENERGY_AP_CLAIMS.md): per-profile last-observed energy snapshot and manual daily/weekly AP reward claim flags (reset-safe, backup/restore preserved). Original B15 workflow advances; full pre-SEO gate still partial/blocked. No SEO, ads or deployment.
+
+## Batch 24 — 2026-12-28
+[Original Batch 14 calculator closure audit](BATCH24_B14_FINALIZATION.md): automatic standard gear recipe/season review without mutation, explicit S1 unknown Zenny, regular rarity gate reference, Visage feed XP estimator and Yumia Dragon core material. All nine original calculator areas have implementation evidence; data and native acceptance gaps remain. Do not claim complete game database. No SEO or deploy.

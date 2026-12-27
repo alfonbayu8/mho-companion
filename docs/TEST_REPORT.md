@@ -40,3 +40,6 @@ TypeScript passed; Vitest 256/256 across 50 files, focused final re-run 21/21 ac
 
 ## Batch 23 regression — 2026-12-28
 Vitest 258/258 across 51 files, including persistent per-profile energy, stale revision and backup clone, AP reset boundary, idempotency and manual claim flags independent of inventory and projected AP. TypeScript/app production build passed (62 precached assets, 4e7a620dcd1848c1cb16); SW VM, 63-file release/loopback HTTP smoke and 120 contrast token checks passed. Catalogue unchanged (1,950 candidate entities). Native browser/device testing remains pending; no deployment.
+
+## Batch 24 — original Batch 14 closure audit (2026-12-28)
+Focused calculator regression 17/17 across 3 files; complete regression 262/262 across 52 files. Four new tests cover saved gear identity, recipe quantity changes, historical/missing recipes, no mutation/backup restore, explicit unknown S1 Zenny, gate reference, Visage feed EXP and Yumia core. TypeScript and production build passed (63 precached assets, d5aa139dbbb928d2817a). Service worker VM, 64-file release/loopback smoke and 120 contrast token pairs passed. Native device and in-game verification not performed. No deployment.

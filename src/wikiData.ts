@@ -55,7 +55,7 @@ export const coreAttributeGroups=[
  {attribute:'Fire Damage Up',gem:'Blazing Engraved Gem',characters:['Freya']},
  {attribute:'Ice Damage Up',gem:'Frostbound Engraved Gem',characters:['Rhodes','Stylia']},
  {attribute:'Thunder Damage Up',gem:'Thunderclap Engraved Gem',characters:['Haze','Luka','Luxheart']},
- {attribute:'Dragon Damage Up',gem:'Dragoncursed Engraved Gem',characters:['Arkaya','Pyro']}
+ {attribute:'Dragon Damage Up',gem:'Dragoncursed Engraved Gem',characters:['Arkaya','Pyro','Yumia']}
 ] as const
 export const coreAttributeFor=(name:string)=>coreAttributeGroups.find(g=>g.characters.some(n=>n.toLowerCase()===name.trim().toLowerCase()))
 export const visageXp=[200,400,400,600,600,800,1000,2000,2000] as const

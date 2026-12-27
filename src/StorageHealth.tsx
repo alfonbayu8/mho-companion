@@ -1,3 +1,4 @@
+import {OfflinePackPanel} from './OfflinePackPanel'
 import {useEffect,useRef,useState} from 'react'
 type L=(id:string,en:string)=>string
 type Health={persistent:boolean|null;usage:number|null;quota:number|null;controlled:boolean;standalone:boolean}
@@ -38,7 +39,7 @@ export function StorageHealth({L}:{L:L}){
       setMessage(reg.waiting?L('Pembaruan siap. Simpan pekerjaan, tutup semua tab MHO Companion, lalu buka kembali.','Update ready. Save your work, close all MHO Companion tabs, then reopen.'):L('Pemeriksaan selesai. Jika ada versi baru, tunggu hingga siap sebelum menutup tab.','Check finished. If a new version exists, wait until it is ready before closing tabs.'))
     }catch{setMessage(L('Pemeriksaan pembaruan gagal. Pastikan launcher aktif.','Update check failed. Make sure the launcher is running.'))}finally{guard.current=false;setBusy(false)}
   }
-  return <section className="panel"><div className="spread"><h2>{L('Status aplikasi & penyimpanan','App & storage status')}</h2><small>Personal Alpha · Phase 8.3</small></div>
+  return <><section className="panel"><div className="spread"><h2>{L('Status aplikasi & penyimpanan','App & storage status')}</h2><small>Personal Alpha · Phase 8.3</small></div>
     <div className="health-grid">
       <div><small>{L('Mode aplikasi','App mode')}</small><strong>{health.standalone?L('Standalone','Standalone'):L('Browser','Browser')}</strong></div>
       <div><small>Service worker</small><strong>{health.controlled?L('Mengontrol halaman','Controlling page'):L('Belum mengontrol','Not controlling')}</strong></div>
@@ -49,5 +50,5 @@ export function StorageHealth({L}:{L:L}){
     <div className="actions"><button disabled={busy||health.persistent===true||!navigator.storage?.persist} onClick={()=>void request()}>{L('Minta penyimpanan persisten','Request persistent storage')}</button><button disabled={busy} onClick={()=>void read()}>{L('Periksa ulang','Refresh status')}</button><button disabled={busy||!navigator.serviceWorker} onClick={()=>void checkUpdate()}>{L('Periksa pembaruan','Check for update')}</button></div>
     {message&&<p role="status">{message}</p>}
     <p>{L('Jika browser menyediakan opsi instalasi aplikasi, kamu dapat menambahkannya ke layar utama setelah pengujian PWA.','If your browser offers app installation, add it to the home screen after PWA testing.')}</p>
-  </section>
+  </section><OfflinePackPanel L={L}/></>
 }

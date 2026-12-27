@@ -10,6 +10,7 @@ import { blankHunter, hunterSchema, remapHunter, type Hunter, ownedSchema, owned
 import {wikiDatasetSchema,type WikiDataset} from './wikiDataset'
 import {makeWikiBundle,sameVisage,type WikiPhoto} from './wikiMedia'
 import type {Plan} from './wikiEngine'
+import {progressionKey,progressionKind,slotItem} from './buildProgressionIdentity'
 import {identityKey} from './resourceIdentity'
 import {queueReplenish,conversionIdentity} from './queueReplenish'
 import { blankActivity,activitySchema,remapActivity,type Activity } from './activities'
@@ -383,7 +384,7 @@ export class AvenorDB extends Dexie {
     })
   }
   async saveWikiPlans(pid:string,plans:readonly Plan[],options:{name?:string;urgency?:'high'|'normal'|'low';build?:{id:string;revision:number;rows:{slot_id:string;gear_id:string}[]}}={}){
-    const settings=z.object({name:name.optional(),urgency:targetUrgency.optional(),build:z.object({id,revision:qty,rows:z.array(z.object({slot_id:id,gear_id:z.string().min(1).max(120)}).strict()).min(1).max(20)}).strict().optional()}).strict().parse(options)
+    const settings=z.object({name:name.optional(),urgency:targetUrgency.optional(),build:z.object({id,revision:qty,rows:z.array(z.object({slot_id:id,gear_id:z.string().min(1).max(160)}).strict()).min(1).max(20)}).strict().optional()}).strict().parse(options)
     const parsed=z.array(z.object({name,steps:z.array(z.object({label:z.string().min(1).max(160),complete:z.boolean(),evidence:z.enum(['observed','candidate','conflicting']),source:z.string().max(500).optional(),costs:z.array(z.object({name,kind,quantity:z.number().int().min(0).max(100000000).nullable(),sources:z.array(z.string()).optional()})).max(100)})).min(1).max(100),note:z.string().optional(),season:z.enum(['S0','S1']).optional(),recipeVersion:z.string().max(160).optional(),gearRef:gearRecipeRefSchema.optional()})).min(1).max(20).parse(plans)
     // A recorded stage with no recipe can still be saved as an incomplete target.
     return this.transaction('rw',[this.profiles,this.preferences,this.entities,this.targets,this.hunter],async()=>{
@@ -393,10 +394,19 @@ export class AvenorDB extends Dexie {
       const origin=settings.build
       const hunter=origin?await this.hunter.get(pid):undefined,build=origin?hunter?.builds.find(b=>b.id===origin.id):undefined
       if(origin&&(!build||build.status!=='active'||hunter?.revision!==origin.revision||origin.rows.length!==parsed.length||new Set(origin.rows.map(r=>r.slot_id)).size!==origin.rows.length||new Set(origin.rows.map(r=>r.gear_id)).size!==origin.rows.length))throw Error('STALE_BUILD')
-      const origins=origin?origin.rows.map(r=>{
+      const ownedSeen=new Set<string>()
+      const origins=origin?origin.rows.map((r,i)=>{
         const slot=build!.slots.find(s=>s.id===r.slot_id)
-        if(!slot||!['weapon','equipment'].includes(slot.kind)||slot.reference.mode==='empty')throw Error('INVALID_BUILD_SLOT')
-        const owned_id=slot.reference.mode==='owned'?slot.reference.owned_id:null
+        if(!slot||!hunter)throw Error('INVALID_BUILD_SLOT')
+        const item=slotItem(slot,hunter),pk=progressionKind(r.gear_id)
+        if(!item)throw Error('INVALID_BUILD_SLOT')
+        if(pk){
+          if(slot.kind!==(pk==='apex'?'weapon':pk)||r.gear_id!==progressionKey(pk,item.name)||parsed[i].gearRef)throw Error('INVALID_BUILD_SLOT')
+          if(pk==='apex'?!parsed[i].season:!!parsed[i].season)throw Error('INVALID_BUILD_SLOT')
+        }else if(!['weapon','equipment'].includes(slot.kind)||parsed[i].gearRef?.id!==r.gear_id||parsed[i].gearRef?.type!==(slot.kind==='weapon'?'weapon':'armor'))throw Error('INVALID_BUILD_SLOT')
+        const owned_id=item.owned?.id??null
+        if(owned_id&&ownedSeen.has(owned_id))throw Error('DUPLICATE_BUILD_TARGET')
+        if(owned_id)ownedSeen.add(owned_id)
         if(existing.some(t=>['active','paused'].includes(t.status)&&t.build_origin&&(t.build_origin.build_id===origin.id&&t.build_origin.slot_id===slot.id||owned_id!==null&&t.build_origin.owned_id===owned_id||owned_id===null&&t.build_origin.owned_id===null&&t.build_origin.gear_id===r.gear_id)))throw Error('DUPLICATE_BUILD_TARGET')
         return {build_id:origin.id,slot_id:slot.id,owned_id,gear_id:r.gear_id,build_name:build!.name,slot_label:slot.label}
       }):[]

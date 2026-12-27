@@ -58,3 +58,6 @@ Read [BATCH23_ENERGY_AP_CLAIMS.md](BATCH23_ENERGY_AP_CLAIMS.md). Continue feat/p
 
 ## Batch 24 — 2026-12-28
 Continue feat/batch14-finalization-batch24 from 26be19aeacf21f0b7c4db6eb629862587d1cc938. Read [BATCH24_B14_FINALIZATION.md](BATCH24_B14_FINALIZATION.md). Original B14 closure matrix and residual evidence gaps there. Saved gear refs support read-only version/cost review; do not auto replace targets or infer missing S1 Zenny/Tempering. Existing B15–23 work retained; no deployment.
+
+## Batch 25 — 2026-12-28
+Continue feat/pre-seo-build-offline-batch25 from 4856fc4e2da2ac62bc494521368442bd0d6ace5e. Read [BATCH25_BUILD_OFFLINE_CLOSURE.md](BATCH25_BUILD_OFFLINE_CLOSURE.md). Build progression identity and drafts in src/buildProgression*, UI in BuildProgressionBridge; optional wallpaper manifest/cache in scripts/generate-sw.mjs and src/offlinePack.ts. Do not redo or claim full acceptance. Next: unresolved non-gear recipe review, weekly granular reward history, verified build compatibility and data, native device QA, rights/performance and optional sync security; no SEO/monetization/deployment.

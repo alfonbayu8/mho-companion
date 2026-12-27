@@ -36,3 +36,6 @@ Batch 23 delta: B15 persistent observed Energy and manual AP claim tracking with
 
 ## Batch 24 original B14 closure audit
 All nine calculator decision areas have executable implementation and automated tests; standard gear target recipe/season review, Visage feed XP helper and S1 gates added. Data completeness still Partial, no promotion of unknown/candidate to verified. Legacy and non-gear snapshots still need manual reconciliation. See [BATCH24_B14_FINALIZATION.md](BATCH24_B14_FINALIZATION.md).
+
+## Batch 25 delta
+B15 build-to-target now supports explicit Apex/Keepsake/Buddy/Visage progression in addition to standard gear, with linked-origin deduplication and archive/revision checks; no auto spend. B16 responsive progression form constraints added; physical QA pending. B17 one optional decorative content pack implemented, independent of required core and IndexedDB, with hash verification; remaining cache/asset/optional sync work and native install/performance not accepted. B18 specified automated regression passes, full original gates remain Partial/Blocked. See BATCH25_BUILD_OFFLINE_CLOSURE.md.

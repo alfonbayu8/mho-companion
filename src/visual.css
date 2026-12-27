@@ -473,3 +473,10 @@ body { background:var(--bg); }
 .shell[data-visual-quality="data-saver"] .field-tile:not(.field-featured) {grid-template:1fr / minmax(0,1fr);min-height:0;}
 .shell[data-visual-quality="data-saver"] .field-tile-copy {border-left:0;}
 .shell[data-visual-quality="data-saver"] .field-featured .field-tile-copy {color:#fff8e9;}
+
+/* Build upgrade forms: long identity labels and narrow screens must not overflow. */
+.slot-editor > summary {cursor:pointer;overflow-wrap:anywhere;font-weight:600;padding:6px 0;}
+.slot-editor[open] > summary {margin-bottom:8px;}
+.slot-editor .detail-grid > label {min-width:0;overflow-wrap:anywhere;}
+.slot-editor .detail-grid input,.slot-editor .detail-grid select {min-width:0;width:100%;}
+.slot-editor .spread > span {min-width:0;overflow-wrap:anywhere;}

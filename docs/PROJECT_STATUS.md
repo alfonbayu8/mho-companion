@@ -81,3 +81,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## Batch 24 — 2026-12-28
 [Original Batch 14 calculator closure audit](BATCH24_B14_FINALIZATION.md): automatic standard gear recipe/season review without mutation, explicit S1 unknown Zenny, regular rarity gate reference, Visage feed XP estimator and Yumia Dragon core material. All nine original calculator areas have implementation evidence; data and native acceptance gaps remain. Do not claim complete game database. No SEO or deploy.
+
+## Batch 25 — 2026-12-28
+[Build progression and offline closure](BATCH25_BUILD_OFFLINE_CLOSURE.md): expanded B15 build-to-target to Keepsake, Buddy, Visage and named Apex; explicit endpoints, origin/duplicate guards and clone restore. B16 responsive form refinements; B17 optional integrity-checked Wilderness wallpaper cache isolated from core/profile data. B18 automated regression: 266/266 across 54 files; local production build, SW VM, release artifact and palette checks pass. Original B14–18 overall remain partial, native device, data, optional cloud and rights/performance gates open. No SEO, monetization or deployment.

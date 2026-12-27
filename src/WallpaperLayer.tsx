@@ -21,5 +21,5 @@ export function useWallpaperSource(appearance?:Appearance){
 }
 export function WallpaperLayer(){
   const appearance=useAppearance(),src=useWallpaperSource(appearance)
-  return src&&appearance?<div className="wallpaper-layer" aria-hidden="true" style={wallpaperStyle(appearance)}><img src={src} alt="" decoding="async"/></div>:null
+  return src&&appearance?<div className="wallpaper-layer" aria-hidden="true" style={wallpaperStyle(appearance)}><img key={src} src={src} alt="" decoding="async" onError={e=>{e.currentTarget.style.visibility='hidden'}}/></div>:null
 }

@@ -14,7 +14,7 @@ export function WallpaperSettings({L}:{L:Lang}){
   return <section className="panel wallpaper-settings">
     <h2>Wallpaper</h2>
     <div className="wallpaper-preview" style={wallpaperStyle(appearance)}>
-      {src&&<img src={src} alt="" aria-hidden="true" decoding="async"/>}
+      {src&&<img key={src} src={src} alt="" aria-hidden="true" decoding="async" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>}
       <div className="wallpaper-preview-content">
         <h3>{L('Pratinjau tampilan','Appearance preview')}</h3>
         <p className="muted">{L('Informasi tetap terbaca','Information stays readable')}</p>

@@ -1,5 +1,5 @@
 import {expect,test} from 'vitest'
-import {s1Gear,s1ArmorSkillRows,s1FullArmorForge,s1Gems,s1Rewards,s1ApexCandidates,s1ApexChallenge} from './season1Reference'
+import {s1Gear,s1ArmorSkillRows,s1FullArmorForge,s1Gems,s1Rewards,s1ApexCandidates,s1ApexChallenge,s1TemperingStars} from './season1Reference'
 import {aggregate,apexPlan,gearPlan,planComplete} from './wikiEngine'
 test('S1 R14–17 recipes retain numeric material deltas and unknown Zenny',()=>{
  const w=s1Gear.filter(g=>g.type==='weapon'),a=s1Gear.filter(g=>g.type==='armor')
@@ -51,7 +51,12 @@ test('S1 reward references retain unknown limits, random outcomes, and one-time 
 })
 
 test('Apex S1 unlocks and Normal rewards are distinct; unseen higher rewards stay null',()=>{
- expect(s1ApexChallenge.tiers[0].ticket).toEqual({'Radiant Blaze Crystal':4})
- expect(s1ApexChallenge.tiers[0].unnamedAwakeningMaterial).toBe(12)
+ expect(s1ApexChallenge.tiers[0].ticket).toEqual({'Radiant Blaze Crystal':4,'Scorching Crystallite':12})
  expect(s1ApexChallenge.tiers.slice(1).every(t=>t.ticket===null&&t.firstClear===null)).toBe(true)
+})
+
+test('Stage 6 star rewards remain one-time per star and total 200 Scorching Crystallite',()=>{
+ expect(s1TemperingStars.reduce((n,r)=>n+(r.rewards['Scorching Crystallite']??0),0)).toBe(200)
+ expect(s1TemperingStars.reduce((n,r)=>n+r.rewards['Cerulean Light Coin'],0)).toBe(1500)
+ expect(s1TemperingStars.reduce((n,r)=>n+r.rewards['Wild Radiance'],0)).toBe(300)
 })

@@ -31,3 +31,6 @@ TypeScript passed; Vitest 246/246 across 48 files. Production build passed (61 p
 
 ## Batch 20 regression — 2026-12-27
 TypeScript passed; Vitest 247/247 across 48 files. Per-stage recipe delta, 7 independent forge-total reconciliation checks, forge-only Radiant Gem, slot gem mapping, S1 Apex crystal total and unknown upper-tier rewards assertions pass. Runtime catalogue: 1,934 unverified reference entities, 8,856 relations, 612 source records. Production build passed (61 precache assets, 7386d92d40e971da8c44; largest chunk 469.89 kB). Service worker VM, 62-file release + loopback HTTP smoke, 120 contrast token checks passed. Native browser/device app QA and in-game verification remain pending. No deployment.
+
+## Batch 21 regression — 2026-12-28
+TypeScript passed; Vitest 252/252 across 49 files. S1 0/2/4/5 Awakening slot mapping, 90 full Awakening materials, partial progress, unknown Tempering costs, season isolation, 8/16/17 effect reference counts and new star rewards pass. Runtime catalogue: 1,940 unverified reference entities, 8,918 relations, 613 source records (876 materials). Build passed (61 precache assets, e85edf14498abd50fa97; largest chunk 469.89 kB). Service worker VM, 62-file release + loopback HTTP smoke, 120 contrast token checks passed. No native device or in-game QA, no deployment.

@@ -1,3 +1,4 @@
+import {apexAwakeningSlots,s1ApexAwakeningCost,s1ApexAwakeningMaterial,s1ApexUnlockSource} from './season1ApexReference'
 import {s1ApexCrystalByRarity} from './season1RecipeData'
 import {s1WeaponGem,s1ArmorGemOptions,s1Sources,s1ApexCandidates,s1ApexForgeSource} from './season1Reference'
 import {identityKey} from './resourceIdentity'
@@ -126,15 +127,15 @@ export type GearSeason='S0'|'S1'
 export function apexPlan(name:string,current:number,target:number,awakened:number,desiredAwakening:number,locks:number,rolls:number,season:GearSeason='S0'):Plan{
  const cap=season==='S1'?17:14
  const newApex=season==='S1'&&s1ApexCandidates.find(a=>a.name===name)
- const base=newApex?14:9,slots=newApex?8:5
- if(!(current===0||bound(current,base,cap))||!bound(target,Math.max(base,current),cap)||!bound(awakened,0,Math.min(slots,Math.max(0,current-9)))||!bound(desiredAwakening,awakened,Math.min(slots,target-9))||!bound(rolls,0,99)||!bound(locks,0,4)||rolls>0&&desiredAwakening!==slots)throw Error('RANGE')
+ const base=season==='S1'?14:9,slots=5
+ if(!(current===0||bound(current,base,cap))||!bound(target,Math.max(base,current),cap)||!bound(awakened,0,apexAwakeningSlots(current,season))||!bound(desiredAwakening,awakened,apexAwakeningSlots(target,season))||!bound(rolls,0,99)||!bound(locks,0,4)||rolls>0&&desiredAwakening!==slots)throw Error('RANGE')
  if(season==='S1'){
   const steps:Step[]=[]
-  if(current===0)steps.push(step('Craft R'+base,newApex?[cost('Incandescent Gem',1,'material',['Umbral Ruger Aidal']),cost('Radiant Blaze Crystal',12,'material',['Umbral Ruger Aidal']),cost('Zenny',null)]:[cost('Zenny',null)],'candidate',false,newApex?s1ApexForgeSource:undefined))
+  if(current===0)steps.push(step('Craft R'+base,newApex?[cost('Incandescent Gem',1,'material',['Umbral Ruger Aidal']),cost('Radiant Blaze Crystal',12,'material',['Umbral Ruger Aidal']),cost('Zenny',0)]:[cost('Zenny',null)],'candidate',false,newApex?s1ApexForgeSource:undefined))
   for(let r=Math.max(current,base)+1;r<=target;r++)steps.push(step('R'+(r-1)+' → R'+r,[...(newApex?[cost('Radiant Blaze Crystal',s1ApexCrystalByRarity[r as 15|16|17],'material',['Umbral Ruger Aidal'])]:[]),cost('Zenny',null)],'candidate',false,newApex?newApex.source:s1Sources.field))
-  for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost('Zenny',null)],'candidate',false))
-  if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost('Zenny',null)],'candidate',false))
-  return {name:name+' · Apex',season,recipeVersion:'apex-S1-reference-2026-12-27',steps,note:'Season 1: Accursed series forge R14, R15–17 crystal quantities are reported for the eight series; unshown Zenny remains unknown. Other elemental variants use the shared series candidate. Awakening and Tempering costs and exact prerequisites unknown; no historical S0 costs assumed.'}
+  for(let i=awakened+1;i<=desiredAwakening;i++)steps.push(step('Awakening '+i,[cost(s1ApexAwakeningMaterial,newApex?s1ApexAwakeningCost:null,'material',['Apex Challenge: Umbral Ruger Aidal (Normal, S1)']),cost('Zenny',null)],'candidate',false,s1ApexUnlockSource))
+  if(rolls)steps.push(step(rolls+' × Tempering · '+locks+' locks',[cost(s1ApexAwakeningMaterial,null,'material',['Apex Challenge: Umbral Ruger Aidal (Normal, S1)']),cost('Zenny',null)],'candidate',false,'https://gamewith.ai/monster-hunter-outlanders/en/articles/apex-challenge'))
+  return {name:name+' · Apex',season,recipeVersion:'apex-S1-reference-2026-12-28',steps,note:'Season 1: Accursed series forge R14, R15–17 crystal quantities are reported for the eight series; forge has no Zenny per community guide; upgrade and Awakening Zenny unknown. R15/16/17 unlock 2/4/5 Awakening slots; named series 18 Scorching Crystallite per slot. Custom names remain partial. Tempering resource identified, quantities/lock rules unverified; 5 slots and 0–4 locks are conservative planning constraints, not a confirmed S1 rule. No historical S0 costs assumed.'}
  }
  const steps:Step[]=[]
  if(current===0)steps.push(step('Craft R9',[cost('Radiant Gem',1),cost('Radiant Crystal',12),cost('Zenny',0)],'candidate',true,'https://mhoutlandersbuild.com/news/monster-hunter-outlanders-apex-challenge-guide'))

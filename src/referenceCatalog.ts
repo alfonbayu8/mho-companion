@@ -1,4 +1,5 @@
-import {s1Gear,s1WeaponFamilies,s1FutureWeaponSeries,s1ArmorSkillRows,s1ArmorName,s1FullArmorForge,s1Gems,s1Rewards,s1Sources,s1ApexCandidates,s1ApexForgeSource,s1ApexChallenge} from './season1Reference'
+import {s1ApexAwakeningMaterial,s1ApexUnlockSource} from './season1ApexReference'
+import {s1Gear,s1WeaponFamilies,s1FutureWeaponSeries,s1ArmorSkillRows,s1ArmorName,s1FullArmorForge,s1Gems,s1Rewards,s1Sources,s1ApexCandidates,s1ApexForgeSource,s1ApexChallenge,s1TemperingStars} from './season1Reference'
 /** Independently curated factual leads, not a copy of a third-party catalogue.
  * Bundled read-only; no account, personal balance, or installed data is written.
  * Source review date is recorded at day precision (UTC midnight marker).
@@ -486,6 +487,14 @@ const s1ApexChallengeSource='ref:source:s1-apex-challenge';sources.push({id:s1Ap
 const s1Normal=farming('Apex Challenge: Umbral Ruger Aidal (Normal, S1)',s1ApexChallengeSource,'Community-reported ticket / first clear rewards; schedule unverified.')
 relate(s1Normal,entry('material','Radiant Blaze Crystal',s1ApexChallengeSource),'reported ticket reward ×4',s1ApexChallengeSource)
 relate(s1Normal,entry('material','Incandescent Gem',s1ApexChallengeSource),'first clear reward ×1',s1ApexChallengeSource)
+const s1AwakeSource='ref:source:s1-apex-awakening';sources.push({id:s1AwakeSource,title:'Season 1 Awakening unlock and material',url:s1ApexUnlockSource,observed_at:'2026-12-28T00:00:00Z',patch:'Season 1',region:null,redistribution_status:'unknown',verification_status:'unverified'})
+const scorching=entry('material',s1ApexAwakeningMaterial,s1AwakeSource,'Candidate Season 1 Apex Awakening and Tempering resource. Awakening costs 18 per slot; Tempering quantity unknown.')
+relate(s1Normal,scorching,'reported reward ×12',s1ApexChallengeSource)
+for(const a of s1ApexCandidates)relate(referenceId('weapon',a.name),scorching,'awakening material',s1AwakeSource)
+for(const r of s1TemperingStars){
+ const from=farming('Season Tempering S1: stage 6, star '+r.stars,s1NewSources.temper,'Individual one-time star reward; not repeatable farming.')
+ for(const [n,q] of Object.entries(r.rewards))if(q!==undefined)relate(from,entry(n==='Cerulean Light Coin'?'currency':'material',n,s1NewSources.temper),'reported star reward ×'+q,s1NewSources.temper)
+}
 for(const [r,monsters] of Object.entries(s1Gems))for(const name of monsters){
  const m=entry('monster',name,s1NewSources.field),gem=entry('material',name+' Wyvern Gem',s1NewSources.materials,'Reported ★16 hunt reward; method and quantity unknown. R'+r+' upgrade material; verify availability.')
  relate(m,gem,'possible material source',s1NewSources.materials)
@@ -519,7 +528,7 @@ for(const row of s1Rewards.shop)if(row.price!==null){
  const kind=['Zenny','Cerulean Light Coin'].includes(row.item)?'currency':row.item==='Primal Engraved Gem'?'material':'item'
  relate(s1Shop,entry(kind,row.item,s1NewSources.shop),'sells',s1NewSources.shop)
 }
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-27.18',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.19',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

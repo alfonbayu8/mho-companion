@@ -46,3 +46,6 @@ Read [BATCH19_SEASON1_PRIORITY.md](BATCH19_SEASON1_PRIORITY.md) first. Branch fe
 
 ## Batch 20 — 2026-12-27
 Read [BATCH20_SEASON1_RECIPES.md](BATCH20_SEASON1_RECIPES.md). Continue feat/season1-recipe-audit-batch20; base 55a8d63942ccbfc57af330e9f8dd41bdfc2ca148. Source-backed numeric material recipes in src/season1RecipeData.ts and src/season1Reference.ts. Do not repeat already reviewed 29 weapon, 35 armor or 8 Apex series tabs unless patch changes; pursue Zenny, Awakening/Tempering and unresolved rewards/drops next. Unknown ≠ zero. No deployment.
+
+## Batch 21 — 2026-12-28
+Read [BATCH21_APEX_AWAKENING.md](BATCH21_APEX_AWAKENING.md). Continue feat/season1-apex-awakening-batch21 from Batch 20. S1 slots 0/2/4/5, distinct rank/Season Tempering gates, Scorching Crystallite costs and effects now in src/season1ApexReference.ts and calculator. Do not reapply S0 costs or infer exact S1 Tempering quantities. Preserve historical S0 and candidate indicators. No deployment.

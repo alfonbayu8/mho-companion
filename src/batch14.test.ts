@@ -27,10 +27,10 @@ test('Buddy exact progress does not include duplicate/tier requirements and pres
  expect(exactProgressionPlan('Buddy','buddy',p(64),p(69),'Dewberry').steps[0].costs.every(r=>r.quantity===null)).toBe(true)
 })
 test('season candidate R17 never marks absent recipes as zero or historical recipes verified',()=>{
- const plan=apexPlan('Apex',14,17,5,5,0,0,'S1')
+ const plan=apexPlan('Apex',14,17,0,0,0,0,'S1')
  expect(plan.steps).toHaveLength(3)
  expect(aggregate([plan]).find(r=>r.name==='Zenny')).toMatchObject({known:0,unknown:true})
- expect(planComplete(apexPlan('Apex',9,14,0,0,0,0,'S1'))).toBe(false)
+ expect(()=>apexPlan('Apex',9,14,0,0,0,0,'S1')).toThrow('RANGE')
 })
 test('shared primal budget and shard conversion reserve direct costs and never double spend',()=>{
  const names:Record<string,number>={'Primal Engraved Gem':10,'Blazing Engraved Gem':0,'Torrent Engraved Gem':0,'Resonance Shard':25,'Resonance Crystal':0}

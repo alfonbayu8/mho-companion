@@ -69,3 +69,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## Batch 20 — 2026-12-27
 [Season 1 material recipe audit](BATCH20_SEASON1_RECIPES.md): 29 weapons and 35 pieces have four documented material stages; eight Apex series have R14–17 crystal amounts. Community-reported data, Zenny unknown, no claim of full or live-game verified database. Separate S1 Apex Normal reward/unlock reference added. No deployment.
+
+## Batch 21 — 2026-12-28
+[Season 1 Apex Awakening audit](BATCH21_APEX_AWAKENING.md): corrected reported unlocking to 0/2/4/5 slots at R14/15/16/17. Scorching Crystallite cost 18 per awakening, 8 masteries/16 weapon effects/17 hunter-specific identity leads and stage 6 reward reference. Exact S1 Tempering cost and Zenny remain unknown. No deployment.

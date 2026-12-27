@@ -152,8 +152,17 @@ export const s1ApexChallenge={
  source:'https://gamewith.ai/monster-hunter-outlanders/en/articles/apex-challenge',
  unlockSource:s1ApexForgeSource,monster:'Umbral Ruger Aidal',weakness:['Ice','Dragon'],
  tiers:[
-  {name:'Normal',unlock:'Complete Forged of Light (quest name reported by unlock index)',power:13363,firstClear:{'Incandescent Gem':1,'Radiant Blaze Crystal':4},ticket:{'Radiant Blaze Crystal':4},unnamedAwakeningMaterial:12},
-  {name:'Veteran',unlock:'Own any R14 Umbral Ruger Aidal Apex weapon',power:null,firstClear:null,ticket:null,unnamedAwakeningMaterial:null},
-  {name:'Apex',unlock:'Own any R16 Umbral Ruger Aidal Apex weapon',power:null,firstClear:null,ticket:null,unnamedAwakeningMaterial:null}
+  {name:'Normal',unlock:'Complete Forged of Light (quest name reported by unlock index)',power:13363,firstClear:{'Incandescent Gem':1,'Radiant Blaze Crystal':4},ticket:{'Radiant Blaze Crystal':4,'Scorching Crystallite':12}},
+  {name:'Veteran',unlock:'Own any R14 Umbral Ruger Aidal Apex weapon',power:null,firstClear:null,ticket:null},
+  {name:'Apex',unlock:'Own any R16 Umbral Ruger Aidal Apex weapon',power:null,firstClear:null,ticket:null}
  ]
 }
+
+// Stage 6 individual star rewards; unnamed cosmetic rewards deliberately kept generic.
+export const s1TemperingStars=[
+ {stars:1,rewards:{'Cerulean Light Coin':100,'Scorching Crystallite':40,'Wild Radiance':20},cosmetic:null},
+ {stars:2,rewards:{'Cerulean Light Coin':200,'Scorching Crystallite':60,'Wild Radiance':40},cosmetic:null},
+ {stars:3,rewards:{'Cerulean Light Coin':300,'Wild Radiance':60},cosmetic:'Special sword emblem (name unknown)'},
+ {stars:4,rewards:{'Cerulean Light Coin':400,'Scorching Crystallite':100,'Wild Radiance':80},cosmetic:null},
+ {stars:5,rewards:{'Cerulean Light Coin':500,'Wild Radiance':100},cosmetic:'Title (name unknown)'}
+]

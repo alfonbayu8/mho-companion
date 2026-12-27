@@ -61,3 +61,6 @@ Continue feat/batch14-finalization-batch24 from 26be19aeacf21f0b7c4db6eb62986258
 
 ## Batch 25 — 2026-12-28
 Continue feat/pre-seo-build-offline-batch25 from 4856fc4e2da2ac62bc494521368442bd0d6ace5e. Read [BATCH25_BUILD_OFFLINE_CLOSURE.md](BATCH25_BUILD_OFFLINE_CLOSURE.md). Build progression identity and drafts in src/buildProgression*, UI in BuildProgressionBridge; optional wallpaper manifest/cache in scripts/generate-sw.mjs and src/offlinePack.ts. Do not redo or claim full acceptance. Next: unresolved non-gear recipe review, weekly granular reward history, verified build compatibility and data, native device QA, rights/performance and optional sync security; no SEO/monetization/deployment.
+
+## Batch 26 — 2026-12-28
+Continue feat/pre-seo-weekly-runs-batch26 from ef9d624c1296a1b98f65f74932e322fa45b28e1f. Read [BATCH26_WEEKLY_RUN_LOG.md](BATCH26_WEEKLY_RUN_LOG.md). Run observations are separate from ticket/AP/claim summaries, not an auto ledger. Do not repeat these changes; next unresolved high-priority data evidence and non-gear recipe reconciliation, then full build compatibility/real-device QA and safe optional sync feasibility. Do not start SEO, monetization or deploy.

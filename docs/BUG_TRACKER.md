@@ -20,3 +20,6 @@ QA-006 follow-up: virtual manual reservations and grouped target/monster farming
 
 ## Batch 18 continuation (2026-12-26)
 See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekly challenge snapshots, local Quick Equip preview, standard gear build-to-target bridge and separate Season 1 reported baseline are implemented. Current catalogue count: 1,758 unverified reference entities; historical counts and tables above remain scoped to their original checkpoint. S1 replacement costs/rewards are incomplete, no live game synchronization, no automatic rewards, and native browser/device qualification remains pending. No deployment.
+
+## Batches 25–26 updates
+QA-006 still Partial: explicit supported Build-to-Target progression and manual per-run weekly journal now implemented with tests; manual standalone target reconciliation, verified compatibility and live/seasonal reward rules remain. QA-008: three manual local recovery snapshots implemented in Batch 22, safe clone-only; replace/merge still missing. QA-009: quality modes and one removable optional wallpaper pack implemented, no runtime metrics/native cache acceptance; no old-cache deletion. QA-001 rechecked: /usr/bin/chromium wrapper exists, actual /usr/lib/chromium/chromium missing; hardware/browser QA remains Blocked.

@@ -14,13 +14,27 @@ export const radiantEntry=z.object({period:day,monster:label,ticketsUsed:count.m
 })
 const firstClear=z.object({season:label,monster:label,claimed:z.array(z.enum(['Normal','Veteran','Apex'])).max(3),updated:time}).strict().refine(r=>new Set(r.claimed).size===r.claimed.length)
 const monsterGrade=z.object({scope:z.enum(['normal','master']),period:label,fight:z.string(),grade:grade,updated:time}).strict().refine(r=>r.scope==='normal'?/^(?:[1-6][ab]|[7-9])$/.test(r.fight):/^[1-4]$/.test(r.fight))
+export const runModes=['apex','radiant','bounty','arena-solo','arena-squad','monster-normal','monster-master'] as const
+export type RunMode=typeof runModes[number]
+export const runOptions:Record<RunMode,readonly string[]>={apex:['Normal','Veteran','Apex'],radiant:Array.from({length:10},(_,i)=>String(i+1)),bounty:['1','2','3','4','5'],'arena-solo':['Solo'],'arena-squad':['Squad'],'monster-normal':[...Array.from({length:6},(_,i)=>[String(i+1)+'a',String(i+1)+'b']).flat(),'7','8','9'],'monster-master':['1','2','3','4']}
+const ticketMode=(mode:RunMode)=>mode==='apex'||mode==='radiant'||mode==='bounty'
+export const runEntrySchema=z.object({
+ id:z.string().uuid(),mode:z.enum(runModes),period:label,season:label,monster:label,stage:label,
+ outcome:z.enum(['clear','failed','unknown']),ticket:z.enum(['spent','not-spent','unrecorded']),grade,
+ rewards:z.array(z.object({name:label,quantity:count.nullable()}).strict()).max(20),recorded_at:time,notes:z.string().max(300)
+}).strict().superRefine((r,ctx)=>{
+ const p=challengePeriods(new Date(r.recorded_at)),period=r.mode==='radiant'?p.radiant:p.week
+ if(!runOptions[r.mode].includes(r.stage)||!ticketMode(r.mode)&&r.ticket!=='unrecorded'||!r.mode.startsWith('arena-')&&!r.mode.startsWith('monster-')&&r.grade!==null||!r.mode.startsWith('monster-')&&r.period!==period||new Set(r.rewards.map(x=>x.name.toLowerCase())).size!==r.rewards.length)ctx.addIssue({code:'custom',message:'RUN_RANGE'})
+})
+export type ChallengeRun=z.infer<typeof runEntrySchema>
 export const challengeJournalSchema=z.object({
  weeks:z.array(weekEntry).max(520),radiant:z.array(radiantEntry).max(520),apexFirstClears:z.array(firstClear).max(100),
  monsterGrades:z.array(monsterGrade).max(2000),
+ runs:z.array(runEntrySchema).max(1000).optional(),
  fortify:z.object({balance:count,updated:time}).strict().nullable()
 }).strict().superRefine((j,ctx)=>{
  const unique=(keys:string[])=>new Set(keys).size===keys.length
- if(!unique(j.weeks.map(r=>r.period))||!unique(j.radiant.map(r=>r.period))||!unique(j.apexFirstClears.map(r=>r.season.toLowerCase()+'|'+r.monster.toLowerCase()))||!unique(j.monsterGrades.map(r=>r.scope+'|'+r.period.toLowerCase()+'|'+r.fight)))ctx.addIssue({code:'custom',message:'DUPLICATE_PERIOD'})
+ if(!unique((j.runs??[]).map(r=>r.id))||!unique(j.weeks.map(r=>r.period))||!unique(j.radiant.map(r=>r.period))||!unique(j.apexFirstClears.map(r=>r.season.toLowerCase()+'|'+r.monster.toLowerCase()))||!unique(j.monsterGrades.map(r=>r.scope+'|'+r.period.toLowerCase()+'|'+r.fight)))ctx.addIssue({code:'custom',message:'DUPLICATE_PERIOD'})
 })
 export type ChallengeJournal=z.infer<typeof challengeJournalSchema>
 export type WeekEntry=z.infer<typeof weekEntry>
@@ -46,3 +60,12 @@ export function saveRadiant(j:ChallengeJournal,r:RadiantEntry,at:Date){
  return challengeJournalSchema.parse({...j,radiant:[...j.radiant.filter(w=>w.period!==r.period),{...r,updated:at.toISOString()}]})
 }
 export function recordedExchangeSpend(r:RadiantEntry) {return r.purchases.reduce((n,p)=>n+(radiant.listings.find(x=>x.id===p.id)?.price??0)*p.count,0)}
+
+export function appendChallengeRun(j:ChallengeJournal,r:Omit<ChallengeRun,'recorded_at'>,at:Date){
+ if((j.runs??[]).some(x=>x.id===r.id))throw Error('DUPLICATE_RUN')
+ return challengeJournalSchema.parse({...j,runs:[...j.runs??[],{...r,recorded_at:at.toISOString()}]})
+}
+export function removeChallengeRun(j:ChallengeJournal,id:string){
+ if(!(j.runs??[]).some(x=>x.id===id))throw Error('RUN_NOT_FOUND')
+ return challengeJournalSchema.parse({...j,runs:j.runs!.filter(x=>x.id!==id)})
+}

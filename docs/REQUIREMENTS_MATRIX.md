@@ -39,3 +39,5 @@ All nine calculator decision areas have executable implementation and automated 
 
 ## Batch 25 delta
 B15 build-to-target now supports explicit Apex/Keepsake/Buddy/Visage progression in addition to standard gear, with linked-origin deduplication and archive/revision checks; no auto spend. B16 responsive progression form constraints added; physical QA pending. B17 one optional decorative content pack implemented, independent of required core and IndexedDB, with hash verification; remaining cache/asset/optional sync work and native install/performance not accepted. B18 specified automated regression passes, full original gates remain Partial/Blocked. See BATCH25_BUILD_OFFLINE_CLOSURE.md.
+
+Batch 26 delta: B15 granular manual result/reward history implemented for five challenge families, independent of weekly snapshots; B16 bilingual editable history and mode filtering; exact seasonal reward rules and native UI still Partial. See BATCH26_WEEKLY_RUN_LOG.md.

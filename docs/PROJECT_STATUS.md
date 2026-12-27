@@ -84,3 +84,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## Batch 25 — 2026-12-28
 [Build progression and offline closure](BATCH25_BUILD_OFFLINE_CLOSURE.md): expanded B15 build-to-target to Keepsake, Buddy, Visage and named Apex; explicit endpoints, origin/duplicate guards and clone restore. B16 responsive form refinements; B17 optional integrity-checked Wilderness wallpaper cache isolated from core/profile data. B18 automated regression: 266/266 across 54 files; local production build, SW VM, release artifact and palette checks pass. Original B14–18 overall remain partial, native device, data, optional cloud and rights/performance gates open. No SEO, monetization or deployment.
+
+## Batch 26 — 2026-12-28
+[Weekly challenge run observations](BATCH26_WEEKLY_RUN_LOG.md): per-profile granular manual outcomes/ticket/reward observations, history, corrections and backup compatibility for the five weekly challenge families. No automatic inventory, summary or game changes. Native browser binary still absent. Original pre-SEO B14–18 remain partial, no SEO/monetization/deployment.

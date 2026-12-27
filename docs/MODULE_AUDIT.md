@@ -33,3 +33,6 @@ See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekl
 
 ## Batch 22 delta
 Dashboard widget controls and device visual-quality modes available; Settings provides validated local recovery checkpoints (restore as independent profile). Weekly reward panel distinguishes S1 Monster Challenge grades and S0; Monster Atlas includes separate Journey prerequisites. Existing 18 routes retained. Full user/device usability and game data completeness remain unverified. See BATCH22_PRE_SEO.md.
+
+## Batches 25–26 delta
+M03/M04/M10: Build upgrade bridge uses shared calculators for standard equipment plus named Apex/Keepsake/Buddy/Visage progression, preserving source-linked target/stock separation; full equipment compatibility and data acceptance partial. M12: manual weekly run observations for all five challenge families (Solo/Squad and Normal/Master split), independent of existing weekly snapshots, AP and claim counters; no verified full current-season reward history. M18: integrity-checked optional Wilderness wallpaper pack, core/profile isolation, no native install or cache/performance measurements. Other module evidence unchanged; all 18 full acceptance gates remain Partial. See BATCH25_BUILD_OFFLINE_CLOSURE and BATCH26_WEEKLY_RUN_LOG.

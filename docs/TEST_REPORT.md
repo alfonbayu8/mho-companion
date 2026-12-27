@@ -46,3 +46,6 @@ Focused calculator regression 17/17 across 3 files; complete regression 262/262 
 
 ## Batch 25 — 2026-12-28
 266/266 tests across 54 files, including four new tests for build progression and optional offline pack guards. TypeScript and production build passed (63 core precache assets, wallpaper 174,238 bytes, 8f2d18fea82ebc0821f2); service worker VM tests cover separate optional pack lookup, missing-offline fallback, preservation on core install failure and existing cache isolation. 65-file release artifact and loopback HTTP byte checks; 120 opaque palette checks (minimum dark 5.37:1/light 5.75:1) pass. No actual browser, installation, physical device, performance metrics, live-game verification or deployed QA.
+
+## Batch 26 — 2026-12-28
+Full Vitest 268/268 across 55 files; final focused journal regression 6/6 across two files; TypeScript and production build passed (63 core assets, optional wallpaper 174,238 bytes, c613b4825e930e6d9df3). Service worker VM, 65-file release/loopback HTTP and 120 opaque palette pairs pass. No native browser/real-device testing (Chromium wrapper exists, executable missing); no deployment.

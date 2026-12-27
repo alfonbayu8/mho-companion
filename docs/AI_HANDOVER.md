@@ -52,3 +52,6 @@ Read [BATCH21_APEX_AWAKENING.md](BATCH21_APEX_AWAKENING.md). Continue feat/seaso
 
 ## Batch 22 — 2026-12-28
 Read [BATCH22_PRE_SEO.md](BATCH22_PRE_SEO.md) first. Continue feat/pre-seo-functional-audit-batch22 from 8846959ab64da24eba34f0d6d54577df7ec8984b. Dashboard widget layout stored on profile, visual quality on device preferences, explicit recovery rows in Dexie v7. Season 1 grades/unlocks in src/season1Challenges.ts, not historical tables. Do not redo these tasks, add screenshots, start SEO/monetization or deploy. Gate remaining listed in checkpoint.
+
+## Batch 23 — 2026-12-28
+Read [BATCH23_ENERGY_AP_CLAIMS.md](BATCH23_ENERGY_AP_CLAIMS.md). Continue feat/pre-seo-energy-claims-batch23 from Batch 22 ac7d17e029efccac5eab2b34a3f9137a665c3a89. Energy snapshot and AP claims now in Activity; do not duplicate, infer regeneration or create currency entries from simulations. Native QA, data, rights and advanced offline/sync gates still pending. No SEO or deployment.

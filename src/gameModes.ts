@@ -10,7 +10,7 @@ import bounty from '../docs/data/bounty-contest-rewards.json'
 import arena from '../docs/data/arena-tournament-rewards.json'
 import season1 from '../docs/data/season1-baseline.json'
 import reset from '../docs/data/reset-schedule.json'
-import {taskPeriod,type Task,type Activity} from './activities'
+import {taskPeriod,apClaimSchema,energySnapshotSchema,type Task,type Activity} from './activities'
 import {identityKey} from './resourceIdentity'
 export const gameModes={season1,hunt,activity,marathon,apex,radiantShop,monsterGrades,monsterTimes,bounty,arena,reset}
 export const serverReset={timezone:'Asia/Singapore',clock:reset.daily.time,week_start:1}
@@ -35,6 +35,18 @@ export function activityPoints(a:Activity,at:Date){
  }
  const today=Math.min(activity.dailyCap,days.get(day)??0),weekly=Math.min(activity.weeklyCap,[...days.values()].reduce((s,n)=>s+Math.min(activity.dailyCap,n),0))
  return {today,weekly,day,week,dailyRewards:activity.dailyRewards.filter(r=>r.ap<=today),weeklyRewards:activity.weeklyRewards.filter(r=>r.ap<=weekly)}
+}
+export function recordEnergy(a:Activity,regular:number,stored:number,at:Date):Activity{
+ return {...a,energy_snapshot:energySnapshotSchema.parse({regular,stored,recorded_at:at.toISOString()})}
+}
+export function setAPClaim(a:Activity,frequency:'daily'|'weekly',ap:number,expectedPeriod:string,claimed:boolean,at:Date):Activity{
+ const period=frequency==='daily'?activityPeriod(at):activityWeek(at)
+ if(period!==expectedPeriod)throw Error('RESET_PERIOD_CHANGED')
+ const row=apClaimSchema.parse({frequency,period,ap,claimed_at:at.toISOString()})
+ const matches=(r:typeof row)=>r.frequency===frequency&&r.period===period&&r.ap===ap
+ const old=a.ap_claims??[]
+ if(claimed&&old.some(matches)||!claimed&&!old.some(matches))return a
+ return {...a,ap_claims:claimed?[...old,row]:old.filter(r=>!matches(r))}
 }
 export type HuntRun={mode:string;difficulty:number;runs:number}
 export type Demand={name:string;kind:string;deficit:number|null;unknown?:boolean;priority?:number}

@@ -138,3 +138,10 @@ Do not mark the release ready until real-device gates pass. If no safe test orig
 
 ## Batch 18 audit checkpoint
 See MODULE_AUDIT.md, REQUIREMENTS_MATRIX.md, TEST_REPORT.md, BUG_TRACKER.md, KNOWN_LIMITATIONS.md and RELEASE_CHECKLIST.md. Current export is ZIP with legacy JSON import; test both. Test System theme and offline notice as well. Previous native browser and real-device gates remain unchecked; Chromium executable unavailable. No public release.
+
+## Batch 22–23 native acceptance (not run)
+- [ ] Switch two synthetic profiles with distinct widget layouts, hide/show all, reorder across focus/follow-up, restore defaults; keyboard focus order follows visible order on narrow and wide screens.
+- [ ] Switch High/Balanced/Data Saver and both themes; verify all controls and reference imagery remain accessible, decorative covers skipped, contrast and no clipped cards. Compare measured bytes/CPU with cached vs fresh install; no claim of precache saving.
+- [ ] Create three recovery checkpoints; fourth blocked, deletion only affects checkpoint, clone restore preserves historical balance and widget layout. Test browser quota failure; verify independent external ZIP backup.
+- [ ] Save known energy, reload and switch profiles; ensure conversion and simulations do not modify observation or stock; verify concurrent edit rejects stale revision.
+- [ ] Mark AP rewards claimed in game, unmark correction; simulate server 05:00 UTC+8 day and Monday week reset. Old flags remain historical, new period unclaimed, no stock or AP granted.

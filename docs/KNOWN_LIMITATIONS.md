@@ -21,3 +21,5 @@ See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekl
 
 ## Batch 22 delta
 Five Dashboard widgets are customizable; modes reduce decorative rendering (not initial precache download). Three manual recovery snapshots per device, restore only as new profile; not a replacement for external ZIP, not exported in workspace ZIP, no encryption. New widget fields in v5 backup may be rejected by earlier strict clients. Data source and native device limitations continue; no release-ready claim. See BATCH22_PRE_SEO.md.
+
+Batch 23: manually saved energy is a dated snapshot, not a live balance or regeneration estimate; manual AP claim flags rely on player confirmation and do not update ledger, AP totals or game state. Previous strict backup clients may reject new activity fields; this build accepts older backups with fields omitted.

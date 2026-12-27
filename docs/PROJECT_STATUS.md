@@ -75,3 +75,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## Batch 22 — 2026-12-28
 [Pre-SEO functional closure checkpoint](BATCH22_PRE_SEO.md): profile-specific ordered Dashboard widgets, three visual quality modes, three local recovery checkpoints (clone-only), reported S1 Monster Challenge grades and five Investigative Journey unlock prerequisites. Reference 1,950 entities, 8,939 relations, 615 sources. Original pre-SEO B14–18 gate still partial/blocked; SEO and deployment untouched.
+
+## Batch 23 — 2026-12-28
+[Persistent energy and AP claim tracking](BATCH23_ENERGY_AP_CLAIMS.md): per-profile last-observed energy snapshot and manual daily/weekly AP reward claim flags (reset-safe, backup/restore preserved). Original B15 workflow advances; full pre-SEO gate still partial/blocked. No SEO, ads or deployment.

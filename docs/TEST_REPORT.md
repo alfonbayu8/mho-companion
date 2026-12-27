@@ -37,3 +37,6 @@ TypeScript passed; Vitest 252/252 across 49 files. S1 0/2/4/5 Awakening slot map
 
 ## Batch 22 regression — 2026-12-28
 TypeScript passed; Vitest 256/256 across 50 files, focused final re-run 21/21 across 3 files. Four new tests cover per-profile dashboard reorder/visibility backup roundtrip and rejection, persisted quality validation, bounded recovery clone/isolation, and cumulative S1 reward groups. Catalog version public-reference-2026-12-28.20: 1,950 unverified entities, 8,939 relations, 615 sources, 876 materials. App and Studio production builds, 62-asset SW VM checks, 63-file release/loopback smoke and 120 opaque contrast token checks pass. No native browser/device or physical QA. No deployment.
+
+## Batch 23 regression — 2026-12-28
+Vitest 258/258 across 51 files, including persistent per-profile energy, stale revision and backup clone, AP reset boundary, idempotency and manual claim flags independent of inventory and projected AP. TypeScript/app production build passed (62 precached assets, 4e7a620dcd1848c1cb16); SW VM, 63-file release/loopback HTTP smoke and 120 contrast token checks passed. Catalogue unchanged (1,950 candidate entities). Native browser/device testing remains pending; no deployment.

@@ -16,18 +16,24 @@ export const shopSchema=z.object({id,name,currency_id:id,price:qty.nullable(),pa
 export type Offer=z.infer<typeof shopSchema>
 export const locationSchema=z.object({id,name,area:z.string().max(100),notes:note}).strict()
 export type Location=z.infer<typeof locationSchema>
+export const energySnapshotSchema=z.object({regular:z.number().int().min(0).max(120),stored:z.number().int().min(0).max(1200),recorded_at:time}).strict()
+export type EnergySnapshot=z.infer<typeof energySnapshotSchema>
+export const apClaimSchema=z.object({frequency:z.enum(['daily','weekly']),period:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),ap:z.number().int(),claimed_at:time}).strict().refine(r=>(r.frequency==='daily'?[40,60,80,100,120]:[100,200,300,400,500]).includes(r.ap),'INVALID_AP_MILESTONE')
+export type APClaim=z.infer<typeof apClaimSchema>
 export const activitySchema=z.object({
   profile_id:id,revision:z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
   tasks:z.array(taskSchema).max(200),completions:z.array(completion).max(10000),farming:z.array(farmingSchema).max(200),
   study_progress:z.array(z.object({objective_id:z.string().min(1).max(160),count:qty.nullable(),done:z.boolean()}).strict()).max(3000).optional(),
   challenge_journal:challengeJournalSchema.optional(),
+  energy_snapshot:energySnapshotSchema.optional(),ap_claims:z.array(apClaimSchema).max(5000).optional(),
   events:z.array(eventSchema).max(200),offers:z.array(shopSchema).max(200),locations:z.array(locationSchema).max(500)
 }).strict().superRefine((a,ctx)=>{
   const unique=(xs:{id:string}[])=>new Set(xs.map(x=>x.id)).size===xs.length
   const taskIds=new Set(a.tasks.map(t=>t.id))
   const gameTasks=a.tasks.flatMap(t=>t.game_task_id?[t.game_task_id]:[])
   const active=new Set<string>()
-  let invalid=new Set(gameTasks).size!==gameTasks.length||new Set((a.study_progress??[]).map(r=>r.objective_id)).size!==(a.study_progress??[]).length
+  const claimKeys=(a.ap_claims??[]).map(c=>c.frequency+':'+c.period+':'+c.ap)
+  let invalid=new Set(claimKeys).size!==claimKeys.length||new Set(gameTasks).size!==gameTasks.length||new Set((a.study_progress??[]).map(r=>r.objective_id)).size!==(a.study_progress??[]).length
   for(const c of a.completions){const key=c.task_id+':'+c.period;if(!taskIds.has(c.task_id)||(c.undone_at===null&&active.has(key)))invalid=true;if(c.undone_at===null)active.add(key)}
   const queueGoals=a.farming.filter(f=>f.status==='active'&&f.goal_mode==='upgrade_queue')
   if(new Set(queueGoals.map(f=>f.resource_id)).size!==queueGoals.length)invalid=true

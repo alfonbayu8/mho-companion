@@ -32,3 +32,9 @@ The old full-feature completion requirement above is superseded by the bounded V
 - [ ] Full rights/provenance clearance for public distribution (including source/history) and owner publication approval.
 - [ ] Separate SEO/privacy/monetization preparation when directed.
 No deploy/main merge. Bounded technical V1 gate complete, not public launch clearance. See V1_FINAL_RELEASE_AUDIT.md.
+
+## V1 SEO prepublication
+- [x] Portal static URLs, unique titles/descriptions/H1, canonical/social/sitemap, staged noindex and isolated noindex app; eight original guides.
+- [x] Explicit approval/index flags and no ads guard tested.
+- [ ] Verify final owned HTTPS origins, rights, actual hosted responses and live crawl/index via Search Console after authorized publication.
+- [ ] Monetization and consent/provider gates separate.

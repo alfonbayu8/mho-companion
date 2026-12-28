@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {spawnSync} from 'node:child_process'
 import {upgradeEstimate,energyEstimate,shopEstimate,parseUtcInput} from '../portal/calculators.mjs'
-const env={...process.env};for(const k of ['MHO_WEB_PRODUCTION','MHO_WEB_INDEX','MHO_PORTAL_ORIGIN','MHO_APP_ORIGIN','MHO_ENABLE_ADS'])delete env[k]
+const env={...process.env};for(const k of ['MHO_WEB_PRODUCTION','MHO_WEB_INDEX','MHO_PORTAL_ORIGIN','MHO_APP_ORIGIN','MHO_ENABLE_ADS','MHO_PUBLICATION_APPROVED'])delete env[k]
 const run=extra=>spawnSync(process.execPath,['scripts/build-portal.mjs'],{env:{...env,...extra},encoding:'utf8'})
 assert.deepEqual(upgradeEstimate({stock:100,reserved:25,cost:100,perRun:10}),{free:75,deficit:25,runs:3})
 assert.equal(upgradeEstimate({stock:0,reserved:0,cost:12,perRun:null}).runs,null)
@@ -21,25 +21,49 @@ assert.equal(run({MHO_WEB_PRODUCTION:'1'}).status,1)
 assert.equal(run({MHO_ENABLE_ADS:'1'}).status,1)
 assert.equal(run({MHO_WEB_PRODUCTION:'1',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://public.example.invalid'}).status,1)
 assert.equal(run({MHO_WEB_PRODUCTION:'1',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'http://app.example.invalid'}).status,1)
-const production=run({MHO_WEB_PRODUCTION:'1',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://app.example.invalid'})
+assert.equal(run({MHO_WEB_INDEX:'1'}).status,1)
+assert.equal(run({MHO_WEB_PRODUCTION:'1',MHO_WEB_INDEX:'1',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://app.example.invalid'}).status,1)
+const production=run({MHO_WEB_PRODUCTION:'1',MHO_WEB_INDEX:'1',MHO_PUBLICATION_APPROVED:'1',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://app.example.invalid'})
 assert.equal(production.status,0,production.stderr)
 const home=await readFile('dist-portal/index.html','utf8')
 assert(home.includes('https://app.example.invalid/#/'));assert(home.includes('rel="canonical" href="https://public.example.invalid/"'));assert(home.includes('index,follow'))
 assert((await readFile('dist-portal/sitemap.xml','utf8')).includes('/guides/zenny-energy/'))
-assert(!(await readFile('dist-portal/_headers','utf8')).includes('X-Robots-Tag'))
-const staging=run({MHO_WEB_PRODUCTION:'1',MHO_WEB_INDEX:'0',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://app.example.invalid'})
+assert(!(await readFile('dist-portal/_headers','utf8')).split('/404.html')[0].includes('X-Robots-Tag'))
+const urls=[...(await readFile('dist-portal/sitemap.xml','utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+assert.equal(urls.length,11);assert.equal(new Set(urls).size,11)
+const titles=new Set(),descriptions=new Set()
+for(const url of urls){
+ const path=new URL(url).pathname
+ assert.equal(new URL(url).origin,'https://public.example.invalid');assert(!url.includes('#'))
+ const data=await readFile('dist-portal'+path+'index.html','utf8')
+ const title=data.match(/<title>([^<]+)<\/title>/)?.[1],desc=data.match(/<meta name="description" content="([^"]+)"/)?.[1]
+ assert(title&&desc&&!titles.has(title)&&!descriptions.has(desc));titles.add(title);descriptions.add(desc)
+ assert.equal((data.match(/<h1[ >]/g)||[]).length,1)
+ assert(data.includes('rel="canonical" href="'+url+'"'))
+ assert(data.includes('property="og:url" content="'+url+'"'))
+ assert(data.includes('name="twitter:card" content="summary"'))
+ assert(data.includes('name="robots" content="index,follow"'))
+ assert(data.includes('<html lang="id">'))
+ const image=data.match(/property="og:image" content="https:\/\/public.example.invalid([^"]+)"/)?.[1]
+ assert(image);await readFile('dist-portal'+image)
+ for(const m of data.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)){let local=m[1];if(local.endsWith('/'))local+='index.html';await readFile('dist-portal'+local)}
+}
+assert(!(await readFile('dist-portal/404.html','utf8')).includes('rel="canonical"'))
+assert((await readFile('dist-portal/404.html','utf8')).includes('noindex,nofollow'))
+assert((await readFile('dist-portal/robots.txt','utf8')).includes('Sitemap: https://public.example.invalid/sitemap.xml'))
+const staging=run({MHO_WEB_PRODUCTION:'1',MHO_PORTAL_ORIGIN:'https://public.example.invalid',MHO_APP_ORIGIN:'https://app.example.invalid'})
 assert.equal(staging.status,0,staging.stderr)
 const stagedHome=await readFile('dist-portal/index.html','utf8')
 assert(stagedHome.includes('https://app.example.invalid/#/'))
-assert(stagedHome.includes('noindex,nofollow'));assert(!stagedHome.includes('rel="canonical"'))
+assert(stagedHome.includes('noindex,nofollow'));assert(!stagedHome.includes('rel="canonical"'));assert(!stagedHome.includes('property="og:url"'))
 assert(!(await readdir('dist-portal')).includes('sitemap.xml'))
-assert((await readFile('dist-portal/robots.txt','utf8')).includes('Disallow: /'))
+assert((await readFile('dist-portal/robots.txt','utf8')).includes('Allow: /'))
 assert((await readFile('dist-portal/_headers','utf8')).includes('X-Robots-Tag: noindex, nofollow'))
 const preview=run({});assert.equal(preview.status,0,preview.stderr)
 const files=(await readdir('dist-portal',{recursive:true,withFileTypes:true})).filter(x=>x.isFile())
-const html=files.filter(x=>x.name.endsWith('.html'));assert.equal(html.length,10)
+const html=files.filter(x=>x.name.endsWith('.html'));assert.equal(html.length,12)
 for(const file of html){const data=await readFile(file.parentPath+'/'+file.name,'utf8');assert(data.includes('noindex,nofollow'));assert(data.includes('http://127.0.0.1:8765/#/'));assert(!data.includes('adsbygoogle'));assert(!data.includes('source:core-costs'));assert(data.includes('<main id="main"'));for(const m of data.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)){let path=m[1];if(path.endsWith('/'))path+='index.html';await readFile('dist-portal'+path)}}
-assert((await readFile('dist-portal/robots.txt','utf8')).includes('Disallow: /'))
+assert((await readFile('dist-portal/robots.txt','utf8')).includes('Allow: /'))
 assert(!(await readdir('dist-portal')).includes('sitemap.xml'))
 assert((await readFile('dist-portal/_headers','utf8')).includes("connect-src 'none'"))
 console.log('Public portal build, links, SEO, separation, ads-off gate and calculator tests passed.')

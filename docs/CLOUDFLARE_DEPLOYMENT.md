@@ -22,7 +22,7 @@ Use Pages' normal dependency installation with the committed npm lockfile and No
 - `MHO_PORTAL_ORIGIN=https://mho-companion-portal.pages.dev`
 - `MHO_ENABLE_ADS=0` (or omit; build refuses 1)
 
-The app and portal must remain distinct HTTPS origins. The app always sends a noindex header. During portal QA, noindex metadata and header, disallow robots configuration and no sitemap are emitted. **Noindex is not access control:** staging pages are publicly reachable; never upload any private material. Do not put Studio, backups, source tree, or unreleased reference data in either output. If direct upload is needed, upload only a separately verified built output, not the repository; prefer Git integration for updates.
+The app and portal must remain distinct HTTPS origins. The app always sends a noindex header. During portal QA, noindex metadata and header, crawl-permitting robots configuration (so crawlers can see noindex), and no sitemap are emitted. This describes the new V1 SEO build; historical deployed staging may have older robots rules. **Noindex is not access control:** staging pages are publicly reachable; never upload any private material. Do not put Studio, backups, source tree, or unreleased reference data in either output. If direct upload is needed, upload only a separately verified built output, not the repository; prefer Git integration for updates.
 
 ## First successful staging deployment
 
@@ -41,7 +41,7 @@ Live desktop browser smoke: app opened with blank local profile, art rendered, a
 - Check the app loads under HTTPS, strict CSP and noindex header, service worker registers, route navigation works, storage is isolated, backup/export/import works with disposable test data. Verify no requests to advertising or analytics providers.
 - Read public portal on desktop and mobile/tablet, exercise calculators, cross-links, footer/privacy/about, and 404. Confirm real app URL, proper headers, no ads or private data assets. Test that no Studio path or candidate files are present.
 - Existing local data at `http://127.0.0.1:8765` stays in that origin. Back up there and import into the new website; verify before deleting anything.
-- After quality and content/rights review, choose whether to set `MHO_WEB_INDEX=1` for the portal and redeploy. Confirm canonical URLs, sitemap, robots and 404 noindex. Noindex is not a guarantee of non-discovery; for truly private data use local-only Studio.
+- After quality and content/rights review, choose whether to set `MHO_WEB_INDEX=1` and `MHO_PUBLICATION_APPROVED=1` for the portal and redeploy. Confirm canonical URLs, sitemap, robots and 404 noindex. Noindex is not a guarantee of non-discovery; for truly private data use local-only Studio.
 - Advertising remains disabled pending publisher approval, rights and consent review. See [WEB_MONETIZATION.md](WEB_MONETIZATION.md).
 
 Official references: [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/), [build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/), [build image](https://developers.cloudflare.com/pages/configuration/build-image/), [headers](https://developers.cloudflare.com/pages/configuration/headers/).

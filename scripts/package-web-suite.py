@@ -17,7 +17,7 @@ def main():
     root=Path(__file__).resolve().parent.parent
     args.output.parent.mkdir(parents=True,exist_ok=True)
     # Only package the noindex, ads-off preview; production origins configured separately.
-    if "Disallow: /" not in (root/"dist-portal"/"robots.txt").read_text(): raise ValueError("Build local portal preview first")
+    if (root/"dist-portal"/"sitemap.xml").exists() or 'name="robots" content="noindex,nofollow"' not in (root/"dist-portal"/"index.html").read_text() or "http://127.0.0.1:8765/#/" not in (root/"dist-portal"/"index.html").read_text(): raise ValueError("Build local portal preview first")
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
         for script,name,test in (("package-local-preview.py","app.zip","test-local-preview.py"),("package-studio.py","studio.zip","test-studio-release.py")):

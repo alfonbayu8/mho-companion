@@ -105,3 +105,6 @@ GitHub Actions resolves local browser execution blocker for specified scenarios.
 
 ## Final V1 release audit — 2026-12-28
 [Final audit](V1_FINAL_RELEASE_AUDIT.md) completed for bounded technical scope at bdaa3aabe42bb0c54690526ce36a80a54e677238: CI run #5 281 unit, 104 responsive Chromium, 11 native release scenarios all pass. Runtime audit zero reported vulnerabilities; core 3.12 MiB. No additional feature batches needed. Public release still blocked by physical-device/assistive technology, hosted verification, rights and owner acceptance. No SEO/ads/deploy/merge.
+
+## V1 SEO prelaunch — 2026-12-28
+See V1_SEO_PRELAUNCH.md. Eight static guides, 11 index-eligible paths in synthetic approved build; explicit publication/index flags, noindex player and staging, canonical/social/sitemap checks. No SEO deployment/indexing activation, ads or domain purchase. Technical SEO preparation complete; actual search verification and rights/publication gates remain.

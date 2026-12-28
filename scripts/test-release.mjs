@@ -39,7 +39,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
 try{
  const base='http://127.0.0.1:'+server.address().port
  const root=await fetch(base+'/');assert.equal(root.status,200)
- const html=await root.text();assert(html.includes('<title>MHO Companion</title>'));assert(html.includes('manifest.webmanifest'));assert(html.includes('id="root"'));assert(html.includes('Content-Security-Policy'));for(const directive of ["script-src 'self'","connect-src 'self'","object-src 'none'","base-uri 'none'"])assert(html.replaceAll("&#39;","'").includes(directive),directive)
+ const html=await root.text();assert(html.includes('<title>MHO Companion</title>'));assert(html.includes('name="robots" content="noindex,nofollow"'));assert(html.includes('manifest.webmanifest'));assert(html.includes('id="root"'));assert(html.includes('Content-Security-Policy'));for(const directive of ["script-src 'self'","connect-src 'self'","object-src 'none'","base-uri 'none'"])assert(html.replaceAll("&#39;","'").includes(directive),directive)
  for(const f of files){
    const response=await fetch(base+'/'+f)
    assert.equal(response.status,200,f)

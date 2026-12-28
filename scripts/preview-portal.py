@@ -42,6 +42,7 @@ def make_server(root, port=PORT):
             self.send_header("Content-Type", MIME[p.suffix])
             self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'none'")
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Robots-Tag", "noindex, nofollow")
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()

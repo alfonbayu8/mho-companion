@@ -6,6 +6,13 @@
   "endDateUtcReported": "2027-02-18",
   "rarityCap": 17,
   "seasonEndRarity": 14,
+  "seasonEndEquipmentReset": {
+    "appliesTo": ["weapon","armor","apex_weapon"],
+    "refundCurrency": "Zenny",
+    "refundPerItemByRarity": {"15":null,"16":null,"17":null},
+    "evidence": "Player-confirmed reset; community corroboration of Zenny compensation by rarity and item count; exact rates unavailable",
+    "source": "https://gamewith.ai/monster-hunter-outlanders/en/articles/season-1"
+  },
   "largeMonstersReported": ["Dodogama","Lavasioth","Uragaan","Azure Rathalos","Zinogre","Deviljho","Umbral Ruger Aidal"],
   "smallMonstersReported": ["Radiant Barnos","Radiant Gastodon"],
   "upcomingReported": [

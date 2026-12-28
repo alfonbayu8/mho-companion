@@ -111,3 +111,7 @@ See V1_SEO_PRELAUNCH.md. Eight static guides, 11 index-eligible paths in synthet
 
 ## Audience-first ad-free launch preparation — 2026-12-28
 Owner postpones monetization until real traffic. See V1_ADFREE_LAUNCH.md: 8 English equivalents alongside ID, localized public calculators/checklist, 22 SEO paths in approved fixture, optional Search Console verification, no ad/analytics integration. Official EULA checked; rights clearance/physical test/hosting and owner publication approval still required. Do not deploy without authorization.
+
+## V1 Season 1 equipment maintenance — 2026-12-28
+[V1 seasonal reset checkpoint](V1_SEASONAL_EQUIPMENT_RESET.md): player-reported and community-corroborated S1 R15–17 → R14 reset, Zenny rates unknown. Read-only gross cost split and reset previews for standard/Apex calculator and build drafts, conditional collection/build warning and explicit S1 saved upgrade targets. No local record reset or refund credit, no future-season assumption. Remaining evidence and publication gates unchanged.
+Local final checks: 286/286 unit tests, production build, SW VM, release artifact and unchanged portal tests passed; native browser/physical acceptance for new UI not yet verified.

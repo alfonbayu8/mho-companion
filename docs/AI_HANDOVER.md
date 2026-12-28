@@ -89,3 +89,6 @@ Continue feat/v1-seo-prelaunch from V1 scope checkpoint 556a94429c12829fec738969
 
 ## Audience-first ad-free launch — current resume
 Continue feat/v1-adfree-launch-prep from d3705fc4ca95fafbeebb4876107781a84499fe8e. Read V1_ADFREE_LAUNCH.md and V1_PERMISSION_INQUIRY.md. Monetization frozen until real audience; no new ad work. Bilingual static portal and Search Console preparation implemented; preserve private local player origin and noindex by default. Focus next on rights, physical device acceptance, and authorized hosting. Do not duplicate feature batches, invent game data, deploy, or purchase a domain without owner direction.
+
+## Season 1 equipment reset maintenance — 2026-12-28
+Continue feat/v1-adfree-launch-prep from 30d2e697f470cdbd8a83a5c29e1c104464d432ed. Read V1_SEASONAL_EQUIPMENT_RESET.md and docs/data/season1-baseline.json. S1 R15–17 read-only reset preview and split gross seasonal costs integrated in calculators and build drafts; collection and saved-target warnings implemented. Exact compensation null; do not reuse S0→S1 refund or change local records automatically. Maintain existing V1 release and no-ads gates.

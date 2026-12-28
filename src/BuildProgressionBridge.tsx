@@ -1,3 +1,4 @@
+import {SeasonalPlanCosts} from './SeasonResetPanel'
 import {useState} from 'react'
 import {Link} from 'react-router-dom'
 import {db} from './storage'
@@ -43,6 +44,7 @@ function ProgressionEditor({row,build,state,L}:{row:ProgressionRow;build:Build;s
  {row.kind==='buddy'&&<small>{L('Budget memakai Dewberry; tidak mengambil stok otomatis.','Budget uses Dewberry; does not automatically consume stock.')}</small>}
  {visage&&<small>{L('Budget memakai Rough Pigment; quality dan EXP wajib diisi.','Budget uses Rough Pigment; quality and EXP must be entered.')}</small>}
  {plan?<div className="preview"><strong>{plan.steps.length} {L('tahap','stages')}</strong>{aggregate([plan]).map(c=><div key={c.kind+':'+c.name} className="spread"><span>{c.name}</span><strong>{c.known.toLocaleString()}{c.unknown?' + ?':''}</strong></div>)}<small>{L('Draft kandidat: periksa biaya sebelum menggunakan stok.','Candidate draft: review costs before consuming stock.')}</small></div>:<small className="muted">{L('Isi semua nilai aktual dan target dengan rentang valid.','Enter all actual and target values in a valid range.')}</small>}
+ {plan&&<SeasonalPlanCosts plans={[plan]} L={L}/>}
  <button type="button" className="primary" disabled={!plan||op.busy||build.status!=='active'} onClick={()=>void op.run(async()=>{if(!plan)throw Error('INVALID_RANGE');await db.saveWikiPlans(state.profile_id,[plan],{build:{id:build.id,revision:state.revision,rows:[{slot_id:row.slot.id,gear_id:row.key}]}});setNotice(L('Draft tersimpan.','Draft saved.'))})}>{L('Konfirmasi draft','Confirm draft')}</button>
  {op.error&&<LocalError L={L}>{L('Draft gagal disimpan. Periksa build dan target yang sudah ada.','Draft save failed. Check build and existing targets.')}</LocalError>}
  </>}{notice&&<p role="status">{notice} <Link to="/planner/upgrades">Upgrade Planner →</Link></p>}</details>

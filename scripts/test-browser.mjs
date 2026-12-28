@@ -14,6 +14,8 @@ try {
  for(const size of sizes){
   const context=await browser.newContext({viewport:{width:size.width,height:size.height},isMobile:size.name==='phone',hasTouch:size.name!=='laptop',deviceScaleFactor:1})
   const page=await context.newPage()
+  page.setDefaultTimeout(8000)
+  page.setDefaultNavigationTimeout(15000)
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   async function step(name,fn){
@@ -62,9 +64,10 @@ try {
    await page.waitForFunction(()=>document.activeElement?.classList.contains('topbar-search'))
   })
   await step('Wiki scroll regions and overflow hint',async()=>{
-   await visit('/database/wiki/character')
+   await visit('/database/wiki/character?view=guide')
    const region=page.locator('.wiki-table-scroll:visible').first()
    await region.waitFor()
+   await region.evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
    const measured=await region.evaluate(el=>({overflow:el.scrollWidth-el.clientWidth>1,focus:el.tabIndex,name:el.getAttribute('aria-label'),hint:el.getAttribute('aria-describedby')}))
    assert.ok(measured.name)
    if(measured.overflow){assert.equal(measured.focus,0);assert.ok(measured.hint)}

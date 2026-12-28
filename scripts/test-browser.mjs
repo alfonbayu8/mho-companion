@@ -1,0 +1,83 @@
+// Run against the production build on a loopback-only preview server.
+// Playwright is installed by the dedicated QA workflow, not shipped with MHO.
+import { chromium } from 'playwright'
+import { mkdir, writeFile } from 'node:fs/promises'
+import assert from 'node:assert/strict'
+const base = process.env.MHO_QA_URL || 'http://127.0.0.1:4173'
+const output = 'qa-browser'
+const routes = ['/', '/hunter/account', '/resources', '/inventory', '/hunter/characters', '/hunter/weapons', '/hunter/visage', '/hunter/equipment', '/hunter/builds', '/planner/upgrades', '/planner/farming', '/planner/tasks', '/planner/events', '/planner/shops', '/database', '/database/map', '/analytics', '/settings', '/database/wiki', '/database/wiki/character']
+const sizes = [{name:'phone',width:360,height:800},{name:'tablet-portrait',width:800,height:1280},{name:'tablet-landscape',width:1280,height:800},{name:'laptop',width:1366,height:768}]
+await mkdir(output,{recursive:true})
+const results=[]
+const browser=await chromium.launch({headless:true})
+try {
+ for(const size of sizes){
+  const context=await browser.newContext({viewport:{width:size.width,height:size.height},isMobile:size.name==='phone',hasTouch:size.name!=='laptop',deviceScaleFactor:1})
+  const page=await context.newPage()
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  async function step(name,fn){
+   try{await fn();results.push({size:size.name,test:name,status:'pass'});console.log('PASS',size.name,name)}
+   catch(e){results.push({size:size.name,test:name,status:'fail',error:String(e)});console.error('FAIL',size.name,name,String(e));await page.screenshot({path:output+'/'+size.name+'-failure-'+results.length+'.png'}).catch(()=>{})}
+  }
+  async function visit(route){
+   await page.goto(base+'/#'+route,{waitUntil:'domcontentloaded'})
+   await page.locator('main.content').waitFor({state:'visible'})
+   await page.waitForFunction(()=>!document.querySelector('.module-loading')&&!document.querySelector('.fatal'))
+   await page.locator('main.content h1').first().waitFor({state:'visible'})
+  }
+  await step('create isolated test profile',async()=>{
+   await visit('/hunter/account')
+   await page.getByRole('textbox',{name:'Nickname'}).fill('QA Hunter')
+   await page.getByRole('button',{name:'Buat profil',exact:true}).click()
+   await page.getByRole('combobox',{name:'Profil aktif'}).waitFor()
+   assert.equal(await page.getByRole('combobox',{name:'Profil aktif'}).locator('option:checked').textContent(),'QA Hunter')
+  })
+  for(const route of routes)await step('render '+route,async()=>{
+   await visit(route)
+   const geometry=await page.evaluate(()=>({screen:innerWidth,document:document.documentElement.scrollWidth,header:document.querySelector('.app-header').getBoundingClientRect().height,padding:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)}))
+   assert.ok(geometry.document<=geometry.screen+2,JSON.stringify(geometry))
+   assert.ok(geometry.padding>=geometry.header,JSON.stringify(geometry))
+   if(['/','/planner/events','/database/wiki/character'].includes(route))await page.screenshot({path:output+'/'+size.name+'-'+(route==='/'?'dashboard':route.split('/').at(-1))+'.png',fullPage:false})
+  })
+  await step('module picker, search results and Escape focus',async()=>{
+   await visit('/')
+   const opener=page.locator('.module-picker-launch:visible').first()
+   await opener.click()
+   const dialog=page.locator('dialog[open]')
+   await dialog.waitFor({state:'visible'})
+   await dialog.getByRole('searchbox').fill('kalkulator')
+   await dialog.getByRole('link',{name:/Wiki/}).waitFor()
+   await page.keyboard.press('Escape')
+   await dialog.waitFor({state:'hidden'})
+   await page.waitForFunction(()=>document.activeElement?.classList.contains('module-picker-launch'))
+  })
+  await step('global search and modal keyboard close',async()=>{
+   await page.locator('.topbar-search').click()
+   const dialog=page.locator('dialog[open]')
+   await dialog.getByRole('searchbox').fill('Zenny')
+   await dialog.getByRole('status').waitFor()
+   await page.keyboard.press('Escape')
+   await dialog.waitFor({state:'hidden'})
+   await page.waitForFunction(()=>document.activeElement?.classList.contains('topbar-search'))
+  })
+  await step('Wiki scroll regions and overflow hint',async()=>{
+   await visit('/database/wiki/character')
+   const region=page.locator('.wiki-table-scroll:visible').first()
+   await region.waitFor()
+   const measured=await region.evaluate(el=>({overflow:el.scrollWidth-el.clientWidth>1,focus:el.tabIndex,name:el.getAttribute('aria-label'),hint:el.getAttribute('aria-describedby')}))
+   assert.ok(measured.name)
+   if(measured.overflow){assert.equal(measured.focus,0);assert.ok(measured.hint)}
+  })
+  await step('profile persists after reload',async()=>{
+   await page.reload({waitUntil:'domcontentloaded'})
+   await page.getByRole('combobox',{name:'Profil aktif'}).waitFor()
+   assert.equal(await page.getByRole('combobox',{name:'Profil aktif'}).locator('option:checked').textContent(),'QA Hunter')
+  })
+  await step('no uncaught browser errors',async()=>assert.deepEqual(errors,[]))
+  await context.close()
+ }
+} finally{await browser.close();await writeFile(output+'/results.json',JSON.stringify(results,null,2))}
+const failures=results.filter(x=>x.status==='fail')
+console.log(JSON.stringify({passed:results.length-failures.length,failed:failures.length,total:results.length}))
+if(failures.length)process.exitCode=1

@@ -1,6 +1,7 @@
-import {Fragment,useEffect,useRef} from 'react'
+import {Fragment,useEffect,useRef,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {groupFor,modules,tabs} from './modules'
+import {ModulePicker,groupLabel} from './ModulePicker'
 import type {Lang} from './collectionPresentation'
 
 export function Brand({mobile=false}:{mobile?:boolean}){
@@ -14,7 +15,7 @@ export function PrimaryNavigation({pathname,L,mobile=false}:{pathname:string;L:L
 }
 export function ModuleNavigation({pathname,L,mobile=false}:{pathname:string;L:Lang;mobile?:boolean}){
  const group=groupFor(pathname),list=modules.filter(m=>m.group===group)
- const ref=useRef<HTMLElement>(null)
+ const ref=useRef<HTMLElement>(null),[picker,setPicker]=useState(false)
  useEffect(()=>{
    if(!mobile)return
    const el=ref.current,active=el?.querySelector<HTMLElement>('[aria-current="page"]')
@@ -23,15 +24,17 @@ export function ModuleNavigation({pathname,L,mobile=false}:{pathname:string;L:La
    const bounds=el.getBoundingClientRect(),item=active.getBoundingClientRect()
    if(item.left<bounds.left||item.right>bounds.right)el.scrollLeft+=item.left-bounds.left-(el.clientWidth-active.clientWidth)/2
  },[pathname,mobile])
- if(group==='settings')return null
  const parent=tabs.find(t=>t.group===group)!
- return <nav ref={ref} className={mobile?'context-nav-mobile':'context-nav-desktop'} aria-label={L('Modul ','Modules: ')+parent.label}>
-  {!mobile&&<span className="context-nav-heading">{parent.label}</span>}
+ return <div className={mobile?'module-nav-mobile-wrap':'module-nav-desktop-wrap'}>
+  <button type="button" className="module-picker-launch" aria-haspopup="dialog" aria-label={L('Pilih modul','Choose a module')} onClick={()=>setPicker(true)}><span aria-hidden="true" className="module-picker-icon"/><span>{L('Modul','Modules')}</span></button>
+  {picker&&<ModulePicker pathname={pathname} L={L} close={()=>setPicker(false)}/>}
+  <nav ref={ref} className={mobile?'context-nav-mobile':'context-nav-desktop'} aria-label={L('Modul ','Modules: ')+parent.label}>
+  {!mobile&&<span className="context-nav-heading">{groupLabel(group,L)}</span>}
   {(group==='database'||group==='planner')&&<Link to="/database/wiki" className={'context-link '+(pathname.startsWith('/database/wiki')?'active':'')} aria-current={pathname.startsWith('/database/wiki')?'page':undefined}>{!mobile&&<img src="/art/archive-cover.webp" alt="" width={29} height={29} loading="lazy"/>}<span>{L('Wiki & Kalkulator','Wiki & Calculators')}</span></Link>}
   {list.map(m=><Link key={m.id} to={m.path} data-group={m.group} aria-current={pathname===m.path?'page':undefined} className={'context-link '+(pathname===m.path?'active':'')}>
    {!mobile&&<img src={'/art/'+m.art+'.webp'} alt="" width={29} height={29} loading="lazy"/>}<span>{L(m.label,m.en)}</span>{!mobile&&pathname===m.path&&<span className="context-current" aria-hidden="true"/>}
   </Link>)}
- </nav>
+ </nav></div>
 }
 export function CurrentLocation({pathname,L}:{pathname:string;L:Lang}){
  const group=groupFor(pathname),parent=tabs.find(t=>t.group===group)!,module=modules.find(m=>m.path===pathname)

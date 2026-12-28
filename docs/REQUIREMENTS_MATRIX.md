@@ -46,3 +46,5 @@ Batch 27 delta: B14 exact non-gear recipe review now covers deterministic Apex, 
 
 ## Version 1 freeze supersedes rolling feature-phase decisions
 See V1_SCOPE_FREEZE.md for the current bounded acceptance boundary: local-first functionality frozen for B14–17, with data and optional extensions explicitly deferred. B18 specified automated gate passed, native acceptance blocked. This does not turn earlier Partial/Blocked data or publication checks into Passed. No new feature batch by default; SEO planning may begin on explicit owner direction without publishing.
+
+V1 UI/UX clarification: B16 active, not frozen. All-module searchable picker, quick access, responsive layout refinements and mobile Event detail focus behavior added. Structural/automated verification passes; native/device accessibility and visual acceptance remain pending. See V1_UI_UX_REFINEMENT.md.

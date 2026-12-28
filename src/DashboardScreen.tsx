@@ -36,7 +36,7 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
       <div className="hero-copy">
         <h1>{L('Siap berburu?','Ready to hunt?')}</h1>
         <p>{snapshot?L('Selamat datang, ','Welcome, ')+snapshot.profile.nickname+'. '+L('Siapkan agenda, pantau persediaan, dan rencanakan upgrade berikutnya.','Review your agenda, supplies and next upgrade.'):L('Catat progres, koleksi, dan kebutuhan upgrade dalam satu tempat.','Track progress, collections, and upgrades in one place.')}</p>
-        <div className="hero-actions">{snapshot?<><Link className="button hero-action" to="/planner/tasks">{L('Lihat agenda hari ini','View today’s agenda')} <span aria-hidden="true">→</span></Link></>:<Link className="button hero-action" to="/hunter/account">{L('Buat profil','Create profile')} <span aria-hidden="true">→</span></Link>}<Link className="button hero-action" to="/database/wiki">Wiki &amp; {L('Kalkulator','Calculators')} →</Link></div>
+        <div className="hero-actions">{snapshot?<><Link className="button hero-action" to="/planner/tasks">{L('Lihat agenda hari ini','View today’s agenda')} <span aria-hidden="true">→</span></Link></>:<Link className="button hero-action" to="/hunter/account">{L('Buat profil','Create profile')} <span aria-hidden="true">→</span></Link>}<Link className="button hero-action hero-secondary" to="/database/wiki">Wiki &amp; {L('Kalkulator','Calculators')} →</Link></div>
       </div>
       <span className="hero-local"><span className="local-dot" aria-hidden="true"/>{L('Data lokal','Local data')}</span>
     </section>
@@ -54,6 +54,11 @@ export function DashboardScreen({snapshot,L,fmt}:{snapshot?:DashboardSnapshot;L:
       </section>}
     </div>
     {snapshot&&model ? <>
+      <nav className="dashboard-actions-strip" aria-label={L('Akses cepat','Quick actions')}>
+        <Link to="/resources?quick=1"><ArtImage art="supply-cover"/><span><strong>{L('Catat resource','Record resource')}</strong><small>{L('Perbarui saldo','Update balances')}</small></span><span aria-hidden="true">›</span></Link>
+        <Link to="/planner/upgrades"><ArtImage art="forge-cover"/><span><strong>{L('Target upgrade','Upgrade targets')}</strong><small>{L('Kebutuhan material','Material requirements')}</small></span><span aria-hidden="true">›</span></Link>
+        <Link to="/planner/events"><ArtImage art="agenda-cover"/><span><strong>Event &amp; Notice</strong><small>{L('Jadwal dan hadiah','Schedule and rewards')}</small></span><span aria-hidden="true">›</span></Link>
+      </nav>
       <div className="spread dashboard-customize"><Link className="field-link" to="/settings">{L('Atur widget','Customize widgets')} →</Link></div>
       {(()=>{const cards={checklist:<HuntChecklist key={snapshot.profile.id} snapshot={snapshot} model={model} L={L}/>,
 stock:<section className="atlas-column atlas-stock" aria-label={L('Persediaan','Supplies')}>

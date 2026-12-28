@@ -29,7 +29,7 @@ test('context navigation only presents the relevant group, with current route an
   expect(html).not.toContain('href="/planner/upgrades"')
   expect(html).toContain('aria-label="Modul Hunter"')
  }
- expect(render(<ModuleNavigation pathname="/settings" L={L} mobile/>)).toBe('')
+ expect(render(<ModuleNavigation pathname="/settings" L={L} mobile/>)).toContain('aria-label="Pilih modul"')
  expect(render(<CurrentLocation pathname="/database/map" L={L}/>)).toContain('href="/database"')
  expect(render(<CurrentLocation pathname="/" L={L}/>)).toContain('Dashboard')
  expect(render(<Brand/>)).toContain('/icon192.png')

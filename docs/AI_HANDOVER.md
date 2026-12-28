@@ -70,3 +70,6 @@ Branch feat/pre-seo-data-reconciliation-batch27; see BATCH27_DATA_RECONCILIATION
 
 ## V1 feature freeze — current authoritative next step
 Read V1_SCOPE_FREEZE.md. Branch feat/v1-pre-seo-freeze, based on Batch 27. Owner requested ending the indefinite feature phase; stop opening more development batches solely to chase every changing game fact, optional feature or unverifiable value. Scope is 18 local-first modules (not a complete/live game database), automated gate 273/273. SEO preparation is the next phase only on explicit request; no publication until native/device, rights, performance and owner release gates pass. Existing portrait source files are retained historically; default build excludes their payload. Preserve data and unknowns; don't add ads, deploy, main merge or request screenshots.
+
+## UI/UX refinement — latest direction
+Continue feat/v1-ui-ux-refinement, based on ebd8614f17515fe861c1b40c5fad819576c89c2d. User explicitly reopened UI/UX; read V1_UI_UX_REFINEMENT.md. 275 automated tests pass. UI not frozen or finally accepted. Next prioritize true rendered local/browser/device QA and concrete fixes; keep data scope frozen, no SEO/monetization/deployment until directed. Do not repeat module picker/dashboard shortcuts/resource layout/event focus work.

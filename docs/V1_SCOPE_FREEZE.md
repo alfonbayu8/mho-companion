@@ -24,3 +24,6 @@ Owner direction: finish the current development phase so the project can move on
 - Settings displays bilingual V1 limits (local-only, sources/unknowns, portrait exclusion, ZIP backup).
 - Saved Wiki draft review displays manual review when deterministic input metadata is unavailable; ordinary manually entered targets are not falsely classified as Wiki recipes. No budget, target or stock mutations.
 - Local check: 273/273 tests across 57 files, 18-module route registry, TypeScript + production build (62 core precached assets; c45d44dc2821db88eeec), SW VM, 64-file artifact/loopback HTTP + private portrait byte checks, 120 palette contrast pairs passed. These do not prove native/device acceptance or measured performance.
+
+## Owner clarification — UI/UX
+This freeze is superseded for B16 UI/UX by V1_UI_UX_REFINEMENT.md. The owner explicitly requested continuing design work; data scope and release restrictions remain unchanged. Do not consider UI/UX accepted just because routes exist.

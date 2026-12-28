@@ -1,6 +1,6 @@
 import {test,expect} from 'vitest'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {shellInset,shouldRestoreDialogFocus,isPlainEnter,hasHorizontalOverflow} from './uxAccessibility'
+import {shellInset,shouldRestoreDialogFocus,isPlainEnter,hasHorizontalOverflow,shouldCloseOnEscape} from './uxAccessibility'
 import {ScrollTable} from './ScrollTable'
 import {LocalModal} from './LocalUI'
 const L=(id:string,en:string)=>en
@@ -36,4 +36,12 @@ test('table retains semantic headings and a named scroll region, modal reference
  expect(heading).toBeTruthy()
  expect(modal).toContain('<h2 id="'+heading+'">Rewards</h2>')
  expect(modal).toContain('aria-label="Close"')
+})
+
+test('dialog Escape closes explicitly but ignores IME and repeated keys',()=>{
+ expect(shouldCloseOnEscape({key:'Escape'})).toBe(true)
+ expect(shouldCloseOnEscape({key:'Escape',isComposing:true})).toBe(false)
+ expect(shouldCloseOnEscape({key:'Escape',keyCode:229})).toBe(false)
+ expect(shouldCloseOnEscape({key:'Escape',repeat:true})).toBe(false)
+ expect(shouldCloseOnEscape({key:'Enter'})).toBe(false)
 })

@@ -1,5 +1,5 @@
 import {useEffect,useId,useRef,useState,type ReactNode} from 'react'
-import {shouldRestoreDialogFocus} from './uxAccessibility'
+import {shouldCloseOnEscape,shouldRestoreDialogFocus} from './uxAccessibility'
 import type {Lang} from './collectionPresentation'
 export function useBusy(){
   const guard=useRef(false),[busy,setBusy]=useState(false),[error,setError]=useState(false)
@@ -26,5 +26,5 @@ export function LocalModal({title,close,children,L,className}:{title:string;clos
       })
     }
   },[])
-  return <dialog ref={ref} className={className} onCancel={e=>{e.preventDefault();close()}} aria-labelledby={heading}><div className="spread dialog-head"><h2 id={heading}>{title}</h2><button type="button" className="icon-btn" aria-label={L('Tutup','Close')} onClick={close}>×</button></div>{children}</dialog>
+  return <dialog ref={ref} className={className} onKeyDown={e=>{if(shouldCloseOnEscape(e.nativeEvent)){e.preventDefault();e.stopPropagation();close()}}} onCancel={e=>{e.preventDefault();close()}} aria-labelledby={heading}><div className="spread dialog-head"><h2 id={heading}>{title}</h2><button type="button" className="icon-btn" aria-label={L('Tutup','Close')} onClick={close}>×</button></div>{children}</dialog>
 }

@@ -61,3 +61,6 @@ Full Vitest 268/268 across 55 files; final focused journal regression 6/6 across
 
 ## V1 UI/UX Pro Max — 2026-12-28
 280/280 Vitest across 59 files. Five added tests check inset measurement rules, modal restoration conditions, Enter/IME safety, overflow threshold and semantic table/dialog markup. TypeScript/production build passed (62 core assets, 9022430a8b11d3a8ef76); SW VM, 64-file artifact/loopback HTTP and 120 opaque palette pairs passed. Chromium wrapper present but executable missing. Native keyboard, screen reader, phone/tablet/laptop rendering, PWA installation and release acceptance remain untested.
+
+## Direct browser QA follow-up — 2026-12-28
+GitHub Actions now provides real Chromium on a private loopback preview. Run #2 (52238830026) observed phone profile creation, 20 route renders, Wiki scroll region, profile persistence and no uncaught browser errors; Escape in a populated module picker failed and blocked the subsequent global-search click. Added explicit IME-aware Escape handler, test failure isolation and regression rule. 281/281 local automated tests passed; typecheck/build bb951a7b2d74aefc467a. Browser QA rerun required; no deployment or physical-device acceptance claimed.

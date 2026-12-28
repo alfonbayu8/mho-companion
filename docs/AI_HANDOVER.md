@@ -76,3 +76,5 @@ Continue feat/v1-ui-ux-refinement, based on ebd8614f17515fe861c1b40c5fad819576c8
 
 ## V1 UI/UX Pro Max — latest resume
 Continue feat/v1-ui-ux-pro-max, based on 441c1b04600c53fc61e5238e870b4825709062f9. Read V1_UI_UX_PRO_MAX.md; targeted upstream UX and React search actually used, no new dependency. 280/280 tests; build/SW/artifact/palette successful. Do not repeat measured shell, shared ScrollTable, modal fallback, IME guard, study labels or prior UI changes. Remaining UI milestone is rendered browser/device acceptance and demonstrated defects, not more speculative feature batches. Preserve all data and unknowns. No SEO, monetization, deployment, main merge or screenshot request.
+
+Direct browser QA: GitHub Actions browser-qa.yml on feat/v1-ui-ux-pro-max is the supported workaround for missing local Chromium. See run #2 and follow-up in V1_UI_UX_PRO_MAX.md. Fix explicit IME-aware Escape in LocalModal verified by unit/build; wait for corrected browser run and examine artifacts before acceptance. No deployment.

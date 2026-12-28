@@ -20,7 +20,7 @@ try {
   page.on('pageerror',e=>errors.push(e.message))
   async function step(name,fn){
    try{await fn();results.push({size:size.name,test:name,status:'pass'});console.log('PASS',size.name,name)}
-   catch(e){results.push({size:size.name,test:name,status:'fail',error:String(e)});console.error('FAIL',size.name,name,String(e));await page.screenshot({path:output+'/'+size.name+'-failure-'+results.length+'.png'}).catch(()=>{})}
+   catch(e){results.push({size:size.name,test:name,status:'fail',error:String(e)});console.error('FAIL',size.name,name,String(e));await page.screenshot({path:output+'/'+size.name+'-failure-'+results.length+'.png'}).catch(()=>{});await page.reload({waitUntil:'domcontentloaded'}).catch(()=>{})}
   }
   async function visit(route){
    await page.goto(base+'/#'+route,{waitUntil:'domcontentloaded'})
@@ -55,6 +55,7 @@ try {
    await page.waitForFunction(()=>document.activeElement?.classList.contains('module-picker-launch'))
   })
   await step('global search and modal keyboard close',async()=>{
+   await visit('/')
    await page.locator('.topbar-search').click()
    const dialog=page.locator('dialog[open]')
    await dialog.getByRole('searchbox').fill('Zenny')

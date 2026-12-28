@@ -11,3 +11,9 @@ export function isPlainEnter(event:{key:string;isComposing?:boolean;keyCode?:num
 export function hasHorizontalOverflow(clientWidth:number,scrollWidth:number){
  return clientWidth>0&&scrollWidth-clientWidth>1
 }
+
+// Chromium search inputs may consume Escape before a native dialog cancel.
+// Do not dismiss a dialog while the user's IME is handling composition.
+export function shouldCloseOnEscape(event:{key:string;isComposing?:boolean;keyCode?:number;repeat?:boolean}){
+ return event.key==='Escape'&&!event.isComposing&&event.keyCode!==229&&!event.repeat
+}

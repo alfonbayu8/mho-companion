@@ -7,6 +7,14 @@ export const s1TemperingProgress={
  stage3to5QuestRequirements:null,stage6Stars:5,
  canSwitchOutsideHuntsAndQuests:true,expiresAtSeasonEnd:true,
 } as const
+// Independent community unlock list, observed 2026-12-28. Cumulative claim
+// milestones, not the number of distinct quests in each stage or guaranteed unlocks.
+export const s1TemperingGateSource='https://mhobuilds.com/unlocks/'
+export const s1ReportedClaimGates={
+ stage:[{stage:2,claims:4,expected:true},{stage:3,claims:8,expected:true},{stage:4,claims:13,expected:true},{stage:5,claims:18,expected:false},{stage:6,claims:23,expected:false}],
+ stars:[{stars:1,claims:27},{stars:2,claims:31},{stars:3,claims:35},{stars:4,claims:39},{stars:5,claims:42}],
+ totalTasks:50
+} as const
 type Talent={id:string;stage:1|2|3|4|5;pair?:string;name:readonly [string,string];effect:readonly [string,string]}
 export const s1Talents:readonly Talent[]=[
  {id:'assault',stage:1,name:['Assault · Ultimate','Assault · Ultimate'],effect:['Ultimate +30% damage; Co-op Skill pada kristal: +30% damage ke kristal selama 10 dtk.','Ultimate damage +30%; crystalline hit with Co-op Skill: +30% crystal damage for 10s.']},

@@ -4,7 +4,7 @@ import {publicBlockers,type CatalogV3} from '../src/studioModel'
 import {studioDb,type StudioRevision} from '../src/studioStorage'
 type Session={email:string;releaseEnabled:boolean}
 type Remote={sha:string;catalog:CatalogV3|null;history:{sha:string;date:string;message:string}[]}
-type Previous={sha:string;catalog:CatalogV3|null}
+type Previous={sha:string;catalog:CatalogV3|null;baselinePreview?:{fromSha:string;version:string;diff:ReturnType<typeof catalogDiff>}|null}
 async function api(path:string,body?:unknown){
  const r=await fetch('/api/'+path,{cache:'no-store',credentials:'same-origin',...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})})
  if(!r.headers.get('content-type')?.includes('application/json'))throw Error('Admin online belum terhubung.')
@@ -20,17 +20,19 @@ export function ReleasePanel({catalog,version,loadDraft}:{catalog:CatalogV3;vers
  const candidate={...catalog,dataset_version:version.trim()}
  const blockers=publicBlockers(candidate)
  const next=previousRef?previous?.catalog:candidate
- const diff=remote&&next?catalogDiff(remote.catalog,next):null
+ const restoreBaseline=!!previousRef&&!!previous&&previous.catalog===null
+ const baselinePreview=restoreBaseline&&remote&&previous.baselinePreview?.fromSha===remote.sha?previous.baselinePreview:null
+ const diff=restoreBaseline?baselinePreview?.diff??null:remote&&next?catalogDiff(remote.catalog,next):null
  const removed=diff&&[diff.entities,diff.sources,diff.relations,diff.templates,diff.events].some(d=>d.removed)
  const canPublish=!!session?.releaseEnabled&&!!remote&&!!next&&!!diff&&!blockers.length&&!previousRef&&!!version.trim()&&!removed&&!diff.kindChanges.length
- const canRollback=!!session?.releaseEnabled&&!!remote&&!!previous?.catalog&&!!previousRef&&!!diff&&!diff.kindChanges.length
+ const canRollback=!!session?.releaseEnabled&&!!remote&&!!previousRef&&!!diff&&!diff.kindChanges.length&&(restoreBaseline?!!remote.catalog&&!!baselinePreview:!!previous?.catalog)
  async function run(fn:()=>Promise<void>){if(busy)return;setBusy(true);setError('');setNotice('');try{await fn()}catch(e){setError(e instanceof Error?e.message:'Permintaan gagal')}finally{setBusy(false);setAck(false)}}
- async function connect(){const s=await api('session') as Session;setSession(s);const r=await api('release') as Remote;setRemote(r);setPrevious(null);setPreviousRef('')}
+ async function connect(){setSession(null);setRemote(null);setPrevious(null);setPreviousRef('');const s=await api('session') as Session;setSession(s);const r=await api('release') as Remote;setRemote(r)}
  async function publish(){
   if(!ack||!(canPublish||canRollback)||!remote)return
-  if(!window.confirm(previousRef?'Kembalikan versi lama melalui commit baru?':'Simpan rilis katalog ke branch data-release?'))return
+  if(!window.confirm(restoreBaseline?'Kembali ke referensi bawaan? Seluruh override katalog admin akan dilepas melalui commit baru; profil pemain tidak berubah.':previousRef?'Kembalikan versi lama melalui commit baru?':'Simpan rilis katalog ke branch data-release?'))return
   await run(async()=>{
-   const result=await api('release',{confirm:'PUBLISH',expectedSha:remote.sha,...(previousRef?{rollbackSha:previousRef}:{catalog:candidate})})
+   const result=await api('release',{confirm:restoreBaseline?'RESTORE_BASELINE':'PUBLISH',expectedSha:remote.sha,...(previousRef?{rollbackSha:previousRef}:{catalog:candidate})})
    setNotice('Commit rilis tersimpan: '+String(result.commit)+'. Status website berbeda; tunggu hasil build/deployment yang telah diotorisasi.')
    setRemote(null);setPrevious(null);setPreviousRef('')
   })
@@ -41,8 +43,9 @@ export function ReleasePanel({catalog,version,loadDraft}:{catalog:CatalogV3;vers
  {remote&&<><div className="preview"><h3>Rilis tersimpan: {remote.catalog?.dataset_version??'Belum ada rilis admin'}</h3>{remote.catalog&&<button disabled={busy} onClick={()=>{if(window.confirm('Muat rilis ini sebagai draft baru? Draft lama dicadangkan.'))void run(()=>loadDraft(remote.catalog!))}}>Muat rilis ke draft</button>}<p>Versi draft: {version||'Belum diisi'}</p></div>
  <label>Pilih aksi<select value={previousRef} disabled={busy} onChange={e=>{const sha=e.target.value;setPreviousRef(sha);setPrevious(null);setAck(false);if(sha)void run(async()=>setPrevious(await api('history?sha='+encodeURIComponent(sha)) as Previous))}}><option value="">Rilis draft saat ini</option>{remote.history.map(r=><option key={r.sha} value={r.sha}>{r.date.slice(0,10)} · {r.message} · {r.sha.slice(0,7)}</option>)}</select></label>
  {previousRef&&previous?.catalog&&<p>Pulihkan: {previous.catalog.dataset_version}</p>}
+ {restoreBaseline&&<><p className="alert">Kembali ke referensi bawaan{baselinePreview?' · '+baselinePreview.version:''}: seluruh override katalog admin dilepas (bukan penghapusan profil atau saldo pemain). Referensi bawaan tetap kandidat, bukan katalog yang diverifikasi.</p>{!baselinePreview&&<p className="muted">Tidak ada rilis admin atau preview sudah kedaluwarsa. Periksa koneksi lagi.</p>}</>}
  {diff&&<div className="preview"><h3>Preview perubahan</h3>{([['Entri',diff.entities],['Sumber',diff.sources],['Relasi',diff.relations],['Upgrade',diff.templates],['Event',diff.events]] as const).map(([label,d])=><p key={label}>{label}: +{d.added} · diubah {d.changed} · dihapus {d.removed}</p>)}{removed&&!previousRef&&<p className="alert">Penghapusan diblokir pada publikasi biasa.</p>}{diff.kindChanges.length>0&&<p className="alert">Kategori ID lama berubah; rilis diblokir.</p>}</div>}
- <label className="check"><input type="checkbox" checked={ack} disabled={busy||!(canPublish||canRollback)} onChange={e=>setAck(e.target.checked)}/>Saya sudah memeriksa bukti, hak distribusi, dan preview; setuju menyimpan rilis.</label><button className="primary" disabled={busy||!ack||!(canPublish||canRollback)} onClick={()=>void publish()}>{previousRef?'Rollback rilis':'Publish katalog'}</button>
+ <label className="check"><input type="checkbox" checked={ack} disabled={busy||!(canPublish||canRollback)} onChange={e=>setAck(e.target.checked)}/>Saya sudah memeriksa bukti, hak distribusi, dan preview; setuju menyimpan rilis.</label><button className="primary" disabled={busy||!ack||!(canPublish||canRollback)} onClick={()=>void publish()}>{restoreBaseline?'Pulihkan referensi bawaan':previousRef?'Rollback rilis':'Publish katalog'}</button>
  </>}
  </section>
 }

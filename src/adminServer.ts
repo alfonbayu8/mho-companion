@@ -1,6 +1,7 @@
 // Hosted-only API. No credential or privileged endpoint is bundled in the public app.
 import {RELEASE_BRANCH,RELEASE_FILE,checkedPublic,validateNextRelease} from './adminPublication'
 import type {Catalog} from './catalog'
+import {catalogDiff} from './catalogUpdate'
 export type AdminEnv={ACCESS_ISSUER?:string;ACCESS_AUD?:string;ADMIN_EMAIL?:string;ADMIN_ORIGIN?:string;GITHUB_RELEASE_TOKEN?:string;MHO_RELEASE_ENABLED?:string}
 type Requester=typeof fetch
 const MAX=5*1024*1024, repo='alfonbayu8/mho-companion'
@@ -79,22 +80,34 @@ export async function handleAdminApi(req:Request,e:AdminEnv,builtin:Catalog,fetc
   if(req.method==='GET'&&path==='/api/history'){
    const call=github(e,fetcher),ref=u.searchParams.get('sha')
    if(!validSha(ref)||!(await history(call)).some(x=>x.sha===ref))fail(404,'REVISION_NOT_FOUND')
-   return json(await readRelease(call,ref!))
+   const previous=await readRelease(call,ref!)
+   if(previous.catalog!==null)return json(previous)
+   const current=await readRelease(call,RELEASE_BRANCH)
+   return json({...previous,baselinePreview:current.catalog===null?null:{fromSha:current.sha,version:builtin.dataset_version,diff:catalogDiff(current.catalog,builtin)}})
   }
   if(path==='/api/release'&&req.method==='POST'){
    if(e.MHO_RELEASE_ENABLED!=='true')fail(403,'PUBLICATION_DISABLED')
    if(req.headers.get('origin')!==e.ADMIN_ORIGIN||req.headers.get('content-type')?.split(';')[0].trim()!=='application/json')fail(403,'CSRF_BLOCKED')
    const body=JSON.parse(await boundedText(req,MAX+8192))
-   if(!body||body.confirm!=='PUBLISH' || !validSha(body.expectedSha))fail(400,'CONFIRMATION_REQUIRED')
+   if(!body||!['PUBLISH','RESTORE_BASELINE'].includes(body.confirm)||!validSha(body.expectedSha))fail(400,'CONFIRMATION_REQUIRED')
    const call=github(e,fetcher),current=await readRelease(call,RELEASE_BRANCH)
    if(body.expectedSha!==current.sha)fail(409,'STALE_RELEASE')
    let value=body.catalog,rollback=false
    if(body.rollbackSha!==undefined){
     if(!validSha(body.rollbackSha)||!(await history(call)).some(x=>x.sha===body.rollbackSha))fail(404,'REVISION_NOT_FOUND')
     const previous=await readRelease(call,body.rollbackSha)
-    if(previous.catalog===null)fail(400,'EMPTY_ROLLBACK_BLOCKED')
+    if(previous.catalog===null){
+     // Only an explicitly confirmed, historical null slot can restore the
+     // existing bundled fallback. Never accept a client-supplied null publish.
+     if(body.confirm!=='RESTORE_BASELINE'||body.catalog!==undefined)fail(400,'CONFIRMATION_REQUIRED')
+     if(current.catalog===null)fail(400,'NO_CHANGE')
+     const result=await call('/contents/'+RELEASE_FILE,'PUT',{message:'Rollback catalogue to bundled reference',content:encode64('null'),sha:current.sha,branch:RELEASE_BRANCH})
+     if(!validSha(result.commit?.sha))fail(502,'INVALID_COMMIT')
+     return json({commit:result.commit.sha,version:builtin.dataset_version,branch:RELEASE_BRANCH,restoredBaseline:true})
+    }
     value=previous.catalog;rollback=true
    }
+   if(body.confirm!=='PUBLISH')fail(400,'CONFIRMATION_REQUIRED')
    const c=validateNextRelease(builtin,current.catalog,value,rollback)
    const raw=JSON.stringify(c)
    if(new TextEncoder().encode(raw).length>MAX)fail(413,'TOO_LARGE')
@@ -105,7 +118,7 @@ export async function handleAdminApi(req:Request,e:AdminEnv,builtin:Catalog,fetc
   return json({error:'NOT_FOUND'},404)
  }catch(err){return err instanceof Problem?json({error:err.message},err.status):json({error:err instanceof Error&&['PUBLIC_EXPORT_BLOCKED','KIND_LOCKED','REMOVAL_BLOCKED','NO_CHANGE','VERSION_REUSED'].includes(err.message)?err.message:'INVALID_REQUEST'},400)}
 }
-export async function protectAdminAsset(req:Request,e:AdminEnv,next:()=>Promise<Response>){
- try{await authenticateAdmin(req,e);const res=await next();const h=new Headers(res.headers);for(const [k,v] of Object.entries(headers))h.set(k,v);return new Response(res.body,{status:res.status,headers:h})}
+export async function protectAdminAsset(req:Request,e:AdminEnv,next:()=>Promise<Response>,fetcher:Requester=fetch){
+ try{await authenticateAdmin(req,e,fetcher);const res=await next();const h=new Headers(res.headers);for(const [k,v] of Object.entries(headers))h.set(k,v);return new Response(res.body,{status:res.status,headers:h})}
  catch(err){return json({error:err instanceof Problem?err.message:'LOGIN_REQUIRED'},err instanceof Problem?err.status:401)}
 }

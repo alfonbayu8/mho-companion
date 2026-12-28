@@ -4,7 +4,7 @@
 ## What works in this code
 - Same Studio editor with categories and individual forms (entries, sources, relations/drop sources, upgrade templates and event schedules), batch CSV/TSV and single-sheet .xlsx values. Excel files stay in browser; workbook must contain one worksheet with header matching selected batch. Formula, macro, external-link and unsupported workbook cases rejected; use Paste Values or CSV. Numeric Excel dates should be represented as UTC ISO strings in the event template. No game data inferred.
 - Five previous drafts automatically retained in IndexedDB (separate origin from player DB). Restore creates a new revision, stale writes blocked; exports still needed for durable backups.
-- Hosted release UI: check authenticated session, view current version and up to 20 commits, review proposed changes, explicit confirmation, publish to a fixed catalogue slot or rollback via new commit. No secret in frontend. Local ZIP mode cannot write GitHub. On conflict reload; no force push.
+- Hosted release UI: check authenticated session, view current version and up to 20 commits, review proposed changes, explicit confirmation, publish to a fixed catalogue slot or rollback via new commit. A historical null slot may restore the bundled fallback using explicit RESTORE_BASELINE confirmation and current slot SHA; this does not certify the fallback catalogue or mutate player profiles. No secret in frontend. Local ZIP mode cannot write GitHub. On conflict reload; no force push.
 - Public app consumes approved src/adminPublishedCatalog.json at build time; slot deliberately null (unchanged built-in reference). Schema, rights, verification, incomplete numeric values and stable baseline identities enforced. Removing records or changing kinds is blocked in normal publish; rollback may remove newly added records but cannot remove bundled baseline records. Code-bound Wiki, combat calculators, Season-specific formulas and player profiles do NOT become editable from this catalogue. The existing rights gate is not bypassed. No live data claim.
 
 ## Security and setup — do not activate before explicit owner approval
@@ -21,3 +21,7 @@ Buka Admin (login pemilik) → pilih kategori → edit atau impor tabel Excel �
 
 ## Calendar follow-up (2026-12-28)
 The separate event calendar now consumes reviewed released schedules by stable event ID, retaining unrelated editorial candidates; dashboard uses the same source. Exported bundled reference includes structurally complete event candidates, e.g. Hunting Invitation. For an incomplete editorial event, keep unknowns in the bulletin; only add a reviewed schedule when real time/amount evidence exists. An edit in the local catalogue does not affect the public view. See V1_EVENT_MAINTENANCE.md. Login/online integration testing explicitly deferred by owner.
+
+
+## UAT hardening — 2026-12-29
+Historical null rollback now has a server-computed preview tied to current slot SHA; blocked if stale or already null. Direct null publish, unlisted history, disabled write, wrong origin and login restrictions remain blocked. Restoration writes only null to the original fixed slot; no rights bypass or automatic deployment. Reconnect clears stale session/preview. The exact Cloudflare project and GitHub checks are in [V1_OWNER_UAT.md](V1_OWNER_UAT.md); actual owner Access and hosted publication remain untested.

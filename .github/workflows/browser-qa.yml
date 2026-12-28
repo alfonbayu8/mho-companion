@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - run: npm run build && npm run build:admin
       - run: npm test && npm run test:sw && npm run test:release && npm run test:visual
+      - name: Verify separate hosted app artifact (do not deploy)
+        run: node scripts/build-web-app.mjs
       - name: Verify private loopback suite package (do not upload)
         run: |
           npm run build:portal

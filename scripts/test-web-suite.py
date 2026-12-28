@@ -17,7 +17,7 @@ with TemporaryDirectory() as tmp:
         names=z.namelist()
         assert len(set(names))==len(names)
         assert not any('private-reference' in n or 'Review-Catalog' in n for n in names)
-        assert 'PANDUAN_V1.md' in names and 'BACA_DULU.txt' in names
+        assert {'PANDUAN_V1.md','UJI_PENGGUNA.md','BACA_DULU.txt'} <= set(names)
         shas=[]
         for folder in ('MHO-Companion-Web-Alpha','MHO-Database-Studio','MHO-Public-Portal'):
             info=z.read(folder+'/BUILD_INFO.txt').decode()

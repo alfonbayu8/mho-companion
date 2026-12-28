@@ -15,7 +15,7 @@
 | B18 QA | Automated acceptance at prior exact checkpoint | Native Chromium across four emulated viewports; physical device and assistive technology QA still external. |
 | B19 SEO / portal | Launch preparation implemented | Bilingual static portal, SEO controls, noindex preview, no ads; indexing must wait for owner-approved production hostname and rights. |
 | No-code data updates | Local Studio implemented and browser-tested | Excel (bounded single sheet), JSON, reviewed edit/import/export, five drafts, sources and validation. Does not rewrite hard-coded formulas. |
-| Online Admin | Code implemented, inactive | Login, Access policy, server credential, branch write configuration and live rollback/publish tests deferred by owner; do not activate. First-release rollback to empty bundled baseline is intentionally blocked by current API; maintainer reversion is the fallback. Verify this limitation before any activation. |
+| Online Admin | Code implemented, inactive | Login, Access policy, server credential, branch write configuration and live rollback/publish tests deferred by owner; do not activate. First-release rollback now supports restoring a historical null slot only with explicit separate confirmation, fresh SHA and enabled write gate. This is a return to the existing candidate fallback, never a direct null publish. Live verification remains pending. |
 | B20 Public launch | **Externally blocked** | Rights, physical devices, authorized hosted checks, explicit release approval remain. No public release, main merge, ad scripts or new spending. |
 | Monetization | Deferred | Build traffic organically first; ads and paid domain/service are not part of V1 acceptance. |
 
@@ -45,7 +45,8 @@ S0 Apex note, observed 2026-12-29: [GameWith patch summary](https://gamewith.ai/
 5. For errors, re-import the previous catalogue or restore a workspace backup as new profiles; do not delete site data or overwrite profiles. Hard-coded calculator rules require maintainer code changes. For public updates a maintainer must review, validate, publish to the approved slot and verify the new release; local edits never update a public site by themselves.
 6. Online Admin login/testing remains deferred. Local Studio needs no login. No credentials or player data included.
 
-## Release checklist — external, stop until authorized
+## Owner acceptance and release checklist — external, stop until authorized
+See [owner UAT checklist and read-only hosting audit](V1_OWNER_UAT.md). The existing hosted sites still point to an older revision.
 - [ ] Rights and redistribution: review branding/art/data and source-specific permissions, including existing repo/history; source attribution alone is not permission. Existing inquiry is unsent. Do not assume clearance.
 - [ ] Test physical phone, Xiaomi Pad 6, laptop; supported browsers, PWA install/offline/update, touch and keyboard/accessibility, safe backup/restore. Do not infer these from Chromium emulation.
 - [ ] Confirm separate hosting origins, actual deployed revision, HTTPS, CSP/security headers, 404, SW/update and public catalogue gates. Keep preview noindex and ads off. Existing staging URLs may be stale; no new deployment.

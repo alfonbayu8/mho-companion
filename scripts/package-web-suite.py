@@ -39,6 +39,7 @@ def main():
             entry("MHO-Public-Portal/START_PORTAL.cmd",(root/"scripts"/"START_PORTAL.cmd").read_text().replace("\n","\r\n").encode())
             entry("MHO-Public-Portal/BUILD_INFO.txt",("MHO Companion website portal preview\nSource commit: "+args.source_commit+"\nAds OFF; no private catalog.\n").encode())
             entry("PANDUAN_V1.md",(root/"docs"/"V1_FINALIZATION.md").read_bytes())
+            entry("UJI_PENGGUNA.md",(root/"docs"/"V1_OWNER_UAT.md").read_bytes())
             entry("BACA_DULU.txt",("""MHO Companion — Web Suite (preview, belum dipublikasikan)
 
 Sebelum update, ekspor backup profil/katalog dari aplikasi lama.
@@ -62,7 +63,7 @@ Update database tanpa coding:
 4. Simpan ekspor JSON terbaru pada HDD. Studio tidak memperbarui rumus Wiki
    yang dikodekan dan tidak mengunggah data ke website otomatis.
 Admin online dan login tidak termasuk dalam preview ini; pengujiannya ditunda.
-Lihat BACA_DULU.txt di tiap folder untuk panduan lebih lengkap.
+Lihat UJI_PENGGUNA.md untuk tes penerimaan pengguna dan BACA_DULU.txt di tiap folder untuk panduan lebih lengkap.
 Jangan unggah ZIP ini sebagai satu situs. Deployment memakai build app dan portal terpisah.
 """).encode())
         with ZipFile(args.output) as z:

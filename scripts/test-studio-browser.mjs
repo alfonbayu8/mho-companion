@@ -99,6 +99,44 @@ sys.stdout.buffer.write(b.getvalue())`])
  await studio.getByRole('button',{name:'Periksa koneksi admin',exact:true}).click()
  await studio.getByText('Admin online belum terhubung.',{exact:true}).waitFor()
  console.log('Admin browser QA: XLSX values imported, local rollback restored, offline publication unavailable.')
+ // Simulate server responses in this isolated browser only. No live Access login,
+ // GitHub credentials, public release or network write. API auth itself is unit-tested.
+ const currentSha='a'.repeat(40),oldCommit='b'.repeat(40),newCommit='c'.repeat(40)
+ const emptyDiff={entities:{added:0,removed:1,changed:2},sources:{added:0,removed:0,changed:0},relations:{added:0,removed:0,changed:0},templates:{added:0,removed:0,changed:0},events:{added:0,removed:0,changed:0},kindChanges:[],removedIds:[]}
+ let stale=true,sessionDenied=false
+ const writes=[]
+ await studio.route('**/api/**',async route=>{
+  const request=route.request(),url=new URL(request.url())
+  let body,status=200
+  if(url.pathname==='/api/session'){body=sessionDenied?{error:'LOGIN_REQUIRED'}:{email:'synthetic-owner@example.invalid',releaseEnabled:true};if(sessionDenied)status=401}
+  else if(url.pathname==='/api/release'&&request.method()==='GET')body={sha:currentSha,catalog:{...edited.data,dataset_version:'synthetic-admin-v2'},history:[{sha:oldCommit,date:'2026-12-28',message:'Initial slot'}]}
+  else if(url.pathname==='/api/history')body={sha:'d'.repeat(40),catalog:null,baselinePreview:{fromSha:stale?'e'.repeat(40):currentSha,version:'synthetic-bundled',diff:emptyDiff}}
+  else if(url.pathname==='/api/release'&&request.method()==='POST'){writes.push(request.postDataJSON());body={commit:newCommit,version:'synthetic-bundled',restoredBaseline:true}}
+  else{status=404;body={error:'NOT_FOUND'}}
+  await route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)})
+ })
+ await studio.getByRole('button',{name:'Periksa koneksi admin'}).click()
+ await studio.getByText('Rilis tersimpan: synthetic-admin-v2',{exact:true}).waitFor()
+ await studio.getByLabel('Pilih aksi').selectOption(oldCommit)
+ await studio.getByText(/preview sudah kedaluwarsa/).waitFor()
+ assert.ok(await studio.getByRole('button',{name:'Pulihkan referensi bawaan'}).isDisabled())
+ stale=false
+ await studio.getByLabel('Pilih aksi').selectOption('')
+ await studio.getByLabel('Pilih aksi').selectOption(oldCommit)
+ await studio.getByText(/Kembali ke referensi bawaan · synthetic-bundled/).waitFor()
+ const restore=studio.getByRole('button',{name:'Pulihkan referensi bawaan'})
+ assert.ok(await restore.isDisabled())
+ await studio.getByRole('checkbox',{name:/Saya sudah memeriksa bukti/}).check()
+ studio.once('dialog',d=>d.accept())
+ await restore.click()
+ await studio.getByText(/Commit rilis tersimpan: c{40}/).waitFor()
+ assert.deepEqual(writes,[{confirm:'RESTORE_BASELINE',expectedSha:currentSha,rollbackSha:oldCommit}])
+ sessionDenied=true
+ await studio.getByRole('button',{name:'Periksa koneksi admin'}).click()
+ await studio.getByText('LOGIN_REQUIRED',{exact:true}).waitFor()
+ assert.equal(await studio.getByText(/Login: synthetic-owner/).count(),0)
+ assert.equal(await studio.getByRole('button',{name:'Publish katalog'}).count(),0)
+ console.log('Hosted Admin UI simulation: stale baseline blocked, explicit rollback confirmed, rejected reconnect cleared release state; no live writes.')
  assert.deepEqual(errors,[])
  console.log('Studio browser roundtrip passed:',extracted.data.entities.length,'entries; local edit, export/import, public gate.')
 }finally{await browser.close()}

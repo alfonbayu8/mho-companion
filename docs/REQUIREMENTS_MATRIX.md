@@ -43,3 +43,6 @@ B15 build-to-target now supports explicit Apex/Keepsake/Buddy/Visage progression
 Batch 26 delta: B15 granular manual result/reward history implemented for five challenge families, independent of weekly snapshots; B16 bilingual editable history and mode filtering; exact seasonal reward rules and native UI still Partial. See BATCH26_WEEKLY_RUN_LOG.md.
 
 Batch 27 delta: B14 exact non-gear recipe review now covers deterministic Apex, Keepsake and fixed Berry Buddy targets; legacy/auto Buddy/Visage/Engraving still manual. B15/B16 optional rank-aware farming and current/legacy weekly policies implemented from community evidence; data acceptance remains Partial. B18 specified automated checks passed, native QA Blocked. See BATCH27_DATA_RECONCILIATION.md.
+
+## Version 1 freeze supersedes rolling feature-phase decisions
+See V1_SCOPE_FREEZE.md for the current bounded acceptance boundary: local-first functionality frozen for B14–17, with data and optional extensions explicitly deferred. B18 specified automated gate passed, native acceptance blocked. This does not turn earlier Partial/Blocked data or publication checks into Passed. No new feature batch by default; SEO planning may begin on explicit owner direction without publishing.

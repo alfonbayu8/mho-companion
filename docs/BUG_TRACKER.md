@@ -23,3 +23,5 @@ See [checkpoint scope and remaining work](BATCH18_MEDIUM_CONTINUATION.md). Weekl
 
 ## Batches 25–26 updates
 QA-006 still Partial: explicit supported Build-to-Target progression and manual per-run weekly journal now implemented with tests; manual standalone target reconciliation, verified compatibility and live/seasonal reward rules remain. QA-008: three manual local recovery snapshots implemented in Batch 22, safe clone-only; replace/merge still missing. QA-009: quality modes and one removable optional wallpaper pack implemented, no runtime metrics/native cache acceptance; no old-cache deletion. QA-001 rechecked: /usr/bin/chromium wrapper exists, actual /usr/lib/chromium/chromium missing; hardware/browser QA remains Blocked.
+
+V1 freeze: QA-002 portrait payload exclusion mitigated and artifact-tested, broader rights audit remains Open; QA-001 remains Blocked (local Chromium missing, cloud local-preview 403). QA-003–005 data maintenance backlog; QA-007 and destructive replace/merge deferred outside V1, cloud sync not enabled. All specified automated regression passes. See V1_SCOPE_FREEZE.md; no blanket closure of publication defects.

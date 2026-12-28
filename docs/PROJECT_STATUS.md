@@ -90,3 +90,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## Batch 27 — 2026-12-28
 [Data reconciliation](BATCH27_DATA_RECONCILIATION.md): candidate ecological rank/difficulty gates and Expedition/Free Hunt unlocks; opt-in farming rank filter; deterministic Apex/Keepsake/fixed Berry Buddy saved recipe review; historical/current weekly challenge policy separation. All 272 tests pass. Original B14–18 acceptance remains partial or blocked, native pending. No SEO, ads or deployment.
+
+## Version 1 feature freeze — 2026-12-28
+[V1 scope and acceptance](V1_SCOPE_FREEZE.md): first-version core functionality frozen after owner requested an end to indefinite feature batches. 18 modules, 273/273 automated tests, production/SW/artifact/palette checks passed. Production excludes uncleared embedded game portrait payloads; saved non-deterministic Wiki recipes have manual review. Remaining data gaps are maintenance, not feature expansion. Native/device/rights/performance and owner publication acceptance remain open. Next phase may prepare SEO only on owner request; never infer release approval.

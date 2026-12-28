@@ -13,3 +13,13 @@
 Recommendation: continue development only. No public deployment, main merge, domain purchase, advertisement or paid service authorized by this checkpoint.
 
 Batch 22: widget configuration, quality modes and manual local snapshot recovery have implementation evidence. Remaining gate unchanged: full B14–18 closure/defer review, native/device QA, source permissions and performance. Do not start Batch19 SEO or deploy based on automated checks alone. See BATCH22_PRE_SEO.md.
+
+## V1 feature freeze — 2026-12-28 (current)
+- [x] Freeze first-version local-first functional scope; defer optional features and unresolved game facts as documented in V1_SCOPE_FREEZE.md.
+- [x] Production payload excludes embedded uncleared in-game portraits; release test checks original byte signatures.
+- [x] Automated regression, TypeScript, build, SW VM, artifact/loopback and contrast passed.
+- [ ] Native responsive, accessibility, profile workflow, PWA lifecycle and physical device QA; native binary unavailable and local preview inaccessible via cloud browser.
+- [ ] Complete the broader rights/source audit, including existing repository history and dataset provenance before public distribution.
+- [ ] Measure native performance, inspect owner-facing UI and obtain owner public-release acceptance.
+- [ ] SEO/privacy/monetization preparation only when requested; separate publishing approval.
+The old full-feature completion requirement above is superseded by the bounded V1 feature scope; remaining publication blockers are not waived. No public deploy/merge performed.

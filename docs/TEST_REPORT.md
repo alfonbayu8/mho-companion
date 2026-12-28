@@ -52,3 +52,6 @@ Full Vitest 268/268 across 55 files; final focused journal regression 6/6 across
 
 ## Batch 27 — 2026-12-28
 272/272 Vitest across 56 files; four added tests cover gate conflicts, optional filtering, immutable deterministic recipe review and weekly policy compatibility. TypeScript/build passed; 63 core precache assets, optional wallpaper 174,238 bytes, hash 94aafece06e73e43d3bd. SW VM, 65-file artifact/loopback HTTP, 120 opaque palette pairs (5.37:1 dark/5.75:1 light) pass. No native browser/device test or deployed QA.
+
+## V1 feature freeze — 2026-12-28
+273/273 tests across 57 files; TypeScript and production build passed (62 core precache assets, build c45d44dc2821db88eeec). SW VM, 64-file release/loopback HTTP, explicit absence of original embedded portrait signatures and 120 palette pairs pass (dark 5.37:1/light 5.75:1 minimum). Native browser attempt: missing local Chromium executable, cloud tab local-preview access blocked (403). No simulated or physical device QA claim; no deployment.

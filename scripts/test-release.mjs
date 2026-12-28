@@ -7,6 +7,15 @@ const dist='dist'
 const files=(await readdir(dist,{recursive:true,withFileTypes:true})).filter(x=>x.isFile()).map(p=>relative(dist,join(p.parentPath,p.name))).sort()
 assert(files.includes('index.html'));assert(files.includes('sw.js'))
 assert(!files.some(f=>f.startsWith('data/')||f.endsWith('.map')||/backup|private-reference/i.test(f)))
+// Check actual payload bytes, not just filenames: the original photos were bundled as base64.
+const privatePortraits=(await Promise.all(['characterReferencePhotos','visageReferencePhotos'].map(async name=>Object.values(JSON.parse(await readFile('src/'+name+'.json','utf8')))))).flat()
+const privateSignatures=privatePortraits.map(p=>p.replace(/^data:[^,]+,/, '').slice(0,160))
+assert(privateSignatures.length>0&&privateSignatures.every(s=>s.length===160))
+assert(!files.some(f=>f.includes('wiki-portraits')), 'Private portrait chunk leaked')
+for(const f of files.filter(f=>/\.(js|html|css|json)$/.test(f))){
+ const body=await readFile(join(dist,f),'utf8')
+ for(const signature of privateSignatures)assert(!body.includes(signature), 'Private portrait leaked in '+f)
+}
 const manifest=JSON.parse(await readFile(join(dist,'manifest.webmanifest'),'utf8'))
 assert.equal(manifest.name,'MHO Companion');assert.equal(manifest.short_name,'MHO');assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/#/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone')
 for(const i of manifest.icons){
@@ -36,5 +45,5 @@ try{
    if(f.endsWith('.js')||f.endsWith('.html')){assert(!actual.includes('2026-12-20-private-starter-v'));assert(!actual.includes('source:core-costs'));assert(!actual.includes('DEMO - Contoh Fiktif'))}
  }
  assert.equal((await fetch(base+'/data/private-reference/catalog-2026-12-20-v2.json')).status,404)
- console.log('Release artifact + loopback HTTP smoke passed:',files.length,'files; manifest icons; byte-for-byte assets; private dataset excluded. Not browser or deployment QA.')
+ console.log('Release artifact + loopback HTTP smoke passed:',files.length,'files; manifest icons; byte-for-byte assets; private dataset and uncleared embedded portraits excluded. Not browser or deployment QA.')
 }finally{await new Promise(resolve=>server.close(resolve))}

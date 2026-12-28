@@ -16,7 +16,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build && npm run build:studio
+      - run: npm run build && npm run build:admin
       - run: npm test && npm run test:sw && npm run test:release && npm run test:visual
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium

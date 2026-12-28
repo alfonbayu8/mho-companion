@@ -2,6 +2,7 @@
 import {chromium} from 'playwright'
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
 const appURL='http://127.0.0.1:4173',studioURL='http://127.0.0.1:8766'
 const browser=await chromium.launch({headless:true})
 try{
@@ -50,6 +51,33 @@ try{
  await app.getByRole('button',{name:'Katalog lokal',exact:true,pressed:true}).waitFor()
  const installed=await getDownload(app,'Ekspor katalog')
  assert.deepEqual(installed.data,edited.data)
+ // Native Excel regression using a tiny synthetic XLSX, not game data.
+ const xlsx=execFileSync('python3',['-c',`import sys,zipfile,io
+b=io.BytesIO()
+with zipfile.ZipFile(b,'w',zipfile.ZIP_DEFLATED) as z:
+ z.writestr('xl/workbook.xml','<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="QA" sheetId="1" r:id="rId1"/></sheets></workbook>')
+ z.writestr('xl/_rels/workbook.xml.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>')
+ z.writestr('xl/worksheets/sheet1.xml','<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>kind</t></is></c><c r="B1" t="inlineStr"><is><t>name</t></is></c></row><row r="2"><c r="A2" t="inlineStr"><is><t>item</t></is></c><c r="B2" t="inlineStr"><is><t>Synthetic XLSX QA Item</t></is></c></row></sheetData></worksheet>')
+sys.stdout.buffer.write(b.getvalue())`])
+ await studio.getByRole('button',{name:'Import massal',exact:true}).click()
+ await studio.locator('.form-grid select').first().selectOption('csv')
+ await studio.locator('.form-grid select').nth(1).selectOption(extracted.data.sources[0].id)
+ await studio.locator('input[type=file]').setInputFiles({name:'synthetic.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:xlsx})
+ await studio.getByRole('button',{name:'Validasi & preview',exact:true}).click()
+ await studio.getByRole('button',{name:'Konfirmasi simpan',exact:true}).click()
+ await studio.getByText('Batch tersimpan secara atomik.',{exact:true}).waitFor()
+ await studio.getByRole('button',{name:'Entri',exact:true}).click()
+ await studio.getByLabel('Cari',{exact:true}).fill('Synthetic XLSX QA Item')
+ await studio.getByText('Synthetic XLSX QA Item',{exact:true}).waitFor()
+ await studio.getByRole('button',{name:'Riwayat',exact:true}).click()
+ await studio.getByRole('button',{name:'Pulihkan draft',exact:true}).first().waitFor()
+ studio.once('dialog',d=>d.accept())
+ await studio.getByRole('button',{name:'Pulihkan draft',exact:true}).first().click()
+ await studio.getByText('Draft dipulihkan sebagai revisi baru.',{exact:true}).waitFor()
+ await studio.getByRole('button',{name:'Rilis website',exact:true}).click()
+ await studio.getByRole('button',{name:'Periksa koneksi admin',exact:true}).click()
+ await studio.getByText('Admin online belum terhubung.',{exact:true}).waitFor()
+ console.log('Admin browser QA: XLSX values imported, local rollback restored, offline publication unavailable.')
  assert.deepEqual(errors,[])
  console.log('Studio browser roundtrip passed:',extracted.data.entities.length,'entries; local edit, export/import, public gate.')
 }finally{await browser.close()}

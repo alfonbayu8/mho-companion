@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "npm run typecheck && vite build && node scripts/generate-sw.mjs",
+    "build": "npm run typecheck && npm run validate:catalog && vite build && node scripts/generate-sw.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "test:sw": "node scripts/test-sw.mjs",
     "test:release": "node scripts/test-release.mjs",
@@ -17,7 +17,9 @@
     "build:portal": "node scripts/build-portal.mjs",
     "test:portal": "node scripts/test-portal.mjs",
     "build:web": "npm run build && npm run build:portal",
-    "build:web-app": "npm run build && node scripts/build-web-app.mjs"
+    "build:web-app": "npm run build && node scripts/build-web-app.mjs",
+    "build:admin": "npm run build:studio && node scripts/build-admin.mjs",
+    "validate:catalog": "vitest run src/adminPublication.test.ts"
   },
   "dependencies": {
     "dexie": "4.4.7",

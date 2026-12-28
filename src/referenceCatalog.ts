@@ -1,3 +1,5 @@
+import publishedCatalog from './adminPublishedCatalog.json'
+import {selectPublishedCatalog} from './adminPublication'
 import {huntGate,rankSources,freeHunt6,s1StoryHunts} from './progressionGates'
 import {s1ChallengeSource,s1ChallengeGroups,s1JourneySource,s1Journey} from './season1Challenges'
 import {s1ApexAwakeningMaterial,s1ApexUnlockSource} from './season1ApexReference'
@@ -562,7 +564,8 @@ for(const item of ['Expedition Permit','Reset Permit','Esoteric Tome'])entry('it
 relate(path,referenceId('item','Expedition Permit'),'reported entry requirement',rankSourceIds.expedition)
 relate(path,referenceId('item','Esoteric Tome'),'reported reward at stages 60 and 120',rankSourceIds.expedition)
 relate(expedition,referenceId('item','Reset Permit'),'reported weekly reset requirement',rankSourceIds.expedition)
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.22',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const bundledReferenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.22',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=selectPublishedCatalog(bundledReferenceCatalog,publishedCatalog)
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

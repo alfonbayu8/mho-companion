@@ -60,3 +60,14 @@ test('studio persists independently and rejects stale revision; Companion can im
   expect((await player.getSnapshot(p.id)).balances[0].quantity).toBe(42)
  }finally{await studio.delete();await player.delete()}
 })
+
+test('studio autosaves five previous revisions and restores via a fresh revision',async()=>{
+ const studio=new StudioDB('studio-history-'+crypto.randomUUID())
+ try{
+  for(let i=0;i<7;i++)await studio.save(i,{...blankCatalog(),dataset_version:'v'+(i+1)})
+  expect((await studio.history()).map(r=>r.revision)).toEqual([6,5,4,3,2])
+  await expect(studio.restore(6,4)).rejects.toThrow('STALE_DRAFT')
+  const r=await studio.restore(7,4);expect(r.revision).toBe(8);expect(r.catalog.dataset_version).toBe('v4')
+  expect((await studio.history()).map(r=>r.revision)).toEqual([7,6,5,4,3])
+ }finally{await studio.delete()}
+})

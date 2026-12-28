@@ -84,6 +84,17 @@ try {
    await panel.getByText('Kompensasi Zenny: belum diketahui',{exact:true}).waitFor()
    assert.ok((await panel.innerText()).includes('R17 → R14'))
   })
+  await step('season talents reveal stage pairings without overflow',async()=>{
+   await visit('/planner/tasks')
+   const summary=page.getByText('Season 1 · Season Talents',{exact:true})
+   await summary.click()
+   const panel=summary.locator('..')
+   await panel.getByText('Stage 5 · 3 pilihan',{exact:true}).click()
+   await panel.getByText('Peningkatan stack HP penuh',{exact:true}).waitFor()
+   assert.equal(await panel.getByText(/Pasangan Stage 3:/).count(),3)
+   assert.ok((await panel.innerText()).includes('bukan nama resmi'))
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2))
+  })
   await step('scheduled monster detail and evidence labels',async()=>{
    await visit('/database/wiki/monster?monster=Radiant%20Azure%20Rathalos')
    const dialog=page.locator('dialog[open]')

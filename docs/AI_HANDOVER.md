@@ -96,3 +96,5 @@ Continue feat/v1-adfree-launch-prep from 30d2e697f470cdbd8a83a5c29e1c104464d432e
 ## Release candidate 1 — 2026-12-28
 Continue feat/v1-adfree-launch-prep from 584c2c1501213028b3fd7dd02842bba66f513df9. Read V1_RELEASE_CANDIDATE.md for current technical acceptance, sources, external blockers and rollback. Candidate CI includes full native browser and bilingual portal QA; inspect actual workflow results for the candidate commit. No public release, no ads, no new feature batch.
 Corrected RC1 accepted for automated technical scope: code 5ccca164ecd4d2171ce83374d2d628e98bfd5072, CI 52301112103 and 52301112097 both success. Do not repeat unchanged technical QA. Continue only factual maintenance or external publication gates; no deployment without explicit authorization.
+
+RC1 Season Tempering maintenance: continue from the head of feat/v1-adfree-launch-prep, see V1_RELEASE_CANDIDATE.md latest section. 15 talent records in src/season1Talents.ts, bilingual Tasks UI; Stage 3–5 requirements unknown, no official talent names inferred. Local 289 tests passed. Inspect new CI before accepting native browser scope, do not repeat unchanged work.

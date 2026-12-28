@@ -30,3 +30,6 @@ Prefer Google AdSense (subject to approval; not an earnings guarantee). Ad place
 - Add original searchable guides/tools for frequently needed player decisions, English equivalents with real value (not thin generated pages), and current verified patch context. SEO technical setup cannot replace useful content.
 - Continue native browser/manual QA on the separate live staging origins. Owner action only when an account/domain/permission step truly requires it.
 - Apply for ads after content and site are ready. Revenue depends on legitimate readership and ad demand; zero is possible.
+
+## Owner decision — 2026-12-28
+Monetization postponed until the site has a real audience. Initial public launch ad-free. No AdSense signup, actual ad code, ads.txt or mock layout work in active branch. ID+EN portal and Search Console preparation come first (V1_ADFREE_LAUNCH.md). Traffic thresholds are planning suggestions only, not provider requirements. Do not activate any tracker before privacy review and owner direction.

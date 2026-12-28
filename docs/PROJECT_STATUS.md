@@ -108,3 +108,6 @@ GitHub Actions resolves local browser execution blocker for specified scenarios.
 
 ## V1 SEO prelaunch — 2026-12-28
 See V1_SEO_PRELAUNCH.md. Eight static guides, 11 index-eligible paths in synthetic approved build; explicit publication/index flags, noindex player and staging, canonical/social/sitemap checks. No SEO deployment/indexing activation, ads or domain purchase. Technical SEO preparation complete; actual search verification and rights/publication gates remain.
+
+## Audience-first ad-free launch preparation — 2026-12-28
+Owner postpones monetization until real traffic. See V1_ADFREE_LAUNCH.md: 8 English equivalents alongside ID, localized public calculators/checklist, 22 SEO paths in approved fixture, optional Search Console verification, no ad/analytics integration. Official EULA checked; rights clearance/physical test/hosting and owner publication approval still required. Do not deploy without authorization.

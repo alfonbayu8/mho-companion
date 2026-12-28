@@ -86,3 +86,6 @@ Branch feat/v1-ui-ux-pro-max, tested code bdaa3aabe42bb0c54690526ce36a80a54e6772
 
 ## V1 SEO prelaunch — latest resume
 Continue feat/v1-seo-prelaunch from V1 scope checkpoint 556a94429c12829fec738969c22a8f946816cacd. Read V1_SEO_PRELAUNCH.md, WEB_MONETIZATION.md and CLOUDFLARE_DEPLOYMENT.md. Do not reopen technical batches. SEO preparation only: no real indexing, deployment, analytics or ads. Public rights/physical/hosting acceptance and owner publication decision remain. Monetization preparation may follow on direction.
+
+## Audience-first ad-free launch — current resume
+Continue feat/v1-adfree-launch-prep from d3705fc4ca95fafbeebb4876107781a84499fe8e. Read V1_ADFREE_LAUNCH.md and V1_PERMISSION_INQUIRY.md. Monetization frozen until real audience; no new ad work. Bilingual static portal and Search Console preparation implemented; preserve private local player origin and noindex by default. Focus next on rights, physical device acceptance, and authorized hosting. Do not duplicate feature batches, invent game data, deploy, or purchase a domain without owner direction.

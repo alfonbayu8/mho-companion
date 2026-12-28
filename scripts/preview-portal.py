@@ -23,7 +23,7 @@ def make_server(root, port=PORT):
         rel = p.relative_to(root).as_posix()
         if rel == "_headers":
             continue
-        if p.suffix not in MIME or "private-reference" in rel or "backup" in rel.lower() and rel != "guides/local-backup/index.html":
+        if p.suffix not in MIME or "private-reference" in rel or "backup" in rel.lower() and rel not in {"guides/local-backup/index.html", "en/guides/local-backup/index.html"}:
             raise ValueError("Unexpected portal file: " + rel)
         allowed["/" + rel] = p
         if p.name == "index.html":

@@ -1,0 +1,32 @@
+name: Ad-free launch QA (no deploy)
+on:
+  push:
+    branches: [feat/v1-adfree-launch-prep]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:portal
+      - run: npm run build && npm run test:release && npm run test:sw && npm test
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Loopback bilingual browser checks
+        run: |
+          python scripts/preview-portal.py --no-browser >/tmp/mho-portal.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8767/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-bilingual-browser.mjs

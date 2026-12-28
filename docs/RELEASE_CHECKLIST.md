@@ -38,3 +38,10 @@ No deploy/main merge. Bounded technical V1 gate complete, not public launch clea
 - [x] Explicit approval/index flags and no ads guard tested.
 - [ ] Verify final owned HTTPS origins, rights, actual hosted responses and live crawl/index via Search Console after authorized publication.
 - [ ] Monetization and consent/provider gates separate.
+
+## Audience-first launch
+- [x] Bilingual ID/EN portal, locale-specific tools and reciprocal SEO alternates.
+- [x] Search Console verification metadata preparation; no live property or indexing changes.
+- [x] Ad-free launch; monetization and tracking frozen.
+- [ ] Rights owner/rightsholder clarification and physical device/assistive technology, then authorized hosted acceptance.
+- [ ] Verify real search data only after public launch; no traffic or revenue forecast.

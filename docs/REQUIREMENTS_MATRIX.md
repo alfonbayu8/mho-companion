@@ -52,3 +52,5 @@ V1 UI/UX clarification: B16 active, not frozen. All-module searchable picker, qu
 V1 UI/UX Pro Max: B16 measured responsive shell, semantic local scrolling and context-specific accessible names implemented; B18 specified automated checks passed (280). Native visual, keyboard/focus and device QA still Blocked; no full accessibility acceptance or scope expansion. See V1_UI_UX_PRO_MAX.md.
 
 V1 direct Chromium QA: B16/B18 specified browser smoke acceptance passed (run #3, 104/104; four emulated viewport sizes). Includes actual route renders, overflow guard and measured shell padding, search dialogs/Escape focus, Wiki scroll region, isolated profile persistence and uncaught error checks. Full visual, physical device, screen reader, install/offline and release gates not implied. See V1_UI_UX_PRO_MAX.md.
+
+Final V1 audit: B17/B18 bounded native PWA/backup/cache/update/performance and regression gates passed in CI #5 (11/11 native release, 104/104 general browser, 281 unit). B16 existing responsive acceptance retained. Data and rights/physical-device/hosted verification are still deferred/open as specified in V1_FINAL_RELEASE_AUDIT.md; not public-release clearance.

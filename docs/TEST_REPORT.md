@@ -67,3 +67,6 @@ GitHub Actions now provides real Chromium on a private loopback preview. Run #2 
 
 ### Browser QA verification
 Run #2 (52238830026): 96/104 (80/80 render checks; 8 Escape/cascading search failures). Run #3 (52239145790), code 4e4b37bf88cacce061d2142c11d1bb6c76e8fb71: 104/104 Chromium, 26/26 per phone 360×800, tablet portrait 800×1280, tablet landscape 1280×800 and laptop 1366×768. Both modal dismissal/focus restoration scenarios pass at every viewport. 281/281 Vitest, production build, SW VM, release artifact smoke and opaque palette guards pass. 12 CI screenshots reviewed in contact sheet; some images captured before decoding, no physical device or full visual/accessibility acceptance claim.
+
+## Final V1 release gate — 2026-12-28
+Run #5 (52241021149) on bdaa3aabe42bb0c54690526ce36a80a54e677238: 281/281 Vitest, 104/104 general Chromium, 11/11 release Chromium, 65 artifact files, 120 contrast pairs, SW VM and build passed. Core cache 3,270,226 bytes/63 assets; cold median 468 ms; simulated mobile ready 5218 ms, hero decoded 8597 ms. No installability errors, external requests or CSP violations observed; zero runtime dependency vulnerabilities reported. Physical devices, screen reader and live hosting not tested. See V1_FINAL_RELEASE_AUDIT.md for initial failures and limitations.

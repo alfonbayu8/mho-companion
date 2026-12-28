@@ -23,3 +23,12 @@ Batch 22: widget configuration, quality modes and manual local snapshot recovery
 - [ ] Measure native performance, inspect owner-facing UI and obtain owner public-release acceptance.
 - [ ] SEO/privacy/monetization preparation only when requested; separate publishing approval.
 The old full-feature completion requirement above is superseded by the bounded V1 feature scope; remaining publication blockers are not waived. No public deploy/merge performed.
+
+## Final V1 technical audit closure — 2026-12-28 (supersedes stale native-blocker entries)
+- [x] Specified Chromium responsive workflows (104/104) and native release scenarios (11/11), including offline, clone backup, preference persistence and SW update.
+- [x] Native CI performance budgets, installability diagnostic, runtime dependency audit and upstream notices.
+- [x] Production visual-asset inventory and initial rights review; unlicensed portraits excluded.
+- [ ] Physical-device/OS installation and screen-reader acceptance; actual hosting headers/HTTPS/update verification.
+- [ ] Full rights/provenance clearance for public distribution (including source/history) and owner publication approval.
+- [ ] Separate SEO/privacy/monetization preparation when directed.
+No deploy/main merge. Bounded technical V1 gate complete, not public launch clearance. See V1_FINAL_RELEASE_AUDIT.md.

@@ -99,3 +99,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## V1 UI/UX Pro Max — 2026-12-28
 [Targeted UX checkpoint](V1_UI_UX_PRO_MAX.md): upstream skill search informed measured shell insets, reusable semantic table scrolling, safe modal focus fallback, IME-safe search and contextual accessibility labels. 280 automated tests pass; build/SW/artifact/palette guards pass. UI implementation checkpoint saved, rendered interaction acceptance remains open; no feature expansion, data mutation, SEO, ads or deployment.
+
+## V1 direct browser QA — 2026-12-28
+GitHub Actions resolves local browser execution blocker for specified scenarios. Run #2 96/104 (8 dialog-related failures), fixed Escape handling, run #3 104/104 real Chromium across four emulated viewports, 281 Vitest pass. Scope-specific browser QA accepted; physical-device, full interaction/accessibility and publication gates remain distinct. No deployment.

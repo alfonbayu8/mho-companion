@@ -50,3 +50,5 @@ See V1_SCOPE_FREEZE.md for the current bounded acceptance boundary: local-first 
 V1 UI/UX clarification: B16 active, not frozen. All-module searchable picker, quick access, responsive layout refinements and mobile Event detail focus behavior added. Structural/automated verification passes; native/device accessibility and visual acceptance remain pending. See V1_UI_UX_REFINEMENT.md.
 
 V1 UI/UX Pro Max: B16 measured responsive shell, semantic local scrolling and context-specific accessible names implemented; B18 specified automated checks passed (280). Native visual, keyboard/focus and device QA still Blocked; no full accessibility acceptance or scope expansion. See V1_UI_UX_PRO_MAX.md.
+
+V1 direct Chromium QA: B16/B18 specified browser smoke acceptance passed (run #3, 104/104; four emulated viewport sizes). Includes actual route renders, overflow guard and measured shell padding, search dialogs/Escape focus, Wiki scroll region, isolated profile persistence and uncaught error checks. Full visual, physical device, screen reader, install/offline and release gates not implied. See V1_UI_UX_PRO_MAX.md.

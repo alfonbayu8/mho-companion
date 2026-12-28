@@ -64,3 +64,6 @@ Full Vitest 268/268 across 55 files; final focused journal regression 6/6 across
 
 ## Direct browser QA follow-up — 2026-12-28
 GitHub Actions now provides real Chromium on a private loopback preview. Run #2 (52238830026) observed phone profile creation, 20 route renders, Wiki scroll region, profile persistence and no uncaught browser errors; Escape in a populated module picker failed and blocked the subsequent global-search click. Added explicit IME-aware Escape handler, test failure isolation and regression rule. 281/281 local automated tests passed; typecheck/build bb951a7b2d74aefc467a. Browser QA rerun required; no deployment or physical-device acceptance claimed.
+
+### Browser QA verification
+Run #2 (52238830026): 96/104 (80/80 render checks; 8 Escape/cascading search failures). Run #3 (52239145790), code 4e4b37bf88cacce061d2142c11d1bb6c76e8fb71: 104/104 Chromium, 26/26 per phone 360×800, tablet portrait 800×1280, tablet landscape 1280×800 and laptop 1366×768. Both modal dismissal/focus restoration scenarios pass at every viewport. 281/281 Vitest, production build, SW VM, release artifact smoke and opaque palette guards pass. 12 CI screenshots reviewed in contact sheet; some images captured before decoding, no physical device or full visual/accessibility acceptance claim.

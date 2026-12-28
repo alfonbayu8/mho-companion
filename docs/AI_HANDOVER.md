@@ -99,3 +99,5 @@ Corrected RC1 accepted for automated technical scope: code 5ccca164ecd4d2171ce83
 
 RC1 Season Tempering maintenance: continue from the head of feat/v1-adfree-launch-prep, see V1_RELEASE_CANDIDATE.md latest section. 15 talent records in src/season1Talents.ts, bilingual Tasks UI; Stage 3–5 requirements unknown, no official talent names inferred. Local 289 tests passed. Inspect new CI before accepting native browser scope, do not repeat unchanged work.
 Maintenance native CI complete: 7d92672c41b9297456fd86b7d761527f1017d18d, runs 52302598935 and 52302599036 successful. Do not reopen QA unless code changes. No public deployment.
+
+RC1 owner catalogue workflow: read STUDIO_GUIDE.md (Pon section) and V1_RELEASE_CANDIDATE.md. Download built-in candidate catalogue without installing it, open JSON in Studio, review and export to local Companion. Public release still a reviewed maintainer action; special-source recipes and Wiki are not globally changed by Studio. Local 290 tests and ZIP checks passed. Verify new CI roundtrip.

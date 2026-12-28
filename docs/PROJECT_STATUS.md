@@ -123,3 +123,5 @@ Corrected RC1 code 5ccca164ecd4d2171ce83374d2d628e98bfd5072: both CI workflows s
 
 RC1 maintenance: added 15 S1 talent reference records, bilingual effects, 3 stage pairings and clarified Stage 1/2 progress in existing Tasks reference. 289/289 local tests, build, SW, artifact, palette, portal pass. Native browser retest pending for this code; no public release. Core V1 freeze unchanged; unknown S1 reward/refund amounts and external permission/device/hosting gates remain.
 Maintenance code 7d92672c41b9297456fd86b7d761527f1017d18d: Browser QA 52302598935 success (116/116, 11/11 release, 0 vulnerabilities); portal 52302599036 success (88 render, 40 tool, 8 language switches). RC1 automated qualification retained.
+
+RC1 owner maintenance: read-only bundled catalogue download, Studio JSON import shortcut and Indonesian step-by-step guide. 290 unit tests and local Companion/Studio build and ZIP checks pass. Browser handoff QA added; pending CI. Local edits not global changes, separate V1 publication gates retained.

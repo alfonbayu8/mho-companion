@@ -16,7 +16,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build && npm run build:studio
       - run: npm test && npm run test:sw && npm run test:release && npm run test:visual
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
@@ -24,12 +24,19 @@ jobs:
         run: |
           npm run preview > /tmp/mho-preview.log 2>&1 &
           server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
+          python3 scripts/preview-studio.py --no-browser > /tmp/mho-studio.log 2>&1 &
+          studio=$!
+          trap 'kill "$server" "$studio" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
             sleep 1
           done
           node scripts/test-browser.mjs
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8766/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-studio-browser.mjs
       - name: Audit runtime dependencies and run native release gate
         if: always()
         run: |

@@ -55,3 +55,6 @@ See [owner UAT checklist and read-only hosting audit](V1_OWNER_UAT.md). The exis
 - [ ] Domain, indexing and any ad activation are separate later decisions; do not incur cost. No traffic promise.
 
 Maintainer handoff: current branch is the working RC, not the production main branch. Read this document and the latest RC/QA results before editing. Use precise verified changes, tests and commits. Do not reopen closed V1 batches solely because game data evolves.
+
+
+**Private hosting follow-up:** [V1_PRIVATE_UAT.md](V1_PRIVATE_UAT.md) records the owner-authorized protected preview of the exact 4098655 RC. Static Companion/portal/Studio hosting has passed anonymous guard checks, actual OTP and device acceptance remain pending, and the online publication backend remains disabled. Public launch is still blocked.

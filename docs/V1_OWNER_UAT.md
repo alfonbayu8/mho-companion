@@ -30,10 +30,10 @@
 | S05 | Bila ingin mencoba import katalog sintetis ke Companion, gunakan **browser profile terpisah** (katalog lokal dapat bersifat workspace-wide, bukan sekadar satu profil). Ekspor, verifikasi isi dan kembalikan katalog awal. | Profil/saldo pemain tetap; data uji tidak digunakan untuk main game. | Belum |
 
 ## 4. HP dan Xiaomi Pad 6
-Uji versi RC pada perangkat fisik membutuhkan origin HTTPS terpisah yang diotorisasi dan terlindungi, atau cara lokal terpisah yang aman. URL Pages lama tidak mengarah ke RC V1; jangan catat hasil lama sebagai penerimaan RC baru. Uji menu sentuh, keyboard virtual, scroll, orientasi layar, PWA install/offline/update, backup dan aksesibilitas. Checklist belum lulus hingga diuji di perangkat asli.
+Uji RC fisik kini dapat menggunakan private HTTPS suite yang telah disiapkan (lihat V1_PRIVATE_UAT.md dan URL di percakapan pribadi). URL Pages lama bukan RC V1; jangan catat hasil lama sebagai penerimaan RC baru. Uji menu sentuh, keyboard virtual, scroll, orientasi layar, PWA install/offline/update, backup dan aksesibilitas. Checklist belum lulus hingga diuji di perangkat asli.
 
 ## 5. Admin online (lanjut hanya setelah otorisasi terpisah)
-Admin belum ditemukan pada project name mho-companion-admin; branch data-release belum dapat ditunjukkan. Sebelum live, pemilik menyiapkan origin privat, Access policy, credential server least privilege, branch dan write gate tetap OFF. Uji login pemilik, akun tanpa izin, preview bypass, token kedaluwarsa, stale SHA, hak publikasi, backup/recovery rilis pertama. Gunakan mock/synthetic catalog pada lingkungan terpisah; jangan mengunggah data uji ke production. Hanya rilis yang memang disetujui dapat dipublikasikan.
+Studio private sudah tersedia dengan Access OTP, tetapi backend Admin API belum dipasang dan branch data-release belum dibuat. Sebelum live, pemilik menyiapkan origin privat, Access policy, credential server least privilege, branch dan write gate tetap OFF. Uji login pemilik, akun tanpa izin, preview bypass, token kedaluwarsa, stale SHA, hak publikasi, backup/recovery rilis pertama. Gunakan mock/synthetic catalog pada lingkungan terpisah; jangan mengunggah data uji ke production. Hanya rilis yang memang disetujui dapat dipublikasikan.
 
 Kirim hasil simpel: "U01–U09 OK; S01–S05 OK" atau kode yang gagal + penjelasan singkat. Tidak perlu screenshot atau data akun pribadi. Kaka yang memperbaiki bug yang bisa direproduksi. Ini bukan permintaan untuk mengumpulkan data game baru.
 
@@ -44,3 +44,6 @@ Cloudflare Pages API mengonfirmasi:
 - preview branch builds disetel none; automatic production builds enabled. Tidak mengubah branch, variables, deployment, billing atau Access policy. Build status bukan live HTTP/device QA.
 - GET project `mho-companion-admin` menghasilkan 404; tidak mengasumsikan tidak ada admin dengan nama berbeda. GitHub compare terhadap `data-release` juga 404; tidak membuat branch atau credential.
 - RC baseline `af30daad7d0be9e56242bc903a602c873ef223fb` lulus kedua CI sebelumnya. UAT hardening menambah recovery ke historical null slot dengan konfirmasi berbeda, preview yang terikat SHA, admin asset protection test, dan mock UI. Hasil kandidat baru harus dicek di CI exact commit. Hak distribusi, acceptance fisik, live Access dan go-live masih terpisah.
+
+
+**Later checkpoint 2026-12-29:** [private hosting setup and Access validation](V1_PRIVATE_UAT.md) supersedes the initial read-only audit for private UAT; both public sites remain unchanged. Actual user login and physical testing are pending.

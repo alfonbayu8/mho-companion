@@ -446,7 +446,7 @@ for(const a of apexCandidates){
 // Keep unknown ranks and methods out of inferred recipe or yield counts.
 for(const m of monsterReference){
  const src=source('monster-drop-'+slug(m.name),'Community monster reference — '+m.name,m.url,m.patch??null)
- const id=entry('monster',m.name,src,[m.species,m.size,m.rank].filter(Boolean).join(' · ')||null)
+ const id=entry('monster',m.name,src,[m.species,m.size,m.rank,m.availabilityNote==='scheduled'?'Scheduled; current availability unconfirmed':null].filter(Boolean).join(' · ')||null)
  for(const habitat of m.habitats?.split(' / ')??[])if(habitat)relate(id,loc(habitat,src),'reported habitat',src)
  for(const drop of m.drops){
   const existing=entities.find(e=>['material','item','currency'].includes(e.kind)&&e.original_name.toLowerCase()===drop.material.toLowerCase())
@@ -562,7 +562,7 @@ for(const item of ['Expedition Permit','Reset Permit','Esoteric Tome'])entry('it
 relate(path,referenceId('item','Expedition Permit'),'reported entry requirement',rankSourceIds.expedition)
 relate(path,referenceId('item','Esoteric Tome'),'reported reward at stages 60 and 120',rankSourceIds.expedition)
 relate(expedition,referenceId('item','Reset Permit'),'reported weekly reset requirement',rankSourceIds.expedition)
-export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.21',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+export const referenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.22',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

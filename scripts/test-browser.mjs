@@ -73,6 +73,26 @@ try {
    assert.ok(measured.name)
    if(measured.overflow){assert.equal(measured.focus,0);assert.ok(measured.hint)}
   })
+  await step('seasonal Apex cost preview remains read-only',async()=>{
+   await visit('/database/wiki/weapon?view=calculator')
+   await page.getByRole('button',{name:'Apex Weapon',exact:true}).click()
+   await page.getByLabel('Season',{exact:true}).selectOption('S1')
+   await page.getByLabel('Pilih Apex weapon',{exact:true}).selectOption({index:1})
+   const summary=page.getByText('R15–17: biaya musiman & simulasi reset',{exact:true})
+   await summary.click()
+   const panel=summary.locator('..')
+   await panel.getByText('Kompensasi Zenny: belum diketahui',{exact:true}).waitFor()
+   assert.ok((await panel.innerText()).includes('R17 → R14'))
+  })
+  await step('scheduled monster detail and evidence labels',async()=>{
+   await visit('/database/wiki/monster?monster=Radiant%20Azure%20Rathalos')
+   const dialog=page.locator('dialog[open]')
+   await dialog.getByText('Radiant Azure Rathalos Tail VI',{exact:true}).waitFor()
+   await dialog.getByText(/Belum terbukti tersedia saat ini/).waitFor()
+   await dialog.getByText(/Bagian terkait \(bukan jaminan break\): Tail/).waitFor()
+   await dialog.getByRole('button',{name:'Tutup',exact:true}).click()
+   await dialog.waitFor({state:'hidden'})
+  })
   await step('profile persists after reload',async()=>{
    await page.reload({waitUntil:'domcontentloaded'})
    await page.getByRole('combobox',{name:'Profil aktif'}).waitFor()

@@ -92,3 +92,6 @@ Continue feat/v1-adfree-launch-prep from d3705fc4ca95fafbeebb4876107781a84499fe8
 
 ## Season 1 equipment reset maintenance — 2026-12-28
 Continue feat/v1-adfree-launch-prep from 30d2e697f470cdbd8a83a5c29e1c104464d432ed. Read V1_SEASONAL_EQUIPMENT_RESET.md and docs/data/season1-baseline.json. S1 R15–17 read-only reset preview and split gross seasonal costs integrated in calculators and build drafts; collection and saved-target warnings implemented. Exact compensation null; do not reuse S0→S1 refund or change local records automatically. Maintain existing V1 release and no-ads gates.
+
+## Release candidate 1 — 2026-12-28
+Continue feat/v1-adfree-launch-prep from 584c2c1501213028b3fd7dd02842bba66f513df9. Read V1_RELEASE_CANDIDATE.md for current technical acceptance, sources, external blockers and rollback. Candidate CI includes full native browser and bilingual portal QA; inspect actual workflow results for the candidate commit. No public release, no ads, no new feature batch.

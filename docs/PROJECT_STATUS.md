@@ -115,3 +115,6 @@ Owner postpones monetization until real traffic. See V1_ADFREE_LAUNCH.md: 8 Engl
 ## V1 Season 1 equipment maintenance — 2026-12-28
 [V1 seasonal reset checkpoint](V1_SEASONAL_EQUIPMENT_RESET.md): player-reported and community-corroborated S1 R15–17 → R14 reset, Zenny rates unknown. Read-only gross cost split and reset previews for standard/Apex calculator and build drafts, conditional collection/build warning and explicit S1 saved upgrade targets. No local record reset or refund credit, no future-season assumption. Remaining evidence and publication gates unchanged.
 Local final checks: 286/286 unit tests, production build, SW VM, release artifact and unchanged portal tests passed; native browser/physical acceptance for new UI not yet verified.
+
+## V1 release candidate 1 — 2026-12-28
+[V1 RC acceptance record](V1_RELEASE_CANDIDATE.md): 28 newly sourced monster/material records; Atlas 76 identities, 879 drops, 797 material names; previous player observations unchanged. Candidate local 287/287 tests and all build/SW/artifact/visual/portal checks pass. Full browser QA enabled for current branch with 2 additional scenarios per viewport; actual candidate CI pending. Exact S1 remaining data not invented; external rights/physical/host/owner gates remain. No deployment or ads.

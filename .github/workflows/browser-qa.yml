@@ -1,7 +1,7 @@
 name: Browser QA (no deploy)
 on:
   push:
-    branches: [feat/v1-ui-ux-pro-max]
+    branches: [feat/v1-ui-ux-pro-max, feat/v1-adfree-launch-prep]
   workflow_dispatch:
 permissions:
   contents: read

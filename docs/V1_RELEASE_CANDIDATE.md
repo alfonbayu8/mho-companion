@@ -1,0 +1,25 @@
+# V1 release candidate 1 — 2026-12-28
+Base: feat/v1-adfree-launch-prep @ 584c2c1501213028b3fd7dd02842bba66f513df9.
+Owner request: finish technical V1, independently reconcile Season 1, test, save candidate; no cost, ads or public deployment. This is a **code candidate**, not permission to publish or a claim of full live-game data coverage.
+
+## Data reconciliation
+- Added 28 sourced monster-material records across nine monsters, including three new Atlas identities; 76 monster records, 879 material-drop records, 797 unique material names. The 128 player material/rank observations and 821 Investigation objectives (150 exact, 671 candidates) remain unchanged. Each new record is community-sourced; no quantities, probabilities or reward amounts fabricated.
+- Radiant Barnos and Radiant Gastodon: one named material each at ★9; method and completeness unknown. GameWith individual pages: https://gamewith.ai/monster-hunter-outlanders/en/monsters/radiant-barnos and https://gamewith.ai/monster-hunter-outlanders/en/monsters/radiant-gastodon.
+- MHO Builds individually scoped ★16 existing Dodogama/Lavasioth/Zinogre methods; no change to their prior observed material names. https://mhobuilds.com/monsters/dodogama/ ; https://mhobuilds.com/monsters/lavasioth/ ; https://mhobuilds.com/monsters/zinogre/.
+- Uragaan reward preview (5): https://mhohub.com/monsters/uragaan-2eae43bed8/. Heat-Resistant Shell vs prior recipe Scute terminology unresolved; do not silently alias. Azure Rathalos (5) https://mhohub.com/monsters/azure-rathalos/. Deviljho Scalp ★16 listed at https://mhobuilds.com/materials/; other actual reward methods not found.
+- Umbral Ruger Aidal (1 named lead) https://mhohub.com/monsters/umbral-ruger-aidal/; other names unconfirmed, no equivalence to similarly named armor recipe materials inferred.
+- Radiant Dodogama (5) https://mhohub.com/monsters/radiant-dodogama/ ; Radiant Lavasioth (4) https://mhohub.com/monsters/radiant-lavasioth-254c807c26/ ; Radiant Azure Rathalos (5) https://mhohub.com/monsters/radiant-azure-rathalos/. Scheduled, not current live availability. Related body part is not automatically a break reward; preview lists without acquisition methods remain unknown. Atlas, material acquisition, and catalogue linked; no deterministic run yield. Catalogue version .22.
+- S1 Zenny, Awakening Zenny, Tempering lock-tier costs and season-end reimbursement schedule are still not verified. Published Apex cost tables https://mhobuilds.com/apex-weapons/ and https://gamewith.ai/monster-hunter-outlanders/en/articles/apex-weapons cover S0. Do not extrapolate. Upcoming seasonal content, precise investigation rewards/slots, additional drop tables, and missing recipes are external evidence maintenance, not unfinished V1 features.
+
+## Acceptance record
+- Previous S1 reset checkpoint CI https://github.com/alfonbayu8/mho-companion/actions/runs/52297013972 succeeded (ad-free launch QA).
+- Candidate local checks: 287/287 unit tests, 60 test files; TypeScript, production and portal builds, service-worker VM, 67-file artifact/HTTP checks, 120 palette contrast pairs, portal SEO/no-ad/separation tests pass. No live device results implied.
+- Existing full browser QA workflow now also triggers on this development branch. Adds dedicated seasonal reset and scheduled-monster evidence browser cases per viewport. Node syntax check passed; real Chromium results must come from the candidate CI, not this local environment. Existing bilingual portal workflow stays enabled. Both workflows use loopback only; no deployment.
+- 18-module technical scope remains the approved V1 scope. No cloud sync, automated game actions, new ad features, or changes to player inventory/storage. Existing independent technical audit and historical CI remain documented. No blanket claim that every conceivable interaction or future game patch passed.
+
+## Release gate and rollback
+1. Verify both branch QA workflow conclusions for this exact commit, including runtime dependency vulnerability report, browser/portal and release budgets. Fix failures before marking accepted.
+2. External: rights-holder/source permission for branding, artwork, data and distribution; existing inquiry draft V1_PERMISSION_INQUIRY.md is unsent. No permission assumed; no rights-affecting source/history edits. Publication remains blocked.
+3. External: actual phone/tablet/laptop, OS PWA install and assistive technology check; existing Chromium uses emulation, not physical devices. Perform hosted HTTPS/CSP/noindex/404/SW update checks only on authorized hosting. Backup/restore before any origin migration.
+4. Owner explicit publication approval; no production merge/release, ads, indexing, paid domain, account signup or deployment in this checkpoint. Use separate local-first app and public portal builds; default noindex. See V1_ADFREE_LAUNCH.md and V1_FINAL_RELEASE_AUDIT.md.
+5. Rollback: previous tested development commit 584c2c1 remains available. No schema migration or destructive change. Never overwrite existing player profiles or force-push history; revert a failed change with a new commit if required. A release candidate is not a production tag.

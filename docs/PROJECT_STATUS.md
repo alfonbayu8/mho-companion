@@ -118,3 +118,4 @@ Local final checks: 286/286 unit tests, production build, SW VM, release artifac
 
 ## V1 release candidate 1 — 2026-12-28
 [V1 RC acceptance record](V1_RELEASE_CANDIDATE.md): 28 newly sourced monster/material records; Atlas 76 identities, 879 drops, 797 material names; previous player observations unchanged. Candidate local 287/287 tests and all build/SW/artifact/visual/portal checks pass. Full browser QA enabled for current branch with 2 additional scenarios per viewport; actual candidate CI pending. Exact S1 remaining data not invented; external rights/physical/host/owner gates remain. No deployment or ads.
+RC1 CI follow-up: portal succeeded; browser 108/112, release 11/11, runtime audit zero reported vulnerabilities. Corrected Wiki select accessible name after four Season selector timeouts; full CI retest required.

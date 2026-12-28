@@ -39,7 +39,7 @@ const nums=(min:number,max:number)=>Array.from({length:Math.max(0,max-min+1)},(_
 const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,Math.trunc(Number.isFinite(n)?n:min)))
 const pretty=(s:string)=>s.replaceAll('before Ascension','− Ascension').replaceAll('after Ascension','+ Ascension')
 function Select({label,value,onChange,options}:{label:string;value:string|number;onChange:(v:string)=>void;options:readonly (string|number|{value:string|number;label:string})[]}){
- return <label>{label}<select value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=>{const [v,t]=typeof o==='object'?[o.value,o.label]:[o,o];return <option key={v} value={v}>{t}</option>})}</select></label>
+ return <label>{label}<select aria-label={label} value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=>{const [v,t]=typeof o==='object'?[o.value,o.label]:[o,o];return <option key={v} value={v}>{t}</option>})}</select></label>
 }
 function NumberField({label,value,set,min=0,max=99}:{label:string;value:number;set:(v:number)=>void;min?:number;max?:number}){
  return <label>{label}<input type="number" min={min} max={max} step={1} value={value} onChange={e=>set(clamp(Number(e.target.value),min,max))}/></label>

@@ -1,7 +1,7 @@
 import {expect,test} from 'vitest'
 import {renderToStaticMarkup} from 'react-dom/server'
-import {s1EquipmentReset,ownedS1ResetPreview,s1ResetPreview,savedS1ResetPreview,seasonalPlanSplit} from './seasonalEquipment'
-import {SeasonalPlanCosts} from './SeasonResetPanel'
+import {s1EquipmentReset,s0ApexRetirement,ownedS1ResetPreview,s1ResetPreview,savedS1ResetPreview,seasonalPlanSplit} from './seasonalEquipment'
+import {SeasonalPlanCosts,S0ApexRetirementRule} from './SeasonResetPanel'
 import {aggregate,gearPlan,apexPlan} from './wikiEngine'
 import {s1Gear,s1ApexCandidates} from './season1Reference'
 import type {Target} from './planner'
@@ -48,4 +48,19 @@ test('both UI locales show unknown compensation without modifying plan',()=>{
  expect(id).toContain('Kompensasi Zenny: belum diketahui')
  expect(en).toContain('Wild Edge')
  expect(JSON.stringify(p)).toBe(before)
+})
+
+test('legacy S0 Apex exchange is not a known dismantle payout',()=>{
+ expect(s0ApexRetirement.looseCrystalExchangeZenny).toBe(20000)
+ expect(s0ApexRetirement.legacyDismantleCrystalReturn).toBeNull()
+ expect(s0ApexRetirement.legacyDismantleGemReturn).toBeNull()
+ expect(s0ApexRetirement.gearUsable).toBe(true)
+ expect(s0ApexRetirement.seasonalTraitsActive).toBe(false)
+ const en=renderToStaticMarkup(<S0ApexRetirementRule L={(_,en)=>en}/>)
+ const id=renderToStaticMarkup(<S0ApexRetirementRule L={(id)=>id}/>)
+ expect(en).toContain('20,000 Zenny')
+ expect(id).toContain('20.000 Zenny')
+ expect(en).toContain('unverified')
+ expect(id).toContain('belum terverifikasi')
+ expect(en).toContain('No balance or compensation is credited automatically.')
 })

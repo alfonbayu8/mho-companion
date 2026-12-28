@@ -5,7 +5,7 @@
 2. Buka `START_MHO.cmd`. Launcher menggunakan Python 3.8+ yang **sudah ada** di laptop, tanpa pip, Node, Git, atau instalasi dependency. Jika Python tidak terdeteksi atau kebijakan laptop kerja melarangnya, berhenti dan beri tahu pembuat proyek.
 3. Browser default akan terbuka; jika tidak, buka **http://127.0.0.1:8765/#/** di Chrome atau Edge. Jangan buka `dist/index.html` langsung. Biarkan jendela launcher terbuka saat menggunakan aplikasi.
 4. Opsional: Settings → Backup & Restore → pilih `DEMO_PROFILE.json` → Konfirmasi impor. Profil DEMO berisi data dummy fiktif, bukan data game atau akun pribadi. Untuk akun sendiri, buat profil baru atau pulihkan backup sendiri.
-5. Gunakan tab laptop untuk companion; game tetap di tablet. Seluruh 18 rute tersedia dalam versi pengembangan. Katalog game masih kosong hingga dataset valid diimpor secara terpisah (tidak disertakan dalam ZIP).
+5. Gunakan tab laptop untuk companion; game tetap di tablet. Seluruh 18 rute V1 tersedia. Game Database memiliki referensi kandidat bawaan (bukan katalog publik terverifikasi); ekspor referensi ke Studio atau impor katalog lokal yang valid. Tidak ada profil pemain atau workbook privat disertakan.
 6. Tutup browser tab dan Ctrl+C pada jendela launcher untuk berhenti. Tidak perlu uninstall.
 
 ## Update versi (Phase 6.4 dan setelahnya)

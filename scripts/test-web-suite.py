@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Smoke test extracted portal. App and Studio are verified by their packagers."""
 import importlib.util
+import re
 import sys
 import threading
 from pathlib import Path
@@ -16,6 +17,15 @@ with TemporaryDirectory() as tmp:
         names=z.namelist()
         assert len(set(names))==len(names)
         assert not any('private-reference' in n or 'Review-Catalog' in n for n in names)
+        assert 'PANDUAN_V1.md' in names and 'BACA_DULU.txt' in names
+        shas=[]
+        for folder in ('MHO-Companion-Web-Alpha','MHO-Database-Studio','MHO-Public-Portal'):
+            info=z.read(folder+'/BUILD_INFO.txt').decode()
+            match=re.search(r'(?i)source commit: ([0-9a-f]{40})',info)
+            assert match and match.group(1)
+            shas.append(match.group(1))
+        assert len(set(shas))==1
+        assert not any('/functions/' in n or '/dist-admin/' in n for n in names)
         z.extractall(tmp)
     root=tmp/'MHO-Public-Portal'
     spec=importlib.util.spec_from_file_location("preview_portal",root/"preview-portal.py")

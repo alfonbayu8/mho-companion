@@ -4,48 +4,38 @@
 
 Unofficial, personal-first Monster Hunter Outlanders companion. Public source repository; no affiliation with the publisher. Never commit personal backups, account data, or unreleased candidate catalogs. Runtime requires no paid AI/API or account. Personal Alpha target is 18 January 2027, not a public-release commitment.
 
-## Current status — web-first Companion + Database Studio + public portal (0.1.0)
+## Current status — V1 Release Candidate (private, ad-free)
 
-Initial implementation is a **foundation**, not a complete game database or tested release. All 18 module routes exist; Dashboard, local profile creation/switch/rename, manual Resource/Inventory ledger, theme/language preferences and validated backup/import-as-new-profile have working foundation code. Upgrade Planner (M10) now supports user-entered stage costs, priority queue and shared inventory allocation; Dashboard shows active target status. Game Database (M15) supports local validated dataset imports, search, source details and relation navigation. M02 records account ranks and progress history; M05–M08 support independent personal collection instances and archive; M09 supports owned/planned loadout slots and duplication. M11 adds manual farming goals and planner deficits, M12 task recurrence/history, M13 manual event windows, M14 purchase planning, M16 location directory, and M17 history summaries. All eighteen module entry points now have initial functionality; none is declared fully release-tested. A separate starter dataset (41 entries, 16 relationships, 5 references, one unverified candidate upgrade template) is available for manual private import; not bundled in production. Some official factual metadata verified against official website; community figures require in-game verification. No cloud sync. An ad-free, noindex staging build is live: [Companion app](https://mho-companion-app.pages.dev/) and [public portal](https://mho-companion-portal.pages.dev/). These are public URLs, not a final release; browser/device QA and database verification remain release gates.
+The agreed 18-module, local-first web scope is implemented. The project is no longer at the foundation stage. [V1 finalization and owner handoff](docs/V1_FINALIZATION.md) is the current status, release boundary, data maintenance backlog and no-code update guide. [Release candidate QA](docs/V1_RELEASE_CANDIDATE.md) records exact tested checkpoints. The 1,983-entry prior candidate catalogue is not a claim of complete or verified game data. Physical device/hosted QA and distribution rights remain external gates. No production merge, public deployment, ads, cost or indexing is authorized by this checkpoint.
 
-## Development (cloud workspace or optional local environment)
+## Use and maintain locally
 
-Node.js 24 LTS + npm, React + TypeScript/Vite, HashRouter, Dexie/IndexedDB, Zod. Do not install development dependencies on the owner's work laptop unless requested; cloud development is preferred. No GitHub Actions configured. Cloudflare Pages builds both staging websites automatically from the development branch; automatic preview deployments are disabled. Web-only direction supersedes prior native APK/EXE plans; see [web monetization architecture](docs/WEB_MONETIZATION.md) and [Cloudflare Pages deployment checklist](docs/CLOUDFLARE_DEPLOYMENT.md).
+- [Local Companion preview](docs/LOCAL_PREVIEW.md): same browser/origin, backup before updates.
+- [Database Studio](docs/STUDIO_GUIDE.md): import the bundled reference export or existing catalogue, edit or import Excel, review and export local JSON, then re-import in Companion. No login/coding needed for local catalogue maintenance.
+- [Online Admin](docs/V1_ADMIN_PANEL.md): implemented but disabled by default; login and live tests deferred. Never place credentials in the repository.
+- Portal is separate from the player app and private Studio. Local preview is noindex; do not deploy the private suite. Actual staging URLs and deployed versions need separate authorized verification.
+
+## Development
+
+Node 24 LTS, npm, React/TypeScript, Vite, HashRouter, Dexie/IndexedDB, Zod. Prefer cloud development; don't install developer dependencies on the owner's work laptop without authorization. Branch CI runs full Chromium and portal QA without deploying.
 
 ```sh
 npm ci
-npm run dev
 npm test
 npm run build
-node scripts/test-sw.mjs
+npm run build:admin
+npm run test:sw
 npm run test:release
-npm run preview
+npm run test:visual
+npm run build:portal
+npm run test:portal
 ```
 
-The preview command serves the built app on localhost:4173 for authorized local development. Browser install/offline behavior requires successful initial download on a supported secure origin. Do not open dist/index.html directly as a filesystem app. Use only root scope on a dedicated, verified origin. Deployment/privacy approval required separately. Keep service worker revisions until safe cleanup; no forced activation.
-
-## Documentation
-
-- [Master plan](docs/MASTER_PLAN.md), [18 module specifications](docs/FEATURES.md), [logical data schema](docs/DATABASE_SCHEMA.md), [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md)
-- [Technology decisions](docs/adr/TECH_STACK.md), [Phase 1 spike](docs/adr/SPIKE_REPORT.md), [Phase 3 foundation report](docs/adr/PHASE3_REPORT.md), [Phase 4.1 report](docs/adr/PHASE4_1_REPORT.md), [Phase 4.2 report](docs/adr/PHASE4_2_REPORT.md), [Phase 4.3 report](docs/adr/PHASE4_3_REPORT.md), [Phase 5.1 report](docs/adr/PHASE5_1_REPORT.md), [Phase 5.2 report](docs/adr/PHASE5_2_REPORT.md), [Phase 5.3 report](docs/adr/PHASE5_3_REPORT.md), [Personal Alpha QA checklist](docs/QA_CHECKLIST.md)
-- [UI/UX handoff](docs/design/UI_UX.md), [visual prototype](docs/design/AVENOR-visual-prototype.html), [asset provenance](docs/design/ASSET_PROVENANCE.md)
-
-The five planning v1.0 documents are historical snapshots. This implementation does not change scope or validate future deployment automatically.
+See [finalization](docs/V1_FINALIZATION.md), [scope freeze](docs/V1_SCOPE_FREEZE.md), [requirements](docs/REQUIREMENTS_MATRIX.md), [architecture](docs/ARCHITECTURE.md), [staging deployment rules](docs/CLOUDFLARE_DEPLOYMENT.md), [data schema](docs/DATABASE_SCHEMA.md), and [asset provenance](docs/design/ASSET_PROVENANCE.md). The planning and phase logs below are historical, not a current execution queue.
 
 ## Data and privacy
 
-- New profiles have no assumed rank, currency, resource balances, item database, or fake facts. Manual resources are user-provided; unknown is not zero.
-- M03/M04 share one IndexedDB ledger. Profile queries and write ownership are scoped; adjustment is atomic and validates nonnegative safe integer amounts, duplicate ID and stale preview. Local isolation is not encryption against others using the same OS/browser profile.
-- Exports are private, versioned JSON. Import validates first, restores as a new independent profile, and preserves existing profiles. No profile deletion or replacement in this slice. Backup v5 includes upgrade targets, account snapshot history, collections, builds (including empty slots, planned catalog links and manual skill goals) and activity records; v1–v4 are still accepted. Older app versions cannot restore v5 exports. Catalog is separate and not included in personal backup; stable optional catalog reference IDs and dataset version are preserved in personal records. Preserve the original dataset file. Keep backups safe; browser storage can be cleared or evicted. Manual transfer is not automatic sync.
-- Do not commit player data, screenshots, backups, tokens or credentials. No game login, cheats, unauthorized extraction, or unlicensed game artwork. Catalog requires provenance, verification and redistribution review independently.
-- `main` stable, use short feature branches/PR review. No distribution license selected. No paid service authorization or publishing.
-
-## Next gates
-
-- Actual browser/mobile/tablet behavior (install, reload, offline, service worker waiting/rollback, accessibility, responsive overflow, storage eviction).
-- Next: in-game verification of candidate costs/rates, browser/device QA and private deployment decision.
-- Real game data sourced and verified; no placeholders misrepresented as actual MHO facts.
-- Private deployment consent, privacy and device gate, backup, handover.
+Profiles, inventory and drafts are local unless explicitly exported. Unknown is not zero. Candidate sources require review, and catalogue changes do not change personal stock. Keep profile/workspace and separate catalogue backups; use the same browser origin. Browser storage may be evicted; local isolation is not encryption. No cloud sync, game login or automated game actions. Never commit player data, secrets, uploads or private workbooks. Rights and distribution review are independent of structural validation.
 
 ### Phase 6.4 — wallpaper
 Settings → Wallpaper offers an original hunting-world wilderness backdrop, optional device-local screenshot, no wallpaper, and three opacity levels. Cards and navigation remain opaque. Light theme uses a lower image blend. User screenshots are decoded/re-encoded locally, never sent to a server or included in profile backups. Wallpaper storage is isolated from player data. The Windows preview must be updated using the same browser profile and loopback origin; follow [the local preview guide](docs/LOCAL_PREVIEW.md).

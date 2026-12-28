@@ -38,6 +38,7 @@ def main():
             entry("MHO-Public-Portal/preview-portal.py",(root/"scripts"/"preview-portal.py").read_bytes())
             entry("MHO-Public-Portal/START_PORTAL.cmd",(root/"scripts"/"START_PORTAL.cmd").read_text().replace("\n","\r\n").encode())
             entry("MHO-Public-Portal/BUILD_INFO.txt",("MHO Companion website portal preview\nSource commit: "+args.source_commit+"\nAds OFF; no private catalog.\n").encode())
+            entry("PANDUAN_V1.md",(root/"docs"/"V1_FINALIZATION.md").read_bytes())
             entry("BACA_DULU.txt",("""MHO Companion — Web Suite (preview, belum dipublikasikan)
 
 Sebelum update, ekspor backup profil/katalog dari aplikasi lama.
@@ -50,7 +51,18 @@ Python 3.8+ yang sudah tersedia diperlukan. Tidak ada instalasi Node/pip.
 Gunakan origin dan browser yang sama untuk mempertahankan penyimpanan.
 Portal adalah website panduan/kalkulator terpisah; iklan belum diaktifkan.
 Studio dan katalog kandidat untuk penggunaan pribadi, bukan untuk deployment publik.
-File JSON katalog kandidat yang diberikan terpisah dapat diimpor lewat Game Database / Studio.
+Update database tanpa coding:
+1. Di Companion, Game Database → ekspor backup katalog aktif; untuk memulai dari
+   referensi bawaan, pilih Unduh referensi untuk Studio.
+2. Buka Studio dan import JSON tersebut. Edit data atau gunakan impor Excel satu sheet.
+   Isi sumber dan versi; nilai belum diketahui tetap kosong. Tinjau sebelum simpan.
+3. Ekspor JSON lokal dari Studio. Di Companion, Game Database → Import dataset JSON,
+   tinjau perubahan dan konfirmasi. Backup katalog lama lebih dahulu. Profil dan
+   saldo pemain tidak diubah oleh impor katalog.
+4. Simpan ekspor JSON terbaru pada HDD. Studio tidak memperbarui rumus Wiki
+   yang dikodekan dan tidak mengunggah data ke website otomatis.
+Admin online dan login tidak termasuk dalam preview ini; pengujiannya ditunda.
+Lihat BACA_DULU.txt di tiap folder untuk panduan lebih lengkap.
 Jangan unggah ZIP ini sebagai satu situs. Deployment memakai build app dan portal terpisah.
 """).encode())
         with ZipFile(args.output) as z:

@@ -1,4 +1,6 @@
 # AI handover — start here for MHO Companion
+
+> **2026-12-29 current decision:** [V1 finalization and owner handoff](V1_FINALIZATION.md) supersedes historical open implementation queues below. V1 features are bounded and implemented; automated QA is checkpoint-specific, data maintenance continues, online Admin login is deferred, public release remains gated. Do not restart completed batches.
 2026-12-24. Applies to any new conversation or development session.
 
 1. Read PROJECT_RULES.md, MASTER_PLAN.md current addendum, PROJECT_STATUS.md, GAME_MECHANICS.md, DESIGN_GUIDELINES.md. Then read FEATURES.md, ROADMAP.md, ARCHITECTURE.md, DATABASE_SCHEMA.md, QA_CHECKLIST.md, REFERENCE_DATABASE.md latest batches, WIKI_CALCULATORS.md and docs/design/UI_UX.md as relevant. Inspect actual source and branch head.

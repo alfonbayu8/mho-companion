@@ -1,4 +1,6 @@
 # Requirements traceability — B14–18
+
+> **2026-12-29 current decision:** [V1 finalization and owner handoff](V1_FINALIZATION.md) supersedes historical open implementation queues below. V1 features are bounded and implemented; automated QA is checkpoint-specific, data maintenance continues, online Admin login is deferred, public release remains gated. Do not restart completed batches.
 See detailed approved decision files and MODULE_AUDIT.md. Statuses: Passed (specified check only), Partial, Missing, Blocked, Not Tested.
 
 | Requirement group | State | Evidence / missing |

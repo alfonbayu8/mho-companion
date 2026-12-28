@@ -1,4 +1,6 @@
 # Release gate — not ready for public deployment
+
+> **2026-12-29 current decision:** [V1 finalization and owner handoff](V1_FINALIZATION.md) supersedes historical open implementation queues below. V1 features are bounded and implemented; automated QA is checkpoint-specific, data maintenance continues, online Admin login is deferred, public release remains gated. Do not restart completed batches.
 - [x] Incremental GitHub development checkpoints saved; maintained source history.
 - [x] TypeScript, production artifact, automated regression, SW VM, ZIP interoperability, opaque palette contrast.
 - [x] Audit runtime dataset counts, catalog status, objective identities and unknowns.

@@ -10,6 +10,16 @@ export const s1EquipmentReset={
  source:'https://gamewith.ai/monster-hunter-outlanders/en/articles/season-1'
 } as const
 
+// The S0 mail reimbursement, ordinary-weapon refund, and exchange of loose
+// crystals are distinct from a dismantle payout. Do not book hypothetical proceeds.
+export const s0ApexRetirement={
+ season:'S0',seasonalTraitsActive:false,gearUsable:true,
+ looseCrystalExchangeZenny:20000,exchangeNpc:'Ruck',exchangeSince:'2026-12-25T12:00:00Z',
+ legacyDismantleCrystalReturn:null,legacyDismantleGemReturn:null,
+ source:'https://gamewith.ai/monster-hunter-outlanders/en/articles/latest-update',
+ dismantleSource:'https://gamewith.ai/monster-hunter-outlanders/en/articles/apex-weapons'
+} as const
+
 export function s1ResetPreview(rarity:number|null){
  if(rarity===null||!Number.isInteger(rarity)||rarity<15||rarity>s1EquipmentReset.cap)return null
  return {before:rarity,after:s1EquipmentReset.retainedRarity,refundZenny:null}

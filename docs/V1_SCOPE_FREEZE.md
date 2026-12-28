@@ -1,5 +1,7 @@
 # Version 1 — pre-SEO feature freeze (2026-12-28)
 
+> **2026-12-29 current decision:** [V1 finalization and owner handoff](V1_FINALIZATION.md) supersedes historical open implementation queues below. V1 features are bounded and implemented; automated QA is checkpoint-specific, data maintenance continues, online Admin login is deferred, public release remains gated. Do not restart completed batches.
+
 Base: feat/pre-seo-data-reconciliation-batch27, 2693b1c019574902b5e9c5ea32066a86dab5d162.
 Owner direction: finish the current development phase so the project can move on; stop extending it through indefinite new batches. This checkpoint fixes the first-version scope as a local-first web companion, not a complete or live representation of the game. No SEO, ads, domain, merge or deployment performed. The freeze is a development milestone, not release acceptance.
 

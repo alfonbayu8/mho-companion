@@ -1,4 +1,6 @@
 # Project status and execution register
+
+> **2026-12-29 current decision:** [V1 finalization and owner handoff](V1_FINALIZATION.md) supersedes historical open implementation queues below. V1 features are bounded and implemented; automated QA is checkpoint-specific, data maintenance continues, online Admin login is deferred, public release remains gated. Do not restart completed batches.
 2026-12-24. Baseline feat/database-completion-batch13, implementation commit 861eef82d62736fb88e9e2d4d71507bcdf38525f; documentation commits follow. Source: REFERENCE_DATABASE.md latest sections, prior batch report. Not a fresh code audit.
 
 ## Recorded progress

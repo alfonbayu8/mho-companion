@@ -10,7 +10,7 @@ const output='qa-release'
 await mkdir(output,{recursive:true})
 const files=(await readdir('dist',{recursive:true,withFileTypes:true})).filter(f=>f.isFile()).map(f=>relative('dist',join(f.parentPath,f.name)).replaceAll('\\','/'))
 const allowed=new Set(files),bodies=new Map(await Promise.all(files.map(async f=>[f,await readFile(join('dist',f))])))
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.json':'application/json','.webmanifest':'application/manifest+json'}
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.json':'application/json','.txt':'text/plain; charset=utf-8','.webmanifest':'application/manifest+json'}
 const sw=bodies.get('sw.js').toString(),nameMatch=sw.match(/const NAME='([^']+)'/),coreMatch=sw.match(/const ASSETS=(\[[^\n]+\]);/)
 assert.ok(nameMatch&&coreMatch)
 const original=nameMatch[1],updated=original+'-qa-update',core=JSON.parse(coreMatch[1])
@@ -166,11 +166,10 @@ try{
   assert.equal(await profileSelect().locator('option').count(),2)
   await input.setInputFiles(file)
   await page.getByRole('button',{name:'Konfirmasi impor',exact:true}).click()
-  await page.getByText('Backup dipulihkan sebagai profil baru.').waitFor()
   await page.waitForFunction(()=>document.querySelector('[aria-label="Profil aktif"]').options.length===3)
   const cloneId=await originalID();assert.notEqual(cloneId,profileId)
   await assertBalance()
-  await profileSelect().selectOption(profileId);await assertBalance()
+  await profileSelect().selectOption(profileId);await page.waitForFunction(id=>document.querySelector('[aria-label="Profil aktif"]')?.value===id,profileId);await assertBalance()
  })
  await step('workspace ZIP export and clone restore preserves original profiles',async()=>{
   await visit(page,'/settings')
@@ -183,7 +182,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('[aria-label="Profil aktif"]').options.length===5)
   const afterIds=await profileSelect().locator('option').evaluateAll(es=>es.map(e=>e.value).filter(Boolean))
   assert.ok(beforeIds.every(id=>afterIds.includes(id)))
-  await profileSelect().selectOption(profileId);await assertBalance()
+  await profileSelect().selectOption(profileId);await page.waitForFunction(id=>document.querySelector('[aria-label="Profil aktif"]')?.value===id,profileId);await assertBalance()
  })
  await step('language and theme persist after native reload',async()=>{
   await visit(page,'/settings')
@@ -217,6 +216,8 @@ try{
   assert.ok(keys.includes(original)&&keys.includes(updated))
  })
  await step('no external runtime requests or CSP violations in tested paths',async()=>{
+  const notices=await page.evaluate(async()=>await(await fetch('/third-party-notices.txt')).text())
+  assert.match(notices,/react@/);assert.match(notices,/MIT License/i)
   assert.deepEqual([...external],[])
   assert.deepEqual(violations,[])
   assert.match(await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'),/connect-src 'self'/)

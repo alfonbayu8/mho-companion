@@ -1,0 +1,160 @@
+{
+  "as_of": "2026-12-28",
+  "scope": "public production-source visual assets only",
+  "assets": [
+    {
+      "path": "public/apple-touch-icon.png",
+      "bytes": 11408,
+      "sha256": "d9de46773c0158b1865f1b66f369ac2a5b303451c1af05578b315cda8c2b71be",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/agenda-cover.webp",
+      "bytes": 72100,
+      "sha256": "e4950d397f24a204e019829091de1ebf4b1ffe301e4a633ef59ab7c58bbdeb5b",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/archive-cover.webp",
+      "bytes": 88302,
+      "sha256": "a2f8da8b3cffea4efc3349fd6c5a4432ebd9ff113ac67b8c64e3d27c1e9ec89c",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/armory-cover.webp",
+      "bytes": 79340,
+      "sha256": "37a36ee7074187ac857fdb01084b8f284d28ab13b7738ab8f93705fc7a7fb196",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/collection-cover.webp",
+      "bytes": 97386,
+      "sha256": "b7169e698ec9d578bf610cfe6d911a15fd369b46d3cf3e75c5ef23b9a7b46cec",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/expedition.webp",
+      "bytes": 124374,
+      "sha256": "2073b3eb31c8ed859118e25db5427f06ec46c59eed487b03df8ba8af4907c77c",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/forest.webp",
+      "bytes": 54972,
+      "sha256": "43a0e3f1b264e9a51729278661dfb755c730f1841e0fe0cc3f283554b3310360",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/forge-cover.webp",
+      "bytes": 80916,
+      "sha256": "c2411dff80f6734d6ac4cf149bb01fa550c482da9d9e7662e8180b80edbeff02",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/hunter.webp",
+      "bytes": 35108,
+      "sha256": "b6009021e27f955e7b0bafb6f929d46ee18652c1c7cfc23d9aff5b771c9d6add",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/journal.webp",
+      "bytes": 44574,
+      "sha256": "35266eca203d8434320d3909bf31aee37ebb7976d63cb0f32f98b41aa6052323",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/loadout-cover.webp",
+      "bytes": 76030,
+      "sha256": "ea3d331ebe5e748689bea863be52e439afa0ba4365f24d98ff3cfc7b099f86b3",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/market-cover.webp",
+      "bytes": 107692,
+      "sha256": "073fcd1d685fefe2f2367d688261f14ebc78b72347ba03df048465f40f8d59b4",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/material.webp",
+      "bytes": 46908,
+      "sha256": "71e37b329a49e083528af65b2d274746f871b7122d659750ad2076751abf9922",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/monster.webp",
+      "bytes": 36618,
+      "sha256": "217104a1c8a8a0de30b05810a6ca93558c67e3a1604ce7aeaa03de34eecb698b",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/supply-cover.webp",
+      "bytes": 94082,
+      "sha256": "3beb300f0dd13a31b190504bdf3fa61bf4a3cda42a306084d84d88aabfe85529",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/weapon.webp",
+      "bytes": 23104,
+      "sha256": "8ed7a67c8b2d01dfc4ad11b68c7cb1e8fe15a6f34e7f9df20c8974f70c9b722b",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/art/wilderness-wallpaper.webp",
+      "bytes": 174238,
+      "sha256": "7789ff95e88e8f46a4cdffff2053da186a17b5cc71da2c895f8139b140e18925",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/favicon.png",
+      "bytes": 1799,
+      "sha256": "34bb2dd4f41190dc265e4d76ca0112e98fa2954fa7e625cee153d3a67ebf97de",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/icon-maskable-192.png",
+      "bytes": 12641,
+      "sha256": "ad64bcdbdfeda75a1686f90009fe9cdb57ebd3a06e33bfc04de1f835142e1b5a",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/icon-maskable-512.png",
+      "bytes": 65505,
+      "sha256": "bfdc7ee60798211926a1a22adba24d1afe6c64df46c82e0996eaedc60268470b",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/icon192.png",
+      "bytes": 12641,
+      "sha256": "ad64bcdbdfeda75a1686f90009fe9cdb57ebd3a06e33bfc04de1f835142e1b5a",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    },
+    {
+      "path": "public/icon512.png",
+      "bytes": 65505,
+      "sha256": "bfdc7ee60798211926a1a22adba24d1afe6c64df46c82e0996eaedc60268470b",
+      "provenance": "project illustration/icon; per-file evidence pending",
+      "distribution_review": "not independently cleared"
+    }
+  ]
+}

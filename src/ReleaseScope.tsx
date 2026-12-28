@@ -9,5 +9,6 @@ export function ReleaseScope({L}:{L:Lang}){
    <li>{L('Foto referensi resmi tanpa izin distribusi tidak disertakan dalam build. Foto Visage yang diimpor sendiri tetap lokal.','Reference photos without redistribution clearance are not bundled. Visage photos you import yourself remain local.')}</li>
    <li>{L('Sinkronisasi cloud tidak termasuk versi pertama. Gunakan backup ZIP untuk memindahkan profil.','Cloud sync is outside the first version. Use ZIP backups to move profiles.')}</li>
   </ul>
+  {import.meta.env.PROD&&<a href="/third-party-notices.txt" target="_blank" rel="noopener noreferrer">{L('Lisensi pustaka pihak ketiga','Third-party library licenses')}</a>}
  </section>
 }

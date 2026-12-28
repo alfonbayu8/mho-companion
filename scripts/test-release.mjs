@@ -16,13 +16,16 @@ for(const f of files.filter(f=>/\.(js|html|css|json)$/.test(f))){
  const body=await readFile(join(dist,f),'utf8')
  for(const signature of privateSignatures)assert(!body.includes(signature), 'Private portrait leaked in '+f)
 }
+const notices=await readFile(join(dist,'third-party-notices.txt'),'utf8')
+const lock=JSON.parse(await readFile('package-lock.json','utf8'))
+for(const [path,pkg] of Object.entries(lock.packages))if(path&&!pkg.dev)assert(notices.includes('===== '+path.split('node_modules/').at(-1)+'@'+pkg.version+' ====='),path)
 const manifest=JSON.parse(await readFile(join(dist,'manifest.webmanifest'),'utf8'))
 assert.equal(manifest.name,'MHO Companion');assert.equal(manifest.short_name,'MHO');assert.equal(manifest.id,'/');assert.equal(manifest.start_url,'/#/');assert.equal(manifest.scope,'/');assert.equal(manifest.display,'standalone')
 for(const i of manifest.icons){
   const png=await readFile(join(dist,i.src.slice(1))),[w,h]=i.sizes.split('x').map(Number)
   assert.equal(png.readUInt32BE(16),w);assert.equal(png.readUInt32BE(20),h)
 }
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'}
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8'}
 const allowed=new Set(files)
 const server=createServer(async(req,res)=>{
   try{

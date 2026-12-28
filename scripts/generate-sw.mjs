@@ -1,6 +1,18 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { relative, join } from 'node:path'
+// Preserve upstream notices for distributed runtime dependencies.
+const lock=JSON.parse(await readFile('package-lock.json','utf8'))
+const notices=['MHO Companion — third-party runtime notices', 'Upstream license and notice texts follow.']
+for(const [path,pkg] of Object.entries(lock.packages)){
+ if(!path||pkg.dev)continue
+ const names=(await readdir(path)).filter(n=>/^(license|licence|notice|copying)(\..+)?$/i.test(n)).sort()
+ if(!names.some(n=>/^(license|licence|copying)/i.test(n)))throw new Error('Missing runtime license: '+path)
+ const name=path.split('node_modules/').at(-1)
+ notices.push('\n===== '+name+'@'+pkg.version+' =====')
+ for(const n of names)notices.push('\n--- '+n+' ---\n'+await readFile(join(path,n),'utf8'))
+}
+await writeFile('dist/third-party-notices.txt',notices.join('\n')+'\n')
 // Only decorative wallpaper is optional. Keep executable and essential artwork in core.
 const optionalPath='/art/wilderness-wallpaper.webp'
 const wallpaper=await readFile('dist'+optionalPath)

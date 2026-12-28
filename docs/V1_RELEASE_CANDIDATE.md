@@ -26,3 +26,9 @@ Owner request: finish technical V1, independently reconcile Season 1, test, save
 
 ### RC1 native QA follow-up
 Initial candidate 23dd1578bbfb92e127a79a144f8271f5e66ef927: portal run 52300522801 success; full browser run 52300522825 108/112 scenarios including all four scheduled monster checks, 11/11 native release checks and zero reported npm vulnerabilities. Four Apex tests timed out locating the Season selector by exact accessible label. Corrected shared Wiki Select to expose explicit localized accessible name (keeps wrapped visible label and native select). Rerun full CI; do not accept until the corrected candidate succeeds.
+
+## RC1 corrected candidate — technical QA accepted
+Tested source 5ccca164ecd4d2171ce83374d2d628e98bfd5072.
+- [Browser QA](https://github.com/alfonbayu8/mho-companion/actions/runs/52301112103) success: 287/287 Vitest, 112/112 Chromium scenarios including the two new checks on all four viewport sizes, 11/11 native release, zero reported vulnerabilities, 65 core files / 3,279,177 bytes, median readiness 495 ms, throttled mobile readiness 5,325 ms; synthetic environment only. All configured technical gates pass.
+- [Ad-free launch QA](https://github.com/alfonbayu8/mho-companion/actions/runs/52301112097) success: 88 localized page renders, 40 calculator/checklist checks, 8 language switches, zero external requests and browser errors within tested portal scope.
+- Local and CI results are consistent. Explicit accessible label fix resolved all four prior test timeouts. No deployment, main merge, ads or indexing. Technical release candidate accepted for the specified V1 automated scope; real-device/accessibility, hosted verification, rights and explicit publication approval remain external. Keep game-data unknowns as maintenance, not as completed factual verification.

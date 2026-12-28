@@ -1,5 +1,6 @@
 import publishedCatalog from './adminPublishedCatalog.json'
 import {selectPublishedCatalog} from './adminPublication'
+import {publicEventBulletin} from './eventBulletin'
 import {huntGate,rankSources,freeHunt6,s1StoryHunts} from './progressionGates'
 import {s1ChallengeSource,s1ChallengeGroups,s1JourneySource,s1Journey} from './season1Challenges'
 import {s1ApexAwakeningMaterial,s1ApexUnlockSource} from './season1ApexReference'
@@ -564,8 +565,32 @@ for(const item of ['Expedition Permit','Reset Permit','Esoteric Tome'])entry('it
 relate(path,referenceId('item','Expedition Permit'),'reported entry requirement',rankSourceIds.expedition)
 relate(path,referenceId('item','Esoteric Tome'),'reported reward at stages 60 and 120',rankSourceIds.expedition)
 relate(expedition,referenceId('item','Reset Permit'),'reported weekly reset requirement',rankSourceIds.expedition)
-export const bundledReferenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.22',sources,entities,relations,upgrade_templates:[],event_schedules:[]})
+// Include editorial events in the Studio export, retaining stable event IDs
+// and reusing existing resource IDs rather than creating duplicate materials.
+const bulletin=publicEventBulletin((_,en)=>en)
+if(bulletin.catalog_schema_version!==3)throw Error('INVALID_BULLETIN_SCHEMA')
+// Only structurally complete rows enter the mandatory release baseline.
+ // Uncertain dates/counts remain labelled in the editorial calendar; requiring
+ // them in every future release would force guesses or permanently block release.
+const eligibleSchedules=bulletin.event_schedules.filter(s=>(s.starts_at||s.ends_at)&&s.rewards.every(r=>r.quantity!==null)&&s.currency_deadlines.every(d=>d.expires_at!==null))
+const eligibleIds=new Set(eligibleSchedules.flatMap(s=>[s.event_id,...s.rewards.map(r=>r.resource_id),...s.currency_deadlines.map(d=>d.currency_id)]))
+const chosenEntities=bulletin.entities.filter(e=>eligibleIds.has(e.id))
+const chosenSources=new Set([...eligibleSchedules.map(s=>s.source_id),...chosenEntities.map(e=>e.source_id)])
+sources.push(...bulletin.sources.filter(s=>chosenSources.has(s.id)))
+const bulletinResourceIds=new Map<string,string>()
+for(const e of chosenEntities){
+ if(e.kind==='event'){
+  entities.push(e);bulletinResourceIds.set(e.id,e.id)
+ }else{
+  const id=entities.find(x=>x.kind===e.kind&&x.original_name.toLowerCase()===e.original_name.toLowerCase())?.id??entry(e.kind,e.original_name,e.source_id)
+  bulletinResourceIds.set(e.id,id)
+ }
+}
+const eventSchedules=eligibleSchedules.map(s=>({...s,rewards:s.rewards.map(r=>({...r,resource_id:bulletinResourceIds.get(r.resource_id)!})),currency_deadlines:s.currency_deadlines.map(d=>({...d,currency_id:bulletinResourceIds.get(d.currency_id)!}))}))
+export const bundledReferenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.23',sources,entities,relations,upgrade_templates:[],event_schedules:eventSchedules})
 export const referenceCatalog=selectPublishedCatalog(bundledReferenceCatalog,publishedCatalog)
+// Null until the explicitly reviewed catalogue slot is actually published.
+export const releasedCalendarCatalog=publishedCatalog===null?null:referenceCatalog
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

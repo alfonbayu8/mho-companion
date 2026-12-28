@@ -18,3 +18,6 @@ Official references: https://developers.cloudflare.com/cloudflare-one/access-con
 
 ## In plain Indonesian
 Buka Admin (login pemilik) → pilih kategori → edit atau impor tabel Excel → Review data → isi versi → Rilis website → preview → centang konfirmasi → Publish katalog. Untuk salah edit: Riwayat → Pulihkan draft. Untuk versi publik: Rilis website → pilih komit lama → preview → Rollback rilis. Jangan klik publish jika hak distribusi/bukti belum jelas. Saat admin belum dihosting, gunakan Studio offline; tombol publish tidak tersedia. Semua perubahan saat ini hanya di repo development.
+
+## Calendar follow-up (2026-12-28)
+The separate event calendar now consumes reviewed released schedules by stable event ID, retaining unrelated editorial candidates; dashboard uses the same source. Exported bundled reference includes structurally complete event candidates, e.g. Hunting Invitation. For an incomplete editorial event, keep unknowns in the bulletin; only add a reviewed schedule when real time/amount evidence exists. An edit in the local catalogue does not affect the public view. See V1_EVENT_MAINTENANCE.md. Login/online integration testing explicitly deferred by owner.

@@ -3,7 +3,7 @@ import {expect,test} from 'vitest'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {MemoryRouter} from 'react-router-dom'
 import {countdownParts,LiveCountdown,TaskBoard,shopCurrencyRows,resourceTrend,AnalyticsDesk,BuildDesk} from './AgendaUI'
-import {publicEventBulletin,hasEventSchedules} from './eventBulletin'
+import {publicEventBulletin,hasEventSchedules,publicCalendar,isPublicCalendar} from './eventBulletin'
 import {calendarModel,scheduleDeadline} from './eventCatalog'
 import {EventCatalogCard,CatalogEventPanel,OfficialNoticeDetail,eventGroups} from './CatalogEvents'
 import {officialNotices,noticeState,noticeDeadline,nextMaintenance} from './officialNotices'
@@ -23,7 +23,7 @@ test('public bulletin is independent, region-uncertain, sourced and only has cou
  const c=publicEventBulletin(L);expect(hasEventSchedules(c)).toBe(true)
  expect(c.catalog_schema_version).toBe(3)
  const m=calendarModel(c,at),double=m.rows.find(r=>r.schedule.id.endsWith('double-material'))!,s1=m.rows.find(r=>r.schedule.id.endsWith('season-one'))!,radiant=m.rows.find(r=>r.schedule.id.endsWith('radiant-tobi-exchange'))!
- expect(m.rows).toHaveLength(8);expect(m.rows.every(r=>!r.verified&&r.schedule.region===null)).toBe(true)
+ expect(m.rows).toHaveLength(16);expect(m.rows.every(r=>!r.verified&&r.schedule.region===null)).toBe(true)
  expect(double.state).toBe('unknown');expect(scheduleDeadline(double)).toEqual({iso:'2026-12-24T19:59:00Z',kind:'end'})
  expect(scheduleDeadline(s1).iso).toBe('2026-12-24T20:00:00Z');expect(scheduleDeadline(radiant).iso).toBeNull()
  expect(scheduleDeadline({...double,source:{...double.source,verification_status:'conflicting'}}).iso).toBeNull()
@@ -106,4 +106,42 @@ test('official notices link verified domains, preserve schedule provenance, and 
  expect(panel).toContain('news--skill-overview-stylia-mobile.html')
  expect(panel).not.toContain('Jadwal, cara ikut')
  expect(panel).toContain('belum tersinkron otomatis')
+})
+
+test('Season 1 event dates, source and rewards retain explicit uncertainty',()=>{
+ const c=publicEventBulletin(L),m=calendarModel(c,new Date('2026-12-28T12:00:00Z'))
+ const row=(id:string)=>m.rows.find(r=>r.schedule.id==='bulletin:schedule:'+id)!
+ expect(row('hunting-invitation').state).toBe('active')
+ expect(row('hunting-invitation').schedule.rewards[0].quantity).toBe(10)
+ expect(row('messages-campfire').state).toBe('upcoming')
+ expect(row('when-lightning-trembles').schedule.ends_at).toBe('2027-01-07T14:59:00Z')
+ expect(row('master-s1-first').schedule.starts_at).toBeNull()
+ expect(row('radiant-jagras-exchange').source.url).toBe('https://www.youtube.com/watch?v=8ZV5p6m5yyU')
+ expect(scheduleDeadline(row('radiant-jagras-exchange')).iso).toBeNull()
+ expect(row('radiant-jagras-exchange').schedule.rewards.every(r=>r.quantity===null)).toBe(true)
+ expect(row('return-to-hunt').state).toBe('unknown')
+ expect(m.rows.every(r=>!r.verified)).toBe(true)
+})
+test('reviewed calendar changes replace matching editorial IDs; local selection is not overridden by bulletin ID',async()=>{
+ const {bundledReferenceCatalog}=await import('./referenceCatalog')
+ const {asV3,publicBlockers,replaceCatalog}=await import('./studioModel')
+ const base=replaceCatalog(JSON.stringify(bundledReferenceCatalog))
+ expect(base.event_schedules.some(s=>s.id==='bulletin:schedule:hunting-invitation')).toBe(true)
+ expect(base.event_schedules.some(s=>s.id==='bulletin:schedule:radiant-jagras-exchange')).toBe(false)
+ expect(publicBlockers(base)).not.toContain('INCOMPLETE_EVENT_VALUES')
+ expect(publicBlockers(base)).not.toContain('MISSING_EVENT_TIME')
+ const candidate=asV3(publicEventBulletin(L))
+ const newSchedule={...base.event_schedules.find(s=>s.id==='bulletin:schedule:hunting-invitation')!,ends_at:'2027-01-23T00:00:00Z',notes:'Synthetic release QA only'}
+ // This tests the projection, not permission to publish the synthetic update.
+ const merged=publicCalendar(L,{...base,dataset_version:'synthetic-test',event_schedules:[newSchedule]})
+ const m=calendarModel(merged,new Date('2026-12-28T00:00:00Z'))
+ const matches=m.rows.filter(r=>r.schedule.id===newSchedule.id)
+ expect(matches).toHaveLength(1)
+ expect(matches[0].schedule.ends_at).toBe('2027-01-23T00:00:00Z')
+ expect(matches[0].schedule.notes).toBe('Synthetic release QA only')
+ expect(m.rows.some(r=>r.schedule.id==='bulletin:schedule:radiant-jagras-exchange')).toBe(true)
+ expect(publicCalendar(L,null)).toEqual(candidate)
+ expect(isPublicCalendar(candidate,'local')).toBe(false)
+ expect(isPublicCalendar(candidate,'public')).toBe(true)
+ expect(isPublicCalendar(null,'local')).toBe(true)
 })

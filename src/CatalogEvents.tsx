@@ -8,7 +8,8 @@ import type {DashboardSnapshot,Lang} from './dashboard'
 import {deadlineText} from './dailyPresentation'
 import {useLiveClock,LiveCountdown,countdownParts} from './AgendaUI'
 import {officialNotices,officialNewsUrl,noticeReviewed,noticeState,noticeDeadline,noticeKindLabel,nextMaintenance,type Notice} from './officialNotices'
-import {publicEventBulletin,hasEventSchedules} from './eventBulletin'
+import {publicCalendar,hasEventSchedules,isPublicCalendar} from './eventBulletin'
+import {releasedCalendarCatalog} from './referenceCatalog'
 const labels=(s:ScheduleState,L:Lang)=>s==='active'?L('Aktif (jadwal)','Active (schedule)'):s==='upcoming'?L('Mendatang','Upcoming'):s==='ended'?L('Berakhir','Ended'):L('Jadwal belum pasti','Schedule uncertain')
 const types=(s:string,L:Lang)=>s==='season'?L('Season','Season'):s==='maintenance'?L('Maintenance','Maintenance'):s==='shop'?L('Shop','Shop'):s==='banner'?L('Banner','Banner'):s==='event'?L('Event','Event'):L('Lainnya','Other')
 const fmtDate=(s:string|null,L:Lang)=>s?new Intl.DateTimeFormat(L('id-ID','en-US'),{dateStyle:'medium',timeStyle:'short'}).format(new Date(s)):'—'
@@ -73,8 +74,8 @@ export function CatalogEventPanel({snapshot,L}:{snapshot?:DashboardSnapshot;L:La
  const tab=params.get('tab')==='notice'||noticeFocus?'notice':'event'
  const [region,setRegion]=useState('all'),[query,setQuery]=useState(''),[mobileDetail,setMobileDetail]=useState(!!(focus||noticeFocus))
  const detailRef=useRef<HTMLElement>(null),listRef=useRef<HTMLElement>(null)
- const bulletin=useMemo(()=>publicEventBulletin(L),[L]),hasLocal=hasEventSchedules(local)
- const publicMode=requested==='public'||focus.startsWith('bulletin:schedule:')||!hasLocal
+ const bulletin=useMemo(()=>publicCalendar(L,releasedCalendarCatalog),[L]),hasLocal=hasEventSchedules(local)
+ const publicMode=isPublicCalendar(local,requested)
  const catalog=publicMode?bulletin:local
  const all=useMemo(()=>calendarModel(catalog,at),[catalog,at])
  const selected=region==='all'||region==='__unknown__'||all.regions.includes(region)?region:'all'
@@ -88,7 +89,7 @@ export function CatalogEventPanel({snapshot,L}:{snapshot?:DashboardSnapshot;L:La
  const chosenNotice=notices.find(n=>n.id===noticeFocus)??maintenance[0]??published[0]
  function selectTab(value:'event'|'notice'){const p=new URLSearchParams(params);p.set('tab',value);p.delete('event');p.delete('notice');setParams(p,{replace:true});setQuery('');setMobileDetail(false)}
  function changeSource(mode:'local'|'public'){const p=new URLSearchParams(params);p.set('source',mode);p.delete('event');setParams(p,{replace:true});setRegion('all');setQuery('');setMobileDetail(false)}
- function open(id:string){const p=new URLSearchParams(params);p.set(tab==='event'?'event':'notice',id);setParams(p,{replace:true});setMobileDetail(true);requestAnimationFrame(()=>{if(detailRef.current?.offsetParent!==null&&window.matchMedia('(max-width: 900px)').matches)detailRef.current?.focus({preventScroll:false})})}
+ function open(id:string){const p=new URLSearchParams(params);p.set(tab==='event'?'event':'notice',id);if(tab==='event')p.set('source',publicMode?'public':'local');setParams(p,{replace:true});setMobileDetail(true);requestAnimationFrame(()=>{if(detailRef.current?.offsetParent!==null&&window.matchMedia('(max-width: 900px)').matches)detailRef.current?.focus({preventScroll:false})})}
  function back(){setMobileDetail(false);requestAnimationFrame(()=>{const selected=listRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');(selected??listRef.current)?.focus({preventScroll:false})})}
  const groups=eventGroups(rows)
  const isDetail=mobileDetail&&!!(tab==='event'?chosen:chosenNotice)
@@ -96,7 +97,7 @@ export function CatalogEventPanel({snapshot,L}:{snapshot?:DashboardSnapshot;L:La
  <div className="event-desk-tabs" role="group" aria-label={L('Bagian Event Center','Event Center section')}><button type="button" aria-pressed={tab==='event'} className={tab==='event'?'selected':''} onClick={()=>selectTab('event')}>Event</button><button type="button" aria-pressed={tab==='notice'} className={tab==='notice'?'selected':''} onClick={()=>selectTab('notice')}>Notice{nextMaintenance(at)&&<span className="event-tab-dot" aria-label={L('Maintenance terjadwal','Scheduled maintenance')}/>}</button></div>
  {tab==='event'?<><div className="event-desk-toolbar"><div className="agenda-event-source-switch" role="group" aria-label={L('Sumber kalender','Calendar source')}><button type="button" className={publicMode?'selected':''} aria-pressed={publicMode} onClick={()=>changeSource('public')}>{L('Referensi publik','Public reference')}</button><button type="button" disabled={!hasLocal} className={!publicMode?'selected':''} aria-pressed={!publicMode} onClick={()=>changeSource('local')}>{L('Katalog lokal','Local catalog')}</button></div><Link to="/database">{L('Kelola katalog','Manage catalog')} →</Link></div>
   {local===undefined&&<small>{L('Memuat katalog lokal…','Loading local catalog…')}</small>}
-  <div className="agenda-source-note"><strong>{publicMode?L('Rujukan 21 Desember 2026','Reference · December 21, 2026'):L('Versi dataset','Dataset version')+': '+model.version}</strong><p>{publicMode?L('Jadwal kandidat; region dan jam server SEA belum dikonfirmasi untuk seluruh event. Cek timer di game.','Candidate schedules; SEA region and server time are not confirmed for all events. Check in-game timers.'):L('Jadwal dapat berubah; status verifikasi berasal dari dataset.','Schedules may change; verification comes from the dataset.')}</p></div></>:<div className="agenda-source-note"><strong>{L('Rangkuman pengumuman resmi','Official announcement summaries')}</strong><p>{L('Ditinjau 21 Des 2026. Ini snapshot editorial, belum tersinkron otomatis. Isi lengkap dan perubahan jadwal ada di situs resmi.','Reviewed Dec 21, 2026. Editorial snapshot, not automatically synced. Full details and schedule changes are on the official site.')}</p></div>}
+  <div className="agenda-source-note"><strong>{L('Versi dataset','Dataset version')+': '+model.version}</strong><p>{publicMode?L('Jadwal kandidat; region dan jam server SEA belum dikonfirmasi untuk seluruh event. Cek timer di game.','Candidate schedules; SEA region and server time are not confirmed for all events. Check in-game timers.'):L('Jadwal dapat berubah; status verifikasi berasal dari dataset.','Schedules may change; verification comes from the dataset.')}</p></div></>:<div className="agenda-source-note"><strong>{L('Rangkuman pengumuman resmi','Official announcement summaries')}</strong><p>{L('Ditinjau 21 Des 2026. Ini snapshot editorial, belum tersinkron otomatis. Isi lengkap dan perubahan jadwal ada di situs resmi.','Reviewed Dec 21, 2026. Editorial snapshot, not automatically synced. Full details and schedule changes are on the official site.')}</p></div>}
  <div className="event-desk-filters"><label>{tab==='event'?L('Cari event','Search events'):L('Cari notice','Search notices')}<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setMobileDetail(false)}} placeholder={tab==='event'?L('Nama atau aktivitas…','Name or activity…'):L('Judul atau kategori…','Title or category…')}/></label>{tab==='event'&&<label>Region<select value={selected} onChange={e=>{setRegion(e.target.value);setMobileDetail(false)}}><option value="all">{L('Seluruh region','All regions')}</option>{all.regions.map(r=><option key={r}>{r}</option>)}<option value="__unknown__">{L('Region belum diketahui','Region unknown')}</option></select></label>}</div>
  <div className={'event-desk '+(isDetail?'event-desk-detail-open':'')}>
   <nav className="event-desk-index" tabIndex={-1} ref={listRef} aria-label={tab==='event'?L('Daftar event','Event list'):L('Daftar notice','Notice list')}>
@@ -108,11 +109,11 @@ export function CatalogEventPanel({snapshot,L}:{snapshot?:DashboardSnapshot;L:La
  </section>
 }
 export function CatalogEventBrief({L,at}:{L:Lang;at:Date}){
- const local=useLiveQuery(()=>db.catalog.get('active').then(r=>r?.data??null),[],undefined),bulletin=useMemo(()=>publicEventBulletin(L),[L]),catalog=hasEventSchedules(local)?local:bulletin,model=calendarModel(catalog,at)
+ const local=useLiveQuery(()=>db.catalog.get('active').then(r=>r?.data??null),[],undefined),bulletin=useMemo(()=>publicCalendar(L,releasedCalendarCatalog),[L]),catalog=hasEventSchedules(local)?local:bulletin,model=calendarModel(catalog,at)
  const row=model.rows.find(r=>r.state==='active'||r.state==='upcoming')??model.rows.find(r=>r.state==='unknown'&&scheduleDeadline(r).iso!==null)
  const maintenance=nextMaintenance(at)
  const alert=maintenance?<Link className="focus-event calendar-brief maintenance-brief" to={'/planner/events?tab=notice&notice='+encodeURIComponent(maintenance.id)}><img className="art" src="/art/forge-cover.webp" alt="" loading="lazy"/><div><small>Maintenance · {L('Jadwal terlapor','Reported schedule')}</small><h3>{noticeState(maintenance,at)==='upcoming'?L('Maintenance mendatang','Upcoming maintenance'):L('Jendela maintenance','Maintenance window')}</h3><small>{compactTimer(noticeDeadline(maintenance,at),at,L)} · {L('Semua server','All servers')}</small></div><span className="arrow" aria-hidden="true">›</span></Link>:null
  if(!row)return alert
  const s=row.schedule,deadline=scheduleDeadline(row)
- return <>{alert}<Link className="focus-event calendar-brief" to={'/planner/events?event='+encodeURIComponent(s.id)+(s.id.startsWith('bulletin:')?'&source=public':'&source=local')}><img className="art" src="/art/agenda-cover.webp" alt="" loading="lazy"/><div><small>{L('KALENDER GAME','GAME CALENDAR')} · {labels(row.state,L)}</small><h3>{row.entity.original_name}</h3><small>{s.region??L('Region belum diketahui','Region unknown')} · {deadlineText(deadline.iso,at,L)}{!row.verified?' · '+L('Kandidat','Candidate'):''}</small></div><span className="arrow" aria-hidden="true">›</span></Link></>
+ return <>{alert}<Link className="focus-event calendar-brief" to={'/planner/events?event='+encodeURIComponent(s.id)+(hasEventSchedules(local)?'&source=local':'&source=public')}><img className="art" src="/art/agenda-cover.webp" alt="" loading="lazy"/><div><small>{L('KALENDER GAME','GAME CALENDAR')} · {labels(row.state,L)}</small><h3>{row.entity.original_name}</h3><small>{s.region??L('Region belum diketahui','Region unknown')} · {deadlineText(deadline.iso,at,L)}{!row.verified?' · '+L('Kandidat','Candidate'):''}</small></div><span className="arrow" aria-hidden="true">›</span></Link></>
 }

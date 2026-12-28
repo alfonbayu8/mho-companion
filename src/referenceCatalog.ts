@@ -589,8 +589,6 @@ for(const e of chosenEntities){
 const eventSchedules=eligibleSchedules.map(s=>({...s,rewards:s.rewards.map(r=>({...r,resource_id:bulletinResourceIds.get(r.resource_id)!})),currency_deadlines:s.currency_deadlines.map(d=>({...d,currency_id:bulletinResourceIds.get(d.currency_id)!}))}))
 export const bundledReferenceCatalog=catalogSchema.parse({catalog_schema_version:3,dataset_version:'public-reference-2026-12-28.23',sources,entities,relations,upgrade_templates:[],event_schedules:eventSchedules})
 export const referenceCatalog=selectPublishedCatalog(bundledReferenceCatalog,publishedCatalog)
-// Null until the explicitly reviewed catalogue slot is actually published.
-export const releasedCalendarCatalog=publishedCatalog===null?null:referenceCatalog
 // Acquisition is reused across thousands of recipe stages; cache by stable ID.
 const acquisitionCache=new Map<string,string[]>()
 const lookupAcquisition=createAcquisitionLookup(referenceCatalog)

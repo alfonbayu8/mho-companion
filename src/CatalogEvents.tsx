@@ -1,4 +1,4 @@
-import {useMemo,useRef,useState} from 'react'
+import {useEffect,useMemo,useRef,useState} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
 import {useLiveQuery} from 'dexie-react-hooks'
 import {db} from './storage'
@@ -9,7 +9,20 @@ import {deadlineText} from './dailyPresentation'
 import {useLiveClock,LiveCountdown,countdownParts} from './AgendaUI'
 import {officialNotices,officialNewsUrl,noticeReviewed,noticeState,noticeDeadline,noticeKindLabel,nextMaintenance,type Notice} from './officialNotices'
 import {publicCalendar,hasEventSchedules,isPublicCalendar} from './eventBulletin'
-import {releasedCalendarCatalog} from './referenceCatalog'
+
+// Keep the full reference (monster, weapon and armor database) out of the
+// dashboard's initial dependency graph. Load only the reviewed slot after
+// first render; the default bulletin is immediately available.
+let calendarRelease:Promise<Catalog|null>|undefined
+function useReleasedCalendar(){
+ const [released,setReleased]=useState<Catalog|null>(null)
+ useEffect(()=>{let active=true
+  calendarRelease??=import('./adminCalendarRelease').then(m=>m.readReleasedCalendar()).catch(()=>null)
+  void calendarRelease.then(c=>{if(active)setReleased(c)})
+  return ()=>{active=false}
+ },[])
+ return released
+}
 const labels=(s:ScheduleState,L:Lang)=>s==='active'?L('Aktif (jadwal)','Active (schedule)'):s==='upcoming'?L('Mendatang','Upcoming'):s==='ended'?L('Berakhir','Ended'):L('Jadwal belum pasti','Schedule uncertain')
 const types=(s:string,L:Lang)=>s==='season'?L('Season','Season'):s==='maintenance'?L('Maintenance','Maintenance'):s==='shop'?L('Shop','Shop'):s==='banner'?L('Banner','Banner'):s==='event'?L('Event','Event'):L('Lainnya','Other')
 const fmtDate=(s:string|null,L:Lang)=>s?new Intl.DateTimeFormat(L('id-ID','en-US'),{dateStyle:'medium',timeStyle:'short'}).format(new Date(s)):'—'
@@ -74,7 +87,7 @@ export function CatalogEventPanel({snapshot,L}:{snapshot?:DashboardSnapshot;L:La
  const tab=params.get('tab')==='notice'||noticeFocus?'notice':'event'
  const [region,setRegion]=useState('all'),[query,setQuery]=useState(''),[mobileDetail,setMobileDetail]=useState(!!(focus||noticeFocus))
  const detailRef=useRef<HTMLElement>(null),listRef=useRef<HTMLElement>(null)
- const bulletin=useMemo(()=>publicCalendar(L,releasedCalendarCatalog),[L]),hasLocal=hasEventSchedules(local)
+ const released=useReleasedCalendar(),bulletin=useMemo(()=>publicCalendar(L,released),[L,released]),hasLocal=hasEventSchedules(local)
  const publicMode=isPublicCalendar(local,requested)
  const catalog=publicMode?bulletin:local
  const all=useMemo(()=>calendarModel(catalog,at),[catalog,at])
@@ -109,7 +122,7 @@ export function CatalogEventPanel({snapshot,L}:{snapshot?:DashboardSnapshot;L:La
  </section>
 }
 export function CatalogEventBrief({L,at}:{L:Lang;at:Date}){
- const local=useLiveQuery(()=>db.catalog.get('active').then(r=>r?.data??null),[],undefined),bulletin=useMemo(()=>publicCalendar(L,releasedCalendarCatalog),[L]),catalog=hasEventSchedules(local)?local:bulletin,model=calendarModel(catalog,at)
+ const local=useLiveQuery(()=>db.catalog.get('active').then(r=>r?.data??null),[],undefined),released=useReleasedCalendar(),bulletin=useMemo(()=>publicCalendar(L,released),[L,released]),catalog=hasEventSchedules(local)?local:bulletin,model=calendarModel(catalog,at)
  const row=model.rows.find(r=>r.state==='active'||r.state==='upcoming')??model.rows.find(r=>r.state==='unknown'&&scheduleDeadline(r).iso!==null)
  const maintenance=nextMaintenance(at)
  const alert=maintenance?<Link className="focus-event calendar-brief maintenance-brief" to={'/planner/events?tab=notice&notice='+encodeURIComponent(maintenance.id)}><img className="art" src="/art/forge-cover.webp" alt="" loading="lazy"/><div><small>Maintenance · {L('Jadwal terlapor','Reported schedule')}</small><h3>{noticeState(maintenance,at)==='upcoming'?L('Maintenance mendatang','Upcoming maintenance'):L('Jendela maintenance','Maintenance window')}</h3><small>{compactTimer(noticeDeadline(maintenance,at),at,L)} · {L('Semua server','All servers')}</small></div><span className="arrow" aria-hidden="true">›</span></Link>:null

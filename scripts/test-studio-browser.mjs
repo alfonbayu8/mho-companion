@@ -30,7 +30,8 @@ try{
  const row=studio.locator('.record').filter({hasText:/^Wild Edge/}).first()
  await row.getByRole('button',{name:'Edit',exact:true}).click()
  const marker='QA local review only — not game data'
- await studio.getByLabel('Deskripsi orisinal (opsional)',{exact:true}).fill(marker)
+ // The wrapped label includes the existing textarea text in Chromium; the entity form has one textarea.
+ await studio.locator('form textarea').fill(marker)
  await studio.getByRole('button',{name:'Simpan entri',exact:true}).click()
  await studio.getByText('Entri tersimpan.',{exact:true}).waitFor()
  await studio.getByRole('button',{name:'Ekspor',exact:true}).click()

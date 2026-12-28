@@ -23,6 +23,17 @@ def main(path):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         assert module.PORT == 8766
+        # Shared launcher must not expose app metadata or arbitrary JSON on Studio.
+        stray=dist/"offline-packs.json"
+        stray.write_text("{}")
+        try:
+            module.make_server(dist,0).server_close()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Unexpected metadata accepted by Studio")
+        finally:
+            stray.unlink()
         server = module.make_server(dist, 0)
         assert server.server_address[0] == "127.0.0.1"
         thread = Thread(target=server.serve_forever, daemon=True); thread.start()
@@ -46,6 +57,7 @@ def main(path):
                         assert b"avenor-personal" not in data
             assert get("/data/private-reference/catalog-2026-12-20-v2.json")[0] == 404
             assert get("/preview-studio.py")[0] == 404
+            assert get("/api/session")[0] == 404
             assert get("/", headers={"Host": "example.invalid"})[0] == 403
             assert get("/", "POST")[0] == 501
         finally:

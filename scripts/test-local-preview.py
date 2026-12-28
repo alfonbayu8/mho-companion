@@ -25,6 +25,19 @@ def main(zip_path):
         spec = importlib.util.spec_from_file_location("preview", root/"preview-local.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+        # The optional pack manifest and dependency notices are generated
+        # runtime files, not permission to serve arbitrary JSON/text.
+        for relative in ("mock-backup.json", "notes.txt", "assets/offline-packs.json"):
+            stray=dist/relative
+            stray.write_text("{}")
+            try:
+                module.make_server(dist,0).server_close()
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Unexpected private file accepted: "+relative)
+            finally:
+                stray.unlink()
         server = module.make_server(dist,0)
         assert server.server_address[0]=="127.0.0.1"
         port = server.server_address[1]
@@ -50,6 +63,8 @@ def main(zip_path):
                     assert b"DEMO - Contoh Fiktif" not in body
                 count+=1
             assert get("/sw.js","HEAD")[0]==200
+            assert get("/offline-packs.json")[1].startswith("application/json")
+            assert get("/third-party-notices.txt")[1].startswith("text/plain")
             assert get("/DEMO_PROFILE.json")[0]==404
             assert get("/../DEMO_PROFILE.json")[0]==404
             assert get("/data/private-reference/catalog-2026-12-20-v2.json")[0]==404

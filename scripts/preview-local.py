@@ -16,6 +16,8 @@ MIME = {
     ".webp": "image/webp",
     ".png": "image/png",
     ".webmanifest": "application/manifest+json",
+    ".json": "application/json; charset=utf-8",
+    ".txt": "text/plain; charset=utf-8",
 }
 
 def make_server(root, port=PORT, require_pwa=True):
@@ -27,7 +29,11 @@ def make_server(root, port=PORT, require_pwa=True):
             raise ValueError("Symlink is not allowed in the preview build")
         if path.is_file():
             relative = path.relative_to(root).as_posix()
-            if path.suffix not in MIME or relative.startswith("data/") or "private-reference" in relative:
+            # Only these exact generated root files are permitted; never serve
+            # arbitrary JSON backups, catalogues or text files in the build.
+            metadata = {".json": "offline-packs.json", ".txt": "third-party-notices.txt"}
+            if (path.suffix not in MIME or relative.startswith("data/") or "private-reference" in relative
+                or (path.suffix in metadata and (not require_pwa or relative != metadata[path.suffix]))):
                 raise ValueError("Unexpected file in dist: " + relative)
             allowed["/" + relative] = path
     if "/index.html" not in allowed or (require_pwa and ("/sw.js" not in allowed or "/manifest.webmanifest" not in allowed)):

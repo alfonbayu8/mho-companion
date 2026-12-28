@@ -23,7 +23,7 @@
 Exact checkpoint `fca5ea02db687d1ffe16575a2b20bdb071d2d088`, before this final handoff:
 - [Browser QA](https://github.com/alfonbayu8/mho-companion/actions/runs/52321700972): 298 unit tests, 116 Chromium scenarios, Studio roundtrip (1,983 candidate catalogue entities), 11 release checks; zero runtime dependency vulnerabilities reported. Median cold readiness 448 ms; simulated mobile readiness 5,080 ms. Synthetic environment, not physical device.
 - [Portal QA](https://github.com/alfonbayu8/mho-companion/actions/runs/52321700959): successful.
-- Final handoff changes: S0 Apex reference note with bilingual regression test, corrected owner guidance, single-suite package integrity checks, current status documentation. Final commit acceptance requires its own QA; no prior result is presented as a test of new code.
+- Final handoff changes: S0 Apex reference note with bilingual regression test, corrected owner guidance, single-suite package integrity checks, current status documentation. Packaging regression found and repaired: local launcher rejected the generated offline-packs.json and third-party-notices.txt. Only these exact root metadata files are allowed for the Companion; all other JSON/text and Studio metadata remain blocked. Final commit acceptance requires its own QA; no prior result is presented as a test of new code.
 
 ## Database: remaining evidence, not unfinished features
 All catalogue entries still require the applicable evidence review; a count is not a verified-game completeness percentage. Maintain existing stable IDs and state (known / candidate / conflict / unknown). Use official notices and permitted original evidence before community guides; avoid reconstructing missing data, claiming live availability or treating unknown as zero.

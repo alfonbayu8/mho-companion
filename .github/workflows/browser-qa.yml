@@ -18,6 +18,12 @@ jobs:
       - run: npm ci
       - run: npm run build && npm run build:admin
       - run: npm test && npm run test:sw && npm run test:release && npm run test:visual
+      - name: Verify private loopback suite package (do not upload)
+        run: |
+          npm run build:portal
+          python3 scripts/package-web-suite.py --source-commit "$GITHUB_SHA" --output /tmp/mho-suite-qa.zip
+          python3 scripts/test-web-suite.py /tmp/mho-suite-qa.zip
+          rm -f /tmp/mho-suite-qa.zip
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - name: Start loopback-only preview and run browser QA

@@ -98,3 +98,4 @@ Continue feat/v1-adfree-launch-prep from 584c2c1501213028b3fd7dd02842bba66f513df
 Corrected RC1 accepted for automated technical scope: code 5ccca164ecd4d2171ce83374d2d628e98bfd5072, CI 52301112103 and 52301112097 both success. Do not repeat unchanged technical QA. Continue only factual maintenance or external publication gates; no deployment without explicit authorization.
 
 RC1 Season Tempering maintenance: continue from the head of feat/v1-adfree-launch-prep, see V1_RELEASE_CANDIDATE.md latest section. 15 talent records in src/season1Talents.ts, bilingual Tasks UI; Stage 3–5 requirements unknown, no official talent names inferred. Local 289 tests passed. Inspect new CI before accepting native browser scope, do not repeat unchanged work.
+Maintenance native CI complete: 7d92672c41b9297456fd86b7d761527f1017d18d, runs 52302598935 and 52302599036 successful. Do not reopen QA unless code changes. No public deployment.

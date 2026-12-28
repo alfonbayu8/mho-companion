@@ -17,6 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm test && npm run test:sw && npm run test:release && npm run test:visual
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - name: Start loopback-only preview and run browser QA
@@ -29,10 +30,31 @@ jobs:
             sleep 1
           done
           node scripts/test-browser.mjs
+      - name: Audit runtime dependencies and run native release gate
+        if: always()
+        run: |
+          mkdir -p qa-release
+          set +e
+          npm audit --omit=dev --json > qa-release/npm-audit.json
+          audit=$?
+          set -e
+          echo "Runtime npm audit exit: $audit"
+          node -e "const a=JSON.parse(require('fs').readFileSync('qa-release/npm-audit.json')); console.log('RUNTIME AUDIT',JSON.stringify(a.metadata?.vulnerabilities??a.error??{})); if(a.metadata?.vulnerabilities?.high||a.metadata?.vulnerabilities?.critical) process.exitCode=1"
+          node scripts/test-final-release.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-qa
           path: qa-browser/
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-release-qa
+          path: |
+            qa-release/results.json
+            qa-release/npm-audit.json
+            qa-release/failure-*.png
           if-no-files-found: ignore
           retention-days: 7

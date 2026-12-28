@@ -73,3 +73,6 @@ Read V1_SCOPE_FREEZE.md. Branch feat/v1-pre-seo-freeze, based on Batch 27. Owner
 
 ## UI/UX refinement — latest direction
 Continue feat/v1-ui-ux-refinement, based on ebd8614f17515fe861c1b40c5fad819576c89c2d. User explicitly reopened UI/UX; read V1_UI_UX_REFINEMENT.md. 275 automated tests pass. UI not frozen or finally accepted. Next prioritize true rendered local/browser/device QA and concrete fixes; keep data scope frozen, no SEO/monetization/deployment until directed. Do not repeat module picker/dashboard shortcuts/resource layout/event focus work.
+
+## V1 UI/UX Pro Max — latest resume
+Continue feat/v1-ui-ux-pro-max, based on 441c1b04600c53fc61e5238e870b4825709062f9. Read V1_UI_UX_PRO_MAX.md; targeted upstream UX and React search actually used, no new dependency. 280/280 tests; build/SW/artifact/palette successful. Do not repeat measured shell, shared ScrollTable, modal fallback, IME guard, study labels or prior UI changes. Remaining UI milestone is rendered browser/device acceptance and demonstrated defects, not more speculative feature batches. Preserve all data and unknowns. No SEO, monetization, deployment, main merge or screenshot request.

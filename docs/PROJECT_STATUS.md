@@ -96,3 +96,6 @@ See [Season 1 high-priority data checkpoint](BATCH19_SEASON1_PRIORITY.md). New c
 
 ## V1 UI/UX refinement — 2026-12-28
 [Refinement checkpoint](V1_UI_UX_REFINEMENT.md): user reopened UI/UX acceptance. All-module picker, quick dashboard actions, compact phone hero and responsive widget hierarchy, resource-first browsing, mobile Event detail focus return and shared ergonomics implemented. 275 tests passed. No native visual acceptance or deployment. Database scope unchanged.
+
+## V1 UI/UX Pro Max — 2026-12-28
+[Targeted UX checkpoint](V1_UI_UX_PRO_MAX.md): upstream skill search informed measured shell insets, reusable semantic table scrolling, safe modal focus fallback, IME-safe search and contextual accessibility labels. 280 automated tests pass; build/SW/artifact/palette guards pass. UI implementation checkpoint saved, rendered interaction acceptance remains open; no feature expansion, data mutation, SEO, ads or deployment.

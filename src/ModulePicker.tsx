@@ -30,6 +30,7 @@ export function ModulePicker({pathname,L,close}:{pathname:string;L:Lang;close:()
  useEffect(()=>{const id=requestAnimationFrame(()=>input.current?.focus());return()=>cancelAnimationFrame(id)},[])
  return <LocalModal title={L('Pilih modul','Choose a module')} L={L} close={close} className="module-picker-dialog">
   <label className="module-picker-search">{L('Cari modul','Search modules')}<input ref={input} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={L('Contoh: upgrade, event, resource…','e.g. upgrade, events, resources…')}/></label>
+  <p className="muted picker-result-count" role="status" aria-atomic="true">{query.trim()?L('Ditemukan '+modulePickerGroups(query,pathname).reduce((n,g)=>n+g.items.length,0)+' modul',modulePickerGroups(query,pathname).reduce((n,g)=>n+g.items.length,0)+' modules found'):''}</p>
   <ModulePickerContent query={query} pathname={pathname} L={L} close={close}/>
  </LocalModal>
 }

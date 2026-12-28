@@ -15,3 +15,5 @@ Owner clarification: UI/UX must continue; the earlier feature freeze is not desi
 
 ## Next
 UI/UX remains an active acceptance task, not frozen. On next continuation, focus on actual rendered visual QA of this exact branch if usable local browser becomes available (not old deployed previews); correct critical visual usability defects without extending unrelated features. No screenshot collection from owner required.
+
+Follow-up: [V1 UI/UX Pro Max checkpoint](V1_UI_UX_PRO_MAX.md) extends shared accessibility ergonomics; its test totals and remaining acceptance status supersede this checkpoint.

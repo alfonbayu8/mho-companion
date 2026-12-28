@@ -58,3 +58,6 @@ Full Vitest 268/268 across 55 files; final focused journal regression 6/6 across
 
 ## V1 UI/UX refinement — 2026-12-28
 275/275 tests across 58 files; new tests cover all 18 routes plus Wiki in module picker, current group priority and filtered lookup, Settings launcher, Wiki route state and Data Saver artwork omission. TypeScript/build passed (62 precached core assets, a0ece86f27fb9dbe553a); SW VM, 64-file artifact/loopback with portrait exclusion, 120 palette checks pass. Native/browser/device rendering and input behavior untested, no deployment.
+
+## V1 UI/UX Pro Max — 2026-12-28
+280/280 Vitest across 59 files. Five added tests check inset measurement rules, modal restoration conditions, Enter/IME safety, overflow threshold and semantic table/dialog markup. TypeScript/production build passed (62 core assets, 9022430a8b11d3a8ef76); SW VM, 64-file artifact/loopback HTTP and 120 opaque palette pairs passed. Chromium wrapper present but executable missing. Native keyboard, screen reader, phone/tablet/laptop rendering, PWA installation and release acceptance remain untested.
